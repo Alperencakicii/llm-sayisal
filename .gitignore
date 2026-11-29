@@ -1,0 +1,13 @@
+    # Sanal ortam (requirements.txt ile yeniden kurulur)
+.venv/
+
+# Python'un otomatik ürettiği dosyalar
+__pycache__/
+*.pyc
+
+# PyCharm ayarları
+.idea/
+
+# Kayıt dosyaları
+logs/
+*.log
