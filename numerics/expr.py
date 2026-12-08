@@ -26,6 +26,27 @@ DONUSUMLER = standard_transformations + (implicit_multiplication_application, co
 BASLIK = re.compile(r"^\s*[A-Za-z]\w*\s*(\(\s*[A-Za-z]\s*\))?\s*$")
 
 
+def _tanim_mi(sol: str, sag: str) -> bool:
+    """Eşitliğin sol tarafı bir fonksiyon ADI mı (tanım), yoksa denklemin bir parçası mı?
+
+    Tanım:   "f(x) = x^2 - 4",  "y = x^2 - 4"
+    Denklem: "x = cos(x)" (sol isim sağda da geçiyor), "x = 2" (sağda değişken yok),
+             "cos(x) = x" (cos bir fonksiyon adı değil, matematik fonksiyonu)
+    """
+    eslesme = BASLIK.match(sol)
+    if not eslesme:
+        return False
+    isim = re.match(r"\s*([A-Za-z]\w*)", sol).group(1)
+    if isim in IZINLI:                                        # cos(x), exp(x) ... başlık olamaz
+        return False
+    if "(" not in sol:                                        # "y = ..." biçimi
+        if re.search(rf"\b{re.escape(isim)}\b", sag):        # "x = cos(x)": isim sağda da var
+            return False
+        if not re.search(r"[A-Za-z]", re.sub(r"\b(?:" + "|".join(IZINLI) + r")\b", "", sag)):
+            return False                                      # "x = 2": sağda değişken yok
+    return True
+
+
 def metni_temizle(metin: str) -> str:
     """Eşittir işaretini, Türkçe ondalık virgülü ve özel karakterleri düzenler."""
     m = str(metin).strip()
@@ -34,11 +55,11 @@ def metni_temizle(metin: str) -> str:
 
     if m.count("=") == 1:
         sol, sag = (s.strip() for s in m.split("="))
-        if BASLIK.match(sol):          # "f(x) = ifade"   -> ifade
+        if _tanim_mi(sol, sag):        # "f(x) = ifade" veya "y = x^2 - 4"  -> yalnızca ifade
             m = sag
         elif sag in ("0", "0.0"):      # "ifade = 0"      -> ifade
             m = sol
-        else:                          # "sol = sag"      -> sol - sag
+        else:                          # "sol = sag"      -> sol - sag   (ör. "x = cos(x)", "x = 2")
             m = f"({sol}) - ({sag})"
     elif m.count("=") > 1:
         raise ValueError(f"Birden fazla '=' var: {metin!r}")
@@ -77,3 +98,46 @@ def fonksiyona_cevir(ifade: sp.Expr, degisken: str):
 def esdeger_mi(metin1: str, metin2: str) -> bool:
     """İki ifade matematiksel olarak aynı mı? (farkları sıfıra sadeleşiyor mu)"""
     return sp.simplify(ifadeyi_coz(metin1) - ifadeyi_coz(metin2)) == 0
+
+
+def turev_al(ifade: sp.Expr, degisken: str) -> sp.Expr:
+    """İfadenin verilen değişkene göre türevini sembolik olarak alır (ör. x**3 - 2*x - 5 -> 3*x**2 - 2)."""
+    return sp.diff(ifade, sp.Symbol(degisken))
+
+
+def karmasik_fonksiyona_cevir(ifade: sp.Expr, degisken: str):
+    """fonksiyona_cevir'in karmaşık sayıları da kabul eden hali (Müller yöntemi için)."""
+    return sp.lambdify(sp.Symbol(degisken), ifade, modules="cmath")
+
+
+def sabit_nokta_ifadesi(metin: str, degisken: str = "x") -> sp.Expr:
+    """'x = g(x)' (ya da 'g(x) = x') biçimindeki metinden g(x) ifadesini çıkarır."""
+    m = str(metin).replace("−", "-")
+    m = re.sub(r"(?<=\d),(?=\d)", ".", m)
+    if m.count("=") != 1:
+        raise ValueError(f"Sabit nokta için 'x = g(x)' biçiminde tek bir eşitlik gerekli: {metin!r}")
+    sol, sag = (s.strip() for s in m.split("="))
+    if sol == degisken or re.fullmatch(rf"[A-Za-z]\w*\s*\(\s*{degisken}\s*\)", sol) and \
+            re.match(r"[A-Za-z]\w*", sol).group(0) not in IZINLI:      # "x = ..." veya "g(x) = ..."
+        return ifadeyi_coz(sag)
+    if sag == degisken:                                                 # "... = x"
+        return ifadeyi_coz(sol)
+    raise ValueError(f"Eşitliğin bir tarafı yalnızca '{degisken}' olmalı (x = g(x)): {metin!r}")
+
+
+def cok_degiskenli_fonksiyon(ifadeler: list, degiskenler: list):
+    """[g1, g2, ...] ifadelerini, vektör alıp vektör döndüren tek bir Python fonksiyonuna çevirir:
+    G([x, y]) -> [g1(x, y), g2(x, y)]   (doğrusal olmayan sistemler için)."""
+    semboller = [sp.Symbol(d) for d in degiskenler]
+    g = sp.lambdify(semboller, list(ifadeler), modules="math")
+    return lambda v: list(g(*v))
+
+
+def jakobiyen_sonsuz_normu(ifadeler: list, degiskenler: list):
+    """G'nin Jacobian matrisinin sonsuz normunu (en büyük satır toplamı) hesaplayan fonksiyon döndürür.
+    Sabit nokta iterasyonunun yakınsama koşulu: bu norm kökün çevresinde < 1 olmalı."""
+    semboller = [sp.Symbol(d) for d in degiskenler]
+    J = sp.Matrix(list(ifadeler)).jacobian(semboller)
+    satirlar = [sp.lambdify(semboller, sum(sp.Abs(J[i, j]) for j in range(J.cols)), modules="math")
+                for i in range(J.rows)]
+    return lambda v: max(f(*v) for f in satirlar)
