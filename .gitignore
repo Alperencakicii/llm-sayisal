@@ -11,3 +11,4 @@ __pycache__/
 # Kayıt dosyaları
 logs/
 *.log
+bilgi/.dizin.json
