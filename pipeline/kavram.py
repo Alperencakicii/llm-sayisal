@@ -14,6 +14,8 @@ from .solvers import sorudaki_sayilar, soruda_var
 PARCA_SAYISI = 3
 SIZINTI_IPUCLARI = ("numaralandırılmış", "köşeli parantez", "YALNIZCA", "Sayısal hesap yapma", "asistanısın")
 YOK_CUMLESI = "Notlarda bu sorunun cevabı yok"
+# Modelin "notlarda cevap yok" anlamına gelen cümleleri (farklı söyleyişleriyle)
+YOK_KALIBI = re.compile(r"notlarda[^.!?\n]{0,40}(cevab|bilgi|açıklama)[^.!?\n]{0,25}(yok|bulunm|yer alm)", re.I)
 
 
 def notlardan_parcalar(sorgu: str, k: int = PARCA_SAYISI) -> list:
@@ -54,9 +56,9 @@ def kavram_sik(soru: str, model: str, kayit: dict, gorev: str = "Kavram açıkla
     # Küçük modeller bazen cevabı yazıp sonuna talimattaki "Notlarda bu sorunun cevabı yok." cümlesini de ekler.
     # Geriye kaynak numaralı gerçek bir açıklama kalıyorsa o cümle atılır; cevabın tamamı "yok" ise atılmaz.
     yok_temizlendi = False
-    if YOK_CUMLESI.lower() in cevap.lower():
-        kalan = " ".join(c for c in re.split(r"(?<=[.!?])\s+", cevap) if YOK_CUMLESI.lower() not in c.lower())
-        if len(kalan.strip()) >= 40 and re.search(r"\[\d+\]", kalan):
+    if YOK_KALIBI.search(cevap):
+        kalan = " ".join(c for c in re.split(r"(?<=[.!?])\s+", cevap) if not YOK_KALIBI.search(c))
+        if len(kalan.strip()) >= 40:       # geriye gerçek bir açıklama kaldıysa onu kullan
             cevap, yok_temizlendi = kalan.strip(), True
     sizinti = any(ip.lower() in cevap.lower() for ip in SIZINTI_IPUCLARI)
     atiflar = sorted({int(n) for n in re.findall(r"\[(\d+)\]", cevap)})
@@ -64,7 +66,7 @@ def kavram_sik(soru: str, model: str, kayit: dict, gorev: str = "Kavram açıkla
     notlarda = sorudaki_sayilar(" ".join(p["metin"] for p in parcalar) + " " + soru) | {0.0, 1.0, 2.0}
     cevap_sayilari = sorudaki_sayilar(re.sub(r"\[\d+\]", "", cevap))
     uydurma_sayilar = sorted(v for v in cevap_sayilari if not soruda_var(v, notlarda))
-    yok_dedi = YOK_CUMLESI.lower() in cevap.lower()
+    yok_dedi = bool(YOK_KALIBI.search(cevap))
 
     if len(cevap.strip()) < 15:
         kontroller.append(Kontrol("Cevap uzunluğu", "model boş veya çok kısa cevap verdi", "uygun_degil"))

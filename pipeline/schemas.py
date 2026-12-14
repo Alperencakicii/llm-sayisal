@@ -176,8 +176,7 @@ KAVRAM_TALIMATI = (
     "- Notlardaki cümleleri mümkün olduğunca aynen kullan; kendi yorumunu ekleme.\n"
     "- Her cümlenin sonuna dayandığın parçanın numarasını köşeli parantezle yaz, ör. [1] veya [2].\n"
     "- Parçalar soruya göre arama ile seçildi; cevap genellikle bu parçaların içindedir. Notlarda olmayan bilgi ekleme.\n"
-    "- Yalnızca parçalarda soruyla ilgili HİÇBİR bilgi yoksa, başka bir şey yazmadan sadece "
-    "'Notlarda bu sorunun cevabı yok.' yaz.\n"
+    "- Parçalarda soruyla ilgili hiçbir bilgi bulunmuyorsa bunu tek cümleyle belirt.\n"
     "- Sayısal hesap yapma. En fazla 6 cümle yaz."
 )
 
