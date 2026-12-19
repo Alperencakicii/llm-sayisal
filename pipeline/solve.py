@@ -6,6 +6,7 @@ not parçası PDF'in Yöntem bölümüne kaynağıyla eklenir. rag=False deneyle
 
 Her çalıştırmanın ham LLM cevapları ve kararları 'kayit' sözlüğünde tutulur (logs/ altına yazılır)."""
 import datetime
+import html
 import json
 import re
 from pathlib import Path
@@ -76,7 +77,8 @@ def _not_sorgusu(tur: str, yontem_metni: str) -> str:
 
 
 def _duz(metin: str) -> str:
-    return re.sub(r"<[^>]+>", "", metin)
+    """PDF için hazırlanmış metni terminal için düz yazıya çevirir (<b> etiketleri ve &gt; gibi kodlar)."""
+    return html.unescape(re.sub(r"<[^>]+>", "", metin))
 
 
 def _coz(soru, model, kayit, rag):
