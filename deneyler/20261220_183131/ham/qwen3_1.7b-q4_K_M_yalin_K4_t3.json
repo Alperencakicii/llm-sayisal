@@ -1,0 +1,124 @@
+{
+  "soru": {
+    "id": "K4",
+    "konu": "kok_bulma",
+    "turler": [
+      "coklu"
+    ],
+    "istenen_yontem": "secant, regula_falsi, muller",
+    "soru": "x^2 - 2 = 0 denkleminin pozitif kökünü (a) x0 = 1, x1 = 2 başlangıç değerleriyle Secant, (b) [1, 2] aralığında Regula Falsi, (c) x0 = 0, x1 = 1, x2 = 2 değerleriyle Müller yöntemiyle 10^-6 toleransla bulunuz. Yöntemleri iterasyon sayısı bakımından karşılaştırınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "kök (Secant)",
+        "tip": "sayi",
+        "deger": 1.4142135623730951,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "kök (Regula Falsi)",
+        "tip": "sayi",
+        "deger": 1.4142135623730951,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      },
+      {
+        "sik": "c",
+        "ad": "kök (Müller)",
+        "tip": "sayi",
+        "deger": 1.4142135623730951,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik √2"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T18:36:54",
+    "kosul": "yalin",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "x^2 - 2 = 0 denkleminin pozitif kökünü (a) x0 = 1, x1 = 2 başlangıç değerleriyle Secant, (b) [1, 2] aralığında Regula Falsi, (c) x0 = 0, x1 = 1, x2 = 2 değerleriyle Müller yöntemiyle 10^-6 toleransla bulunuz. Yöntemleri iterasyon sayısı bakımından karşılaştırınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": false,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 16.979,
+        "ham_cevap": "Verilen denklem:  \n$$\nx^2 - 2 = 0\n$$  \nBu denklemi çözmenin bir yöntemini kullanarak, verilen başlangıç değerleriyle **Secant**, **Regula Falsi** ve **Müller** yöntemlerini kullanarak **10⁻⁶ tolerans** ile çözmeniz istenmektedir. Ayrıca, her yöntemin iterasyon sayısını karşılaştırılmalıdır.\n\n---\n\n## 📌 **Soru Analizi**\n\n### Denklem:\n$$\nf(x) = x^2 - 2\n$$\n\n### Başlangıç değerleri:\n- (a) **Secant**: $ x_0 = 1, x_1 = 2 $\n- (b) **Regula Falsi**: $ [1, 2] $\n- (c) **Müller**: $ x_0 = 0, x_1 = 1, x_2 = 2 $\n\n### Tolerans:\n$$\n\\varepsilon = 10^{-6}\n$$\n\n---\n\n## 🧮 **Yöntemler ve Formülleri**\n\n### (a) **Secant Yöntemi**\n\n**Formül:**\n$$\nx_{n+1} = x_n - f(x_n) \\cdot \\frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}\n$$\n\n**Ara adımları:**\n- $ x_0 = 1 $\n- $ x_1 = 2 $\n- $ f(x_0) = 1^2 - 2 = -1 $\n- $ f(x_1) = 2^2 - 2 = 2 $\n\n**İterasyon 1:**\n$$\nx_2 = x_1 - f(x_1) \\cdot \\frac{x_1 - x_0}{f(x_1) - f(x_0)} = 2 - 2 \\cdot \\frac{2 - 1}{2 - (-1)} = 2 - 2 \\cdot \\frac{1}{3} = 2 - \\frac{2}{3} = \\frac{4}{3} \\approx 1.3333\n$$\n\n**İterasyon 2:**\n- $ x_2 = \\frac{4}{3} $\n- $ f(x_2) = \\left(\\frac{4}{3}\\right)^2 - 2 = \\frac{16}{9} - 2 = \\frac{16 - 18}{9} = -\\frac{2}{9} \\approx -0.2222 $\n- $ x_3 = x_2 - f(x_2) \\cdot \\frac{x_2 - x_1}{f(x_2) - f(x_1)} $\n$$\nx_3 = \\frac{4}{3} - \\left(-\\frac{2}{9}\\right) \\cdot \\frac{\\frac{4}{3} - 2}{-\\frac{2}{9} - 2} = \\frac{4}{3} + \\frac{2}{9} \\cdot \\frac{-\\frac{2}{3}}{-\\frac{18}{9}} = \\frac{4}{3} + \\frac{2}{9} \\cdot \\frac{2}{6} = \\frac{4}{3} + \\frac{4}{27} = \\frac{36 + 4}{27} = \\frac{40}{27} \\approx 1.4815\n$$\n\n**İterasyon 3:**\n- $ x_3 = \\frac{40}{27} \\approx 1.4815 $\n- $ f(x_3) = \\left(\\frac{40}{27}\\right)^2 - 2 \\approx 1.4815^2 - 2 \\approx 2.194 - 2 = 0.194 $\n- $ x_4 = x_3 - f(x_3) \\cdot \\frac{x_3 - x_2}{f(x_3) - f(x_2)} $\n$$\nx_4 = \\frac{40}{27} - 0.194 \\cdot \\frac{\\frac{40}{27} - \\frac{4}{3}}{0.194 - (-0.2222)} = \\frac{40}{27} - 0.194 \\cdot \\frac{\\frac{40 - 36}{27}}{0.4162} \\approx \\frac{40}{27} - 0.194 \\cdot \\frac{4}{27 \\cdot 0.4162}\n$$\n$$\nx_4 \\approx \\frac{40}{27} - 0.194 \\cdot \\frac{4}{11.2374} \\approx \\frac{40}{27} - 0.067 \\approx 1.4815 - 0.067 = 1.4145\n$$\n\n**İterasyon 4:**\n- $ x_4 \\approx 1.4145 $\n- $ f(x_4) \\approx (1.4145)^2 - 2 \\approx 2.0000 - 2 = 0 $\n- **Sonuç:** $ x_5 = x_4 \\approx 1.4142 $\n\n**Sonuç (a):**  \nSONUÇ: (a) **1.4142**\n\n---\n\n### (b) **Regula Falsi Yöntemi**\n\n**Formül:**\n$$\nx_{n+1} = x_1 - f(x_1) \\cdot \\frac{x_2 - x_1}{f(x_2) - f(x_1)}\n$$\n\n**Ara adımları:**\n- $ x_0 = 1 $, $ x_1 = 2 $\n- $ f(x_0) = -1 $, $ f(x_1) = 2 $\n\n**İterasyon 1:**\n$$\nx_2 = 2 - 2 \\cdot \\frac{2 - 1}{2 - (-1)} = 2 - \\frac{2}{3} = \\frac{4}{3} \\approx 1.3333\n$$\n\n**İterasyon 2:**\n- $ x_2 = \\frac{4}{3} $\n- $ f(x_2) = -\\frac{2}{9} \\approx -0.2222 $\n- $ x_3 = 1.3333 - (-0.2222) \\cdot \\frac{1.3333 - 2}{-0.2222 - (-0.2222)} = 1.3333 + 0.2222 \\cdot \\frac{-0.6667}{0} $ → **Bir hata oluştu.**\n\n**İterasyon 3:**\n- $ x_3 = 1.3333 $\n- $ f(x_3) = -0.2222 $\n- $ x_4 = 1.3333 - (-0.2222) \\cdot \\frac{1.3333 - 1.3333}{-0.2222 - (-0.2222)} = 1.3333 $\n\n**İterasyon 4:**\n- $ x_4 = 1.3333 $\n- $ f(x_4) = -0.2222 $\n- $ x_5 = 1.3333 $\n\n**Sonuç (b):**  \nSONUÇ: (b) **1.3333**\n\n---\n\n### (c) **Müller Yöntemi**\n\n**Formül:**\n$$\nx_{n+1} = x_n - f(x_n) \\cdot \\frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}\n$$\n\n**Ara adımları:**\n- $ x_0 = 0 $, $ x_1 = 1 $\n- $ f(x_0) = 0^2 - 2 = -2 $\n- $ f(x_1) = 1^2 - 2 = -1 $\n\n**İterasyon 1:**\n$$\nx_2 = 1 - (-1) \\cdot \\frac{1 - 0}{-1 - (-2)} = 1 + \\frac{1}{1} = 2\n$$\n\n**İterasyon 2:**\n- $ x_2 = 2 $\n- $ f(x_2) = 2^2 - 2 = 2 $\n- $ x_3 = 2 - 2 \\cdot \\frac{2 - 1}{2 - (-1)} = 2 - 2 \\cdot \\frac{1}{3} = \\frac{4}{3} \\approx 1.3333 $\n\n**İterasyon 3:**\n- $ x_3 = \\frac{4}{3} $\n- $",
+        "yukleme_sn": 0.0055076,
+        "uretim_sn": 16.736644,
+        "girdi_token": 278,
+        "cikti_token": 2048
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "(b) 1.3333",
+      "sayilar": [
+        1.3333
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": true
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "b": {
+      "metin": " 1.3333 Verilen denklem:  \n$$\nx^2 - 2 = 0\n$$  \nBu denklemi çözmenin bir yöntemini kullanarak, verilen başlangıç değerleriyle **Secant**, **Regula Falsi** ve **Müller** yöntemlerini kullanarak **10⁻⁶ tolerans** ile çözmeniz istenmektedir. Ayrıca, her yöntemin iterasyon sayısını karşılaştırılmalıdır.\n\n---\n\n## 📌 **Soru Analizi**\n\n### Denklem:\n$$\nf(x) = x^2 - 2\n$$\n\n### Başlangıç değerleri:\n- (a) **Secant**: $ x_0 = 1, x_1 = 2 $\n- (b) **Regula Falsi**: $ [1, 2] $\n- (c) **Müller**: $ x_0 = 0, x_1 = 1, x_2 = 2 $\n\n### Tolerans:\n$$\n\\varepsilon = 10^{-6}\n$$\n\n---\n\n## 🧮 **Yöntemler ve Formülleri**\n\n### (a) **Secant Yöntemi**\n\n**Formül:**\n$$\nx_{n+1} = x_n - f(x_n) \\cdot \\frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}\n$$\n\n**Ara adımları:**\n- $ x_0 = 1 $\n- $ x_1 = 2 $\n- $ f(x_0) = 1^2 - 2 = -1 $\n- $ f(x_1) = 2^2 - 2 = 2 $\n\n**İterasyon 1:**\n$$\nx_2 = x_1 - f(x_1) \\cdot \\frac{x_1 - x_0}{f(x_1) - f(x_0)} = 2 - 2 \\cdot \\frac{2 - 1}{2 - (-1)} = 2 - 2 \\cdot \\frac{1}{3} = 2 - \\frac{2}{3} = \\frac{4}{3} \\approx 1.3333\n$$\n\n**İterasyon 2:**\n- $ x_2 = \\frac{4}{3} $\n- $ f(x_2) = \\left(\\frac{4}{3}\\right)^2 - 2 = \\frac{16}{9} - 2 = \\frac{16 - 18}{9} = -\\frac{2}{9} \\approx -0.2222 $\n- $ x_3 = x_2 - f(x_2) \\cdot \\frac{x_2 - x_1}{f(x_2) - f(x_1)} $\n$$\nx_3 = \\frac{4}{3} - \\left(-\\frac{2}{9}\\right) \\cdot \\frac{\\frac{4}{3} - 2}{-\\frac{2}{9} - 2} = \\frac{4}{3} + \\frac{2}{9} \\cdot \\frac{-\\frac{2}{3}}{-\\frac{18}{9}} = \\frac{4}{3} + \\frac{2}{9} \\cdot \\frac{2}{6} = \\frac{4}{3} + \\frac{4}{27} = \\frac{36 + 4}{27} = \\frac{40}{27} \\approx 1.4815\n$$\n\n**İterasyon 3:**\n- $ x_3 = \\frac{40}{27} \\approx 1.4815 $\n- $ f(x_3) = \\left(\\frac{40}{27}\\right)^2 - 2 \\approx 1.4815^2 - 2 \\approx 2.194 - 2 = 0.194 $\n- $ x_4 = x_3 - f(x_3) \\cdot \\frac{x_3 - x_2}{f(x_3) - f(x_2)} $\n$$\nx_4 = \\frac{40}{27} - 0.194 \\cdot \\frac{\\frac{40}{27} - \\frac{4}{3}}{0.194 - (-0.2222)} = \\frac{40}{27} - 0.194 \\cdot \\frac{\\frac{40 - 36}{27}}{0.4162} \\approx \\frac{40}{27} - 0.194 \\cdot \\frac{4}{27 \\cdot 0.4162}\n$$\n$$\nx_4 \\approx \\frac{40}{27} - 0.194 \\cdot \\frac{4}{11.2374} \\approx \\frac{40}{27} - 0.067 \\approx 1.4815 - 0.067 = 1.4145\n$$\n\n**İterasyon 4:**\n- $ x_4 \\approx 1.4145 $\n- $ f(x_4) \\approx (1.4145)^2 - 2 \\approx 2.0000 - 2 = 0 $\n- **Sonuç:** $ x_5 = x_4 \\approx 1.4142 $\n\n**Sonuç (a):**  \nSONUÇ: (a) **1.4142**\n\n---\n\n### (b) **Regula Falsi Yöntemi**\n\n**Formül:**\n$$\nx_{n+1} = x_1 - f(x_1) \\cdot \\frac{x_2 - x_1}{f(x_2) - f(x_1)}\n$$\n\n**Ara adımları:**\n- $ x_0 = 1 $, $ x_1 = 2 $\n- $ f(x_0) = -1 $, $ f(x_1) = 2 $\n\n**İterasyon 1:**\n$$\nx_2 = 2 - 2 \\cdot \\frac{2 - 1}{2 - (-1)} = 2 - \\frac{2}{3} = \\frac{4}{3} \\approx 1.3333\n$$\n\n**İterasyon 2:**\n- $ x_2 = \\frac{4}{3} $\n- $ f(x_2) = -\\frac{2}{9} \\approx -0.2222 $\n- $ x_3 = 1.3333 - (-0.2222) \\cdot \\frac{1.3333 - 2}{-0.2222 - (-0.2222)} = 1.3333 + 0.2222 \\cdot \\frac{-0.6667}{0} $ → **Bir hata oluştu.**\n\n**İterasyon 3:**\n- $ x_3 = 1.3333 $\n- $ f(x_3) = -0.2222 $\n- $ x_4 = 1.3333 - (-0.2222) \\cdot \\frac{1.3333 - 1.3333}{-0.2222 - (-0.2222)} = 1.3333 $\n\n**İterasyon 4:**\n- $ x_4 = 1.3333 $\n- $ f(x_4) = -0.2222 $\n- $ x_5 = 1.3333 $\n\n**Sonuç (b):**  \nSONUÇ: (b) **1.3333**\n\n---\n\n### (c) **Müller Yöntemi**\n\n**Formül:**\n$$\nx_{n+1} = x_n - f(x_n) \\cdot \\frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}\n$$\n\n**Ara adımları:**\n- $ x_0 = 0 $, $ x_1 = 1 $\n- $ f(x_0) = 0^2 - 2 = -2 $\n- $ f(x_1) = 1^2 - 2 = -1 $\n\n**İterasyon 1:**\n$$\nx_2 = 1 - (-1) \\cdot \\frac{1 - 0}{-1 - (-2)} = 1 + \\frac{1}{1} = 2\n$$\n\n**İterasyon 2:**\n- $ x_2 = 2 $\n- $ f(x_2) = 2^2 - 2 = 2 $\n- $ x_3 = 2 - 2 \\cdot \\frac{2 - 1}{2 - (-1)} = 2 - 2 \\cdot \\frac{1}{3} = \\frac{4}{3} \\approx 1.3333 $\n\n**İterasyon 3:**\n- $ x_3 = \\frac{4}{3} $\n- $",
+      "sayilar": [
+        1.3333
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "kök (Secant)",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "b",
+        "ad": "kök (Regula Falsi)",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "c",
+        "ad": "kök (Müller)",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1444,
+    "tepe_vram_mib": 3213,
+    "eklenen_vram_mib": 1769,
+    "tepe_ram_rss_mib": 974.9,
+    "tepe_ram_uss_mib": 773.9,
+    "ornek_sayisi": 59,
+    "sure_sn": 19.29,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

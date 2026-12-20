@@ -1,0 +1,3 @@
+﻿model,kosul,dogru,toplam,dogru_kalem,toplam_kalem,ort_sure_sn,std_sure_sn,tepe_vram_mib,tepe_ram_uss_mib,sinir_asimi,tekrarlar_arasi_tutarsiz_soru
+qwen3:1.7b-q4_K_M,yalin,0,4,0,6,10.85,1.47,3161,1297.3,0,0
+qwen3:1.7b-q4_K_M,tam,1,4,3,6,2.88,0.28,3142,1627.3,0,0

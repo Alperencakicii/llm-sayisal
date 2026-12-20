@@ -1,0 +1,126 @@
+{
+  "soru": {
+    "id": "K1",
+    "konu": "kok_bulma",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "newton_raphson",
+    "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "deger": 2.094551481542327,
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "200 adımlık sıkı bisection; çapraz kontrol numpy.roots"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T14:55:15",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kok_bulma",
+          "ozet": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+          "verilenler": [
+            {
+              "ad": "x",
+              "deger": "x^3",
+              "birim": ""
+            },
+            {
+              "ad": "x",
+              "deger": "- 2x",
+              "birim": ""
+            },
+            {
+              "ad": "x",
+              "deger": "- 5",
+              "birim": ""
+            }
+          ],
+          "istenen": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 1.595,
+        "ham_cevap": "{\n  \"soru_turu\": \"kok_bulma\",\n  \"ozet\": \"x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"x\", \"deger\": \"x^3\", \"birim\": \"\"},\n    {\"ad\": \"x\", \"deger\": \"- 2x\", \"birim\": \"\"},\n    {\"ad\": \"x\", \"deger\": \"- 5\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.\"\n}",
+        "yukleme_sn": 0.0054428,
+        "uretim_sn": 1.528421,
+        "girdi_token": 416,
+        "cikti_token": 193
+      },
+      {
+        "asama": "konu_formu:kok_bulma",
+        "cevap": {
+          "yontem": "newton_raphson",
+          "fonksiyon": "x^3 - 2x - 5",
+          "aralik": [
+            2,
+            3
+          ],
+          "baslangic_degerleri": [
+            2
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.79,
+        "ham_cevap": "{\n  \"yontem\": \"newton_raphson\",\n  \"fonksiyon\": \"x^3 - 2x - 5\",\n  \"aralik\": [2, 3],\n  \"baslangic_degerleri\": [2],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0054974,
+        "uretim_sn": 0.678345,
+        "girdi_token": 257,
+        "cikti_token": 83
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Kök:</b> x ≈ 2.094551482"
+      ]
+    },
+    "_sinif_turu": "kok_bulma"
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 3142,
+    "tepe_vram_mib": 3142,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 1779.5,
+    "tepe_ram_uss_mib": 1577.9,
+    "ornek_sayisi": 9,
+    "sure_sn": 2.78,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

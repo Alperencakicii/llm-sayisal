@@ -1,0 +1,69 @@
+{
+  "zaman": "2026-12-20T12:30:03",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 alarak 10^-4 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "x = cos(x) denklemini x0 = 1 alarak 10^-4 toleransla sabit nokta iterasyonu ile çözünüz.",
+        "verilenler": [
+          {
+            "ad": "x",
+            "deger": "cos(x)",
+            "birim": ""
+          },
+          {
+            "ad": "x0",
+            "deger": "1",
+            "birim": ""
+          }
+        ],
+        "istenen": "x değerini 10^-4 toleransla bulunuz."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 1.356,
+      "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"x = cos(x) denklemini x0 = 1 alarak 10^-4 toleransla sabit nokta iterasyonu ile çözünüz.\",\n  \"verilenler\": [\n    {\"ad\": \"x\", \"deger\": \"cos(x)\", \"birim\": \"\"},\n    {\"ad\": \"x0\", \"deger\": \"1\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"x değerini 10^-4 toleransla bulunuz.\"\n}",
+      "yukleme_sn": 0.0064159,
+      "uretim_sn": 1.104594,
+      "girdi_token": 405,
+      "cikti_token": 128
+    },
+    {
+      "asama": "konu_formu:sabit_nokta",
+      "cevap": {
+        "denklemler": [
+          "x = cos(x)"
+        ],
+        "baslangic": [
+          1
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.453,
+      "ham_cevap": "{\n  \"denklemler\": [\"x = cos(x)\"],\n  \"baslangic\": [1],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0056981,
+      "uretim_sn": 0.367512,
+      "girdi_token": 221,
+      "cikti_token": 50
+    }
+  ],
+  "konu_model": "sabit_nokta",
+  "konu": "sabit_nokta",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>x* ≈ 0.7390547907</b>"
+    ]
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "soru": {
+    "id": "G7",
+    "konu": "sabit_nokta",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "x − 2·sin(x) = 0 denkleminin pozitif kökünü g(x) = 2·sin(x) iterasyon fonksiyonunu kullanarak x₀ = 2 başlangıcından sabit nokta yöntemiyle 10^-5 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "x*",
+        "tip": "sayi",
+        "deger": 1.895494267033981,
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "200 adımlık sıkı bisection (x − 2sin x); |g'(x*)| < 1 kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:30:06",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "x − 2·sin(x) = 0 denkleminin pozitif kökünü g(x) = 2·sin(x) iterasyon fonksiyonunu kullanarak x₀ = 2 başlangıcından sabit nokta yöntemiyle 10^-5 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "x − 2·sin(x) = 0 denkleminin pozitif kökünü g(x) = 2·sin(x) iterasyon fonksiyonunu kullanarak x₀ = 2 başlangıcından sabit nokta yöntemiyle 10^-5 toleransla bulunuz.",
+          "verilenler": [
+            {
+              "ad": "x₀",
+              "deger": "Yes",
+              "birim": ""
+            },
+            {
+              "ad": "tolerans",
+              "deger": "10^-5",
+              "birim": ""
+            }
+          ],
+          "istenen": "x − 2·sin(x) = 0 denkleminin pozitif kökünü"
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 1.714,
+        "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"x − 2·sin(x) = 0 denkleminin pozitif kökünü g(x) = 2·sin(x) iterasyon fonksiyonunu kullanarak x₀ = 2 başlangıcından sabit nokta yöntemiyle 10^-5 toleransla bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"x₀\", \"deger\": \"Yes\", \"birim\": \"\"},\n    {\"ad\": \"tolerans\", \"deger\": \"10^-5\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"x − 2·sin(x) = 0 denkleminin pozitif kökünü\"\n}",
+        "yukleme_sn": 0.0063463,
+        "uretim_sn": 1.461203,
+        "girdi_token": 437,
+        "cikti_token": 172
+      },
+      {
+        "asama": "konu_formu:sabit_nokta",
+        "cevap": {
+          "denklemler": [
+            "x = 2*sin(x)"
+          ],
+          "baslangic": [
+            2
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.487,
+        "ham_cevap": "{\n  \"denklemler\": [\"x = 2*sin(x)\"],\n  \"baslangic\": [2],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0051816,
+        "uretim_sn": 0.394111,
+        "girdi_token": 253,
+        "cikti_token": 52
+      }
+    ],
+    "konu_model": "sabit_nokta",
+    "konu": "sabit_nokta",
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 1e-05 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>x* ≈ 1.895490689</b>"
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "cevap": {
+    "a": {
+      "metin": "x* ≈ 1.895490689 İterasyon fonksiyonu g(x) = 2*sin(x) |g'(x₀)| < 1 0.83229 Durma nedeni: 23. iterasyonda |x_(n+1) - x_n| = 9.185e-06 < tol = 1e-05.",
+      "sayilar": [
+        1.895490689
+      ]
+    },
+    "-": {
+      "metin": "x* ≈ 1.895490689 İterasyon fonksiyonu g(x) = 2*sin(x) |g'(x₀)| < 1 0.83229 Durma nedeni: 23. iterasyonda |x_(n+1) - x_n| = 9.185e-06 < tol = 1e-05.",
+      "sayilar": [
+        1.895490689
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "x*",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1372,
+    "tepe_vram_mib": 3098,
+    "eklenen_vram_mib": 1726,
+    "tepe_ram_rss_mib": 1092.8,
+    "tepe_ram_uss_mib": 891.8,
+    "ornek_sayisi": 15,
+    "sure_sn": 4.71,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

@@ -1,0 +1,107 @@
+{
+  "zaman": "2026-12-20T19:32:29",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır.",
+        "verilenler": [
+          {
+            "ad": "x0",
+            "deger": "2.5",
+            "birim": ""
+          }
+        ],
+        "istenen": "x = 2 kökü sabit nokta iterasyonuyla yakıns mı?"
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"soru_turu\": \"sabit_nokta\", \"ozet\": \"x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır.\", \"verilenler\": [{\"ad\": \"x0\", \"deger\": \"2.5\", \"birim\": \"\"}], \"istenen\": \"x = 2 kökü sabit nokta iterasyonuyla yakıns mı?\"}",
+      "yukleme_sn": 0.0055968,
+      "uretim_sn": 1.334052,
+      "girdi_token": 452,
+      "cikti_token": 105,
+      "sure_sn": 1.619
+    },
+    {
+      "asama": "konu_formu:sabit_nokta:a",
+      "alt_soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. 10^-5 toleransla",
+      "cevap": {
+        "denklemler": [
+          "x = x^2 - 2",
+          "x = x^2 - x - 2"
+        ],
+        "baslangic": [
+          -2,
+          2
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"denklemler\": [\"x = x^2 - 2\", \"x = x^2 - x - 2\"], \"baslangic\": [-2, 2], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0054854,
+      "uretim_sn": 0.706326,
+      "girdi_token": 252,
+      "cikti_token": 59,
+      "sure_sn": 0.827
+    },
+    {
+      "asama": "konu_formu:sabit_nokta:b",
+      "alt_soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+      "cevap": {
+        "denklemler": [
+          "x = x^2 - x - 2",
+          "x = √(x + 2)"
+        ],
+        "baslangic": [
+          -2,
+          2.5
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"denklemler\": [\"x = x^2 - x - 2\", \"x = √(x + 2)\"], \"baslangic\": [-2, 2.5], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.005754,
+      "uretim_sn": 0.746391,
+      "girdi_token": 232,
+      "cikti_token": 62,
+      "sure_sn": 0.807
+    }
+  ],
+  "konu_model": "sabit_nokta",
+  "konu": "sabit_nokta",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "karar",
+      "metin": "x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz."
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz."
+    }
+  ],
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-05 (soru metninden)",
+    "tolerans 0.0001 → 1e-05 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Karar: Hayır, yakınsamaz.</b> Gerekçe: 6. iterasyonda |x| = 1.84e+19: iterasyon ıraksıyor. Uyarı: Başlangıçta |g'(x0)| = 5 ≥ 1: bu düzenleme yakınsamayabilir (yakınsama için kök çevresinde |g'(x)| < 1 gerekir). Uyarı: Ardışık adımlar büyüyor: bu düzenleme ıraksıyor; |g'(x)| < 1 olan başka bir x = g(x) düzenlemesi deneyin.",
+      "<b>x* ≈ 2.000001833</b>"
+    ]
+  }
+}

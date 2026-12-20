@@ -1,0 +1,106 @@
+{
+  "soru": {
+    "id": "H3",
+    "konu": "integral",
+    "turler": [
+      "coklu"
+    ],
+    "istenen_yontem": "trapez_basit, trapez_bilesik",
+    "soru": "e^x fonksiyonunun [0, 1] aralığındaki integralini (a) basit trapez kuralıyla, (b) dört alt aralıklı bileşik trapez kuralıyla yaklaşık olarak hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "basit trapez",
+        "tip": "sayi",
+        "deger": 1.8591409142295225,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "bileşik trapez n = 4",
+        "tip": "sayi",
+        "deger": 1.7272219045575166,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile; gerçek değer e − 1"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T16:13:04",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "e^x fonksiyonunun [0, 1] aralığındaki integralini (a) basit trapez kuralıyla, (b) dört alt aralıklı bileşik trapez kuralıyla yaklaşık olarak hesaplayınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 4.096,
+        "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**1. Basit Trapez Kuralıyla İntegral Hesaplaması**\n\nBasit trapez kuralı, bir fonksiyonun bir aralığın belirli bir noktadan (veya noktalar) geçerli olduğu aralığın içindeki integralini hesaplamak için kullanılır.\n\n* **Formül:**  ∫[a, b] f(x) dx = ∫[a, b] f(x) dx  (Bu, integralin, aralığın başlangıç noktası ve bitiş noktası arasındaki tüm değerleri içermesi gerektiği anlamına gelir)\n\n* **Örnek:**  e^x fonksiyonunun [0, 1] aralığındaki integralini hesaplayalım.\n\n   ∫[0, 1] e^x dx = [e^x]_[0, 1] = e^1 - e^0 = e - 1\n\n* **Yaklaşık Hesaplama:**  Bu, basit bir trapez kuralı ile yaklaşık olarak hesaplanabilir.  Bu, integralin değerini yaklaşık olarak hesaplamak için kullanılan bir yöntemdir.\n\n**2. Dört Alt Aralıklı Bileşik Trapez Kuralıyla İntegral Hesaplaması**\n\nDört alt aralıklı bileşik trapez kuralı, integralin daha hassas bir şekilde hesaplanması için kullanılır.  Bu, integralin belirli bir aralığın içindeki değerleri daha iyi tahmin etmemizi sağlar.\n\n* **Formül:**  ∫[a, b] f(x) dx ≈ ∫[a, b] f(x) dx  (Bu, integralin, aralığın başlangıç noktası ve bitiş noktası arasındaki tüm değerleri içermesi gerektiği anlamına gelir)\n\n* **Örnek:**  e^x fonksiyonunun [0, 1] aralığındaki integralini hesaplayalım.\n\n   ∫[0, 1] e^x dx ≈ e^1 - e^0 = e - 1  (Bu, basit trapez kuralı ile elde ettiğimiz değerle aynıdır.)\n\n**Sonuç**\n\n* **Basit Trapez Kuralıyla İntegral:**  ∫[0, 1] e^x dx ≈ e - 1\n* **Dört Alt Aralıklı Bileşik Trapez Kuralıyla İntegral:**  ∫[0, 1] e^x dx ≈ e - 1\n\n**Özet:**\n\nDört alt aralıklı bileşik trapez kuralı, basit trapez kuralına göre daha hassas bir hesaplama sağlar.  Bu, integralin değerini daha iyi tahmin etmemize yardımcı olur.\n\nUmarım bu açıklama yardımcı olmuştur! Başka sorularınız varsa lütfen sorun.",
+        "yukleme_sn": 0.0054087,
+        "uretim_sn": 3.846629,
+        "girdi_token": 185,
+        "cikti_token": 585
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "",
+      "sayilar": [],
+      "sonuc_satiri_var": false,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "-": {
+      "metin": "Tamam, bu soruyu adım adım çözelim.\n\n**1. Basit Trapez Kuralıyla İntegral Hesaplaması**\n\nBasit trapez kuralı, bir fonksiyonun bir aralığın belirli bir noktadan (veya noktalar) geçerli olduğu aralığın içindeki integralini hesaplamak için kullanılır.\n\n* **Formül:**  ∫[a, b] f(x) dx = ∫[a, b] f(x) dx  (Bu, integralin, aralığın başlangıç noktası ve bitiş noktası arasındaki tüm değerleri içermesi gerektiği anlamına gelir)\n\n* **Örnek:**  e^x fonksiyonunun [0, 1] aralığındaki integralini hesaplayalım.\n\n   ∫[0, 1] e^x dx = [e^x]_[0, 1] = e^1 - e^0 = e - 1\n\n* **Yaklaşık Hesaplama:**  Bu, basit bir trapez kuralı ile yaklaşık olarak hesaplanabilir.  Bu, integralin değerini yaklaşık olarak hesaplamak için kullanılan bir yöntemdir.\n\n**2. Dört Alt Aralıklı Bileşik Trapez Kuralıyla İntegral Hesaplaması**\n\nDört alt aralıklı bileşik trapez kuralı, integralin daha hassas bir şekilde hesaplanması için kullanılır.  Bu, integralin belirli bir aralığın içindeki değerleri daha iyi tahmin etmemizi sağlar.\n\n* **Formül:**  ∫[a, b] f(x) dx ≈ ∫[a, b] f(x) dx  (Bu, integralin, aralığın başlangıç noktası ve bitiş noktası arasındaki tüm değerleri içermesi gerektiği anlamına gelir)\n\n* **Örnek:**  e^x fonksiyonunun [0, 1] aralığındaki integralini hesaplayalım.\n\n   ∫[0, 1] e^x dx ≈ e^1 - e^0 = e - 1  (Bu, basit trapez kuralı ile elde ettiğimiz değerle aynıdır.)\n\n**Sonuç**\n\n* **Basit Trapez Kuralıyla İntegral:**  ∫[0, 1] e^x dx ≈ e - 1\n* **Dört Alt Aralıklı Bileşik Trapez Kuralıyla İntegral:**  ∫[0, 1] e^x dx ≈ e - 1\n\n**Özet:**\n\nDört alt aralıklı bileşik trapez kuralı, basit trapez kuralına göre daha hassas bir hesaplama sağlar.  Bu, integralin değerini daha iyi tahmin etmemize yardımcı olur.\n\nUmarım bu açıklama yardımcı olmuştur! Başka sorularınız varsa lütfen sorun.",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "basit trapez",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "b",
+        "ad": "bileşik trapez n = 4",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 594,
+    "tepe_vram_mib": 1538,
+    "eklenen_vram_mib": 944,
+    "tepe_ram_rss_mib": 1043.7,
+    "tepe_ram_uss_mib": 843.1,
+    "ornek_sayisi": 22,
+    "sure_sn": 6.91,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

@@ -1,0 +1,144 @@
+{
+  "soru": {
+    "id": "I1",
+    "konu": "integral",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "trapez_bilesik",
+    "soru": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alarak hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "I(n=4)",
+        "tip": "sayi",
+        "deger": 0.7429840978003812,
+        "mutlak_tol": 5e-05,
+        "aciklama": "bileşik trapez, h = 0.25"
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile doğrudan; çapraz kontrol: n büyükken √π/2·erf(1)"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T19:01:42",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alarak hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "dogrusal_sistem",
+          "ozet": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle 4 alınıyor.",
+          "verilenler": [],
+          "istenen": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle 4 alınıyor."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n\"soru_turu\": \"dogrusal_sistem\",\n\"ozet\": \"f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle 4 alınıyor.\",\n\"verilenler\": [],\n\"istenen\": \"f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle 4 alınıyor.\"\n}",
+        "yukleme_sn": 0.0056285,
+        "uretim_sn": 0.838088,
+        "girdi_token": 376,
+        "cikti_token": 114,
+        "sure_sn": 1.173
+      },
+      {
+        "asama": "konu_formu:integral",
+        "cevap": {
+          "yontem": "belirtilmemis",
+          "fonksiyon": "e^(-x^2)",
+          "alt_sinir": 0,
+          "ust_sinir": 1,
+          "n_degerleri": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"fonksiyon\": \"e^(-x^2)\",\n  \"alt_sinir\": 0,\n  \"ust_sinir\": 1,\n  \"n_degerleri\": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,",
+        "yukleme_sn": 0.0057192,
+        "uretim_sn": 6.908052,
+        "girdi_token": 216,
+        "cikti_token": 843,
+        "ilk_hata": "Expecting value: line 6 column 726 (char 819)",
+        "yeniden_denendi": true,
+        "ham_cevap_2": "{\n  \"yontem\": \"belirtilmemis\",\n  \"fonksiyon\": \"e^(-x^2)\",\n  \"alt_sinir\": 0,\n  \"ust_sinir\": 1,\n  \"n_degerleri\": [4, 4, 4, 4]\n}",
+        "sure_sn": 7.098
+      }
+    ],
+    "konu_model": "dogrusal_sistem",
+    "konu": "integral",
+    "konu_duzeltme": "Dil modeli soruyu 'dogrusal_sistem' olarak sınıflandırdı; soruda yalnızca 'Sayısal integral' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'integral' olarak düzeltti.",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>n = 4:</b> 0.7429840978,  <b>n = 4:</b> 0.7429840978,  <b>n = 4:</b> 0.7429840978,  <b>n = 4:</b> 0.7429840978"
+      ]
+    },
+    "_sinif_turu": "integral"
+  },
+  "cevap": {
+    "a": {
+      "metin": "n = 4: 0.7429840978,  n = 4: 0.7429840978,  n = 4: 0.7429840978,  n = 4: 0.7429840978 İfade çözümleme 'e^(-x^2)' → exp(-x**2) Metinden okundu (kod) yöntem: soruda yazan trapez_bilesik Kaynak kontrolü sınırlar [0, 1], n = [4, 4, 4, 4] Bağımsız kontrol (sembolik integral): 0.7468241328;  en büyük n için gerçek hata 0.00384.",
+      "sayilar": [
+        4.0,
+        0.7429840978,
+        4.0,
+        0.7429840978,
+        4.0,
+        0.7429840978,
+        4.0,
+        0.7429840978
+      ]
+    },
+    "-": {
+      "metin": "n = 4: 0.7429840978,  n = 4: 0.7429840978,  n = 4: 0.7429840978,  n = 4: 0.7429840978 İfade çözümleme 'e^(-x^2)' → exp(-x**2) Metinden okundu (kod) yöntem: soruda yazan trapez_bilesik Kaynak kontrolü sınırlar [0, 1], n = [4, 4, 4, 4] Bağımsız kontrol (sembolik integral): 0.7468241328;  en büyük n için gerçek hata 0.00384.",
+      "sayilar": [
+        4.0,
+        0.7429840978,
+        4.0,
+        0.7429840978,
+        4.0,
+        0.7429840978,
+        4.0,
+        0.7429840978
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "I(n=4)",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1494,
+    "tepe_vram_mib": 2442,
+    "eklenen_vram_mib": 948,
+    "tepe_ram_rss_mib": 1077.8,
+    "tepe_ram_uss_mib": 888.3,
+    "ornek_sayisi": 34,
+    "sure_sn": 11.07,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

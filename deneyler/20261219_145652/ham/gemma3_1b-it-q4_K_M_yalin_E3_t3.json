@@ -1,0 +1,120 @@
+{
+  "soru": {
+    "id": "E3",
+    "konu": "turev",
+    "turler": [
+      "cok_sikli",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "merkezi fark (ikinci türev)",
+    "soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "f''(0), h=0.1",
+        "tip": "sayi",
+        "deger": 1.0008336111607228,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "f''(0), h=0.01",
+        "tip": "sayi",
+        "deger": 1.000008333360558,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "c",
+        "ad": "yorum",
+        "tip": "karar",
+        "deger": "hata yaklaşık 100 kat azalır",
+        "anahtar_noktalar": [
+          "kesme hatası O(h²)",
+          "h 10 kat küçülünce hata ~100 kat azalır"
+        ],
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "ikinci türev merkezi fark formülü doğrudan; gerçek değer e^0 = 1"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:18:49",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 7.539,
+        "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**Öncelikle, ikinci türevinin formülünü hatırlayalım:**\n\nf(x) = e^x fonksiyonunun ikinci türevi şu şekilde bulunur:\n\nf'(x) = e^x * dx / x² = e^x * dx / x²\n\n**a) h = 0.1 için ikinci türevinin hesaplanması:**\n\n1.  **f'(x) değerini hesapla:**\n    f'(x) = e^x * dx / x² = e^x * 1 / x² = e^x / x²\n\n2.  **h = 0.1 için f'(x) değerini hesapla:**\n    f'(0.1) = e^(0.1) / (0.1)² = e^(0.1) / 0.01 = e^(0.1) / 10⁰ = e^(0.1)\n\n3.  **İkinci türevinin değerini hesapla:**\n    f(0) = e^0 = 1\n    f'(0.1) = e^(0.1)\n\n    Bu durumda, f(0) = 1 ve f'(0.1) = e^(0.1)  olduğundan, ikinci türevinin değeri 1'dir.\n\n**SONUÇ: f(0) = 1, f'(0.1) = e^(0.1)**\n\n**b) h = 0.01 için ikinci türevinin hesaplanması:**\n\n1.  **f'(x) değerini hesapla:**\n    f'(x) = e^x * dx / x² = e^x * 1 / x² = e^x / x²\n\n2.  **h = 0.01 için f'(x) değerini hesapla:**\n    f'(0.01) = e^(0.01) / (0.01)² = e^(0.01) / 0.0001 = e^(0.01)\n\n3.  **İkinci türevinin değerini hesapla:**\n    f(0) = e^0 = 1\n    f'(0.01) = e^(0.01)\n\n    Bu durumda, f(0) = 1 ve f'(0.01) = e^(0.01)  olduğundan, ikinci türevinin değeri 1'dir.\n\n**SONUÇ: f(0) = 1, f'(0.01) = e^(0.01)**\n\n**c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırma:**\n\n*   **h = 0.1 için:**\n    *   f(0) = 1\n    *   f'(0.1) = e^(0.1) ≈ 1.10517\n    *   Hata = |f(0) - f'(0.1)| = |1 - e^(0.1)| ≈ |1 - 1.10517| ≈ 0.10517\n*   **h = 0.01 için:**\n    *   f(0) = 1\n    *   f'(0.01) = e^(0.01) ≈ 1.00004\n    *   Hata = |f(0) - f'(0.01)| = |1 - e^(0.01)| ≈ |1 - 1.00004| ≈ 0.00006\n\nHata mertebesi:\n\n*   h = 0.1 için hata: 0.10517\n*   h = 0.01 için hata: 0.00006\n\nHata mertebesi, h = 0.01 için daha küçüktür. Bu, h = 0.01 için hata, h = 0.1 için hata ile daha azdır demektir.\n\n**SONUÇ: h = 0.01 için hata, h = 0.1 için hata daha azdır.**\n\n**Ek Notlar:**\n\n*   Bu hesaplamalar, ikinci türevinin değerini doğrudan hesaplamak için kullanılan formül ve iterasyonları temel alır.\n*   Hata mertebesi, hesaplanan değerin gerçek değerle ne kadar farklı olduğunu gösterir.  Hata mertebesi, hesaplama yönteminin doğruluğunu ve hassaslığını değerlendirmek için önemlidir.\n*   Bu örnekte, h = 0.01 kullanılarak hata hesaplaması yapılmıştır.  Daha büyük h değerleri için, hata mertebesi daha da azalacaktır.\n\nUmarım bu çözüm, sorunuzu yanıtlamanıza yardımcı olur. Başka sorularınız varsa lütfen çekinmeyin.",
+        "yukleme_sn": 0.0055747,
+        "uretim_sn": 7.489493,
+        "girdi_token": 218,
+        "cikti_token": 1090
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "h = 0.01 için hata, h = 0.1 için hata daha azdır.",
+      "sayilar": [
+        0.01,
+        0.1
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "f''(0), h=0.1",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "b",
+        "ad": "f''(0), h=0.01",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "c",
+        "ad": "yorum",
+        "tip": "karar",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2365,
+    "tepe_vram_mib": 2365,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 1768.9,
+    "tepe_ram_uss_mib": 1558.4,
+    "ornek_sayisi": 24,
+    "sure_sn": 7.8,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

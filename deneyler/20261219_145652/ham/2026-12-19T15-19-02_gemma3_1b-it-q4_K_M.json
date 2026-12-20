@@ -1,0 +1,54 @@
+{
+  "zaman": "2026-12-19T15:19:02",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alarak hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kok_bulma",
+        "ozet": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alınıyor.",
+        "verilenler": [],
+        "istenen": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alınıyor."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 0.966,
+      "ham_cevap": "{\n\"soru_turu\": \"kok_bulma\",\n\"ozet\": \"f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alınıyor.\",\n\"verilenler\": [],\n\"istenen\": \"f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alınıyor.\"\n}",
+      "yukleme_sn": 0.0052113,
+      "uretim_sn": 0.849445,
+      "girdi_token": 376,
+      "cikti_token": 115
+    },
+    {
+      "asama": "konu_formu:kok_bulma",
+      "cevap": {
+        "yontem": "belirtilmemis",
+        "fonksiyon": "e^(-x^2)",
+        "aralik": [],
+        "baslangic_degerleri": [],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 0.775,
+      "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"fonksiyon\": \"e^(-x^2)\",\n  \"aralik\": [],\n  \"baslangic_degerleri\": [],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0058754,
+      "uretim_sn": 0.659422,
+      "girdi_token": 227,
+      "cikti_token": 75
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> [-10, 10] bölgesinde işaret değişimi yok: gerçel kök yok ya da bölge dışında (çift katlı kökler işaret değiştirmez)."
+    ]
+  }
+}

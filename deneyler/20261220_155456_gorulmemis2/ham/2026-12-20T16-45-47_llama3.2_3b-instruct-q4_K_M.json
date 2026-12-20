@@ -1,0 +1,112 @@
+{
+  "zaman": "2026-12-20T16:45:47",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "Bir reaksiyonda denge derişimi x (mol/L), x^2 + x − 3 = 0 denklemini sağlamaktadır. (a) Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı? (b) x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "x = 3 - x^2 denkleminin sabit nokta iterasyonu ile x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunulacaktır.",
+        "verilenler": [
+          {
+            "ad": "x0",
+            "deger": "1",
+            "birim": ""
+          },
+          {
+            "ad": "tolerans",
+            "deger": "10^-5",
+            "birim": ""
+          }
+        ],
+        "istenen": "x = 3 - x^2 denkleminin sabit nokta iterasyonu ile x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunulacaktır."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"soru_turu\": \"sabit_nokta\", \"ozet\": \"x = 3 - x^2 denkleminin sabit nokta iterasyonu ile x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunulacaktır.\", \"verilenler\": [{\"ad\": \"x0\", \"deger\": \"1\", \"birim\": \"\"}, {\"ad\": \"tolerans\", \"deger\": \"10^-5\", \"birim\": \"\"}], \"istenen\": \"x = 3 - x^2 denkleminin sabit nokta iterasyonu ile x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunulacaktır.\"}",
+      "yukleme_sn": 0.0056618,
+      "uretim_sn": 1.983411,
+      "girdi_token": 444,
+      "cikti_token": 162,
+      "sure_sn": 2.255
+    },
+    {
+      "asama": "konu_formu:sabit_nokta:a",
+      "alt_soru": "Bir reaksiyonda denge derişimi x (mol/L), x^2 + x − 3 = 0 denklemini sağlamaktadır. Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı? 10^-5 toleransla",
+      "cevap": {
+        "denklemler": [
+          "x = 3 - x^2",
+          "x = 3 - x^2"
+        ],
+        "baslangic": [
+          -0.5,
+          1.5
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"denklemler\": [\"x = 3 - x^2\", \"x = 3 - x^2\"], \"baslangic\": [-0.5, 1.5], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0061976,
+      "uretim_sn": 0.727166,
+      "girdi_token": 243,
+      "cikti_token": 61,
+      "sure_sn": 0.865
+    },
+    {
+      "asama": "konu_formu:sabit_nokta:b",
+      "alt_soru": "Bir reaksiyonda denge derişimi x (mol/L), x^2 + x − 3 = 0 denklemini sağlamaktadır. x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz.",
+      "cevap": {
+        "denklemler": [
+          "x = √(3 - x)",
+          "x = 3 - x^2"
+        ],
+        "baslangic": [
+          -0.5,
+          1
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"denklemler\": [\"x = √(3 - x)\", \"x = 3 - x^2\"], \"baslangic\": [-0.5, 1], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0056653,
+      "uretim_sn": 0.692508,
+      "girdi_token": 232,
+      "cikti_token": 58,
+      "sure_sn": 0.759
+    }
+  ],
+  "konu_model": "sabit_nokta",
+  "konu": "sabit_nokta",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "karar",
+      "metin": "Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı?"
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz."
+    }
+  ],
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-05 (soru metninden)",
+    "tolerans 0.0001 → 1e-05 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Karar: Hayır, yakınsamaz.</b> Gerekçe: Azami iterasyon sayısına (100) ulaşıldı; tolerans sağlanamadı. Uyarı: Başlangıçta |g'(x0)| = 2 ≥ 1: bu düzenleme yakınsamayabilir (yakınsama için kök çevresinde |g'(x)| < 1 gerekir). Form düzeltme (kod): iterasyon fonksiyonu olmayan satırlar atıldı: ['x = 3 - x^2']",
+      "<b>x* ≈ 1.30277679</b>"
+    ]
+  }
+}

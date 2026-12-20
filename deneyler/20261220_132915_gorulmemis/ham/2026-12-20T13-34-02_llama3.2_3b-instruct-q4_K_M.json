@@ -1,0 +1,122 @@
+{
+  "zaman": "2026-12-20T13:34:02",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "f(x) = x^3 − 3x^2 + 2 fonksiyonu için (a) x0 = 2 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Nedenini açıklayınız. (b) x0 = 2,5 alarak Newton-Raphson yöntemiyle kökü 10^-6 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kok_bulma",
+        "ozet": "f(x) = x^3 - 3x^2 + 2 fonksiyonunun kökü bulmak",
+        "verilenler": [],
+        "istenen": "f(x) = x^3 - 3x^2 + 2 fonksiyonunun kökü nedir?"
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.248,
+      "ham_cevap": "{\"soru_turu\": \"kok_bulma\", \"ozet\": \"f(x) = x^3 - 3x^2 + 2 fonksiyonunun kökü bulmak\", \"verilenler\": [], \"istenen\": \"f(x) = x^3 - 3x^2 + 2 fonksiyonunun kökü nedir?\"}",
+      "yukleme_sn": 0.0075417,
+      "uretim_sn": 0.977809,
+      "girdi_token": 421,
+      "cikti_token": 77
+    },
+    {
+      "asama": "konu_formu:kok_bulma",
+      "cevap": {
+        "yontem": "newton_raphson",
+        "fonksiyon": "x^3 - 3x^2 + 2",
+        "aralik": [
+          0,
+          10
+        ],
+        "baslangic_degerleri": [
+          2
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.132,
+      "ham_cevap": "{\"yontem\": \"newton_raphson\", \"fonksiyon\": \"x^3 - 3x^2 + 2\", \"aralik\": [0, 10], \"baslangic_degerleri\": [2], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.005286,
+      "uretim_sn": 0.997843,
+      "girdi_token": 273,
+      "cikti_token": 72
+    },
+    {
+      "asama": "konu_formu:kok_bulma:a",
+      "alt_soru": "f(x) = x^3 − 3x^2 + 2 fonksiyonu için x0 = 2 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Nedenini açıklayınız. 10^-6 toleransla",
+      "cevap": {
+        "yontem": "newton_raphson",
+        "fonksiyon": "x^3 - 3x^2 + 2",
+        "aralik": [
+          0,
+          10
+        ],
+        "baslangic_degerleri": [
+          2
+        ],
+        "tolerans": 1e-06,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.07,
+      "ham_cevap": "{\"yontem\": \"newton_raphson\", \"fonksiyon\": \"x^3 - 3x^2 + 2\", \"aralik\": [0, 10], \"baslangic_degerleri\": [2], \"tolerans\": 0.000001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0056224,
+      "uretim_sn": 1.000805,
+      "girdi_token": 246,
+      "cikti_token": 72
+    },
+    {
+      "asama": "konu_formu:kok_bulma:b",
+      "alt_soru": "f(x) = x^3 − 3x^2 + 2 fonksiyonu için x0 = 2,5 alarak Newton-Raphson yöntemiyle kökü 10^-6 toleransla bulunuz.",
+      "cevap": {
+        "yontem": "newton_raphson",
+        "fonksiyon": "x^3 - 3x^2 + 2",
+        "aralik": [
+          2,
+          10
+        ],
+        "baslangic_degerleri": [
+          2.5
+        ],
+        "tolerans": 1e-06,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.045,
+      "ham_cevap": "{\"yontem\": \"newton_raphson\", \"fonksiyon\": \"x^3 - 3x^2 + 2\", \"aralik\": [2, 10], \"baslangic_degerleri\": [2.5], \"tolerans\": 0.000001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0054374,
+      "uretim_sn": 0.982921,
+      "girdi_token": 237,
+      "cikti_token": 74
+    }
+  ],
+  "konu_model": "kok_bulma",
+  "konu": "kok_bulma",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "karar",
+      "metin": "x0 = 2 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Nedenini açıklayınız."
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "x0 = 2,5 alarak Newton-Raphson yöntemiyle kökü 10^-6 toleransla bulunuz."
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Karar: Hayır, uygulanamaz.</b> Gerekçe: 1. iterasyonda f'(x) = 0 ≈ 0: teğet yatay, x eksenini kesmiyor (sıfıra bölme). Uyarı: Türevin sıfır olduğu bir noktaya gelindi; farklı bir başlangıç değeri deneyin.",
+      "<b>Kök:</b> x ≈ 2.732050808"
+    ]
+  }
+}

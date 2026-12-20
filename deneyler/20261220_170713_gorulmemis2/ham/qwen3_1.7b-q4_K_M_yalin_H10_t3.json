@@ -1,0 +1,96 @@
+{
+  "soru": {
+    "id": "H10",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "jacobi",
+    "soru": "Katsayı matrisi A = [[5, −1, 1], [2, 8, −1], [−1, 1, 4]] ve sağ taraf vektörü b = [10, 11, 3] olan Ax = b sistemini, x(0) = (0, 0, 0) alarak Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3)",
+        "tip": "vektor",
+        "deger": [
+          2.0,
+          1.0,
+          1.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; A·x = b kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T17:15:19",
+    "kosul": "yalin",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "Katsayı matrisi A = [[5, −1, 1], [2, 8, −1], [−1, 1, 4]] ve sağ taraf vektörü b = [10, 11, 3] olan Ax = b sistemini, x(0) = (0, 0, 0) alarak Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": false,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 16.906,
+        "ham_cevap": "Verilen sistem:\n\n$$\nA = \\begin{bmatrix}\n5 & -1 & 1 \\\\\n2 & 8 & -1 \\\\\n-1 & 1 & 4\n\\end{bmatrix}, \\quad\nb = \\begin{bmatrix}\n10 \\\\\n11 \\\\\n3\n\\end{bmatrix}\n$$\n\nİlk başlangıç değerini:\n\n$$\nx^{(0)} = \\begin{bmatrix}\n0 \\\\\n0 \\\\\n0\n\\end{bmatrix}\n$$\n\n---\n\n### **1. Yöntem: Jacobi Yöntemi**\n\nJacobi yöntemi, matrisin köşegen elemanlarını kullanarak çözüm yapılır. Her adımda, her değişkenin yeni değerini şu şekilde hesaplar:\n\n$$\nx_i^{(k+1)} = \\frac{1}{a_{ii}} \\left( b_i - \\sum_{j=1}^{n} a_{ij} x_j^{(k)} \\right)\n$$\n\nBurada:\n- $ a_{ii} $: matrisin köşegen elemanı\n- $ b_i $: sağ taraf vektörü\n- $ x_j^{(k)} $: önceki adımda bulunan j. değişken değerleri\n\n---\n\n### **2. Aşama: Jacobi Yöntemi Uygulanması**\n\nİlk başlangıç değerleri:\n\n$$\nx^{(0)} = \\begin{bmatrix}\n0 \\\\\n0 \\\\\n0\n\\end{bmatrix}\n$$\n\nİlk adım:\n\n$$\nx_1^{(1)} = \\frac{1}{5} (10 - (-1)(0) - (1)(0)) = \\frac{10}{5} = 2 \\\\\nx_2^{(1)} = \\frac{1}{8} (11 - (2)(0) - (-1)(0)) = \\frac{11}{8} = 1.375 \\\\\nx_3^{(1)} = \\frac{1}{4} (3 - (-1)(0) - (1)(0)) = \\frac{3}{4} = 0.75\n$$\n\n$$\nx^{(1)} = \\begin{bmatrix}\n2 \\\\\n1.375 \\\\\n0.75\n\\end{bmatrix}\n$$\n\n---\n\n### **3. İterasyonlar**\n\nİterasyonlar 10⁻⁵ toleransı ile devam edilir. Her adımda, her değişkenin yeni değerini hesaplayalım.\n\n---\n\n#### **İterasyon 1:**\n\n$$\nx_1^{(2)} = \\frac{1}{5} (10 - (-1)(1.375) - (1)(0.75)) = \\frac{1}{5} (10 + 1.375 - 0.75) = \\frac{10.625}{5} = 2.125 \\\\\nx_2^{(2)} = \\frac{1}{8} (11 - (2)(2) - (-1)(0.75)) = \\frac{1}{8} (11 - 4 + 0.75) = \\frac{7.75}{8} = 0.96875 \\\\\nx_3^{(2)} = \\frac{1}{4} (3 - (-1)(2) - (1)(1.375)) = \\frac{1}{4} (3 + 2 - 1.375) = \\frac{3.625}{4} = 0.90625 \\\\\nx^{(2)} = \\begin{bmatrix}\n2.125 \\\\\n0.96875 \\\\\n0.90625\n\\end{bmatrix}\n$$\n\n---\n\n#### **İterasyon 2:**\n\n$$\nx_1^{(3)} = \\frac{1}{5} (10 - (-1)(0.96875) - (1)(0.90625)) = \\frac{1}{5} (10 + 0.96875 - 0.90625) = \\frac{9.0625}{5} = 1.8125 \\\\\nx_2^{(3)} = \\frac{1}{8} (11 - (2)(2.125) - (-1)(0.90625)) = \\frac{1}{8} (11 - 4.25 + 0.90625) = \\frac{7.65625}{8} = 0.95703125 \\\\\nx_3^{(3)} = \\frac{1}{4} (3 - (-1)(2.125) - (1)(0.96875)) = \\frac{1}{4} (3 + 2.125 - 0.96875) = \\frac{4.15625}{4} = 1.0390625 \\\\\nx^{(3)} = \\begin{bmatrix}\n1.8125 \\\\\n0.95703125 \\\\\n1.0390625\n\\end{bmatrix}\n$$\n\n---\n\n#### **İterasyon 3:**\n\n$$\nx_1^{(4)} = \\frac{1}{5} (10 - (-1)(0.95703125) - (1)(1.0390625)) = \\frac{1}{5} (10 + 0.95703125 - 1.0390625) = \\frac{9.91796875}{5} = 1.98359375 \\\\\nx_2^{(4)} = \\frac{1}{8} (11 - (2)(1.8125) - (-1)(1.0390625)) = \\frac{1}{8} (11 - 3.625 + 1.0390625) = \\frac{8.4140625}{8} = 1.0517578125 \\\\\nx_3^{(4)} = \\frac{1}{4} (3 - (-1)(1.8125) - (1)(0.95703125)) = \\frac{1}{4} (3 + 1.8125 - 0.95703125) = \\frac{3.85546875}{4} = 0.9638671875 \\\\\nx^{(4)} = \\begin{bmatrix}\n1.98359375 \\\\\n1.0517578125 \\\\\n0.9638671875\n\\end{bmatrix}\n$$\n\n---\n\n#### **İterasyon 4:**\n\n$$\nx_1^{(5)} = \\frac{1}{5} (10 - (-1)(1.0517578125) - (1)(0.9638671875)) = \\frac{1}{5} (10 + 1.0517578125 - 0.9638671875) = \\frac{10.087890625}{5} = 2.017578125 \\\\\nx_2^{(5)} = \\frac{1}{8} (11 - (2)(1.98359375) - (-1)(0.9638671875)) = \\frac{1}{8} (11 - 3.9671875 + 0.9638671875) = \\frac{7.0967796875}{8} = 0.8870974609375 \\\\\nx_3^{(5)} = \\frac{1}{4} (3 - (-1)(1.98359375) - (1)(1.0517578125)) = \\frac{1}{4} (3 + 1.98359375 - 1.0517578125) = \\frac{3.9318359375}{4} = 0.982958984375 \\\\\nx^{(5)} = \\begin{bmatrix}\n2.017578125 \\\\\n0.8870974609375 \\\\\n0.982958984375\n\\end{bmatrix}\n$$\n\n---\n\n#### **İterasyon 5:**\n\n$$\nx_1^{(6)} = \\frac{1}{5} (10",
+        "yukleme_sn": 0.0056518,
+        "uretim_sn": 16.677755,
+        "girdi_token": 259,
+        "cikti_token": 2048
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "",
+      "sayilar": [],
+      "sonuc_satiri_var": false,
+      "yarim_kaldi": true
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "-": {
+      "metin": "Verilen sistem:\n\n$$\nA = \\begin{bmatrix}\n5 & -1 & 1 \\\\\n2 & 8 & -1 \\\\\n-1 & 1 & 4\n\\end{bmatrix}, \\quad\nb = \\begin{bmatrix}\n10 \\\\\n11 \\\\\n3\n\\end{bmatrix}\n$$\n\nİlk başlangıç değerini:\n\n$$\nx^{(0)} = \\begin{bmatrix}\n0 \\\\\n0 \\\\\n0\n\\end{bmatrix}\n$$\n\n---\n\n### **1. Yöntem: Jacobi Yöntemi**\n\nJacobi yöntemi, matrisin köşegen elemanlarını kullanarak çözüm yapılır. Her adımda, her değişkenin yeni değerini şu şekilde hesaplar:\n\n$$\nx_i^{(k+1)} = \\frac{1}{a_{ii}} \\left( b_i - \\sum_{j=1}^{n} a_{ij} x_j^{(k)} \\right)\n$$\n\nBurada:\n- $ a_{ii} $: matrisin köşegen elemanı\n- $ b_i $: sağ taraf vektörü\n- $ x_j^{(k)} $: önceki adımda bulunan j. değişken değerleri\n\n---\n\n### **2. Aşama: Jacobi Yöntemi Uygulanması**\n\nİlk başlangıç değerleri:\n\n$$\nx^{(0)} = \\begin{bmatrix}\n0 \\\\\n0 \\\\\n0\n\\end{bmatrix}\n$$\n\nİlk adım:\n\n$$\nx_1^{(1)} = \\frac{1}{5} (10 - (-1)(0) - (1)(0)) = \\frac{10}{5} = 2 \\\\\nx_2^{(1)} = \\frac{1}{8} (11 - (2)(0) - (-1)(0)) = \\frac{11}{8} = 1.375 \\\\\nx_3^{(1)} = \\frac{1}{4} (3 - (-1)(0) - (1)(0)) = \\frac{3}{4} = 0.75\n$$\n\n$$\nx^{(1)} = \\begin{bmatrix}\n2 \\\\\n1.375 \\\\\n0.75\n\\end{bmatrix}\n$$\n\n---\n\n### **3. İterasyonlar**\n\nİterasyonlar 10⁻⁵ toleransı ile devam edilir. Her adımda, her değişkenin yeni değerini hesaplayalım.\n\n---\n\n#### **İterasyon 1:**\n\n$$\nx_1^{(2)} = \\frac{1}{5} (10 - (-1)(1.375) - (1)(0.75)) = \\frac{1}{5} (10 + 1.375 - 0.75) = \\frac{10.625}{5} = 2.125 \\\\\nx_2^{(2)} = \\frac{1}{8} (11 - (2)(2) - (-1)(0.75)) = \\frac{1}{8} (11 - 4 + 0.75) = \\frac{7.75}{8} = 0.96875 \\\\\nx_3^{(2)} = \\frac{1}{4} (3 - (-1)(2) - (1)(1.375)) = \\frac{1}{4} (3 + 2 - 1.375) = \\frac{3.625}{4} = 0.90625 \\\\\nx^{(2)} = \\begin{bmatrix}\n2.125 \\\\\n0.96875 \\\\\n0.90625\n\\end{bmatrix}\n$$\n\n---\n\n#### **İterasyon 2:**\n\n$$\nx_1^{(3)} = \\frac{1}{5} (10 - (-1)(0.96875) - (1)(0.90625)) = \\frac{1}{5} (10 + 0.96875 - 0.90625) = \\frac{9.0625}{5} = 1.8125 \\\\\nx_2^{(3)} = \\frac{1}{8} (11 - (2)(2.125) - (-1)(0.90625)) = \\frac{1}{8} (11 - 4.25 + 0.90625) = \\frac{7.65625}{8} = 0.95703125 \\\\\nx_3^{(3)} = \\frac{1}{4} (3 - (-1)(2.125) - (1)(0.96875)) = \\frac{1}{4} (3 + 2.125 - 0.96875) = \\frac{4.15625}{4} = 1.0390625 \\\\\nx^{(3)} = \\begin{bmatrix}\n1.8125 \\\\\n0.95703125 \\\\\n1.0390625\n\\end{bmatrix}\n$$\n\n---\n\n#### **İterasyon 3:**\n\n$$\nx_1^{(4)} = \\frac{1}{5} (10 - (-1)(0.95703125) - (1)(1.0390625)) = \\frac{1}{5} (10 + 0.95703125 - 1.0390625) = \\frac{9.91796875}{5} = 1.98359375 \\\\\nx_2^{(4)} = \\frac{1}{8} (11 - (2)(1.8125) - (-1)(1.0390625)) = \\frac{1}{8} (11 - 3.625 + 1.0390625) = \\frac{8.4140625}{8} = 1.0517578125 \\\\\nx_3^{(4)} = \\frac{1}{4} (3 - (-1)(1.8125) - (1)(0.95703125)) = \\frac{1}{4} (3 + 1.8125 - 0.95703125) = \\frac{3.85546875}{4} = 0.9638671875 \\\\\nx^{(4)} = \\begin{bmatrix}\n1.98359375 \\\\\n1.0517578125 \\\\\n0.9638671875\n\\end{bmatrix}\n$$\n\n---\n\n#### **İterasyon 4:**\n\n$$\nx_1^{(5)} = \\frac{1}{5} (10 - (-1)(1.0517578125) - (1)(0.9638671875)) = \\frac{1}{5} (10 + 1.0517578125 - 0.9638671875) = \\frac{10.087890625}{5} = 2.017578125 \\\\\nx_2^{(5)} = \\frac{1}{8} (11 - (2)(1.98359375) - (-1)(0.9638671875)) = \\frac{1}{8} (11 - 3.9671875 + 0.9638671875) = \\frac{7.0967796875}{8} = 0.8870974609375 \\\\\nx_3^{(5)} = \\frac{1}{4} (3 - (-1)(1.98359375) - (1)(1.0517578125)) = \\frac{1}{4} (3 + 1.98359375 - 1.0517578125) = \\frac{3.9318359375}{4} = 0.982958984375 \\\\\nx^{(5)} = \\begin{bmatrix}\n2.017578125 \\\\\n0.8870974609375 \\\\\n0.982958984375\n\\end{bmatrix}\n$$\n\n---\n\n#### **İterasyon 5:**\n\n$$\nx_1^{(6)} = \\frac{1}{5} (10",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1597,
+    "tepe_vram_mib": 3328,
+    "eklenen_vram_mib": 1731,
+    "tepe_ram_rss_mib": 974.3,
+    "tepe_ram_uss_mib": 773.4,
+    "ornek_sayisi": 60,
+    "sure_sn": 19.41,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

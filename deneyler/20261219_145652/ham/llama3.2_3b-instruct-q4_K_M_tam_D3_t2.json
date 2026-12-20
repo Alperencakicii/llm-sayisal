@@ -1,0 +1,155 @@
+{
+  "soru": {
+    "id": "D3",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "hata_teshisi",
+      "cok_sikli"
+    ],
+    "istenen_yontem": "jacobi",
+    "soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. (a) Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. (b) Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "deger": "yakinsamaz",
+        "anahtar_noktalar": [
+          "köşegen baskın değil",
+          "spektral yarıçap > 1",
+          "ıraksar"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          1.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": "sıra değiştirince köşegen baskın"
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; spektral yarıçap numpy.linalg.eigvals ile"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:38:57",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. (a) Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. (b) Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "dogrusal_sistem",
+          "ozet": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülür.",
+          "verilenler": [
+            {
+              "ad": "x",
+              "deger": "0",
+              "birim": ""
+            },
+            {
+              "ad": "y",
+              "deger": "0",
+              "birim": ""
+            }
+          ],
+          "istenen": "Sistem Jacobi yöntemiyle çözülür mi?"
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.557,
+        "ham_cevap": "{\"soru_turu\": \"dogrusal_sistem\", \"ozet\": \"x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülür.\", \"verilenler\": [{\"ad\": \"x\", \"deger\": \"0\", \"birim\": \"\"}, {\"ad\": \"y\", \"deger\": \"0\", \"birim\": \"\"}], \"istenen\": \"Sistem Jacobi yöntemiyle çözülür mi?\"}",
+        "yukleme_sn": 0.0070624,
+        "uretim_sn": 1.387322,
+        "girdi_token": 439,
+        "cikti_token": 110
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem",
+        "cevap": {
+          "yontem": "jacobi",
+          "A": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "b": [
+            3,
+            4
+          ],
+          "baslangic": [
+            0,
+            0
+          ],
+          "omega": 0,
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.042,
+        "ham_cevap": "{\"yontem\": \"jacobi\", \"A\": [[1, 2], [3, 1]], \"b\": [3, 4], \"baslangic\": [0, 0], \"omega\": 0, \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0090011,
+        "uretim_sn": 0.890837,
+        "girdi_token": 298,
+        "cikti_token": 69
+      }
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> 31. iterasyonda değerler çok büyüdü: yöntem ıraksıyor."
+      ]
+    },
+    "_sinif_turu": "dogrusal_sistem"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 1,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "durum": "dogru",
+        "elle_kontrol": true
+      },
+      {
+        "sik": "b",
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 4039,
+    "tepe_vram_mib": 4039,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 7117.6,
+    "tepe_ram_uss_mib": 6917.4,
+    "ornek_sayisi": 8,
+    "sure_sn": 2.87,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

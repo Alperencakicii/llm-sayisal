@@ -1,0 +1,143 @@
+{
+  "soru": {
+    "id": "K2",
+    "konu": "kok_bulma",
+    "turler": [
+      "sozel"
+    ],
+    "istenen_yontem": "bisection",
+    "soru": "Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır; r metre cinsinden yarıçaptır. Deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini [1, 2] metre başlangıç aralığıyla bisection yöntemini kullanarak 10^-3 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "yarıçap r",
+        "tip": "sayi",
+        "deger": 1.336504617571976,
+        "mutlak_tol": 0.001,
+        "aciklama": "metre"
+      }
+    ],
+    "referans_yontemi": "sıkı bisection; çapraz kontrol analitik küp kök"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T19:30:49",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır; r metre cinsinden yarıçaptır. Deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini [1, 2] metre başlangıç aralığıyla bisection yöntemini kullanarak 10^-3 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır ve deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini bulmak istiyoruz.",
+          "verilenler": [
+            {
+              "ad": "r",
+              "deger": "1",
+              "birim": ""
+            },
+            {
+              "ad": "V",
+              "deger": "10",
+              "birim": "m³"
+            }
+          ],
+          "istenen": "10 m³ hacminde deponun yarıçapını bulmak."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "ham_cevap": "{\"soru_turu\": \"sabit_nokta\", \"ozet\": \"Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır ve deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini bulmak istiyoruz.\", \"verilenler\": [{\"ad\": \"r\", \"deger\": \"1\", \"birim\": \"\"}, {\"ad\": \"V\", \"deger\": \"10\", \"birim\": \"m\\u00b3\"}], \"istenen\": \"10 m\\u00b3 hacminde deponun yarıçapını bulmak.\"}",
+        "yukleme_sn": 0.0065996,
+        "uretim_sn": 1.825559,
+        "girdi_token": 428,
+        "cikti_token": 149,
+        "sure_sn": 2.101
+      },
+      {
+        "asama": "konu_formu:kok_bulma",
+        "cevap": {
+          "yontem": "bisection",
+          "fonksiyon": "V = (4/3)\\u00b0\\pi\\u00d7r^3",
+          "aralik": [
+            1,
+            2
+          ],
+          "baslangic_degerleri": [
+            1,
+            2
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "ham_cevap": "{\"yontem\": \"bisection\", \"fonksiyon\": \"V = (4/3)\\\\u00b0\\\\pi\\\\u00d7r^3\", \"aralik\": [1, 2], \"baslangic_degerleri\": [1, 2], \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0055584,
+        "uretim_sn": 1.043265,
+        "girdi_token": 280,
+        "cikti_token": 82,
+        "sure_sn": 1.186
+      }
+    ],
+    "konu_model": "sabit_nokta",
+    "konu": "kok_bulma",
+    "konu_duzeltme": "Dil modeli soruyu 'sabit_nokta' olarak sınıflandırdı; soruda yalnızca 'Kök bulma' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'kok_bulma' olarak düzeltti.",
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 0.001 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Kök:</b> r ≈ 1.336547852"
+      ]
+    },
+    "_sinif_turu": "kok_bulma"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Kök: r ≈ 1.336547852 İfade çözümleme 'V = (4/3)\\\\u00b0\\\\pi\\\\u00d7r^3' → 4*pi*r**3/3 Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor Hedef değer (kod) model yalnızca tanımı verdi; soruda yazan 10 hedef alındı → f(r) = 4*pi*r**3/3 - 10.0 f(a)·f(b) < 0  [1, 2] -5.81121 · 23.5103 Durma nedeni: 13. iterasyonda |f(c)| = 9.705e-04 < tol = 0.001. Artık: |f(1.3365479)| = 0.00097;  13 iterasyon, 15 fonksiyon değerlendirmesi.",
+      "sayilar": [
+        1.336547852
+      ]
+    },
+    "-": {
+      "metin": "Kök: r ≈ 1.336547852 İfade çözümleme 'V = (4/3)\\\\u00b0\\\\pi\\\\u00d7r^3' → 4*pi*r**3/3 Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor Hedef değer (kod) model yalnızca tanımı verdi; soruda yazan 10 hedef alındı → f(r) = 4*pi*r**3/3 - 10.0 f(a)·f(b) < 0  [1, 2] -5.81121 · 23.5103 Durma nedeni: 13. iterasyonda |f(c)| = 9.705e-04 < tol = 0.001. Artık: |f(1.3365479)| = 0.00097;  13 iterasyon, 15 fonksiyon değerlendirmesi.",
+      "sayilar": [
+        1.336547852
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "yarıçap r",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 940,
+    "tepe_vram_mib": 3471,
+    "eklenen_vram_mib": 2531,
+    "tepe_ram_rss_mib": 1087.4,
+    "tepe_ram_uss_mib": 887.9,
+    "ornek_sayisi": 19,
+    "sure_sn": 6.12,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

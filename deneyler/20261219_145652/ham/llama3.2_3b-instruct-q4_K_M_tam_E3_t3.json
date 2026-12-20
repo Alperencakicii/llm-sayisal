@@ -1,0 +1,139 @@
+{
+  "soru": {
+    "id": "E3",
+    "konu": "turev",
+    "turler": [
+      "cok_sikli",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "merkezi fark (ikinci türev)",
+    "soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "f''(0), h=0.1",
+        "tip": "sayi",
+        "deger": 1.0008336111607228,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "f''(0), h=0.01",
+        "tip": "sayi",
+        "deger": 1.000008333360558,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "c",
+        "ad": "yorum",
+        "tip": "karar",
+        "deger": "hata yaklaşık 100 kat azalır",
+        "anahtar_noktalar": [
+          "kesme hatası O(h²)",
+          "h 10 kat küçülünce hata ~100 kat azalır"
+        ],
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "ikinci türev merkezi fark formülü doğrudan; gerçek değer e^0 = 1"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:39:35",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "turev",
+          "ozet": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle hesaplayınız.",
+          "verilenler": [],
+          "istenen": "e^x fonksiyonunun x = 0 noktasındaki ikinci türevi."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.037,
+        "ham_cevap": "{\"soru_turu\": \"turev\", \"ozet\": \"f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle hesaplayınız.\", \"verilenler\": [], \"istenen\": \"e^x fonksiyonunun x = 0 noktasındaki ikinci türevi.\"}",
+        "yukleme_sn": 0.0063556,
+        "uretim_sn": 0.960827,
+        "girdi_token": 418,
+        "cikti_token": 78
+      },
+      {
+        "asama": "konu_formu:turev",
+        "cevap": {
+          "fonksiyon": "e^x",
+          "nokta": 0,
+          "h_degerleri": [
+            0.1,
+            0.01
+          ],
+          "fark_turu": "merkezi",
+          "mertebe": 2
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 0.741,
+        "ham_cevap": "{\"fonksiyon\": \"e^x\", \"nokta\": 0, \"h_degerleri\": [0.1, 0.01], \"fark_turu\": \"merkezi\", \"mertebe\": 2}",
+        "yukleme_sn": 0.005358,
+        "uretim_sn": 0.662209,
+        "girdi_token": 251,
+        "cikti_token": 54
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>h = 0.1:</b> 1.000833611,  <b>h = 0.01:</b> 1.000008333"
+      ]
+    },
+    "_sinif_turu": "turev"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 1,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "f''(0), h=0.1",
+        "tip": "sayi",
+        "durum": "dogru"
+      },
+      {
+        "sik": "b",
+        "ad": "f''(0), h=0.01",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "c",
+        "ad": "yorum",
+        "tip": "karar",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 4038,
+    "tepe_vram_mib": 4038,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 7154.7,
+    "tepe_ram_uss_mib": 6963.1,
+    "ornek_sayisi": 6,
+    "sure_sn": 2.09,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

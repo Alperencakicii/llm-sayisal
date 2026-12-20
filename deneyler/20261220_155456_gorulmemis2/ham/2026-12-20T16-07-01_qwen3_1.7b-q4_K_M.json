@@ -1,0 +1,73 @@
+{
+  "zaman": "2026-12-20T16:07:01",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "sin(x) fonksiyonunun 0 ile π arasındaki integralini, aralığı n = 6 alt aralığa ayırarak bileşik trapez yöntemiyle hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "integral",
+        "ozet": "sin(x) fonksiyonunun 0 ile π arasındaki integralini, aralığı n = 6 alt aralığa ayırarak bileşik trapez yöntemiyle hesaplayınız.",
+        "verilenler": [
+          {
+            "ad": "x",
+            "deger": "0",
+            "birim": ""
+          },
+          {
+            "ad": "x",
+            "deger": "π",
+            "birim": ""
+          },
+          {
+            "ad": "n",
+            "deger": "6",
+            "birim": ""
+          }
+        ],
+        "istenen": "sin(x) fonksiyonunun 0 ile π arasındaki integralini, aralığı n = 6 alt aralığa ayırarak bileşik trapez yöntemiyle hesaplayınız."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"soru_turu\": \"integral\",\n  \"ozet\": \"sin(x) fonksiyonunun 0 ile π arasındaki integralini, aralığı n = 6 alt aralığa ayırarak bileşik trapez yöntemiyle hesaplayınız.\",\n  \"verilenler\": [\n    {\"ad\": \"x\", \"deger\": \"0\", \"birim\": \"\"},\n    {\"ad\": \"x\", \"deger\": \"π\", \"birim\": \"\"},\n    {\"ad\": \"n\", \"deger\": \"6\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"sin(x) fonksiyonunun 0 ile π arasındaki integralini, aralığı n = 6 alt aralığa ayırarak bileşik trapez yöntemiyle hesaplayınız.\"\n}",
+      "yukleme_sn": 0.0063729,
+      "uretim_sn": 1.501992,
+      "girdi_token": 414,
+      "cikti_token": 181,
+      "sure_sn": 1.763
+    },
+    {
+      "asama": "konu_formu:integral",
+      "cevap": {
+        "yontem": "trapez_bilesik",
+        "fonksiyon": "sin(x)",
+        "alt_sinir": 0,
+        "ust_sinir": 3.141592653589793,
+        "n_degerleri": [
+          6
+        ]
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"yontem\": \"trapez_bilesik\",\n  \"fonksiyon\": \"sin(x)\",\n  \"alt_sinir\": 0,\n  \"ust_sinir\": 3.141592653589793,\n  \"n_degerleri\": [6]\n}",
+      "yukleme_sn": 0.0064343,
+      "uretim_sn": 0.587768,
+      "girdi_token": 244,
+      "cikti_token": 71,
+      "sure_sn": 0.686
+    }
+  ],
+  "konu_model": "integral",
+  "konu": "integral",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>n = 6:</b> 1.954097233"
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "soru": {
+    "id": "S1",
+    "konu": "sabit_nokta",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 alarak 10^-4 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "sabit nokta x*",
+        "tip": "sayi",
+        "deger": 0.7390851332151607,
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "x − cos x = 0 için sıkı bisection; çapraz kontrol cos(x*) = x*"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T12:34:40",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 alarak 10^-4 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 ile 10^-4 toleransla çözme",
+          "verilenler": [
+            {
+              "ad": "x0",
+              "deger": "1",
+              "birim": ""
+            },
+            {
+              "ad": "tolerans",
+              "deger": "10^-4",
+              "birim": ""
+            }
+          ],
+          "istenen": "x degeri 10^-4 toleransla yakınsan mı?"
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.76,
+        "ham_cevap": "{\"soru_turu\": \"sabit_nokta\", \"ozet\": \"x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 ile 10^-4 toleransla çözme\", \"verilenler\": [{\"ad\": \"x0\", \"deger\": \"1\", \"birim\": \"\"}, {\"ad\": \"tolerans\", \"deger\": \"10^-4\", \"birim\": \"\"}], \"istenen\": \"x degeri 10^-4 toleransla yakınsan mı?\"}",
+        "yukleme_sn": 0.0056132,
+        "uretim_sn": 1.499403,
+        "girdi_token": 368,
+        "cikti_token": 121
+      },
+      {
+        "asama": "konu_formu:sabit_nokta",
+        "cevap": {
+          "denklemler": [
+            "x = cos(x)",
+            "x0 = 1"
+          ],
+          "baslangic": [
+            -0.5403023058681398
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 0.755,
+        "ham_cevap": "{\"denklemler\": [\"x = cos(x)\", \"x0 = 1\"], \"baslangic\": [-0.5403023058681398], \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0055986,
+        "uretim_sn": 0.634955,
+        "girdi_token": 198,
+        "cikti_token": 54
+      }
+    ],
+    "konu_model": "sabit_nokta",
+    "konu": "sabit_nokta",
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> başlangıç değerleri soruda yok ([-0.5403023058681398])."
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözülemedi: başlangıç değerleri soruda yok ([-0.5403023058681398]). Form düzeltme (kod) iterasyon fonksiyonu olmayan satırlar atıldı: ['x0 = 1'] Başlangıç değeri başlangıç değerleri soruda yok ([-0.5403023058681398])",
+      "sayilar": []
+    },
+    "-": {
+      "metin": "Çözülemedi: başlangıç değerleri soruda yok ([-0.5403023058681398]). Form düzeltme (kod) iterasyon fonksiyonu olmayan satırlar atıldı: ['x0 = 1'] Başlangıç değeri başlangıç değerleri soruda yok ([-0.5403023058681398])",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "sabit nokta x*",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1196,
+    "tepe_vram_mib": 3727,
+    "eklenen_vram_mib": 2531,
+    "tepe_ram_rss_mib": 1112.7,
+    "tepe_ram_uss_mib": 913.8,
+    "ornek_sayisi": 17,
+    "sure_sn": 5.32,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

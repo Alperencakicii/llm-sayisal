@@ -1,0 +1,36 @@
+{
+  "zaman": "2026-12-19T15:12:23",
+  "kosul": "yalin",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t^2 + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. (a) Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız. (b) Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 6.652,
+      "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**A) Aracın İlk 4 Saniyede Alınacağı Yolu Bileşik Trapez Yöntemiyle Hesaplama**\n\n* **Amaç:** İlk 4 saniyede aracın aldığı yolu, bileşik bir trapez yöntemiyle hesaplayarak, bu yöntemin mutlak hatasını bulmak.\n\n* **Yöntem:** Bileşik trapez yöntemi, bir fonksiyonun belirli bir zaman aralığında (bu durumda 4 saniye) aldığı yolu hesaplar.  Bu durumda, aracın hızı v(t) fonksiyonu verilmiş, bu yüzden bileşik trapez yöntemi için aşağıdaki adımları izleyeceğiz:\n\n    1. **İlk Adım (0s - 4s):**\n       *  v(0) = 3 * 0^2 + 2 * 0 = 0 m/s\n       *  v(4) = 3 * 4^2 + 2 * 4 = 3 * 16 + 8 = 48 + 8 = 56 m/s\n       *  Yolun uzunluğu:  4s = 4 * 1000 = 4000 metre.\n\n    2. **İkinci Adım (4s - 8s):**\n       *  v(4) = 56 m/s\n       *  v(8) = 3 * 8^2 + 2 * 8 = 3 * 64 + 16 = 192 + 16 = 208 m/s\n       *  Yolun uzunluğu: 8s = 8 * 1000 = 8000 metre.\n\n    3. **Mutlak Hatayı Hesaplama:**\n       *  Mutlak Hatası =  |Yolun Uzunluğu - İlk Adım Yolun Uzunluğu| = |8000 - 4000| = 4000 metre.\n\n* **Sonuç:** Aracın ilk 4 saniyede aldığı yol, bileşik trapez yöntemiyle 4000 metre.\n\n**B) Gerçek Yolu Analitik Olarak Bulma ve Mutlak Hatayı Hesaplama**\n\n* **Analitik Yöntem:**  Bir fonksiyonun analitik olarak çözümü, doğrudan bir değerini verir.  Bu durumda, aracın hızı v(t) fonksiyonunu, t'nin bir fonksiyonu olarak ifade edebiliriz.  Bu durumda, aracın hızı v(t) = 3t^2 + 2t  olduğunu biliyoruz.\n\n* **Adımlar:**\n    1. **Yolun Analitik Formülünü Bulma:**  Bir fonksiyonun analitik olarak çözümü,  y = f(t) şeklinde olur.  Bu durumda, aracın hızı v(t) = 3t^2 + 2t  olduğunu biliyoruz.\n    2. **Yolun Uzunluğunu Hesaplama:**  Yolun uzunluğunu hesaplamak için,  y = f(t)  denklemini  t'ye göre türev alıp,  y'nin  t'ye göre türevini alıp,  bu türevleri  çünkü almamız gerekir.  Bu,  y'nin  t'ye göre türevi  y' = 6t  olduğunu gösterir.  Bu türevleri  çünkü alırsak,  y' = 3t^2 + 2t  olur.  Bu, aracın hızı v(t)  değil, aracın hızı v(t)  değil.\n\n* **Sonuç:** Aracın hızı v(t) = 3t^2 + 2t  olduğunu biliyoruz.  Bu durumda, aracın gerçek yolu  y = 3t^2 + 2t  olur.  Mutlak hatayı hesaplamak için,  |y - v(t)|  değerini almamız gerekir.\n\n    *  Mutlak Hatası = |(3t^2 + 2t) - (3t^2 + 2t)| = |0| = 0\n\n**SONUÇ:**\n\n(a) 4000 metre\n(b) 0 metre",
+      "yukleme_sn": 0.005181,
+      "uretim_sn": 6.589323,
+      "girdi_token": 235,
+      "cikti_token": 948
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "(a) 4000 metre",
+    "sayilar": [
+      4000.0
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

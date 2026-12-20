@@ -1,0 +1,37 @@
+{
+  "zaman": "2026-12-20T18:53:02",
+  "kosul": "yalin",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için (a) basit trapez, (b) n = 4 ile bileşik trapez, (c) n = 8 ile bileşik trapez sonuçlarını hesaplayınız. (d) Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 7.24,
+      "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**Soru:** f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için (a) basit trapez, (b) n = 4 ile bileşik trapez, (c) n = 8 ile bileşik trapez sonuçlarını hesaplayınız. (d) Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız.\n\n**Çözüm:**\n\n**a) Basit Trapez:**\n\nBasit bir trapez, bir fonksiyonun bir aralığındaki integralini hesaplamak için kullanılan bir yöntemdir. Bu yöntemde, fonksiyonun bir aralığa doğru ilerledikçe, integralin değerini ikiye katlayarak hesaplamalar yapılır.\n\n*   **Adımlar:**\n    1.  **İntegral Tanımı:** f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali ∫₀π sin(x) dx'dir.\n    2.  **Basit Trapez Formülü:** Basit trapez formülü şu şekilde hesaplanır:\n        ∫₀^π sin(x) dx = [sin(x)/2]₀^π = sin(π)/2 - sin(0)/2 = π/2 - 0 = π/2\n    3.  **Sonuç:** Basit trapez yöntemi, bu aralığın integrali π/2'dir.\n\n**b) n = 4 ile Bileşik Trapez:**\n\nn = 4 ile bileşik trapez, n'nin değerine göre integralin değerini ikiye katlayarak hesaplamayı içerir.\n\n*   **Adımlar:**\n    1.  **İntegral Tanımı:** ∫₀^π sin(x) dx = π/2\n    2.  **n = 4 ile Bileşik Trapez:**  Bu durumda, integralin değerini 4'e bölerek hesaplamamız gerekir. Yani, ∫₀^π sin(x) dx = 4 * π/2 = 2π.\n    3.  **Sonuç:** n = 4 ile bileşik trapez, 2π'dir.\n\n**c) n = 8 ile Bileşik Trapez:**\n\nn = 8 ile bileşik trapez, n'nin değerine göre integralin değerini ikiye katlayarak hesaplamayı içerir.\n\n*   **Adımlar:**\n    1.  **İntegral Tanımı:** ∫₀^π sin(x) dx = π/2\n    2.  **n = 8 ile Bileşik Trapez:** Bu durumda, integralin değerini 8'e bölerek hesaplamamız gerekir. Yani, ∫₀^π sin(x) dx = 8 * π/2 = 4π.\n    3.  **Sonuç:** n = 8 ile bileşik trapez, 4π'dir.\n\n**d) Gerçek Değer 2'ye Göre Basit Trapez'ın Kötü Sonuç Verdigi ve n İki Katına Çıkan Hata'nın Açıklaması:**\n\nBasit trapez yönteminin, gerçek değer 2'ye (x = 2) göre kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık olarak 2 kat azaldığını açıklamak için, integralin değerini daha yakından inceleyelim.\n\n*   **İntegral Değerinin Değerlendirilmesi:**  ∫₀^π sin(x) dx = π/2.  Bu değer, 2'ye yakın.\n*   **n'nin Etkisi:** n = 4 ile bileşik trapez, integralin değerini 4'e bölerek hesaplar.  Bu, integralin değerini 2π'ye düşürür.  n = 8 ile bileşik trapez ise, integralin değerini 8'e bölerek hesaplar. Bu da integralin değerini 4π'ye düşürür.\n*   **Hata Azalması:**  n iki katına çıkana kadar, integralin değerinin 2π'den 4π'ye düşmesi, integralin değerinin 2 katına düşmesi anlamına gelir.  Bu, integralin değerinin 4π'den 8π'ye düşmesi anlamına gelir.  Bu, integralin değerinin 2 katına düşüşün yaklaşık olarak 2 kat azaldığı anlamına gelir.\n\n**Özet:**\n\nBasit trapez yönteminin, n'nin değeri arttıkça, integralin değerinin artması nedeniyle, integralin değerinin 2 katına düşüşün yaklaşık olarak 2 kat azaldığı sonucuna varırız. Bu, basit trapez yönteminin, daha büyük n değerleri için daha doğru sonuçlar vermemesine neden olur.\n\nUmarım bu açıklama soruyu çözmenize yardımcı olmuştur. Başka sorularınız varsa lütfen çekinmeyin.",
+      "yukleme_sn": 0.00512,
+      "uretim_sn": 6.972133,
+      "girdi_token": 236,
+      "cikti_token": 1075
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "n = 8 ile bileşik trapez, 4π'dir.",
+    "sayilar": [
+      8.0,
+      4.0
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "soru": {
+    "id": "G2",
+    "konu": "integral",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "trapez_bilesik",
+    "soru": "ln(x) fonksiyonunun 1'den 2'ye kadar integralini h = 0,25 adım uzunluğu ile bileşik trapez kuralını kullanarak hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "I (h=0,25 → n=4)",
+        "tip": "sayi",
+        "deger": 0.38369950940944236,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile; analitik değer 2·ln2 − 1"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:31:24",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "ln(x) fonksiyonunun 1'den 2'ye kadar integralini h = 0,25 adım uzunluğu ile bileşik trapez kuralını kullanarak hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "integral",
+          "ozet": "Trapez kuralı ile ln(x) fonksiyonunun 1'den 2'ye kadar integralini hesaplayacağız.",
+          "verilenler": [],
+          "istenen": "Trapez kuralı ile ln(x) fonksiyonunun 1'den 2'ye kadar integralini hesaplayınız."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.046,
+        "ham_cevap": "{\n\"soru_turu\": \"integral\",\n\"ozet\": \"Trapez kuralı ile ln(x) fonksiyonunun 1'den 2'ye kadar integralini hesaplayacağız.\",\n\"verilenler\": [],\n\"istenen\": \"Trapez kuralı ile ln(x) fonksiyonunun 1'den 2'ye kadar integralini hesaplayınız.\"\n}",
+        "yukleme_sn": 0.0053414,
+        "uretim_sn": 0.718453,
+        "girdi_token": 374,
+        "cikti_token": 89
+      }
+    ],
+    "konu_model": "integral",
+    "konu": "integral",
+    "hata": "LLM HATASI: Expecting value: line 6 column 726 (char 819)",
+    "_sinif_turu": "integral"
+  },
+  "cevap": {},
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "I (h=0,25 → n=4)",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1367,
+    "tepe_vram_mib": 2316,
+    "eklenen_vram_mib": 949,
+    "tepe_ram_rss_mib": 1068.8,
+    "tepe_ram_uss_mib": 872.8,
+    "ornek_sayisi": 28,
+    "sure_sn": 8.99,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

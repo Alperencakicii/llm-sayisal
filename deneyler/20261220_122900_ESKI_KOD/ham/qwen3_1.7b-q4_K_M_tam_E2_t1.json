@@ -1,0 +1,294 @@
+{
+  "soru": {
+    "id": "E2",
+    "konu": "turev",
+    "turler": [
+      "sozel",
+      "coklu"
+    ],
+    "istenen_yontem": "ileri, geri, merkezi fark",
+    "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "v(2) merkezi",
+        "tip": "sayi",
+        "deger": 14.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      },
+      {
+        "sik": "b",
+        "ad": "v(0) ileri",
+        "tip": "sayi",
+        "deger": 2.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      },
+      {
+        "sik": "c",
+        "ad": "v(4) geri",
+        "tip": "sayi",
+        "deger": 32.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      }
+    ],
+    "referans_yontemi": "fark formülleri tablodan doğrudan"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T12:31:01",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "dogrusal_sistem",
+          "ozet": "Bir aracın konumu ölçülmüş ve verilen tablodan hız değerlerini merkezi, ileri ve geri fark yöntemiyle hesaplayınız.",
+          "verilenler": [
+            {
+              "ad": "t",
+              "deger": "0",
+              "birim": "s"
+            },
+            {
+              "ad": "t",
+              "deger": "1",
+              "birim": "s"
+            },
+            {
+              "ad": "t",
+              "deger": "2",
+              "birim": "s"
+            },
+            {
+              "ad": "t",
+              "deger": "3",
+              "birim": "s"
+            },
+            {
+              "ad": "t",
+              "deger": "4",
+              "birim": "s"
+            },
+            {
+              "ad": "x",
+              "deger": "0",
+              "birim": "m"
+            },
+            {
+              "ad": "x",
+              "deger": "2.5",
+              "birim": "m"
+            },
+            {
+              "ad": "x",
+              "deger": "12",
+              "birim": "m"
+            },
+            {
+              "ad": "x",
+              "deger": "31.5",
+              "birim": "m"
+            },
+            {
+              "ad": "x",
+              "deger": "64",
+              "birim": "m"
+            }
+          ],
+          "istenen": "t = 2 s anındaki hızı merkezi farkla, t = 0 s anındaki hızı ileri farkla ve t = 4 s anındaki hızı geri farkla hesaplayınız."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 3.201,
+        "ham_cevap": "{\n  \"soru_turu\": \"dogrusal_sistem\",\n  \"ozet\": \"Bir aracın konumu ölçülmüş ve verilen tablodan hız değerlerini merkezi, ileri ve geri fark yöntemiyle hesaplayınız.\",\n  \"verilenler\": [\n    {\"ad\": \"t\", \"deger\": \"0\", \"birim\": \"s\"},\n    {\"ad\": \"t\", \"deger\": \"1\", \"birim\": \"s\"},\n    {\"ad\": \"t\", \"deger\": \"2\", \"birim\": \"s\"},\n    {\"ad\": \"t\", \"deger\": \"3\", \"birim\": \"s\"},\n    {\"ad\": \"t\", \"deger\": \"4\", \"birim\": \"s\"},\n    {\"ad\": \"x\", \"deger\": \"0\", \"birim\": \"m\"},\n    {\"ad\": \"x\", \"deger\": \"2.5\", \"birim\": \"m\"},\n    {\"ad\": \"x\", \"deger\": \"12\", \"birim\": \"m\"},\n    {\"ad\": \"x\", \"deger\": \"31.5\", \"birim\": \"m\"},\n    {\"ad\": \"x\", \"deger\": \"64\", \"birim\": \"m\"}\n  ],\n  \"istenen\": \"t = 2 s anındaki hızı merkezi farkla, t = 0 s anındaki hızı ileri farkla ve t = 4 s anındaki hızı geri farkla hesaplayınız.\"\n}",
+        "yukleme_sn": 0.021576,
+        "uretim_sn": 2.902283,
+        "girdi_token": 492,
+        "cikti_token": 340
+      },
+      {
+        "asama": "konu_formu:turev:a",
+        "alt_soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. t = 2 s anındaki hızı merkezi farkla hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "x",
+          "nokta": 2,
+          "h_degerleri": [
+            1,
+            2,
+            3
+          ],
+          "fark_turu": "merkezi",
+          "mertebe": 1
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.632,
+        "ham_cevap": "{\n  \"fonksiyon\": \"x\",\n  \"nokta\": 2,\n  \"h_degerleri\": [1, 2, 3],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 1\n}",
+        "yukleme_sn": 0.005594,
+        "uretim_sn": 0.533438,
+        "girdi_token": 269,
+        "cikti_token": 59
+      },
+      {
+        "asama": "konu_formu:turev:b",
+        "alt_soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. t = 0 s anındaki hızı ileri farkla hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "x",
+          "nokta": 0,
+          "h_degerleri": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "fark_turu": "ileri",
+          "mertebe": 1
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.588,
+        "ham_cevap": "{\n  \"fonksiyon\": \"x\",\n  \"nokta\": 0,\n  \"h_degerleri\": [1, 2, 3, 4],\n  \"fark_turu\": \"ileri\",\n  \"mertebe\": 1\n}",
+        "yukleme_sn": 0.0060429,
+        "uretim_sn": 0.54422,
+        "girdi_token": 268,
+        "cikti_token": 61
+      },
+      {
+        "asama": "konu_formu:turev:c",
+        "alt_soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. t = 4 s anındaki hızı geri farkla hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "x",
+          "nokta": 4,
+          "h_degerleri": [
+            1,
+            2,
+            3
+          ],
+          "fark_turu": "geri",
+          "mertebe": 1
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.46,
+        "ham_cevap": "{\n  \"fonksiyon\": \"x\",\n  \"nokta\": 4,\n  \"h_degerleri\": [1, 2, 3],\n  \"fark_turu\": \"geri\",\n  \"mertebe\": 1\n}",
+        "yukleme_sn": 0.0057702,
+        "uretim_sn": 0.432292,
+        "girdi_token": 268,
+        "cikti_token": 58
+      }
+    ],
+    "konu_model": "dogrusal_sistem",
+    "konu": "turev",
+    "konu_duzeltme": "Dil modeli soruyu 'dogrusal_sistem' olarak sınıflandırdı; soruda yalnızca 'Sayısal türev' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'turev' olarak düzeltti.",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "hesap",
+        "metin": "t = 2 s anındaki hızı merkezi farkla,"
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "t = 0 s anındaki hızı ileri farkla,"
+      },
+      {
+        "etiket": "c",
+        "tur": "hesap",
+        "metin": "t = 4 s anındaki hızı geri farkla hesaplayınız."
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>h = 1:</b> 1,  <b>h = 2:</b> 1,  <b>h = 3:</b> 1",
+        "<b>h = 1:</b> 1,  <b>h = 2:</b> 1,  <b>h = 3:</b> 1,  <b>h = 4:</b> 1",
+        "<b>h = 1:</b> 1,  <b>h = 2:</b> 1,  <b>h = 3:</b> 1"
+      ]
+    },
+    "_sinif_turu": "turev"
+  },
+  "cevap": {
+    "a": {
+      "metin": "h = 1: 1,  h = 2: 1,  h = 3: 1 İfade çözümleme 'x' → x Formül f'(x) ≈ [-f(x-h) + f(x+h)] / 2h Bağımsız kontrol (sembolik türev): 1;  h = 3 için gerçek hata 0. h küçüldükçe kesme hatası azalır; ancak çok küçük h'de yuvarlama hatası (≈ ε/h) büyür.",
+      "sayilar": [
+        1.0,
+        1.0,
+        2.0,
+        1.0,
+        3.0,
+        1.0
+      ]
+    },
+    "b": {
+      "metin": "h = 1: 1,  h = 2: 1,  h = 3: 1,  h = 4: 1 İfade çözümleme 'x' → x Formül f'(x) ≈ [-f(x) + f(x+h)] / h Bağımsız kontrol (sembolik türev): 1;  h = 4 için gerçek hata 0. h küçüldükçe kesme hatası azalır; ancak çok küçük h'de yuvarlama hatası (≈ ε/h) büyür.",
+      "sayilar": [
+        1.0,
+        1.0,
+        2.0,
+        1.0,
+        3.0,
+        1.0,
+        4.0,
+        1.0
+      ]
+    },
+    "c": {
+      "metin": "h = 1: 1,  h = 2: 1,  h = 3: 1 Yöntemlerin karşılaştırması: (a) h = 1 için hesap tablosu: 2 iterasyon, 2 fonksiyon değerlendirmesi;  (b) h = 1 için hesap tablosu: 2 iterasyon, 2 fonksiyon değerlendirmesi;  (c) h = 1 için hesap tablosu: 2 iterasyon, 2 fonksiyon değerlendirmesi. İfade çözümleme 'x' → x Formül f'(x) ≈ [-f(x-h) + f(x)] / h Bağımsız kontrol (sembolik türev): 1;  h = 3 için gerçek hata 0. h küçüldükçe kesme hatası azalır; ancak çok küçük h'de yuvarlama hatası (≈ ε/h) büyür.",
+      "sayilar": [
+        1.0,
+        1.0,
+        2.0,
+        1.0,
+        3.0,
+        1.0
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "v(2) merkezi",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "v(0) ileri",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "c",
+        "ad": "v(4) geri",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1131,
+    "tepe_vram_mib": 2852,
+    "eklenen_vram_mib": 1721,
+    "tepe_ram_rss_mib": 1116.4,
+    "tepe_ram_uss_mib": 915.1,
+    "ornek_sayisi": 23,
+    "sure_sn": 7.6,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

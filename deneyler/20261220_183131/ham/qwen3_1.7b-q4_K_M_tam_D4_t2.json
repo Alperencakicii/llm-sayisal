@@ -1,0 +1,171 @@
+{
+  "soru": {
+    "id": "D4",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sor",
+    "soru": "4x1 + 3x2 = 24, 3x1 + 4x2 - x3 = 30, -x2 + 4x3 = -24 sistemini SOR yöntemiyle ω = 1,25 alarak, (1, 1, 1) başlangıç vektörü ve 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3)",
+        "tip": "vektor",
+        "deger": [
+          2.999999999999999,
+          4.000000000000001,
+          -4.999999999999999
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; A·x = b kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T18:50:29",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "4x1 + 3x2 = 24, 3x1 + 4x2 - x3 = 30, -x2 + 4x3 = -24 sistemini SOR yöntemiyle ω = 1,25 alarak, (1, 1, 1) başlangıç vektörü ve 10^-5 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "dogrusal_sistem",
+          "ozet": "4x1 + 3x2 = 24, 3x1 + 4x2 - x3 = 30, -x2 + 4x3 = -24 sistemini SOR yöntemiyle ω = 1,25 alarak, (1, 1, 1) başlangıç vektörü ve 10^-5 toleransla çözünüz.",
+          "verilenler": [
+            {
+              "ad": "x1",
+              "deger": "1",
+              "birim": ""
+            },
+            {
+              "ad": "x2",
+              "deger": "1",
+              "birim": ""
+            },
+            {
+              "ad": "x3",
+              "deger": "1",
+              "birim": ""
+            }
+          ],
+          "istenen": "Sistemini SOR yöntemiyle ω = 1,25 alarak, (1, 1, 1) başlangıç vektörü ve 10^-5 toleransla çözünüz."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "ham_cevap": "{\n  \"soru_turu\": \"dogrusal_sistem\",\n  \"ozet\": \"4x1 + 3x2 = 24, 3x1 + 4x2 - x3 = 30, -x2 + 4x3 = -24 sistemini SOR yöntemiyle ω = 1,25 alarak, (1, 1, 1) başlangıç vektörü ve 10^-5 toleransla çözünüz.\",\n  \"verilenler\": [\n    {\"ad\": \"x1\", \"deger\": \"1\", \"birim\": \"\"},\n    {\"ad\": \"x2\", \"deger\": \"1\", \"birim\": \"\"},\n    {\"ad\": \"x3\", \"deger\": \"1\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"Sistemini SOR yöntemiyle ω = 1,25 alarak, (1, 1, 1) başlangıç vektörü ve 10^-5 toleransla çözünüz.\"\n}",
+        "yukleme_sn": 0.0069695,
+        "uretim_sn": 1.943716,
+        "girdi_token": 458,
+        "cikti_token": 235,
+        "sure_sn": 2.204
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem",
+        "cevap": {
+          "yontem": "sor",
+          "A": [
+            [
+              4,
+              3,
+              0
+            ],
+            [
+              3,
+              4,
+              -1
+            ],
+            [
+              0,
+              -1,
+              4
+            ]
+          ],
+          "b": [
+            24,
+            30,
+            -24
+          ],
+          "baslangic": [
+            1,
+            1,
+            1
+          ],
+          "omega": 1.25,
+          "tolerans": 1e-05,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "ham_cevap": "{\n  \"yontem\": \"sor\",\n  \"A\": [\n    [4, 3, 0],\n    [3, 4, -1],\n    [0, -1, 4]\n  ],\n  \"b\": [24, 30, -24],\n  \"baslangic\": [1, 1, 1],\n  \"omega\": 1.25,\n  \"tolerans\": 1e-5,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0053603,
+        "uretim_sn": 0.901713,
+        "girdi_token": 304,
+        "cikti_token": 113,
+        "sure_sn": 1.008
+      }
+    ],
+    "konu_model": "dogrusal_sistem",
+    "konu": "dogrusal_sistem",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Çözüm:</b> x1 ≈ 2.999999313,  x2 ≈ 4.000000057,  x3 ≈ -4.999999616"
+      ]
+    },
+    "_sinif_turu": "dogrusal_sistem"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözüm: x1 ≈ 2.999999313,  x2 ≈ 4.000000057,  x3 ≈ -4.999999616 Kaynak kontrolü bütün katsayılar soruda geçiyor Köşegen baskınlık satır [2] sağlamıyor Spektral yarıçap ρ(T) 0.25 Durma nedeni: 12. iterasyonda ||x_(k) - x_(k-1)||∞ = 1.849e-06 < tol = 1e-05. Uyarı: A kesin köşegen baskın değil (satır [2]); yakınsama garanti değil. Artık ||Ax − b||∞ = 2.58e-06 Bağımsız kontrol (doğrudan çözüm): [3.0, 4.0, -5.0];  en büyük fark 6.87e-07",
+      "sayilar": [
+        2.999999313,
+        4.000000057,
+        -4.999999616
+      ]
+    },
+    "-": {
+      "metin": "Çözüm: x1 ≈ 2.999999313,  x2 ≈ 4.000000057,  x3 ≈ -4.999999616 Kaynak kontrolü bütün katsayılar soruda geçiyor Köşegen baskınlık satır [2] sağlamıyor Spektral yarıçap ρ(T) 0.25 Durma nedeni: 12. iterasyonda ||x_(k) - x_(k-1)||∞ = 1.849e-06 < tol = 1e-05. Uyarı: A kesin köşegen baskın değil (satır [2]); yakınsama garanti değil. Artık ||Ax − b||∞ = 2.58e-06 Bağımsız kontrol (doğrudan çözüm): [3.0, 4.0, -5.0];  en büyük fark 6.87e-07",
+      "sayilar": [
+        2.999999313,
+        4.000000057,
+        -4.999999616
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3)",
+        "tip": "vektor",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1457,
+    "tepe_vram_mib": 3189,
+    "eklenen_vram_mib": 1732,
+    "tepe_ram_rss_mib": 1069.0,
+    "tepe_ram_uss_mib": 867.0,
+    "ornek_sayisi": 18,
+    "sure_sn": 5.67,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

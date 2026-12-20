@@ -1,0 +1,137 @@
+{
+  "soru": {
+    "id": "I2",
+    "konu": "integral",
+    "turler": [
+      "sozel",
+      "cok_sikli"
+    ],
+    "istenen_yontem": "trapez_bilesik",
+    "soru": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t^2 + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. (a) Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız. (b) Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yol (trapez, n=8)",
+        "tip": "sayi",
+        "deger": 80.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "metre"
+      },
+      {
+        "sik": "b",
+        "ad": "mutlak hata",
+        "tip": "sayi",
+        "deger": 0.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "gerçek yol 80 m"
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile; gerçek değer analitik (t³ + t²)"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:08:17",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t^2 + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. (a) Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız. (b) Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "integral",
+          "ozet": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t² + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. (a) Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız. (b) Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz.",
+          "verilenler": [
+            {
+              "ad": "v(t)",
+              "deger": "3t² + 2t",
+              "birim": "m/s"
+            },
+            {
+              "ad": "t",
+              "deger": "4",
+              "birim": "s"
+            },
+            {
+              "ad": "n",
+              "deger": "8",
+              "birim": "—"
+            }
+          ],
+          "istenen": "Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 2.413,
+        "ham_cevap": "{\n  \"soru_turu\": \"integral\",\n  \"ozet\": \"Düz bir yolda hareket eden bir aracın hızı v(t) = 3t² + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. (a) Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız. (b) Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz.\",\n  \"verilenler\": [\n    {\"ad\": \"v(t)\", \"deger\": \"3t² + 2t\", \"birim\": \"m/s\"},\n    {\"ad\": \"t\", \"deger\": \"4\", \"birim\": \"s\"},\n    {\"ad\": \"n\", \"deger\": \"8\", \"birim\": \"—\"}\n  ],\n  \"istenen\": \"Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız.\"\n}",
+        "yukleme_sn": 0.0057422,
+        "uretim_sn": 2.249001,
+        "girdi_token": 487,
+        "cikti_token": 258
+      },
+      {
+        "asama": "konu_formu:integral",
+        "cevap": {
+          "yontem": "trapez_bilesik",
+          "fonksiyon": "3*t**2 + 2*t",
+          "alt_sinir": 0,
+          "ust_sinir": 4,
+          "n_degerleri": [
+            8
+          ]
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.647,
+        "ham_cevap": "{\n  \"yontem\": \"trapez_bilesik\",\n  \"fonksiyon\": \"3*t**2 + 2*t\",\n  \"alt_sinir\": 0,\n  \"ust_sinir\": 4,\n  \"n_degerleri\": [8]\n}",
+        "yukleme_sn": 0.0061995,
+        "uretim_sn": 0.546433,
+        "girdi_token": 317,
+        "cikti_token": 61
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>n = 8:</b> 80.5"
+      ]
+    },
+    "_sinif_turu": "integral"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 1,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yol (trapez, n=8)",
+        "tip": "sayi",
+        "durum": "dogru"
+      },
+      {
+        "sik": "b",
+        "ad": "mutlak hata",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 3112,
+    "tepe_vram_mib": 3112,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 7311.5,
+    "tepe_ram_uss_mib": 7109.4,
+    "ornek_sayisi": 9,
+    "sure_sn": 3.25,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

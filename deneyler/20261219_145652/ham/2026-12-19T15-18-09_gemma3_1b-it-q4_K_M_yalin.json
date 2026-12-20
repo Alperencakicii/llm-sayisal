@@ -1,0 +1,37 @@
+{
+  "zaman": "2026-12-19T15:18:09",
+  "kosul": "yalin",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevini merkezi fark formülüyle h = 0,1 alarak hesaplayınız ve gerçek değerle karşılaştırınız.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 4.01,
+      "ham_cevap": "**Öncelikle, merkezi fark formülünü ve iterasyonları açıklayalım:**\n\n**Merkezi Fark Formülü:**\n\nMerkezi fark formülü, bir fonksiyonun bir noktadaki türevini bulmak için kullanılır. Formül şu şekildedir:\n\nf'(x) = (f(x + h) - f(x)) / h\n\nBurada:\n\n*   f'(x) = f(x + h) - f(x)  (f(x) değerinin +h'si ile çarpılmasıyla elde edilir)\n*   h = ε (epsilon) (bir tolerans)\n*   ε  (epsilon)  = δ (delta) (bir adım sayısı)\n\n**Örnek Uygulama:**\n\nBu soruda, f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevinin, merkezi fark formülüyle hesaplanması isteniyor.\n\n**Hesaplama:**\n\n1.  **x = 1'i, h = 0.1'e bölelim:**\n    x₁ = 1 / 0.1 = 10\n2.  **f(10) = sin(10) değerini bulalım:**\n    sin(10) ≈ 0.84147\n3.  **f(10) - f(1) = sin(10) - sin(1) = 0.84147 - 0.84147 = 0**\n4.  **h = 0.1'e bölerek iterasyon sayısını belirleyelim:**\n    h = 10 / 0.1 = 100\n5.  **f'(10) = (f(10 + 100) - f(10)) / 100 = (sin(100) - sin(1)) / 100 = (0 - 0.84147) / 100 = -0.0084147**\n\n**Gerçek Değerle Karşılaştırma:**\n\nGerçek değer: sin(10) ≈ 0.84147\n\nKarşılaştırma:\n\nf'(10) ≈ -0.0084147\n\nBu değer,  sin(10) fonksiyonunun x = 1 noktasındaki birinci türevinin,  merkezi fark formülüyle hesaplanan değerin yaklaşık olarak 0'a yakın olduğunu gösterir.\n\n**SONUÇ:**\n\nf'(10) ≈ 0.0084147",
+      "yukleme_sn": 0.0051814,
+      "uretim_sn": 3.936833,
+      "girdi_token": 185,
+      "cikti_token": 575
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "f'(10) ≈ 0.0084147",
+    "sayilar": [
+      10.0,
+      0.0084147
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

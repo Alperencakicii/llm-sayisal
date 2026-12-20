@@ -1,0 +1,253 @@
+{
+  "soru": {
+    "id": "E2",
+    "konu": "turev",
+    "turler": [
+      "sozel",
+      "coklu"
+    ],
+    "istenen_yontem": "ileri, geri, merkezi fark",
+    "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "v(2) merkezi",
+        "tip": "sayi",
+        "deger": 14.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      },
+      {
+        "sik": "b",
+        "ad": "v(0) ileri",
+        "tip": "sayi",
+        "deger": 2.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      },
+      {
+        "sik": "c",
+        "ad": "v(4) geri",
+        "tip": "sayi",
+        "deger": 32.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      }
+    ],
+    "referans_yontemi": "fark formülleri tablodan doğrudan"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T10:48:26",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kavram_aciklama",
+          "ozet": "Hızın farklı zamanlarda farklı yöntemlerle hesaplanması",
+          "verilenler": [
+            {
+              "ad": "t",
+              "deger": "2",
+              "birim": "saniye"
+            },
+            {
+              "ad": "x",
+              "deger": "12",
+              "birim": "metre"
+            },
+            {
+              "ad": "t",
+              "deger": "0",
+              "birim": "saniye"
+            },
+            {
+              "ad": "x",
+              "deger": "2.5",
+              "birim": "metre"
+            },
+            {
+              "ad": "t",
+              "deger": "4",
+              "birim": "saniye"
+            },
+            {
+              "ad": "x",
+              "deger": "64",
+              "birim": "metre"
+            }
+          ],
+          "istenen": "Hızın farklı zamanlarda farklı yöntemlerle hesaplanması"
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 2.596,
+        "ham_cevap": "{\"soru_turu\": \"kavram_aciklama\", \"ozet\": \"Hızın farklı zamanlarda farklı yöntemlerle hesaplanması\", \"verilenler\": [{\"ad\": \"t\", \"deger\": \"2\", \"birim\": \"saniye\"}, {\"ad\": \"x\", \"deger\": \"12\", \"birim\": \"metre\"}, {\"ad\": \"t\", \"deger\": \"0\", \"birim\": \"saniye\"}, {\"ad\": \"x\", \"deger\": \"2.5\", \"birim\": \"metre\"}, {\"ad\": \"t\", \"deger\": \"4\", \"birim\": \"saniye\"}, {\"ad\": \"x\", \"deger\": \"64\", \"birim\": \"metre\"}], \"istenen\": \"Hızın farklı zamanlarda farklı yöntemlerle hesaplanması\"}",
+        "yukleme_sn": 0.0060568,
+        "uretim_sn": 2.325391,
+        "girdi_token": 446,
+        "cikti_token": 190
+      },
+      {
+        "asama": "konu_formu:turev:a",
+        "alt_soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. t = 2 s anındaki hızı merkezi farkla hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "hökü",
+          "nokta": 2,
+          "h_degerleri": [
+            2.5,
+            12,
+            31.5,
+            64
+          ],
+          "fark_turu": "geri",
+          "mertebe": 1
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 0.897,
+        "ham_cevap": "{\"fonksiyon\": \"h\\u00f6k\\u00fc\", \"nokta\": 2, \"h_degerleri\": [2.5, 12, 31.5, 64], \"fark_turu\": \"geri\", \"mertebe\": 1}",
+        "yukleme_sn": 0.0050453,
+        "uretim_sn": 0.766917,
+        "girdi_token": 244,
+        "cikti_token": 64
+      },
+      {
+        "asama": "konu_formu:turev:b",
+        "alt_soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. t = 0 s anındaki hızı ileri farkla hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "hiz",
+          "nokta": 0,
+          "h_degerleri": [
+            2.5,
+            12,
+            31.5,
+            64
+          ],
+          "fark_turu": "geri",
+          "mertebe": 1
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 0.74,
+        "ham_cevap": "{\"fonksiyon\": \"hiz\", \"nokta\": 0, \"h_degerleri\": [2.5, 12, 31.5, 64], \"fark_turu\": \"geri\", \"mertebe\": 1}",
+        "yukleme_sn": 0.0060874,
+        "uretim_sn": 0.666933,
+        "girdi_token": 244,
+        "cikti_token": 57
+      },
+      {
+        "asama": "konu_formu:turev:c",
+        "alt_soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. t = 4 s anındaki hızı geri farkla hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "geri fark",
+          "nokta": 4,
+          "h_degerleri": [
+            2.5,
+            12,
+            31.5,
+            64
+          ],
+          "fark_turu": "geri",
+          "mertebe": 1
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 0.763,
+        "ham_cevap": "{\"fonksiyon\": \"geri fark\", \"nokta\": 4, \"h_degerleri\": [2.5, 12, 31.5, 64], \"fark_turu\": \"geri\", \"mertebe\": 1}",
+        "yukleme_sn": 0.0056489,
+        "uretim_sn": 0.697245,
+        "girdi_token": 244,
+        "cikti_token": 58
+      }
+    ],
+    "konu_model": "kavram_aciklama",
+    "konu": "turev",
+    "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Sayısal türev' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'turev' olarak düzeltti.",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "hesap",
+        "metin": "t = 2 s anındaki hızı merkezi farkla,"
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "t = 0 s anındaki hızı ileri farkla,"
+      },
+      {
+        "etiket": "c",
+        "tur": "hesap",
+        "metin": "t = 4 s anındaki hızı geri farkla hesaplayınız."
+      }
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> modelin verdiği ifade çözümlenemedi ('hökü').",
+        "<b>Çözülemedi:</b> modelin verdiği ifade çözümlenemedi ('hiz').",
+        "<b>Çözülemedi:</b> modelin verdiği ifade çözümlenemedi ('geri fark')."
+      ]
+    },
+    "_sinif_turu": "turev"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözülemedi: modelin verdiği ifade çözümlenemedi ('hökü'). İfade çözümleme İzin verilmeyen karakter: 'hökü'",
+      "sayilar": []
+    },
+    "b": {
+      "metin": "Çözülemedi: modelin verdiği ifade çözümlenemedi ('hiz'). İfade çözümleme İzin verilmeyen isim 'hiz': 'hiz'",
+      "sayilar": []
+    },
+    "c": {
+      "metin": "Çözülemedi: modelin verdiği ifade çözümlenemedi ('geri fark'). İfade çözümleme İzin verilmeyen isim 'geri': 'geri fark'",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "v(2) merkezi",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "v(0) ileri",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "c",
+        "ad": "v(4) geri",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1131,
+    "tepe_vram_mib": 3662,
+    "eklenen_vram_mib": 2531,
+    "tepe_ram_rss_mib": 1136.5,
+    "tepe_ram_uss_mib": 937.3,
+    "ornek_sayisi": 29,
+    "sure_sn": 11.69,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

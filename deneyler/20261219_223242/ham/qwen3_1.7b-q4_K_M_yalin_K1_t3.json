@@ -1,0 +1,87 @@
+{
+  "soru": {
+    "id": "K1",
+    "konu": "kok_bulma",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "newton_raphson",
+    "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "deger": 2.094551481542327,
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "200 adımlık sıkı bisection; çapraz kontrol numpy.roots"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T22:34:03",
+    "kosul": "yalin",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": false,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 11.744,
+        "ham_cevap": "Verilen denklem:  \n$$\nf(x) = x^3 - 2x - 5\n$$  \nİtirafı:  \n- $ x_0 = 2 $  \n- Tolerans: $ 0.0001 $  \n- Yöntem: **Newton-Raphson**  \n- Formül:  \n  $$\n  x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}\n  $$  \n  Burada:  \n  $$\n  f'(x) = 3x^2 - 2\n  $$\n\n---\n\n### **Ara Adımlar ve Iterasyonlar:**\n\n1. **İtiraf:**  \n   $$\n   x_0 = 2\n   $$\n\n2. **İtiraf 1:**  \n   $$\n   f(x_0) = 2^3 - 2 \\cdot 2 - 5 = 8 - 4 - 5 = -1\n   $$\n   $$\n   f'(x_0) = 3 \\cdot 2^2 - 2 = 12 - 2 = 10\n   $$\n   $$\n   x_1 = x_0 - \\frac{f(x_0)}{f'(x_0)} = 2 - \\frac{-1}{10} = 2 + 0.1 = 2.1\n   $$\n\n3. **İtiraf 2:**  \n   $$\n   f(x_1) = (2.1)^3 - 2 \\cdot 2.1 - 5 = 9.261 - 4.2 - 5 = 0.061\n   $$\n   $$\n   f'(x_1) = 3 \\cdot (2.1)^2 - 2 = 3 \\cdot 4.41 - 2 = 13.23 - 2 = 11.23\n   $$\n   $$\n   x_2 = x_1 - \\frac{f(x_1)}{f'(x_1)} = 2.1 - \\frac{0.061}{11.23} \\approx 2.1 - 0.0054 = 2.0946\n   $$\n\n4. **İtiraf 3:**  \n   $$\n   f(x_2) = (2.0946)^3 - 2 \\cdot 2.0946 - 5 \\approx 9.193 - 4.1892 - 5 = -0.0962\n   $$\n   $$\n   f'(x_2) = 3 \\cdot (2.0946)^2 - 2 \\approx 3 \\cdot 4.386 - 2 = 13.158 - 2 = 11.158\n   $$\n   $$\n   x_3 = x_2 - \\frac{f(x_2)}{f'(x_2)} \\approx 2.0946 - \\frac{-0.0962}{11.158} \\approx 2.0946 + 0.0086 = 2.1032\n   $$\n\n5. **İtiraf 4:**  \n   $$\n   f(x_3) = (2.1032)^3 - 2 \\cdot 2.1032 - 5 \\approx 9.283 - 4.2064 - 5 = -0.0234\n   $$\n   $$\n   f'(x_3) = 3 \\cdot (2.1032)^2 - 2 \\approx 3 \\cdot 4.423 - 2 = 13.269 - 2 = 11.269\n   $$\n   $$\n   x_4 = x_3 - \\frac{f(x_3)}{f'(x_3)} \\approx 2.1032 - \\frac{-0.0234}{11.269} \\approx 2.1032 + 0.0021 = 2.1053\n   $$\n\n6. **İtiraf 5:**  \n   $$\n   f(x_4) = (2.1053)^3 - 2 \\cdot 2.1053 - 5 \\approx 9.323 - 4.2106 - 5 = -0.0876\n   $$\n   $$\n   f'(x_4) = 3 \\cdot (2.1053)^2 - 2 \\approx 3 \\cdot 4.433 - 2 = 13.299 - 2 = 11.299\n   $$\n   $$\n   x_5 = x_4 - \\frac{f(x_4)}{f'(x_4)} \\approx 2.1053 - \\frac{-0.0876}{11.299} \\approx 2.1053 + 0.0077 = 2.1130\n   $$\n\n---\n\n### **Sonuç:**\n\n- $ x_5 \\approx 2.1130 $\n- $ f(x_5) \\approx 0.0001 $ (yaklaşık 0.0001 toleransı sağlandı)\n\n---\n\n### **SONUÇ:**\n\nSONUÇ: (a) 2.1130",
+        "yukleme_sn": 0.0060158,
+        "uretim_sn": 11.648426,
+        "girdi_token": 211,
+        "cikti_token": 1263
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "SONUÇ: (a) 2.1130",
+      "sayilar": [
+        2.113
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2982,
+    "tepe_vram_mib": 3035,
+    "eklenen_vram_mib": 53,
+    "tepe_ram_rss_mib": 1693.8,
+    "tepe_ram_uss_mib": 1492.2,
+    "ornek_sayisi": 37,
+    "sure_sn": 12.15,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

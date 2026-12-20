@@ -1,0 +1,110 @@
+{
+  "zaman": "2026-12-20T17:36:51",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "Bir aracın t = 0, 1, 2, 3, 4 saniyelerindeki konumları sırasıyla 0; 4,5; 16; 33,5 ve 56 metre olarak ölçülmüştür. (a) t = 2 s anındaki hızı merkezi farkla, (b) aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kavram_aciklama",
+        "ozet": "Araç, belirli bir süre içinde farklı konumlarda hareket etti ve bu hareketleri hesaplayarak hız ve ivmeyi belirleyebiliriz.",
+        "verilenler": [
+          {
+            "ad": "t",
+            "deger": "2 s",
+            "birim": "metre"
+          },
+          {
+            "ad": "konum",
+            "deger": "0; 4,5; 16; 33,5; 56",
+            "birim": "metre"
+          }
+        ],
+        "istenen": " (a) t = 2 s anındaki hızı merkezi farkla, (b) aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle hesaplayınız."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"Araç, belirli bir süre içinde farklı konumlarda hareket etti ve bu hareketleri hesaplayarak hız ve ivmeyi belirleyebiliriz.\",\n\"verilenler\": [\n    {\"ad\": \"t\", \"deger\": \"2 s\", \"birim\": \"metre\"},\n    {\"ad\": \"konum\", \"deger\": \"0; 4,5; 16; 33,5; 56\", \"birim\": \"metre\"}\n],\n\"istenen\": \" (a) t = 2 s anındaki hızı merkezi farkla, (b) aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle hesaplayınız.\"\n}",
+      "yukleme_sn": 0.0083876,
+      "uretim_sn": 1.634283,
+      "girdi_token": 428,
+      "cikti_token": 172,
+      "sure_sn": 1.955
+    },
+    {
+      "asama": "konu_formu:turev:a",
+      "alt_soru": "Bir aracın t = 0, 1, 2, 3, 4 saniyelerindeki konumları sırasıyla 0; 4,5; 16; 33,5 ve 56 metre olarak ölçülmüştür. t = 2 s anındaki hızı merkezi farkla hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "hızı hesaplama",
+        "nokta": 0,
+        "h_degerleri": [
+          4.5,
+          16,
+          33.5,
+          56
+        ],
+        "fark_turu": "merkezi",
+        "mertebe": 2
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"fonksiyon\": \"hızı hesaplama\",\n  \"nokta\": 0,\n  \"h_degerleri\": [4.5, 16, 33.5, 56],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 2\n}",
+      "yukleme_sn": 0.0054702,
+      "uretim_sn": 0.558848,
+      "girdi_token": 233,
+      "cikti_token": 75,
+      "sure_sn": 0.665
+    },
+    {
+      "asama": "konu_formu:turev:b",
+      "alt_soru": "Bir aracın t = 0, 1, 2, 3, 4 saniyelerindeki konumları sırasıyla 0; 4,5; 16; 33,5 ve 56 metre olarak ölçülmüştür. aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "t = 0, 1, 2, 3, 4",
+        "nokta": 0,
+        "h_degerleri": [
+          0,
+          4.5,
+          16,
+          33.5,
+          56
+        ],
+        "fark_turu": "merkezi",
+        "mertebe": 2
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"fonksiyon\": \"t = 0, 1, 2, 3, 4\",\n  \"nokta\": 0,\n  \"h_degerleri\": [0, 4.5, 16, 33.5, 56],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 2\n}",
+      "yukleme_sn": 0.0050698,
+      "uretim_sn": 0.68009,
+      "girdi_token": 235,
+      "cikti_token": 90,
+      "sure_sn": 0.786
+    }
+  ],
+  "konu_model": "kavram_aciklama",
+  "konu": "turev",
+  "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Sayısal türev' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'turev' olarak düzeltti.",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "hesap",
+      "metin": "t = 2 s anındaki hızı merkezi farkla,"
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle hesaplayınız."
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> modelin verdiği ifade çözümlenemedi ('hızı hesaplama').",
+      "<b>Çözülemedi:</b> modelin verdiği ifade çözümlenemedi ('t = 0, 1, 2, 3, 4')."
+    ]
+  }
+}

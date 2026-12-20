@@ -1,0 +1,34 @@
+{
+  "zaman": "2026-12-20T17:40:10",
+  "kosul": "yalin",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "cos(x) − x^2 = 0 denkleminin pozitif kökünü, x0 = 1 başlangıç değeriyle Newton yöntemini kullanarak ε = 10^-6 için hesaplayınız.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 6.649,
+      "ham_cevap": "Bu problemi çözmek için, Newton yönteminin formülleri ve iterasyonları kullanacağız.\n\nNewton yönteminin formülleri:\n\nf(x) = cos(x) - x^2\nf'(x) = -sin(x) - 2x\n\nNewton yönteminin iterasyon formülleri:\n\nx_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}\n\nBu formülleri kullanarak, problemi çözmek için aşağıdaki adımları takip edebiliriz:\n\n1. Başlangıç değeri x0 = 1 olarak belirleyin.\n2. F(x) ve f'(x) fonksiyonlarını hesaplayın.\n3. Iterasyon formülleri using x0 = 1 ve ε = 10^-6 için hesaplayın.\n\nIterasyon formülleri:\n\nx_1 = x_0 - \\frac{f(x_0)}{f'(x_0)}\nx_2 = x_1 - \\frac{f(x_1)}{f'(x_1)}\nx_3 = x_2 - \\frac{f(x_2)}{f'(x_2)}\n...\n\nIterasyonları hesaplamak için, aşağıdaki Python kodunu kullanabilirsiniz:\n\n```python\nimport numpy as np\n\n# Fonksiyon ve fonksiyonun derivative\ndef f(x):\n    return np.cos(x) - x**2\n\ndef f_prime(x):\n    return -np.sin(x) - 2*x\n\n# Başlangıç değeri ve tolerans\nx0 = 1\nepsilon = 10**-6\n\n# Iterasyonları hesaplamak\nx = x0\nwhile True:\n    x_next = x - f(x) / f_prime(x)\n    if np.abs(x_next - x) < epsilon:\n        break\n    x = x_next\n\nprint(\"Kök:\", x)\n```\n\nBu kod, Newton yönteminin iterasyon formülleri using x0 = 1 ve ε = 10^-6 için hesaplar. Iterasyonları hesaplamak için, while loop kullanır ve x_next = x - f(x) / f_prime(x) formülleri using x ve ε. Iterasyonları hesaplayıncaya kadar, x_next - x < ε conditionuna uymak için x_next = x - f(x) / f_prime(x) formülleri using x ve ε.",
+      "yukleme_sn": 0.0059463,
+      "uretim_sn": 6.440435,
+      "girdi_token": 200,
+      "cikti_token": 512
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "",
+    "sayilar": [],
+    "sonuc_satiri_var": false,
+    "yarim_kaldi": false
+  }
+}

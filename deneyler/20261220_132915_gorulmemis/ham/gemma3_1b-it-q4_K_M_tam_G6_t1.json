@@ -1,0 +1,217 @@
+{
+  "soru": {
+    "id": "G6",
+    "konu": "kok_bulma",
+    "turler": [
+      "coklu",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "newton_raphson",
+    "soru": "f(x) = x^3 − 3x^2 + 2 fonksiyonu için (a) x0 = 2 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Nedenini açıklayınız. (b) x0 = 2,5 alarak Newton-Raphson yöntemiyle kökü 10^-6 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "uygulanabilirlik",
+        "tip": "karar",
+        "deger": "uygulanamaz",
+        "anahtar_noktalar": [
+          "f'(2) = 0",
+          "teğet yatay",
+          "sıfıra bölme"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "kök",
+        "tip": "sayi",
+        "deger": 2.732050807568877,
+        "mutlak_tol": 1e-06,
+        "aciklama": "1 + √3"
+      }
+    ],
+    "referans_yontemi": "analitik: f = (x − 1)(x² − 2x − 2) → 1 + √3; f'(2) = 0"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:31:56",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "f(x) = x^3 − 3x^2 + 2 fonksiyonu için (a) x0 = 2 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Nedenini açıklayınız. (b) x0 = 2,5 alarak Newton-Raphson yöntemiyle kökü 10^-6 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kavram_aciklama",
+          "ozet": "Newton-Raphson yöntemi, bir fonksiyonun kökünü bulmak için kullanılır. Bu yöntemde, bir başlangıç değeriyle başlayarak, fonksiyonun değerini değiştirerek, kökün değerini aşırı derecede artırırız. Bu, kökün değerinin belirli bir tolerans (yani, tolerans değerinin altında) bulunması için kullanılır.",
+          "verilenler": [],
+          "istenen": "Newton-Raphson yöntemi ile x0 = 2,5 alarak kökün değerini 10^-6 toleransla bulunuz."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.491,
+        "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"Newton-Raphson yöntemi, bir fonksiyonun kökünü bulmak için kullanılır. Bu yöntemde, bir başlangıç değeriyle başlayarak, fonksiyonun değerini değiştirerek, kökün değerini aşırı derecede artırırız. Bu, kökün değerinin belirli bir tolerans (yani, tolerans değerinin altında) bulunması için kullanılır.\",\n\"verilenler\": [],\n\"istenen\": \"Newton-Raphson yöntemi ile x0 = 2,5 alarak kökün değerini 10^-6 toleransla bulunuz.\"\n}",
+        "yukleme_sn": 0.005683,
+        "uretim_sn": 1.168261,
+        "girdi_token": 418,
+        "cikti_token": 151
+      },
+      {
+        "asama": "konu_formu:kok_bulma",
+        "cevap": {
+          "yontem": "muller",
+          "fonksiyon": "f(x) = x^3 - 3x^2 + 2",
+          "aralik": [
+            -6,
+            0
+          ],
+          "baslangic_degerleri": [
+            2
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.033,
+        "ham_cevap": "{\n  \"yontem\": \"muller\",\n  \"fonksiyon\": \"f(x) = x^3 - 3x^2 + 2\",\n  \"aralik\": [-6, 0],\n  \"baslangic_degerleri\": [2],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0046976,
+        "uretim_sn": 0.908713,
+        "girdi_token": 269,
+        "cikti_token": 92
+      },
+      {
+        "asama": "konu_formu:kok_bulma:a",
+        "alt_soru": "f(x) = x^3 − 3x^2 + 2 fonksiyonu için x0 = 2 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Nedenini açıklayınız. 10^-6 toleransla",
+        "cevap": {
+          "yontem": "newton_raphson",
+          "fonksiyon": "f(x) = x^3 - 3x^2 + 2",
+          "aralik": [
+            -1,
+            1
+          ],
+          "baslangic_degerleri": [
+            2
+          ],
+          "tolerans": -0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.986,
+        "ham_cevap": "{\n  \"yontem\": \"newton_raphson\",\n  \"fonksiyon\": \"f(x) = x^3 - 3x^2 + 2\",\n  \"aralik\": [-1, 1],\n  \"baslangic_degerleri\": [2],\n  \"tolerans\": -0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0052715,
+        "uretim_sn": 0.872088,
+        "girdi_token": 241,
+        "cikti_token": 96
+      },
+      {
+        "asama": "konu_formu:kok_bulma:b",
+        "alt_soru": "f(x) = x^3 − 3x^2 + 2 fonksiyonu için x0 = 2,5 alarak Newton-Raphson yöntemiyle kökü 10^-6 toleransla bulunuz.",
+        "cevap": {
+          "yontem": "bisection",
+          "fonksiyon": "x^3 − 3x^2 + 2",
+          "aralik": [
+            2.5,
+            10.0
+          ],
+          "baslangic_degerleri": [
+            2.5
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.04,
+        "ham_cevap": "{\n  \"yontem\": \"bisection\",\n  \"fonksiyon\": \"x^3 − 3x^2 + 2\",\n  \"aralik\": [2.5, 10.0],\n  \"baslangic_degerleri\": [2.5],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0050872,
+        "uretim_sn": 0.92371,
+        "girdi_token": 236,
+        "cikti_token": 95
+      }
+    ],
+    "konu_model": "kavram_aciklama",
+    "konu": "kok_bulma",
+    "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Kök bulma' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'kok_bulma' olarak düzeltti.",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "karar",
+        "metin": "x0 = 2 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Nedenini açıklayınız."
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "x0 = 2,5 alarak Newton-Raphson yöntemiyle kökü 10^-6 toleransla bulunuz."
+      }
+    ],
+    "form_duzeltmeleri": [
+      "tolerans -0.0001 → 1e-06 (soru metninden)",
+      "tolerans 0.0001 → 1e-06 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Karar: Hayır, uygulanamaz.</b> Gerekçe: 1. iterasyonda f'(x) = 0 ≈ 0: teğet yatay, x eksenini kesmiyor (sıfıra bölme). Uyarı: Türevin sıfır olduğu bir noktaya gelindi; farklı bir başlangıç değeri deneyin. Kaynak kontrolü: [-1.0, 1.0] soruda yok → yok sayıldı",
+        "<b>Kök:</b> x ≈ 2.732050808"
+      ]
+    },
+    "_sinif_turu": "kok_bulma"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Karar: Hayır, uygulanamaz. Gerekçe: 1. iterasyonda f'(x) = 0 ≈ 0: teğet yatay, x eksenini kesmiyor (sıfıra bölme). Uyarı: Türevin sıfır olduğu bir noktaya gelindi; farklı bir başlangıç değeri deneyin. Kaynak kontrolü: [-1.0, 1.0] soruda yok → yok sayıldı Bu şık bir karar sorusu: yöntem soruda verilen değerlerle çalıştırıldı ve karar yöntemin kendi kontrollerinden (durma nedeni, ön koşullar) kod tarafından çıkarıldı. İfade çözümleme 'f(x) = x^3 - 3x^2 + 2' → x**3 - 3*x**2 + 2 Kaynak kontrolü [-1.0, 1.0] soruda yok → yok sayıldı Türev (sembolik) f'(x) = 3*x**2 - 6*x Durma nedeni: 1. iterasyonda f'(x) = 0 ≈ 0: teğet yatay, x eksenini kesmiyor (sıfıra bölme). Uyarı: Türevin sıfır olduğu bir noktaya gelindi; farklı bir başlangıç değeri deneyin.",
+      "sayilar": [
+        1.0,
+        0.0,
+        0.0,
+        -1.0,
+        1.0
+      ]
+    },
+    "b": {
+      "metin": "Kök: x ≈ 2.732050808 Yöntemlerin karşılaştırması: (a) newton_raphson: 0 iterasyon, 2 fonksiyon değerlendirmesi;  (b) newton_raphson: 4 iterasyon, 9 fonksiyon değerlendirmesi. İfade çözümleme 'x^3 − 3x^2 + 2' → x**3 - 3*x**2 + 2 Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor Metinden okundu (kod) yöntem: model bisection → soruda yazan newton_raphson Türev (sembolik) f'(x) = 3*x**2 - 6*x Durma nedeni: 4. iterasyonda |f(x)| = 6.951e-10 < tol = 1e-06. Artık: |f(2.7320508)| = 6.95e-10;  4 iterasyon, 9 fonksiyon değerlendirmesi.",
+      "sayilar": [
+        2.732050808
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 2,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "uygulanabilirlik",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "dogru"
+      },
+      {
+        "sik": "b",
+        "ad": "kök",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1367,
+    "tepe_vram_mib": 2318,
+    "eklenen_vram_mib": 951,
+    "tepe_ram_rss_mib": 1094.6,
+    "tepe_ram_uss_mib": 894.3,
+    "ornek_sayisi": 22,
+    "sure_sn": 6.99,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

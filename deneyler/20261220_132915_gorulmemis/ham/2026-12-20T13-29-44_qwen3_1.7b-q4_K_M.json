@@ -1,0 +1,73 @@
+{
+  "zaman": "2026-12-20T13:29:44",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "e^(-x) = x denkleminin kökünü x0 = 0 ve x1 = 1 başlangıç değerleriyle sekant yöntemini kullanarak 10^-6 hassasiyetle bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kok_bulma",
+        "ozet": "e^(-x) = x denkleminin kökünü x0 = 0 ve x1 = 1 başlangıç değerleriyle sekant yöntemini kullanarak 10^-6 hassasiyetle bulunuz.",
+        "verilenler": [
+          {
+            "ad": "x0",
+            "deger": "0",
+            "birim": ""
+          },
+          {
+            "ad": "x1",
+            "deger": "1",
+            "birim": ""
+          }
+        ],
+        "istenen": "e^(-x) = x denkleminin kökünü 10^-6 hassasiyetle sekant yöntemiyle bulun"
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 1.603,
+      "ham_cevap": "{\n  \"soru_turu\": \"kok_bulma\",\n  \"ozet\": \"e^(-x) = x denkleminin kökünü x0 = 0 ve x1 = 1 başlangıç değerleriyle sekant yöntemini kullanarak 10^-6 hassasiyetle bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"x0\", \"deger\": \"0\", \"birim\": \"\"},\n    {\"ad\": \"x1\", \"deger\": \"1\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"e^(-x) = x denkleminin kökünü 10^-6 hassasiyetle sekant yöntemiyle bulun\"\n}",
+      "yukleme_sn": 0.0062745,
+      "uretim_sn": 1.350478,
+      "girdi_token": 419,
+      "cikti_token": 158
+    },
+    {
+      "asama": "konu_formu:kok_bulma",
+      "cevap": {
+        "yontem": "secant",
+        "fonksiyon": "e(-x)",
+        "aralik": [
+          0,
+          1
+        ],
+        "baslangic_degerleri": [
+          0,
+          1
+        ],
+        "tolerans": 1e-06,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.698,
+      "ham_cevap": "{\n  \"yontem\": \"secant\",\n  \"fonksiyon\": \"e(-x)\",\n  \"aralik\": [0, 1],\n  \"baslangic_degerleri\": [0, 1],\n  \"tolerans\": 1e-6,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0054783,
+      "uretim_sn": 0.595637,
+      "girdi_token": 260,
+      "cikti_token": 74
+    }
+  ],
+  "konu_model": "kok_bulma",
+  "konu": "kok_bulma",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Kök:</b> x ≈ 14.09044503"
+    ]
+  }
+}

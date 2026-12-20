@@ -1,0 +1,77 @@
+{
+  "zaman": "2026-12-20T13:29:50",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "Bir şirketin kârı K(q) = −q^3 + 6q^2 + 15q − 40 (bin TL) bağıntısıyla veriliyor; q üretim miktarıdır (bin adet). Kârın sıfır olduğu başa baş üretim miktarını, 1 ile 3 bin adet arasında ikiye bölme yöntemiyle 0,001 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "integral",
+        "ozet": "Bir şirketin kârı K(q) = −q³ + 6q² + 15q − 40 (bin TL) bağıntısıyla veriliyor; q üretim miktarıdır (bin adet). Kârın sıfır olduğu başa baş üretim miktarını, 1 ile 3 bin adet arasında ikiye bölme yöntemiyle 0,001 toleransla bulunuz.",
+        "verilenler": [
+          {
+            "ad": "q",
+            "deger": "1",
+            "birim": "bin adet"
+          },
+          {
+            "ad": "q",
+            "deger": "3",
+            "birim": "bin adet"
+          }
+        ],
+        "istenen": "K(q) = 0 olan q değerini, 1 ile 3 bin adet arasında ikiye bölme yöntemiyle 0,001 toleransla bulunuz."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 2.013,
+      "ham_cevap": "{\n  \"soru_turu\": \"integral\",\n  \"ozet\": \"Bir şirketin kârı K(q) = −q³ + 6q² + 15q − 40 (bin TL) bağıntısıyla veriliyor; q üretim miktarıdır (bin adet). Kârın sıfır olduğu başa baş üretim miktarını, 1 ile 3 bin adet arasında ikiye bölme yöntemiyle 0,001 toleransla bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"q\", \"deger\": \"1\", \"birim\": \"bin adet\"},\n    {\"ad\": \"q\", \"deger\": \"3\", \"birim\": \"bin adet\"}\n  ],\n  \"istenen\": \"K(q) = 0 olan q değerini, 1 ile 3 bin adet arasında ikiye bölme yöntemiyle 0,001 toleransla bulunuz.\"\n}",
+      "yukleme_sn": 0.0057127,
+      "uretim_sn": 1.767592,
+      "girdi_token": 466,
+      "cikti_token": 214
+    },
+    {
+      "asama": "konu_formu:kok_bulma",
+      "cevap": {
+        "yontem": "bisection",
+        "fonksiyon": "K(q) = -q^3 + 6q^2 + 15q - 40",
+        "aralik": [
+          1,
+          3
+        ],
+        "baslangic_degerleri": [
+          1,
+          2
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.945,
+      "ham_cevap": "{\n  \"yontem\": \"bisection\",\n  \"fonksiyon\": \"K(q) = -q^3 + 6q^2 + 15q - 40\",\n  \"aralik\": [1, 3],\n  \"baslangic_degerleri\": [1, 2],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0055323,
+      "uretim_sn": 0.831769,
+      "girdi_token": 307,
+      "cikti_token": 98
+    }
+  ],
+  "konu_model": "integral",
+  "konu": "kok_bulma",
+  "konu_duzeltme": "Dil modeli soruyu 'integral' olarak sınıflandırdı; soruda yalnızca 'Kök bulma' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'kok_bulma' olarak düzeltti.",
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 0.001 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Kök:</b> q ≈ 1.77734375"
+    ]
+  }
+}

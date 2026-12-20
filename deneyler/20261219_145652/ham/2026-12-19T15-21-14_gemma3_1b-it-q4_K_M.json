@@ -1,0 +1,54 @@
+{
+  "zaman": "2026-12-19T15:21:14",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kavram_aciklama",
+        "ozet": "Merkezi fark formülü ile f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevi hesaplanır.",
+        "verilenler": [],
+        "istenen": "Merkezi fark formülü ile f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevi'ni h = 0.1 ve h = 0.01 için hesaplayınız."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.117,
+      "ham_cevap": "{\n  \"soru_turu\": \"kavram_aciklama\",\n  \"ozet\": \"Merkezi fark formülü ile f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevi hesaplanır.\",\n  \"verilenler\": [],\n  \"istenen\": \"Merkezi fark formülü ile f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevi'ni h = 0.1 ve h = 0.01 için hesaplayınız.\"\n}",
+      "yukleme_sn": 0.0051567,
+      "uretim_sn": 1.031554,
+      "girdi_token": 414,
+      "cikti_token": 123
+    },
+    {
+      "asama": "kavram_cevabi",
+      "cevap": "İşte cevap:\n\n(a) h = 0,1 için:\nf'(x) = [e^x − 2f(x) + f(x − 0.1)] / (0.1)² = [e^x − 2f(x) + f(x − 0.1)] / 0.01² = [e^x − 2f(x) + f(x − 0.1)] / 0.0001\nf'(0) = [e^0 − 2f(0) + f(-0.1)] / 0.0001 = [1 − 2f(0) + f(-0.1)] / 0.0001\n[1 - 2f(0) + f(-0.1)] / 0.0001 ≈ [1 - 2(1) + 0.9999] / 0.0001 = [1 - 2 + 0.9999] / 0.0001 = [ -0.0001] / 0.0001 = 0.0001\nBu nedenle, h = 0,1 için f'(0) ≈ 0.0001.\n\n(b) h = 0,01 için:\nf'(x) = [e^x − 2f(x) + f(x − 0.01)] / (0.01)² = [e^x − 2f(x) + f(x − 0.01)] / 0.0001²\nf'(0) = [e^0 − 2f(0) + f(0 − 0.01)] / 0.0001² = [1 − 2f(0) + f(0 − 0.01)] / 0.00000001\n[1 − 2f(0) + f(0 − 0.01)] / 0.00000001 ≈ [1 − 2(1) + 0.9999] / 0.000000",
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 3.486,
+      "ham_cevap": "İşte cevap:\n\n(a) h = 0,1 için:\nf'(x) = [e^x − 2f(x) + f(x − 0.1)] / (0.1)² = [e^x − 2f(x) + f(x − 0.1)] / 0.01² = [e^x − 2f(x) + f(x − 0.1)] / 0.0001\nf'(0) = [e^0 − 2f(0) + f(-0.1)] / 0.0001 = [1 − 2f(0) + f(-0.1)] / 0.0001\n[1 - 2f(0) + f(-0.1)] / 0.0001 ≈ [1 - 2(1) + 0.9999] / 0.0001 = [1 - 2 + 0.9999] / 0.0001 = [ -0.0001] / 0.0001 = 0.0001\nBu nedenle, h = 0,1 için f'(0) ≈ 0.0001.\n\n(b) h = 0,01 için:\nf'(x) = [e^x − 2f(x) + f(x − 0.01)] / (0.01)² = [e^x − 2f(x) + f(x − 0.01)] / 0.0001²\nf'(0) = [e^0 − 2f(0) + f(0 − 0.01)] / 0.0001² = [1 − 2f(0) + f(0 − 0.01)] / 0.00000001\n[1 − 2f(0) + f(0 − 0.01)] / 0.00000001 ≈ [1 − 2(1) + 0.9999] / 0.000000",
+      "yukleme_sn": 0.0055597,
+      "uretim_sn": 3.425048,
+      "girdi_token": 402,
+      "cikti_token": 500
+    }
+  ],
+  "rag": [
+    {
+      "kaynak": "Sayısal türev › Yüksek mertebeden türevler (turev.md)",
+      "puan": 17.129,
+      "kapsama": 0.33
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "İşte cevap:<br/>(a) h = 0,1 için:<br/>f'(x) = [e^x − 2f(x) + f(x − 0.1)] / (0.1)² = [e^x − 2f(x) + f(x − 0.1)] / 0.01² = [e^x − 2f(x) + f(x − 0.1)] / 0.0001<br/>f'(0) = [e^0 − 2f(0) + f(-0.1)] / 0.0001 = [1 − 2f(0) + f(-0.1)] / 0.0001<br/>[1 - 2f(0) + f(-0.1)] / 0.0001 ≈ [1 - 2(1) + 0.9999] / 0.0001 = [1 - 2 + 0.9999] / 0.0001 = [ -0.0001] / 0.0001 = 0.0001<br/>Bu nedenle, h = 0,1 için f'(0) ≈ 0.0001.<br/>(b) h = 0,01 için:<br/>f'(x) = [e^x − 2f(x) + f(x − 0.01)] / (0.01)² = [e^x − 2f(x) + f(x − 0.01)] / 0.0001²<br/>f'(0) = [e^0 − 2f(0) + f(0 − 0.01)] / 0.0001² = [1 − 2f(0) + f(0 − 0.01)] / 0.00000001<br/>[1 − 2f(0) + f(0 − 0.01)] / 0.00000001 ≈ [1 − 2(1) + 0.9999] / 0.000000"
+    ]
+  }
+}

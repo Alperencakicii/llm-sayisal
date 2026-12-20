@@ -1,0 +1,155 @@
+{
+  "soru": {
+    "id": "E3",
+    "konu": "turev",
+    "turler": [
+      "cok_sikli",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "merkezi fark (ikinci türev)",
+    "soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "f''(0), h=0.1",
+        "tip": "sayi",
+        "deger": 1.0008336111607228,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "f''(0), h=0.01",
+        "tip": "sayi",
+        "deger": 1.000008333360558,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "c",
+        "ad": "yorum",
+        "tip": "karar",
+        "deger": "hata yaklaşık 100 kat azalır",
+        "anahtar_noktalar": [
+          "kesme hatası O(h²)",
+          "h 10 kat küçülünce hata ~100 kat azalır"
+        ],
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "ikinci türev merkezi fark formülü doğrudan; gerçek değer e^0 = 1"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:10:58",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "turev",
+          "ozet": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 ve h = 0,01 için hesaplayınız ve hataları karşılaştırın.",
+          "verilenler": [
+            {
+              "ad": "f(x)",
+              "deger": "e^x",
+              "birim": ""
+            },
+            {
+              "ad": "h",
+              "deger": "0,1",
+              "birim": ""
+            },
+            {
+              "ad": "h",
+              "deger": "0,01",
+              "birim": ""
+            }
+          ],
+          "istenen": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 ve h = 0,01 için hesaplayınız ve hataları karşılaştırın."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 1.844,
+        "ham_cevap": "{\n  \"soru_turu\": \"turev\",\n  \"ozet\": \"f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 ve h = 0,01 için hesaplayınız ve hataları karşılaştırın.\",\n  \"verilenler\": [\n    {\"ad\": \"f(x)\", \"deger\": \"e^x\", \"birim\": \"\"},\n    {\"ad\": \"h\", \"deger\": \"0,1\", \"birim\": \"\"},\n    {\"ad\": \"h\", \"deger\": \"0,01\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 ve h = 0,01 için hesaplayınız ve hataları karşılaştırın.\"\n}",
+        "yukleme_sn": 0.0065589,
+        "uretim_sn": 1.744968,
+        "girdi_token": 460,
+        "cikti_token": 216
+      },
+      {
+        "asama": "konu_formu:turev",
+        "cevap": {
+          "fonksiyon": "e^x",
+          "nokta": 0,
+          "h_degerleri": [
+            0.1,
+            0.01
+          ],
+          "fark_turu": "merkezi",
+          "mertebe": 2
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.59,
+        "ham_cevap": "{\n  \"fonksiyon\": \"e^x\",\n  \"nokta\": 0,\n  \"h_degerleri\": [0.1, 0.01],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 2\n}",
+        "yukleme_sn": 0.0056551,
+        "uretim_sn": 0.483102,
+        "girdi_token": 274,
+        "cikti_token": 63
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>h = 0.1:</b> 1.000833611,  <b>h = 0.01:</b> 1.000008333"
+      ]
+    },
+    "_sinif_turu": "turev"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 1,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "f''(0), h=0.1",
+        "tip": "sayi",
+        "durum": "dogru"
+      },
+      {
+        "sik": "b",
+        "ad": "f''(0), h=0.01",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "c",
+        "ad": "yorum",
+        "tip": "karar",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 3192,
+    "tepe_vram_mib": 3192,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 7517.4,
+    "tepe_ram_uss_mib": 7286.1,
+    "ornek_sayisi": 8,
+    "sure_sn": 2.93,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

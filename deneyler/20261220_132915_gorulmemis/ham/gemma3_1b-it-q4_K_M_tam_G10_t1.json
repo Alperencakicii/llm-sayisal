@@ -1,0 +1,154 @@
+{
+  "soru": {
+    "id": "G10",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "gauss_seidel",
+    "soru": "Aşağıdaki sistemi Gauss-Seidel yöntemiyle, başlangıç vektörünü (0, 0, 0) alarak 10^-5 toleransla çözünüz: 8a + b − c = 8;  a − 7b + 2c = −4;  2a + b + 9c = 12.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(a, b, c)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; A·x = b kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:32:25",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "Aşağıdaki sistemi Gauss-Seidel yöntemiyle, başlangıç vektörünü (0, 0, 0) alarak 10^-5 toleransla çözünüz: 8a + b − c = 8;  a − 7b + 2c = −4;  2a + b + 9c = 12.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "dogrusal_sistem",
+          "ozet": "Gauss-Seidel yöntemiyle 10^-5 toleransla sistemin çözümü.",
+          "verilenler": [
+            {
+              "ad": "a",
+              "deger": ": 8",
+              "birim": ""
+            },
+            {
+              "ad": "b",
+              "deger": "-7",
+              "birim": ""
+            },
+            {
+              "ad": "c",
+              "deger": "2",
+              "birim": ""
+            }
+          ],
+          "istenen": "sistemin çözümü."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.501,
+        "ham_cevap": "{\n  \"soru_turu\": \"dogrusal_sistem\",\n  \"ozet\": \"Gauss-Seidel yöntemiyle 10^-5 toleransla sistemin çözümü.\",\n  \"verilenler\": [\n    {\"ad\": \"a\", \"deger\": \": 8\", \"birim\": \"\"},\n    {\"ad\": \"b\", \"deger\": \"-7\", \"birim\": \"\"},\n    {\"ad\": \"c\", \"deger\": \"2\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"sistemin çözümü.\"\n}",
+        "yukleme_sn": 0.0057274,
+        "uretim_sn": 1.160358,
+        "girdi_token": 413,
+        "cikti_token": 138
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem",
+        "cevap": {
+          "yontem": "gauss_seidel",
+          "A": [],
+          "b": [
+            -4,
+            0,
+            0
+          ],
+          "baslangic": [],
+          "omega": 0,
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.054,
+        "ham_cevap": "{\"yontem\": \"gauss_seidel\", \"A\": [ \n    ],\n \"b\": [-4, 0, 0],\n \"baslangic\": [ \n    ],\n \"omega\": 0,\n \"tolerans\": 0.0001,\n \"max_iter\": 100\n }",
+        "yukleme_sn": 0.0059943,
+        "uretim_sn": 0.938603,
+        "girdi_token": 269,
+        "cikti_token": 78
+      }
+    ],
+    "konu_model": "dogrusal_sistem",
+    "konu": "dogrusal_sistem",
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 1e-05 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Çözüm:</b> a ≈ 1.000000187,  b ≈ 1.000000146,  c ≈ 0.9999999422"
+      ]
+    },
+    "_sinif_turu": "dogrusal_sistem"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözüm: a ≈ 1.000000187,  b ≈ 1.000000146,  c ≈ 0.9999999422 Metinden okundu (kod) modelin A/b'si sorudakinden farklı → A = [[8.0, 1.0, -1.0], [1.0, -7.0, 2.0], [2.0, 1.0, 9.0]], b = [8.0, -4.0, 12.0] (a, b, c) Kaynak kontrolü bütün katsayılar soruda geçiyor Köşegen baskınlık sağlanıyor Spektral yarıçap ρ(T) 0.13721 Durma nedeni: 8. iterasyonda ||x_(k) - x_(k-1)||∞ = 1.537e-06 < tol = 1e-05. Artık ||Ax − b||∞ = 1.7e-06 Bağımsız kontrol (doğrudan çözüm): [1.0, 1.0, 1.0];  en büyük fark 1.87e-07",
+      "sayilar": [
+        1.000000187,
+        1.000000146,
+        0.9999999422
+      ]
+    },
+    "-": {
+      "metin": "Çözüm: a ≈ 1.000000187,  b ≈ 1.000000146,  c ≈ 0.9999999422 Metinden okundu (kod) modelin A/b'si sorudakinden farklı → A = [[8.0, 1.0, -1.0], [1.0, -7.0, 2.0], [2.0, 1.0, 9.0]], b = [8.0, -4.0, 12.0] (a, b, c) Kaynak kontrolü bütün katsayılar soruda geçiyor Köşegen baskınlık sağlanıyor Spektral yarıçap ρ(T) 0.13721 Durma nedeni: 8. iterasyonda ||x_(k) - x_(k-1)||∞ = 1.537e-06 < tol = 1e-05. Artık ||Ax − b||∞ = 1.7e-06 Bağımsız kontrol (doğrudan çözüm): [1.0, 1.0, 1.0];  en büyük fark 1.87e-07",
+      "sayilar": [
+        1.000000187,
+        1.000000146,
+        0.9999999422
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(a, b, c)",
+        "tip": "vektor",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1367,
+    "tepe_vram_mib": 2314,
+    "eklenen_vram_mib": 947,
+    "tepe_ram_rss_mib": 1081.6,
+    "tepe_ram_uss_mib": 887.0,
+    "ornek_sayisi": 17,
+    "sure_sn": 5.32,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

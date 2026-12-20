@@ -1,0 +1,101 @@
+{
+  "zaman": "2026-12-20T13:32:11",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "Bir piyasa modelinde denge fiyatı p, p = 10/(p + 1) + 1 bağıntısını sağlamaktadır. (a) Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz. (b) Denge fiyatını 10^-4 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "dogrusal_sistem",
+        "ozet": "Bu problem, bir doğrusal sistemle ilgilidir ve denge fiyatı için bir iterasyon yakınsamasını değerlendirmeliyiz.",
+        "verilenler": [
+          {
+            "ad": "p",
+            "deger": "> 0",
+            "birim": "fiyat"
+          }
+        ],
+        "istenen": "denge fiyatını 10^-4 toleransla bulunuz."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.364,
+      "ham_cevap": "{\n\"soru_turu\": \"dogrusal_sistem\",\n\"ozet\": \"Bu problem, bir doğrusal sistemle ilgilidir ve denge fiyatı için bir iterasyon yakınsamasını değerlendirmeliyiz.\",\n\"verilenler\": [{\n\"ad\": \"p\",\n\"deger\": \"> 0\",\n\"birim\": \"fiyat\"\n}],\n\"istenen\": \"denge fiyatını 10^-4 toleransla bulunuz.\"\n}",
+      "yukleme_sn": 0.0053651,
+      "uretim_sn": 1.048592,
+      "girdi_token": 419,
+      "cikti_token": 113
+    },
+    {
+      "asama": "konu_formu:sabit_nokta:a",
+      "alt_soru": "Bir piyasa modelinde denge fiyatı p, p = 10/(p + 1) + 1 bağıntısını sağlamaktadır. Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz. 10^-4 toleransla",
+      "cevap": {
+        "denklemler": [
+          "p = 10 / (p + 1) + 1"
+        ],
+        "baslangic": [
+          1
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 0.755,
+      "ham_cevap": "{\n  \"denklemler\": [\n    \"p = 10 / (p + 1) + 1\"\n  ],\n  \"baslangic\": [\n    1\n  ],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.005064,
+      "uretim_sn": 0.638334,
+      "girdi_token": 232,
+      "cikti_token": 73
+    },
+    {
+      "asama": "konu_formu:sabit_nokta:b",
+      "alt_soru": "Bir piyasa modelinde denge fiyatı p, p = 10/(p + 1) + 1 bağıntısını sağlamaktadır. Denge fiyatını 10^-4 toleransla bulunuz.",
+      "cevap": {
+        "denklemler": [
+          "p = 10 / (p + 1) + 1",
+          "p = 10^-4"
+        ],
+        "baslangic": [
+          10
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 0.762,
+      "ham_cevap": "{\n  \"denklemler\": [\n    \"p = 10 / (p + 1) + 1\",\n    \"p = 10^-4\"\n  ],\n  \"baslangic\": [\n    10\n  ],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0055395,
+      "uretim_sn": 0.654145,
+      "girdi_token": 207,
+      "cikti_token": 85
+    }
+  ],
+  "konu_model": "dogrusal_sistem",
+  "konu": "sabit_nokta",
+  "konu_duzeltme": "Dil modeli soruyu 'dogrusal_sistem' olarak sınıflandırdı; soruda yalnızca 'Sabit nokta iterasyonu' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'sabit_nokta' olarak düzeltti.",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "karar",
+      "metin": "Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz."
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "Denge fiyatını 10^-4 toleransla bulunuz."
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Karar: Evet, yakınsar.</b> Gerekçe: 18. iterasyonda |x_(n+1) - x_n| = 6.415e-05 < tol = 0.0001. Uyarı: Başlangıçta |g'(x0)| = 1.111 ≥ 1: bu düzenleme yakınsamayabilir (yakınsama için kök çevresinde |g'(x)| < 1 gerekir). Metinden okundu (kod): başlangıç: model [1.0] → soruda [2.0] Sonuç: <b>p* ≈ 3.316602385</b>",
+      "<b>p* ≈ 3.316600421</b>"
+    ]
+  }
+}

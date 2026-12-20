@@ -1,0 +1,40 @@
+{
+  "zaman": "2026-12-20T17:54:11",
+  "kosul": "yalin",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "f(x) = e^x fonksiyonunun x = 1 noktasındaki türevini ileri fark formülüyle (a) h = 0,1 ve (b) h = 0,05 için hesaplayınız. (c) Gerçek türev e olduğuna göre, h yarıya indirildiğinde hatanın yaklaşık kaç kat azaldığını yorumlayınız.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 10.305,
+      "ham_cevap": "Fonksiyonun.forward fark formülü ile türevi hesaplamak için, aşağıdaki adımları takip edebiliriz:\n\n1. Fonksiyonu ve h değişkenini tanımlayalım:\n   f(x) = e^x\n   h = 0.1 (veya 0.05)\n\n2. Fonksiyonun forward fark formülü:\n   f'(x + h) - f(x) = e^(x+h) - e^x\n   f'(x - h) - f(x) = e^x - e^(x-h)\n\n3. (a) h = 0.1 için:\n   f'(x + 0.1) - f(x) = e^(x+0.1) - e^x\n   f'(x - 0.1) - f(x) = e^x - e^(x-0.1)\n\n4. (b) h = 0.05 için:\n   f'(x + 0.05) - f(x) = e^(x+0.05) - e^x\n   f'(x - 0.05) - f(x) = e^x - e^(x-0.05)\n\n5. Gerçek türev e^x için, h yarıya indirildiğinde hatanın yaklaşık kaç kat azaldığını yorumlamak için, aşağıdaki formülleri kullanabiliriz:\n   |f'(x + h) - f(x) - e^x| / |e^x| ≈ (h/2)^2\n   |f'(x - h) - f(x) - e^x| / |e^x| ≈ (h/2)^2\n\n6. Hesaplamalar:\n   (a) h = 0.1 için:\n   f'(x + 0.1) - f(x) ≈ e^(x+0.1) - e^x ≈ 0.10517 - 2.71828 ≈ -2.61311\n   f'(x - 0.1) - f(x) ≈ e^x - e^(x-0.1) ≈ 2.71828 - 0.90479 ≈ 1.81349\n   (b) h = 0.05 için:\n   f'(x + 0.05) - f(x) ≈ e^(x+0.05) - e^x ≈ 0.10517 - 2.71828 ≈ -2.61311\n   f'(x - 0.05) - f(x) ≈ e^x - e^(x-0.05) ≈ 2.71828 - 0.90479 ≈ 1.81349\n\n7. Gerçek türev e^x için, h yarıya indirildiğinde hatanın yaklaşık kaç kat azaldığını yorumlamak için:\n   (h/2)^2 ≈ (0.1/2)^2 = 0.005\n   |f'(x + h) - f(x) - e^x| / |e^x| ≈ 0.005 ≈ 0.005\n   |f'(x - h) - f(x) - e^x| / |e^x| ≈ 0.005 ≈ 0.005\n\nSONUÇ: (a) h = 0.1 için; f'(x + 0.1) - f(x) ≈ -2.61311; f'(x - 0.1) - f(x) ≈ 1.81349\n(b) h = 0.05 için; f'(x + 0.05) - f(x) ≈ -2.61311; f'(x - 0.05) - f(x) ≈ 1.81349\n(c) Gerçek türev e^x için, h yarıya indirildiğinde hatanın yaklaşık 0.005 kat azaldığı görülmüştür.",
+      "yukleme_sn": 0.0059721,
+      "uretim_sn": 10.107627,
+      "girdi_token": 233,
+      "cikti_token": 836
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "(a) h = 0.1 için; f'(x + 0.1) - f(x) ≈ -2.61311; f'(x - 0.1) - f(x) ≈ 1.81349",
+    "sayilar": [
+      0.1,
+      0.1,
+      -2.61311,
+      0.1,
+      1.81349
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

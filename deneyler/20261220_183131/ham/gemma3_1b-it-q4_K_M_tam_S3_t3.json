@@ -1,0 +1,137 @@
+{
+  "soru": {
+    "id": "S3",
+    "konu": "sabit_nokta",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sabit_nokta_sistem",
+    "soru": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          1.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik çözüm (1, 1), denklemlere yerine koyarak kontrol"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T19:06:31",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "Sistemi x = (x^2 + y^2 + 8)/10 ve y = (x·y^2 + x + 8)/10'a eşitlemek için sabit nokta iterasyonu gerçekleştirilir.",
+          "verilenler": [
+            {
+              "ad": "x",
+              "deger": "0",
+              "birim": ""
+            }
+          ],
+          "istenen": "x ve y'nin değerlerini bulmak."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n\"soru_turu\": \"sabit_nokta\",\n\"ozet\": \"Sistemi x = (x^2 + y^2 + 8)/10 ve y = (x·y^2 + x + 8)/10'a eşitlemek için sabit nokta iterasyonu gerçekleştirilir.\",\n\"verilenler\": [{\"ad\": \"x\", \"deger\": \"0\", \"birim\": \"\"}],\n\"istenen\": \"x ve y'nin değerlerini bulmak.\"}",
+        "yukleme_sn": 0.0055809,
+        "uretim_sn": 1.008643,
+        "girdi_token": 448,
+        "cikti_token": 116,
+        "sure_sn": 1.337
+      },
+      {
+        "asama": "konu_formu:sabit_nokta",
+        "cevap": {
+          "denklemler": [
+            "x^2 - 10x + y^2 + 8 = 0",
+            "x·y^2 + x - 10y + 8 = 0"
+          ],
+          "baslangic": [],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n  \"denklemler\": [\n    \"x^2 - 10x + y^2 + 8 = 0\",\n    \"x·y^2 + x - 10y + 8 = 0\"\n  ],\n  \"baslangic\": [],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.005125,
+        "uretim_sn": 0.611269,
+        "girdi_token": 274,
+        "cikti_token": 92,
+        "sure_sn": 0.73
+      }
+    ],
+    "konu_model": "sabit_nokta",
+    "konu": "sabit_nokta",
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 1e-05 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Çözüm:</b> x ≈ 0.9999972518,  y ≈ 0.9999972518"
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözüm: x ≈ 0.9999972518,  y ≈ 0.9999972518 Metinden okundu (kod) model: ['x^2 - 10x + y^2 + 8 = 0', 'x·y^2 + x - 10y + 8 = 0'] → soruda yazan: ['x = (x^2 + y^2 + 8)/10', 'y = (x·y^2 + x + 8)/10'] Metinden okundu (kod) başlangıç: model [] → soruda [0.0, 0.0] Sistem x = x**2/10 + y**2/10 + 4/5; y = x*y**2/10 + x/10 + 4/5 ||J(X₀)||∞ < 1 0.1 Durma nedeni: 13. iterasyonda ||X_(n+1) - X_n||∞ = 4.122e-06 < tol = 1e-05.",
+      "sayilar": [
+        0.9999972518,
+        0.9999972518
+      ]
+    },
+    "-": {
+      "metin": "Çözüm: x ≈ 0.9999972518,  y ≈ 0.9999972518 Metinden okundu (kod) model: ['x^2 - 10x + y^2 + 8 = 0', 'x·y^2 + x - 10y + 8 = 0'] → soruda yazan: ['x = (x^2 + y^2 + 8)/10', 'y = (x·y^2 + x + 8)/10'] Metinden okundu (kod) başlangıç: model [] → soruda [0.0, 0.0] Sistem x = x**2/10 + y**2/10 + 4/5; y = x*y**2/10 + x/10 + 4/5 ||J(X₀)||∞ < 1 0.1 Durma nedeni: 13. iterasyonda ||X_(n+1) - X_n||∞ = 4.122e-06 < tol = 1e-05.",
+      "sayilar": [
+        0.9999972518,
+        0.9999972518
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1483,
+    "tepe_vram_mib": 2430,
+    "eklenen_vram_mib": 947,
+    "tepe_ram_rss_mib": 1050.6,
+    "tepe_ram_uss_mib": 834.2,
+    "ornek_sayisi": 15,
+    "sure_sn": 4.64,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

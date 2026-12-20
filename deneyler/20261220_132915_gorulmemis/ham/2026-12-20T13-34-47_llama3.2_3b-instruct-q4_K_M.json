@@ -1,0 +1,97 @@
+{
+  "zaman": "2026-12-20T13:34:47",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "Bir elektrik devresinde I1, I2 ve I3 akımları (amper) şu denklemleri sağlamaktadır: 6·I1 − 2·I2 = 10, −2·I1 + 7·I2 − 3·I3 = 0, −3·I2 + 8·I3 = 5. Akımları Jacobi yöntemiyle, sıfır başlangıç vektörüyle ve 10^-4 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "dogrusal_sistem",
+        "ozet": "Elektrik devresinde I1, I2 ve I3 akımlarını Jacobi yöntemiyle bulmak istemektedir.",
+        "verilenler": [
+          {
+            "ad": "I1",
+            "deger": "10^-4",
+            "birim": ""
+          },
+          {
+            "ad": "I2",
+            "deger": "10^-4",
+            "birim": ""
+          },
+          {
+            "ad": "I3",
+            "deger": "10^-4",
+            "birim": ""
+          }
+        ],
+        "istenen": "I1, I2 ve I3 akımlarının Jacobi yöntemiyle bulduğu değerler."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 2.163,
+      "ham_cevap": "{\"soru_turu\": \"dogrusal_sistem\", \"ozet\": \"Elektrik devresinde I1, I2 ve I3 akımlarını Jacobi yöntemiyle bulmak istemektedir.\", \"verilenler\": [{\"ad\": \"I1\", \"deger\": \"10^-4\", \"birim\": \"\"}, {\"ad\": \"I2\", \"deger\": \"10^-4\", \"birim\": \"\"}, {\"ad\": \"I3\", \"deger\": \"10^-4\", \"birim\": \"\"}], \"istenen\": \"I1, I2 ve I3 akımlarının Jacobi yöntemiyle bulduğu değerler.\"}",
+      "yukleme_sn": 0.0057445,
+      "uretim_sn": 1.873732,
+      "girdi_token": 450,
+      "cikti_token": 154
+    },
+    {
+      "asama": "konu_formu:dogrusal_sistem",
+      "cevap": {
+        "yontem": "jacobi",
+        "A": [
+          [
+            6,
+            -2,
+            0
+          ],
+          [
+            -2,
+            7,
+            -3
+          ],
+          [
+            0,
+            -3,
+            8
+          ]
+        ],
+        "b": [
+          10,
+          0,
+          5
+        ],
+        "baslangic": [
+          0,
+          0,
+          0
+        ],
+        "omega": 0,
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.302,
+      "ham_cevap": "{\"yontem\": \"jacobi\", \"A\": [[6, -2, 0], [-2, 7, -3], [0, -3, 8]], \"b\": [10, 0, 5], \"baslangic\": [0, 0, 0], \"omega\": 0, \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0053993,
+      "uretim_sn": 1.148537,
+      "girdi_token": 309,
+      "cikti_token": 90
+    }
+  ],
+  "konu_model": "dogrusal_sistem",
+  "konu": "dogrusal_sistem",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Çözüm:</b> x1 ≈ 1.999976012,  x2 ≈ 0.9999280362,  x3 ≈ 0.9999730136"
+    ]
+  }
+}

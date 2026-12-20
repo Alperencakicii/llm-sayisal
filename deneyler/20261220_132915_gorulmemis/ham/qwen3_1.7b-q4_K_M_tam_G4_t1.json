@@ -1,0 +1,139 @@
+{
+  "soru": {
+    "id": "G4",
+    "konu": "kok_bulma",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "secant",
+    "soru": "e^(-x) = x denkleminin kökünü x0 = 0 ve x1 = 1 başlangıç değerleriyle sekant yöntemini kullanarak 10^-6 hassasiyetle bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "deger": 0.5671432904097837,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "200 adımlık sıkı bisection; |f| ≈ 0 kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:29:44",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "e^(-x) = x denkleminin kökünü x0 = 0 ve x1 = 1 başlangıç değerleriyle sekant yöntemini kullanarak 10^-6 hassasiyetle bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kok_bulma",
+          "ozet": "e^(-x) = x denkleminin kökünü x0 = 0 ve x1 = 1 başlangıç değerleriyle sekant yöntemini kullanarak 10^-6 hassasiyetle bulunuz.",
+          "verilenler": [
+            {
+              "ad": "x0",
+              "deger": "0",
+              "birim": ""
+            },
+            {
+              "ad": "x1",
+              "deger": "1",
+              "birim": ""
+            }
+          ],
+          "istenen": "e^(-x) = x denkleminin kökünü 10^-6 hassasiyetle sekant yöntemiyle bulun"
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 1.603,
+        "ham_cevap": "{\n  \"soru_turu\": \"kok_bulma\",\n  \"ozet\": \"e^(-x) = x denkleminin kökünü x0 = 0 ve x1 = 1 başlangıç değerleriyle sekant yöntemini kullanarak 10^-6 hassasiyetle bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"x0\", \"deger\": \"0\", \"birim\": \"\"},\n    {\"ad\": \"x1\", \"deger\": \"1\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"e^(-x) = x denkleminin kökünü 10^-6 hassasiyetle sekant yöntemiyle bulun\"\n}",
+        "yukleme_sn": 0.0062745,
+        "uretim_sn": 1.350478,
+        "girdi_token": 419,
+        "cikti_token": 158
+      },
+      {
+        "asama": "konu_formu:kok_bulma",
+        "cevap": {
+          "yontem": "secant",
+          "fonksiyon": "e(-x)",
+          "aralik": [
+            0,
+            1
+          ],
+          "baslangic_degerleri": [
+            0,
+            1
+          ],
+          "tolerans": 1e-06,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.698,
+        "ham_cevap": "{\n  \"yontem\": \"secant\",\n  \"fonksiyon\": \"e(-x)\",\n  \"aralik\": [0, 1],\n  \"baslangic_degerleri\": [0, 1],\n  \"tolerans\": 1e-6,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0054783,
+        "uretim_sn": 0.595637,
+        "girdi_token": 260,
+        "cikti_token": 74
+      }
+    ],
+    "konu_model": "kok_bulma",
+    "konu": "kok_bulma",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Kök:</b> x ≈ 14.09044503"
+      ]
+    },
+    "_sinif_turu": "kok_bulma"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Kök: x ≈ 14.09044503 İfade çözümleme 'e(-x)' → exp(-x) Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor Durma nedeni: 19. iterasyonda |f(x)| = 7.596e-07 < tol = 1e-06. Artık: |f(14.090445)| = 7.6e-07;  19 iterasyon, 21 fonksiyon değerlendirmesi. Uyarı: |f(x)| tolerans altında ama köke tahmini uzaklık büyük (≈ 0.693). Fonksiyon düz bir bölgede olabilir; bu gerçek bir kök olmayabilir (sahte yakınsama riski).",
+      "sayilar": [
+        14.09044503
+      ]
+    },
+    "-": {
+      "metin": "Kök: x ≈ 14.09044503 İfade çözümleme 'e(-x)' → exp(-x) Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor Durma nedeni: 19. iterasyonda |f(x)| = 7.596e-07 < tol = 1e-06. Artık: |f(14.090445)| = 7.6e-07;  19 iterasyon, 21 fonksiyon değerlendirmesi. Uyarı: |f(x)| tolerans altında ama köke tahmini uzaklık büyük (≈ 0.693). Fonksiyon düz bir bölgede olabilir; bu gerçek bir kök olmayabilir (sahte yakınsama riski).",
+      "sayilar": [
+        14.09044503
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1367,
+    "tepe_vram_mib": 3098,
+    "eklenen_vram_mib": 1731,
+    "tepe_ram_rss_mib": 1091.1,
+    "tepe_ram_uss_mib": 890.1,
+    "ornek_sayisi": 15,
+    "sure_sn": 4.64,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

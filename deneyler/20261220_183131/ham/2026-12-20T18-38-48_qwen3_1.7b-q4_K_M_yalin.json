@@ -1,0 +1,34 @@
+{
+  "zaman": "2026-12-20T18:38:48",
+  "kosul": "yalin",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": false,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 16.921,
+      "ham_cevap": "Verilen doğrusal olmayan sistem:\n\n$$\n\\begin{cases}\nx^2 - 10x + y^2 + 8 = 0 \\quad \\text{(1)} \\\\\nx \\cdot y^2 + x - 10y + 8 = 0 \\quad \\text{(2)}\n\\end{cases}\n$$\n\nve başlangıç noktası:\n\n$$\n(x_0, y_0) = (0, 0)\n$$\n\nİterasyon yöntemi:\n\n$$\n\\begin{aligned}\nx_{n+1} &= \\frac{x_n^2 + y_n^2 + 8}{10} \\\\\ny_{n+1} &= \\frac{x_n \\cdot y_n^2 + x_n + 8}{10}\n\\end{aligned}\n$$\n\nTolerans: $ 10^{-5} $\n\n---\n\n### 1. İterasyon Adımları\n\nİterasyonu başlangıç noktası $ (0, 0) $ ile başlayarak 10 adımla yapalım.\n\n---\n\n#### **İterasyon 1 (n = 0):**\n\n$$\n\\begin{aligned}\nx_0 &= 0 \\\\\ny_0 &= 0 \\\\\nx_1 &= \\frac{0^2 + 0^2 + 8}{10} = \\frac{8}{10} = 0.8 \\\\\ny_1 &= \\frac{0 \\cdot 0^2 + 0 + 8}{10} = \\frac{8}{10} = 0.8\n\\end{aligned}\n$$\n\n---\n\n#### **İterasyon 2 (n = 1):**\n\n$$\n\\begin{aligned}\nx_1 &= 0.8 \\\\\ny_1 &= 0.8 \\\\\nx_2 &= \\frac{0.8^2 + 0.8^2 + 8}{10} = \\frac{0.64 + 0.64 + 8}{10} = \\frac{9.28}{10} = 0.928 \\\\\ny_2 &= \\frac{0.8 \\cdot 0.8^2 + 0.8 + 8}{10} = \\frac{0.8 \\cdot 0.64 + 0.8 + 8}{10} = \\frac{0.512 + 0.8 + 8}{10} = \\frac{9.312}{10} = 0.9312\n\\end{aligned}\n$$\n\n---\n\n#### **İterasyon 3 (n = 2):**\n\n$$\n\\begin{aligned}\nx_2 &= 0.928 \\\\\ny_2 &= 0.9312 \\\\\nx_3 &= \\frac{0.928^2 + 0.9312^2 + 8}{10} \\\\\n&= \\frac{0.861 + 0.867 + 8}{10} = \\frac{9.728}{10} = 0.9728 \\\\\ny_3 &= \\frac{0.928 \\cdot 0.9312^2 + 0.928 + 8}{10} \\\\\n&= \\frac{0.928 \\cdot 0.867 + 0.928 + 8}{10} \\\\\n&= \\frac{0.807 + 0.928 + 8}{10} = \\frac{9.735}{10} = 0.9735\n\\end{aligned}\n$$\n\n---\n\n#### **İterasyon 4 (n = 3):**\n\n$$\n\\begin{aligned}\nx_3 &= 0.9728 \\\\\ny_3 &= 0.9735 \\\\\nx_4 &= \\frac{0.9728^2 + 0.9735^2 + 8}{10} \\\\\n&= \\frac{0.946 + 0.949 + 8}{10} = \\frac{9.895}{10} = 0.9895 \\\\\ny_4 &= \\frac{0.9728 \\cdot 0.9735^2 + 0.9728 + 8}{10} \\\\\n&= \\frac{0.9728 \\cdot 0.948 + 0.9728 + 8}{10} \\\\\n&= \\frac{0.922 + 0.9728 + 8}{10} = \\frac{9.8948}{10} = 0.98948\n\\end{aligned}\n$$\n\n---\n\n#### **İterasyon 5 (n = 4):**\n\n$$\n\\begin{aligned}\nx_4 &= 0.9895 \\\\\ny_4 &= 0.98948 \\\\\nx_5 &= \\frac{0.9895^2 + 0.98948^2 + 8}{10} \\\\\n&= \\frac{0.979 + 0.979 + 8}{10} = \\frac{9.958}{10} = 0.9958 \\\\\ny_5 &= \\frac{0.9895 \\cdot 0.98948^2 + 0.9895 + 8}{10} \\\\\n&= \\frac{0.9895 \\cdot 0.979 + 0.9895 + 8}{10} \\\\\n&= \\frac{0.968 + 0.9895 + 8}{10} = \\frac{9.9575}{10} = 0.99575\n\\end{aligned}\n$$\n\n---\n\n#### **İterasyon 6 (n = 5):**\n\n$$\n\\begin{aligned}\nx_5 &= 0.9958 \\\\\ny_5 &= 0.99575 \\\\\nx_6 &= \\frac{0.9958^2 + 0.99575^2 + 8}{10} \\\\\n&= \\frac{0.9916 + 0.9916 + 8}{10} = \\frac{9.9832}{10} = 0.99832 \\\\\ny_6 &= \\frac{0.9958 \\cdot 0.99575^2 + 0.9958 + 8}{10} \\\\\n&= \\frac{0.9958 \\cdot 0.9916 + 0.9958 + 8}{10} \\\\\n&= \\frac{0.989 + 0.9958 + 8}{10} = \\frac{9.9848}{10} = 0.99848\n\\end{aligned}\n$$\n\n---\n\n#### **İterasyon 7 (n = 6):**\n\n$$\n\\begin{aligned}\nx_6 &= 0.99832 \\\\\ny_6 &= 0.99848 \\\\\nx_7 &= \\frac{0.99832^2 + 0.99848^2 + 8}{10} \\\\\n&= \\frac{0.9966 + 0.9966 + 8}{10} = \\frac{9.9932}{10} = 0.99932 \\\\\ny_7 &= \\frac{0.99832 \\cdot 0.99848^2 + 0.99832 + 8}{10} \\\\\n&= \\frac{0.99832 \\cdot 0.9966 + 0.99832 + 8}{10} \\\\\n&= \\frac{0.995 + 0.99832 + 8}{10} = \\frac{9.99332}{10} = 0.999332\n\\end{aligned}\n$$\n\n---\n\n#### **İterasyon 8 (n = 7):**\n\n$$\n\\begin{aligned}\nx_7 &= 0.99932 \\\\\ny_7 &= 0.999332 \\\\\nx_8 &= \\frac{0.99932^2 + 0.999332^2 + 8}{10} \\\\\n&= \\frac{0.9986 + 0.9986 + 8}{10} = \\frac{9.9972}{10} = 0.99972 \\\\\ny_8 &= \\frac{0.99932 \\cdot 0.999332^2 + 0.99932 + 8}{",
+      "yukleme_sn": 0.005625,
+      "uretim_sn": 16.681847,
+      "girdi_token": 286,
+      "cikti_token": 2048
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "",
+    "sayilar": [],
+    "sonuc_satiri_var": false,
+    "yarim_kaldi": true
+  }
+}

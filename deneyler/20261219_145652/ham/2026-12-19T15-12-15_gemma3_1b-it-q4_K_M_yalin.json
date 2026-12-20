@@ -1,0 +1,36 @@
+{
+  "zaman": "2026-12-19T15:12:15",
+  "kosul": "yalin",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alarak hesaplayınız.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 4.113,
+      "ham_cevap": "Tamam, bu soruyu adım adım çözelim. Bileşik trapez yöntemiyle [0, 1] aralığındaki integralini hesaplayacağız.\n\n**1. Bileşik Trapez yöntemi Kavramı**\n\nBileşik trapez yöntemi, bir fonksiyonun bir aralığın içindeki integralini hesaplamak için kullanılan bir yöntemdir. Bu yöntem, fonksiyonun bir aralığın belirli bir noktası (genellikle 0) üzerinde bir \"trapez\" şeklinde çizilmesini sağlar.  Bu trapezlar, fonksiyonun değerinin farklı noktalar üzerinde farklı miktarlarda değiştiği için, integralin daha iyi hesaplanmasını sağlar.\n\n**2. Hesaplama Adımları**\n\n* **Fonksiyon:** f(x) = e^(-x²)\n* **Aralık:** [0, 1]\n* **n = 4** (Bu, trapezın 4 tane \"trapez\" oluşturacağını belirtir)\n\n**3. Bileşik Trapez Formülü**\n\nBileşik trapez formülü şu şekilde hesaplanır:\n\n∫<sub>a</sub><sup>b</sup> f(x) dx = ∫<sub>a</sub><sup>b</sup> f(x) dx / 2\n\nBurada, a ve b, integralin alınıacağı noktaların sınırlarıdır.\n\n**4. Hesaplama**\n\nBu durumda, f(x) = e^(-x²)  ve integralin alınıacağı noktalar 0 ve 1'dir.  Bu nedenle:\n\n∫<sub>0</sub><sup>1</sup> e^(-x²) dx / 2 =  (1/2) * ∫<sub>0</sub><sup>1</sup> e^(-x²) dx\n\n**5. İntegral Hesaplama**\n\nİntegrali hesaplamak için, e^(-x²) fonksiyonunun değerini 1'den 0'a kadar olan aralığa kadar hesaplamamız gerekir.\n\n∫<sub>0</sub><sup>1</sup> e^(-x²) dx = e^(-1) - e^(0) = 1/e - 1 = 1/e - 1 ≈ 0.367879\n\n**6. Sonuç**\n\nBu nedenle, [0, 1] aralığındaki bileşik trapez integralini hesaplayalım:\n\n∫<sub>0</sub><sup>1</sup> e^(-x²) dx / 2 = (1/2) * (1/e - 1) ≈ (1/2) * (0.367879) ≈ 0.1839395\n\n**SONUÇ: 0.1839**\n\n**Özet:**\n\nBileşik trapez yöntemiyle [0, 1] aralığındaki integral, 0.1839'a yaklaşık olarak hesaplanmıştır.  Bu, fonksiyonun integralinin yaklaşık olarak 0.1839'a yakın olduğunu gösterir.",
+      "yukleme_sn": 0.0050524,
+      "uretim_sn": 4.064422,
+      "girdi_token": 180,
+      "cikti_token": 610
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "0.1839",
+    "sayilar": [
+      0.1839
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

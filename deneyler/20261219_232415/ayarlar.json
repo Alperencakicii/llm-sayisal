@@ -1,0 +1,30 @@
+{
+  "modeller": [
+    "qwen3:1.7b-q4_K_M"
+  ],
+  "kosullar": [
+    "tam"
+  ],
+  "tekrar": 1,
+  "sorular": [
+    "I2",
+    "I3",
+    "K3",
+    "K4",
+    "S2",
+    "D3",
+    "E3"
+  ],
+  "kavram": false,
+  "bosalt": true,
+  "soru_sayisi": 7,
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "baslangic": "2026-12-19T23:24:15"
+}

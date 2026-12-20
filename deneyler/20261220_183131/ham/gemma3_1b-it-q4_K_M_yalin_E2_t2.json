@@ -1,0 +1,125 @@
+{
+  "soru": {
+    "id": "E2",
+    "konu": "turev",
+    "turler": [
+      "sozel",
+      "coklu"
+    ],
+    "istenen_yontem": "ileri, geri, merkezi fark",
+    "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "v(2) merkezi",
+        "tip": "sayi",
+        "deger": 14.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      },
+      {
+        "sik": "b",
+        "ad": "v(0) ileri",
+        "tip": "sayi",
+        "deger": 2.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      },
+      {
+        "sik": "c",
+        "ad": "v(4) geri",
+        "tip": "sayi",
+        "deger": 32.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      }
+    ],
+    "referans_yontemi": "fark formülleri tablodan doğrudan"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T19:00:49",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 4.797,
+        "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**Öncelikle, kullanılan yöntem ve formülleri belirleyelim.**\n\nBu problem için, bir aracın konumu (t) ve hızı (s) verisiyle, hızı hesaplamak için aşağıdaki yöntemleri kullanacağız:\n\n1.  **Hızı Hesaplama:** Hız, zamanla değişen bir hızdır. Bu nedenle, zamanla değişen hızı hesaplamak için bir formül kullanacağız.\n2.  **Merkezi Farkla Hız:** Hızı, merkezi farkla hesaplayacağız. Bu, zamanla değişen hızı hesaplamak için kullanılır.\n3.  **İleri Farkla Hız:** Hızı, ileri farkla hesaplayacağız. Bu, zamanla değişen hızı hesaplamak için kullanılır.\n4.  **Geri Farkla Hız:** Hızı, geri farkla hesaplayacağız. Bu, zamanla değişen hızı hesaplamak için kullanılır.\n\n**Şimdi de hesaplamaları yapalım:**\n\n**a) t = 2 s anındaki hızı merkezi farkla:**\n\n*   **Formül:**  `v = gt`  (Hız, zaman ve yer değiştirme oranı arasındaki ilişki)\n*   **Hesaplama:**\n    *   t = 2 s\n    *   g (merkezi farkın hızı) = 1 m/s² (Bu değer, aracın hareketinin hızıyla ilgili bir değerdir)\n    *   v = 1 m/s² * 2 s = 2 m/s\n\n    **Sonuç:** `v = 2 m/s`\n\n**b) t = 0 s anındaki hızı ileri farkla:**\n\n*   **Formül:** `v = v_i + a * t` (Hız, ileri fark ve zaman arasındaki ilişki)\n*   **Hesaplama:**\n    *   `v_i` (ileri farkın hızı) = 0 m/s (Başlangıç hızı)\n    *   `a` (ileri farkın hızı) = 1 m/s² (Hızın zamanla değişmesi)\n    *   t = 0 s\n    *   v = 0 m/s + (1 m/s²) * 0 s = 0 m/s\n\n    **Sonuç:** `v = 0 m/s`\n\n**c) t = 4 s anındaki hızı geri farkla:**\n\n*   **Formül:** `v = v_i - a * t` (Hız, ileri fark ve zaman arasındaki ilişki)\n*   **Hesaplama:**\n    *   `v_i` (ileri farkın hızı) = 0 m/s (Başlangıç hızı)\n    *   `a` (ileri farkın hızı) = 1 m/s²\n    *   t = 4 s\n    *   v = 0 m/s - (1 m/s²) * 4 s = -4 m/s\n\n    **Sonuç:** `v = -4 m/s`\n\n**SONUÇ:**\n\n(a) 2 m/s\n(b) 0 m/s\n(c) -4 m/s",
+        "yukleme_sn": 0.0055471,
+        "uretim_sn": 4.530992,
+        "girdi_token": 252,
+        "cikti_token": 709
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "(a) 2 m/s",
+      "sayilar": [
+        2.0
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "a": {
+      "metin": " 2 m/s Tamam, bu soruyu adım adım çözelim.\n\n**Öncelikle, kullanılan yöntem ve formülleri belirleyelim.**\n\nBu problem için, bir aracın konumu (t) ve hızı (s) verisiyle, hızı hesaplamak için aşağıdaki yöntemleri kullanacağız:\n\n1.  **Hızı Hesaplama:** Hız, zamanla değişen bir hızdır. Bu nedenle, zamanla değişen hızı hesaplamak için bir formül kullanacağız.\n2.  **Merkezi Farkla Hız:** Hızı, merkezi farkla hesaplayacağız. Bu, zamanla değişen hızı hesaplamak için kullanılır.\n3.  **İleri Farkla Hız:** Hızı, ileri farkla hesaplayacağız. Bu, zamanla değişen hızı hesaplamak için kullanılır.\n4.  **Geri Farkla Hız:** Hızı, geri farkla hesaplayacağız. Bu, zamanla değişen hızı hesaplamak için kullanılır.\n\n**Şimdi de hesaplamaları yapalım:**\n\n**a) t = 2 s anındaki hızı merkezi farkla:**\n\n*   **Formül:**  `v = gt`  (Hız, zaman ve yer değiştirme oranı arasındaki ilişki)\n*   **Hesaplama:**\n    *   t = 2 s\n    *   g (merkezi farkın hızı) = 1 m/s² (Bu değer, aracın hareketinin hızıyla ilgili bir değerdir)\n    *   v = 1 m/s² * 2 s = 2 m/s\n\n    **Sonuç:** `v = 2 m/s`\n\n**b) t = 0 s anındaki hızı ileri farkla:**\n\n*   **Formül:** `v = v_i + a * t` (Hız, ileri fark ve zaman arasındaki ilişki)\n*   **Hesaplama:**\n    *   `v_i` (ileri farkın hızı) = 0 m/s (Başlangıç hızı)\n    *   `a` (ileri farkın hızı) = 1 m/s² (Hızın zamanla değişmesi)\n    *   t = 0 s\n    *   v = 0 m/s + (1 m/s²) * 0 s = 0 m/s\n\n    **Sonuç:** `v = 0 m/s`\n\n**c) t = 4 s anındaki hızı geri farkla:**\n\n*   **Formül:** `v = v_i - a * t` (Hız, ileri fark ve zaman arasındaki ilişki)\n*   **Hesaplama:**\n    *   `v_i` (ileri farkın hızı) = 0 m/s (Başlangıç hızı)\n    *   `a` (ileri farkın hızı) = 1 m/s²\n    *   t = 4 s\n    *   v = 0 m/s - (1 m/s²) * 4 s = -4 m/s\n\n    **Sonuç:** `v = -4 m/s`\n\n**SONUÇ:**\n\n(a) 2 m/s\n(b) 0 m/s\n(c) -4 m/s",
+      "sayilar": [
+        2.0
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "v(2) merkezi",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "v(0) ileri",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "c",
+        "ad": "v(4) geri",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1494,
+    "tepe_vram_mib": 2438,
+    "eklenen_vram_mib": 944,
+    "tepe_ram_rss_mib": 1005.3,
+    "tepe_ram_uss_mib": 804.4,
+    "ornek_sayisi": 23,
+    "sure_sn": 7.32,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

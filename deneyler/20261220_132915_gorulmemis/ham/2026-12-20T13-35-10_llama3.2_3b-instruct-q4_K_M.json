@@ -1,0 +1,109 @@
+{
+  "zaman": "2026-12-20T13:35:10",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "Bir ısıl deneyde ölçülen sıcaklıklar şöyledir. Zaman (dk): 0, 2, 4, 6, 8. Sıcaklık (°C): 20,0; 26,4; 31,2; 34,8; 37,1. (a) 4. dakikadaki sıcaklık değişim hızını merkezi farkla, (b) 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kok_bulma",
+        "ozet": "Sıcaklık değişim hızını hesaplamak için central difference ve backward difference yöntemleri usedilir.",
+        "verilenler": [
+          {
+            "ad": "zaman",
+            "deger": "0, 2, 4, 6, 8",
+            "birim": ""
+          },
+          {
+            "ad": "sıcaklık",
+            "deger": "20,0; 26,4; 31,2; 34,8; 37,1",
+            "birim": ""
+          }
+        ],
+        "istenen": "Sıcaklık değişim hızını hesaplayınız."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 2.104,
+      "ham_cevap": "{\"soru_turu\": \"kok_bulma\", \"ozet\": \"Sıcaklık değişim hızını hesaplamak için central difference ve backward difference yöntemleri usedilir.\", \"verilenler\": [{\"ad\": \"zaman\", \"deger\": \"0, 2, 4, 6, 8\", \"birim\": \"\"}, {\"ad\": \"sıcaklık\", \"deger\": \"20,0; 26,4; 31,2; 34,8; 37,1\", \"birim\": \"\"}], \"istenen\": \"Sıcaklık değişim hızını hesaplayınız.\"}",
+      "yukleme_sn": 0.0061194,
+      "uretim_sn": 1.821975,
+      "girdi_token": 455,
+      "cikti_token": 145
+    },
+    {
+      "asama": "konu_formu:turev:a",
+      "alt_soru": "Bir ısıl deneyde ölçülen sıcaklıklar şöyledir. Zaman (dk): 0, 2, 4, 6, 8. Sıcaklık (°C): 20,0; 26,4; 31,2; 34,8; 37,1. 4. dakikadaki sıcaklık değişim hızını merkezi farkla hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "merkzi fark",
+        "nokta": 4,
+        "h_degerleri": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "fark_turu": "merkezi",
+        "mertebe": 1
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 0.817,
+      "ham_cevap": "{\"fonksiyon\": \"merkzi fark\", \"nokta\": 4, \"h_degerleri\": [2, 4, 6, 8], \"fark_turu\": \"merkezi\", \"mertebe\": 1}",
+      "yukleme_sn": 0.0052445,
+      "uretim_sn": 0.674553,
+      "girdi_token": 262,
+      "cikti_token": 56
+    },
+    {
+      "asama": "konu_formu:turev:b",
+      "alt_soru": "Bir ısıl deneyde ölçülen sıcaklıklar şöyledir. Zaman (dk): 0, 2, 4, 6, 8. Sıcaklık (°C): 20,0; 26,4; 31,2; 34,8; 37,1. 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "geri fark",
+        "nokta": 8,
+        "h_degerleri": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "fark_turu": "geri",
+        "mertebe": 1
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 0.704,
+      "ham_cevap": "{\"fonksiyon\": \"geri fark\", \"nokta\": 8, \"h_degerleri\": [2, 4, 6, 8], \"fark_turu\": \"geri\", \"mertebe\": 1}",
+      "yukleme_sn": 0.0058288,
+      "uretim_sn": 0.656125,
+      "girdi_token": 262,
+      "cikti_token": 54
+    }
+  ],
+  "konu_model": "kok_bulma",
+  "konu": "turev",
+  "konu_duzeltme": "Dil modeli soruyu 'kok_bulma' olarak sınıflandırdı; soruda yalnızca 'Sayısal türev' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'turev' olarak düzeltti.",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "hesap",
+      "metin": "4. dakikadaki sıcaklık değişim hızını merkezi farkla,"
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız."
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> modelin verdiği ifade çözümlenemedi ('merkzi fark').",
+      "<b>Çözülemedi:</b> modelin verdiği ifade çözümlenemedi ('geri fark')."
+    ]
+  }
+}

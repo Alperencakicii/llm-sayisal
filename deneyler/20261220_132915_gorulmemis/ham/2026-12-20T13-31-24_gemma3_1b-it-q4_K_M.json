@@ -1,0 +1,33 @@
+{
+  "zaman": "2026-12-20T13:31:24",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "ln(x) fonksiyonunun 1'den 2'ye kadar integralini h = 0,25 adım uzunluğu ile bileşik trapez kuralını kullanarak hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "integral",
+        "ozet": "Trapez kuralı ile ln(x) fonksiyonunun 1'den 2'ye kadar integralini hesaplayacağız.",
+        "verilenler": [],
+        "istenen": "Trapez kuralı ile ln(x) fonksiyonunun 1'den 2'ye kadar integralini hesaplayınız."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.046,
+      "ham_cevap": "{\n\"soru_turu\": \"integral\",\n\"ozet\": \"Trapez kuralı ile ln(x) fonksiyonunun 1'den 2'ye kadar integralini hesaplayacağız.\",\n\"verilenler\": [],\n\"istenen\": \"Trapez kuralı ile ln(x) fonksiyonunun 1'den 2'ye kadar integralini hesaplayınız.\"\n}",
+      "yukleme_sn": 0.0053414,
+      "uretim_sn": 0.718453,
+      "girdi_token": 374,
+      "cikti_token": 89
+    }
+  ],
+  "konu_model": "integral",
+  "konu": "integral",
+  "hata": "LLM HATASI: Expecting value: line 6 column 726 (char 819)"
+}

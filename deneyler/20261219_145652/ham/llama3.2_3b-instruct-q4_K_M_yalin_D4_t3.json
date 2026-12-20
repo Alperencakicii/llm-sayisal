@@ -1,0 +1,89 @@
+{
+  "soru": {
+    "id": "D4",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sor",
+    "soru": "4x1 + 3x2 = 24, 3x1 + 4x2 - x3 = 30, -x2 + 4x3 = -24 sistemini SOR yöntemiyle ω = 1,25 alarak, (1, 1, 1) başlangıç vektörü ve 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3)",
+        "tip": "vektor",
+        "deger": [
+          2.999999999999999,
+          4.000000000000001,
+          -4.999999999999999
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; A·x = b kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:35:30",
+    "kosul": "yalin",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "4x1 + 3x2 = 24, 3x1 + 4x2 - x3 = 30, -x2 + 4x3 = -24 sistemini SOR yöntemiyle ω = 1,25 alarak, (1, 1, 1) başlangıç vektörü ve 10^-5 toleransla çözünüz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 25.47,
+        "ham_cevap": "SOR yöntemiyle sistem çözme:\n\n1. Başlangıç vektörü: x0 = (1, 1, 1)\n2. Tolerans: ε = 10^-5\n3. ω = 1,25\n\nIterasyonlar:\n\nIterasyon 1:\nx1 = (1, 1, 1) + (1, 1, 1) * (1, 1, 1) * (1, 1, 1) * (1, 1, 1)\n= (1, 1, 1) + (1, 1, 1) * (1, 1, 1) * (1, 1, 1)\n= (1, 1, 1) + (1, 1, 1) * (1, 1, 1)\n= (1, 1, 1) + (1, 1, 1)\n= (2, 2, 2)\n\nIterasyon 2:\nx2 = (2, 2, 2) + (1, 1, 1) * (1, 1, 1) * (1, 1, 1) * (2, 2, 2)\n= (2, 2, 2) + (1, 1, 1) * (1, 1, 1) * (2, 2, 2)\n= (2, 2, 2) + (1, 1, 1) * (2, 2, 2)\n= (2, 2, 2) + (2, 2, 2)\n= (4, 4, 4)\n\nIterasyon 3:\nx3 = (4, 4, 4) + (1, 1, 1) * (1, 1, 1) * (1, 1, 1) * (4, 4, 4)\n= (4, 4, 4) + (1, 1, 1) * (1, 1, 1) * (4, 4, 4)\n= (4, 4, 4) + (1, 1, 1) * (4, 4, 4)\n= (4, 4, 4) + (4, 4, 4)\n= (8, 8, 8)\n\nIterasyon 4:\nx4 = (8, 8, 8) + (1, 1, 1) * (1, 1, 1) * (1, 1, 1) * (8, 8, 8)\n= (8, 8, 8) + (1, 1, 1) * (1, 1, 1) * (8, 8, 8)\n= (8, 8, 8) + (1, 1, 1) * (8, 8, 8)\n= (8, 8, 8) + (8, 8, 8)\n= (16, 16, 16)\n\nIterasyon 5:\nx5 = (16, 16, 16) + (1, 1, 1) * (1, 1, 1) * (1, 1, 1) * (16, 16, 16)\n= (16, 16, 16) + (1, 1, 1) * (1, 1, 1) * (16, 16, 16)\n= (16, 16, 16) + (1, 1, 1) * (16, 16, 16)\n= (16, 16, 16) + (16, 16, 16)\n= (32, 32, 32)\n\nIterasyon 6:\nx6 = (32, 32, 32) + (1, 1, 1) * (1, 1, 1) * (1, 1, 1) * (32, 32, 32)\n= (32, 32, 32) + (1, 1, 1) * (1, 1, 1) * (32, 32, 32)\n= (32, 32, 32) + (1, 1, 1) * (32, 32, 32)\n= (32, 32, 32) + (32, 32, 32)\n= (64, 64, 64)\n\nIterasyon 7:\nx7 = (64, 64, 64) + (1, 1, 1) * (1, 1, 1) * (1, 1, 1) * (64, 64, 64)\n= (64, 64, 64) + (1, 1, 1) * (1, 1, 1) * (64, 64, 64)\n= (64, 64, 64) + (1, 1, 1) * (64, 64, 64)\n= (64, 64, 64) + (64, 64, 64)\n= (128, 128, 128)\n\nIterasyon 8:\nx8 = (128, 128, 128) + (1, 1, 1) * (1, 1, 1) * (1, 1, 1) * (128, 128, 128)\n= (128, 128, 128) + (1, 1, 1) * (1, 1, 1) * (128, 128, 128)\n= (128, 128, 128) + (1, 1, 1) * (128, 128, 128)\n= (128, 128, 128) + (128, 128, 128)\n= (256, 256, 256)\n\nIterasyon 9:\nx9 = (256, 256, 256) + (1, 1, 1) * (1, 1, 1) * (1, 1, 1) * (256, 256, 256)\n= (256, 256, 256) + (1, 1, 1) * (1, 1, 1) * (256, 256, 256)\n= (256, 256, 256) + (1, 1, 1) * (256, 256, 256)\n= (256, 256, 256) + (256, 256, 256)\n= (512, 512, 512)\n\nIterasyon 10:\nx10 = (512, 512, 512) + (1, 1, 1) * (1, 1, 1) * (1, 1, 1) * (512, 512, 512)\n= (512, 512, 512) + (1, 1, 1) * (1, 1, 1) * (512, 512, 512)\n= (512, 512, 512) + (1, 1, 1) * (512, 512, 512)\n= (512, 512, 512) + (512, 512, 512)\n= (1024, 1024, 1024)\n\nIterasyon 11:\nx11 = (1024, 1024, 1024) + (1, 1, 1) * (1, 1, 1) * (1, 1, 1) * (1024, 1024, 1024)\n= (1024, 1024, 1024) + (1, 1, 1) * (1, 1, 1) * (1024, 1024, 1024)\n= (1024, 1024, 1024) + (1, 1, 1) * (1024, 1024, 1024)\n= (1024, 1024, 1024) + (1024, 1024, 1024)\n= (2048, 2048, 2048)\n\nIterasyon 12:\nx12 = (2048, 2048, 2048) + (1, 1, 1) * (1, 1, 1) * (1, 1, 1) * (2048, 2048, 2048)\n= (2048, 2048, 2048) + (1, 1, 1) * (1, 1, 1) * (2048, 2048, 2048)\n= (2048, 2048, 2048) + (1, 1, 1) * (2048, 2048, 2048)\n= (2048, 2048, 2048) + (2048, 2048, 2048)\n= (4096, 4096, 4096)\n\nIterasyon 13:\nx13 = (4096, 4096, 4096) + (1, 1, 1) * (1, 1, 1) * (1, 1, 1)",
+        "yukleme_sn": 0.0066682,
+        "uretim_sn": 25.330396,
+        "girdi_token": 234,
+        "cikti_token": 2048
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "",
+      "sayilar": [],
+      "sonuc_satiri_var": false,
+      "yarim_kaldi": true
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 4038,
+    "tepe_vram_mib": 4038,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 6524.2,
+    "tepe_ram_uss_mib": 6324.2,
+    "ornek_sayisi": 68,
+    "sure_sn": 25.74,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "zaman": "2026-12-20T16:05:20",
+  "kosul": "yalin",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "f(x) = √x fonksiyonunun x = 4 noktasındaki birinci türevini, adım büyüklüğü h = 0,1 olan geri fark formülüyle yaklaşık olarak bulunuz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": false,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 4.626,
+      "ham_cevap": "Verilen fonksiyon:  \n$$\nf(x) = \\sqrt{x}\n$$  \nve  \n$$\nh = 0.1\n$$  \nolmak üzere, $ x = 4 $ noktasındaki birinci türevi, **geri fark formülü** ile yaklaşık olarak bulunmak istiyoruz.\n\n---\n\n### 1. **Geri Fark Formülü**\n\nGeri fark formülü, bir fonksiyonun türevini yaklaşık olarak hesaplamak için kullanılır:\n\n$$\nf'(x) \\approx \\frac{f(x + h) - f(x)}{h}\n$$\n\nBu formül, $ f(x + h) $'yi hesaplayıp $ f(x) $'yi kullanarak türevi yaklaşık olarak bulur.\n\n---\n\n### 2. **Verilen Değerler**\n\n- $ x = 4 $\n- $ h = 0.1 $\n- $ f(x) = \\sqrt{x} $\n\n---\n\n### 3. **İterasyon ve Hesaplama**\n\n#### a) İlk iterasyon (x = 4)\n\n$$\nf'(4) \\approx \\frac{f(4 + 0.1) - f(4)}{0.1} = \\frac{f(4.1) - f(4)}{0.1}\n$$\n\nHesapla:\n\n- $ f(4) = \\sqrt{4} = 2 $\n- $ f(4.1) = \\sqrt{4.1} \\approx 2.02484567 $\n\n$$\nf'(4) \\approx \\frac{2.02484567 - 2}{0.1} = \\frac{0.02484567}{0.1} = 0.2484567\n$$\n\n---\n\n### 4. **İterasyon Sonuçları**\n\n- **İterasyon 1:** $ f'(4) \\approx 0.2484567 $\n\n---\n\n### 5. **Sonuç**\n\nSONUÇ: (a) $ 0.2484567 $\n\n---\n\n### 6. **Not**\n\nBu hesaplama, adım büyüklüğü $ h = 0.1 $, ve geri fark formülü kullanılarak yapılmıştır. Sonuç olarak, $ f'(4) $ yaklaşık olarak $ 0.2484567 $ bulunmuştur.\n\n---\n\n### 📌 Sonuç:\n\nSONUÇ: (a) $ 0.2484567 $",
+      "yukleme_sn": 0.0056386,
+      "uretim_sn": 4.407859,
+      "girdi_token": 211,
+      "cikti_token": 562
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "SONUÇ: (a) 0.2484567",
+    "sayilar": [
+      0.2484567
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "zaman": "2026-12-20T13:31:42",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "e^(-x) = x denkleminin kökünü x0 = 0 ve x1 = 1 başlangıç değerleriyle sekant yöntemini kullanarak 10^-6 hassasiyetle bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kavram_aciklama",
+        "ozet": "Sekant yöntemini kullanarak e^(-x) = x denkleminin kökünü (x0 = 0, x1 = 1) 10^-6 hassasiyetle bulalım.",
+        "verilenler": [],
+        "istenen": "e^(-x) = x denkleminin kökünü x0 = 0 ve x1 = 1 başlangıç değerleriyle sekant yöntemini kullanarak 10^-6 hassasiyetle bulunuz."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.287,
+      "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"Sekant yöntemini kullanarak e^(-x) = x denkleminin kökünü (x0 = 0, x1 = 1) 10^-6 hassasiyetle bulalım.\",\n\"verilenler\": [],\n\"istenen\": \"e^(-x) = x denkleminin kökünü x0 = 0 ve x1 = 1 başlangıç değerleriyle sekant yöntemini kullanarak 10^-6 hassasiyetle bulunuz.\"\n}",
+      "yukleme_sn": 0.0054684,
+      "uretim_sn": 0.972433,
+      "girdi_token": 379,
+      "cikti_token": 127
+    },
+    {
+      "asama": "kavram_cevabi",
+      "cevap": "İşte soruya göre hazırlanmış ders notu parçaları:\n\n1.  Müller yöntemi: Üç noktadan geçen ikinci derece polinomun (parabolün) köküne gidilir.\n2.  Üç başlangıç değeri gereklidir.\n3.  Parabolün kökü için karekök alındığından hesap karmaşık sayılarla sürebilir.\n4.  Gerçel kökü olmayan denklemlerin karmaşık kökleri de bulunabilir.\n5.  Yakınsama mertebesi yaklaşık 1,84'tür.\n6.  Sekant yöntemini kullanarak 10^-6 hassasiyetle e^(-x) = x denkleminin kökünü bulun.",
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.076,
+      "ham_cevap": "İşte soruya göre hazırlanmış ders notu parçaları:\n\n1.  Müller yöntemi: Üç noktadan geçen ikinci derece polinomun (parabolün) köküne gidilir.\n2.  Üç başlangıç değeri gereklidir.\n3.  Parabolün kökü için karekök alındığından hesap karmaşık sayılarla sürebilir.\n4.  Gerçel kökü olmayan denklemlerin karmaşık kökleri de bulunabilir.\n5.  Yakınsama mertebesi yaklaşık 1,84'tür.\n6.  Sekant yöntemini kullanarak 10^-6 hassasiyetle e^(-x) = x denkleminin kökünü bulun.",
+      "yukleme_sn": 0.0052292,
+      "uretim_sn": 0.997331,
+      "girdi_token": 323,
+      "cikti_token": 158
+    }
+  ],
+  "konu_model": "kavram_aciklama",
+  "konu": "kavram_aciklama",
+  "rag": [
+    {
+      "kaynak": "Kök bulma yöntemleri › Müller yöntemi (kok_bulma.md)",
+      "puan": 10.259,
+      "kapsama": 0.36
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "İşte soruya göre hazırlanmış ders notu parçaları:<br/>1.  Müller yöntemi: Üç noktadan geçen ikinci derece polinomun (parabolün) köküne gidilir.<br/>2.  Üç başlangıç değeri gereklidir.<br/>3.  Parabolün kökü için karekök alındığından hesap karmaşık sayılarla sürebilir.<br/>4.  Gerçel kökü olmayan denklemlerin karmaşık kökleri de bulunabilir.<br/>5.  Yakınsama mertebesi yaklaşık 1,84'tür.<br/>6.  Sekant yöntemini kullanarak 10^-6 hassasiyetle e^(-x) = x denkleminin kökünü bulun."
+    ]
+  }
+}

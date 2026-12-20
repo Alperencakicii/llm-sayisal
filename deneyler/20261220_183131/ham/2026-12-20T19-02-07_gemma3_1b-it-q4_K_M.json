@@ -1,0 +1,56 @@
+{
+  "zaman": "2026-12-20T19:02:07",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t^2 + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. (a) Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız. (b) Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "dogrusal_sistem",
+        "ozet": "Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle hesaplayıp, gerçeği analitik olarak ve trapez sonucunun mutlak hatasıyla bulalım.",
+        "verilenler": [],
+        "istenen": "Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n\"soru_turu\": \"dogrusal_sistem\",\n\"ozet\": \"Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle hesaplayıp, gerçeği analitik olarak ve trapez sonucunun mutlak hatasıyla bulalım.\",\n\"verilenler\": [],\n\"istenen\": \"Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız.\"\n}",
+      "yukleme_sn": 0.0056566,
+      "uretim_sn": 0.885716,
+      "girdi_token": 431,
+      "cikti_token": 108,
+      "sure_sn": 1.207
+    },
+    {
+      "asama": "konu_formu:integral:a",
+      "hata": "Expecting ',' delimiter: line 6 column 724 (char 817)"
+    }
+  ],
+  "konu_model": "dogrusal_sistem",
+  "konu": "integral",
+  "konu_duzeltme": "Dil modeli soruyu 'dogrusal_sistem' olarak sınıflandırdı; soruda yalnızca 'Sayısal integral' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'integral' olarak düzeltti.",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "hesap",
+      "metin": "Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız."
+    },
+    {
+      "etiket": "b",
+      "tur": "analiz",
+      "metin": "Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz."
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> dil modelinin cevabı okunamadı (Expecting ',' delimiter: line 6 column 724 (char 817)).",
+      "<b>Çözülemedi:</b> karşılaştırma için gerçek değer ya da önceki şıkların sayısal sonuçları bulunamadı."
+    ]
+  }
+}

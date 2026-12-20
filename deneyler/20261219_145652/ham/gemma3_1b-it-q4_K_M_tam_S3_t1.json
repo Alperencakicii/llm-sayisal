@@ -1,0 +1,97 @@
+{
+  "soru": {
+    "id": "S3",
+    "konu": "sabit_nokta",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sabit_nokta_sistem",
+    "soru": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          1.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik çözüm (1, 1), denklemlere yerine koyarak kontrol"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:20:13",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kavram_aciklama",
+          "ozet": "Bu, bir doğrusal olmayan sistemin çözümü için bir yöntem kullanılarak elde edilen x ve y değerlerini bulma işlemidir.",
+          "verilenler": [
+            {
+              "ad": "x",
+              "deger": "0",
+              "birim": ""
+            }
+          ],
+          "istenen": "x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10"
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.167,
+        "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"Bu, bir doğrusal olmayan sistemin çözümü için bir yöntem kullanılarak elde edilen x ve y değerlerini bulma işlemidir.\",\n\"verilenler\": [{\"ad\": \"x\", \"deger\": \"0\", \"birim\": \"\"}],\n\"istenen\": \"x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10\"\n\n}",
+        "yukleme_sn": 0.0056071,
+        "uretim_sn": 1.017342,
+        "girdi_token": 448,
+        "cikti_token": 121
+      }
+    ],
+    "rag": [],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Notlarda bu soruyla ilgili bir bölüm bulunamadı.</b>"
+      ]
+    },
+    "_sinif_turu": "kavram_aciklama"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2367,
+    "tepe_vram_mib": 2367,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 1909.1,
+    "tepe_ram_uss_mib": 1708.7,
+    "ornek_sayisi": 5,
+    "sure_sn": 1.42,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

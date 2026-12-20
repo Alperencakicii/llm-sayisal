@@ -1,0 +1,142 @@
+{
+  "soru": {
+    "id": "H4",
+    "konu": "kok_bulma",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "newton_raphson",
+    "soru": "cos(x) − x^2 = 0 denkleminin pozitif kökünü, x0 = 1 başlangıç değeriyle Newton yöntemini kullanarak ε = 10^-6 için hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "deger": 0.8241323123025224,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "200 adımlık sıkı bisection; |f| ≈ 0 kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T16:44:16",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "cos(x) − x^2 = 0 denkleminin pozitif kökünü, x0 = 1 başlangıç değeriyle Newton yöntemini kullanarak ε = 10^-6 için hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kavram_aciklama",
+          "ozet": "Cos(x) - x^2 = 0 denkleminin pozitif kökünü, x0 = 1 başlangıç değeriyle Newton yöntemini kullanarak ε = 10^-6 için hesaplayınız.",
+          "verilenler": [
+            {
+              "ad": "x0",
+              "deger": "1",
+              "birim": ""
+            },
+            {
+              "ad": "ε",
+              "deger": "10^-6",
+              "birim": ""
+            }
+          ],
+          "istenen": "Denklemin pozitif kökünü bulan bir dizi numara."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "ham_cevap": "{\"soru_turu\": \"kavram_aciklama\", \"ozet\": \"Cos(x) - x^2 = 0 denkleminin pozitif kökünü, x0 = 1 başlangıç değeriyle Newton yöntemini kullanarak ε = 10^-6 için hesaplayınız.\", \"verilenler\": [{\"ad\": \"x0\", \"deger\": \"1\", \"birim\": \"\"}, {\"ad\": \"ε\", \"deger\": \"10^-6\", \"birim\": \"\"}], \"istenen\": \"Denklemin pozitif kökünü bulan bir dizi numara.\"}",
+        "yukleme_sn": 0.005705,
+        "uretim_sn": 1.687613,
+        "girdi_token": 385,
+        "cikti_token": 135,
+        "sure_sn": 1.989
+      },
+      {
+        "asama": "konu_formu:kok_bulma",
+        "cevap": {
+          "yontem": "newton_raphson",
+          "fonksiyon": "cos(x) - x^2",
+          "aralik": [
+            0,
+            1
+          ],
+          "baslangic_degerleri": [
+            1
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "ham_cevap": "{\"yontem\": \"newton_raphson\", \"fonksiyon\": \"cos(x) - x^2\", \"aralik\": [0, 1], \"baslangic_degerleri\": [1], \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0055115,
+        "uretim_sn": 0.91431,
+        "girdi_token": 237,
+        "cikti_token": 66,
+        "sure_sn": 1.048
+      }
+    ],
+    "konu_model": "kavram_aciklama",
+    "konu": "kok_bulma",
+    "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Kök bulma' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'kok_bulma' olarak düzeltti.",
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 1e-06 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Kök:</b> x ≈ 0.0009765625"
+      ]
+    },
+    "_sinif_turu": "kok_bulma"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Kök: x ≈ 0.0009765625 Metinden okundu (kod) fonksiyon: model 'cos(x) - x^2' → soruda yazan '− x^2 = 0' İfade çözümleme '− x^2 = 0' → -x**2 Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor Türev (sembolik) f'(x) = -2*x Durma nedeni: 10. iterasyonda |f(x)| = 9.537e-07 < tol = 1e-06. Artık: |f(0.0009765625)| = 9.54e-07;  10 iterasyon, 21 fonksiyon değerlendirmesi. Uyarı: |f(x)| tolerans altında ama köke tahmini uzaklık büyük (≈ 0.000326); sahte yakınsama riski.",
+      "sayilar": [
+        0.0009765625
+      ]
+    },
+    "-": {
+      "metin": "Kök: x ≈ 0.0009765625 Metinden okundu (kod) fonksiyon: model 'cos(x) - x^2' → soruda yazan '− x^2 = 0' İfade çözümleme '− x^2 = 0' → -x**2 Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor Türev (sembolik) f'(x) = -2*x Durma nedeni: 10. iterasyonda |f(x)| = 9.537e-07 < tol = 1e-06. Artık: |f(0.0009765625)| = 9.54e-07;  10 iterasyon, 21 fonksiyon değerlendirmesi. Uyarı: |f(x)| tolerans altında ama köke tahmini uzaklık büyük (≈ 0.000326); sahte yakınsama riski.",
+      "sayilar": [
+        0.0009765625
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1356,
+    "tepe_vram_mib": 3887,
+    "eklenen_vram_mib": 2531,
+    "tepe_ram_rss_mib": 1083.1,
+    "tepe_ram_uss_mib": 888.7,
+    "ornek_sayisi": 19,
+    "sure_sn": 5.98,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

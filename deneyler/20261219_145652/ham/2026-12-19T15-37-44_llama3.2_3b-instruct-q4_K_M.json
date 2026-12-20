@@ -1,0 +1,59 @@
+{
+  "zaman": "2026-12-19T15:37:44",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "f(x) = x^3 - 3x + 1 denklemi için (a) x0 = 1 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Gerekçesini açıklayınız. (b) x0 = 0 başlangıç değeriyle Newton-Raphson yöntemini 10^-6 toleransla uygulayarak kökü bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kok_bulma",
+        "ozet": "f(x) = x^3 - 3x + 1 denklemi için Newton-Raphson yöntemi uygulanabilir mi?",
+        "verilenler": [],
+        "istenen": "Denklemin kökü nedir?"
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 0.977,
+      "ham_cevap": "{\"soru_turu\": \"kok_bulma\", \"ozet\": \"f(x) = x^3 - 3x + 1 denklemi için Newton-Raphson yöntemi uygulanabilir mi?\", \"verilenler\": [], \"istenen\": \"Denklemin kökü nedir?\"}",
+      "yukleme_sn": 0.0058656,
+      "uretim_sn": 0.85963,
+      "girdi_token": 429,
+      "cikti_token": 68
+    },
+    {
+      "asama": "konu_formu:kok_bulma",
+      "cevap": {
+        "yontem": "newton_raphson",
+        "fonksiyon": "x^3 - 3x + 1",
+        "aralik": [
+          0,
+          1
+        ],
+        "baslangic_degerleri": [
+          1
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.075,
+      "ham_cevap": "{\"yontem\": \"newton_raphson\", \"fonksiyon\": \"x^3 - 3x + 1\", \"aralik\": [0, 1], \"baslangic_degerleri\": [1], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0057428,
+      "uretim_sn": 0.959362,
+      "girdi_token": 281,
+      "cikti_token": 70
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> yöntem tolerans içinde bir köke ulaşmadı."
+    ]
+  }
+}

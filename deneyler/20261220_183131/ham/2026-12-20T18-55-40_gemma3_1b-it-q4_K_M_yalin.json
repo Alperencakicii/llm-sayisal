@@ -1,0 +1,36 @@
+{
+  "zaman": "2026-12-20T18:55:40",
+  "kosul": "yalin",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 alarak 10^-4 toleransla çözünüz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 5.673,
+      "ham_cevap": "Tamam, bu denklemi sabit nokta iterasyonuyla 10^-4 toleransla çözmek için adım adım ilerleyelim.\n\n**1. Sabit Nokta Iterasyonu (Iterasyon) Algoritması**\n\nSabit nokta iterasyonu, bir fonksiyonun bir noktadaki değerini, bir önceki değerle ve mevcut değerle çarparak hesaplanan bir değer olarak alır. Bu, fonksiyonun bir noktadaki değerini bulmak için oldukça etkili bir yöntemdir.\n\n**2. Algoritma**\n\n*   **Başlangıç Değeri:** x0 = 1\n*   **Iterasyon 1:**\n    *   x1 = x0 = 1\n    *   x1 = x0^2 + 1  (x0'ın karesini ve 1 ekle)\n    *   x1 = 1^2 + 1 = 2\n*   **Iterasyon 2:**\n    *   x2 = x1 = 2\n    *   x2 = x1^2 + 1  (x1'in karesini ve 1 ekle)\n    *   x2 = 2^2 + 1 = 5\n*   **Iterasyon 3:**\n    *   x3 = x2 = 5\n    *   x3 = x2^2 + 1  (x2'nin karesini ve 1 ekle)\n    *   x3 = 5^2 + 1 = 26\n*   **Iterasyon 4:**\n    *   x4 = x3 = 26\n    *   x4 = x3^2 + 1  (x3'ün karesini ve 1 ekle)\n    *   x4 = 26^2 + 1 = 676 + 1 = 677\n*   **Iterasyon 5:**\n    *   x5 = x4 = 677\n    *   x5 = x4^2 + 1  (x4'ün karesini ve 1 ekle)\n    *   x5 = 677^2 + 1 = 458329 + 1 = 458330\n*   **Iterasyon 6:**\n    *   x6 = x5 = 458330\n    *   x6 = x5^2 + 1  (x5'in karesini ve 1 ekle)\n    *   x6 = 458330^2 + 1 = 209966888900 + 1 = 209966888901\n*   **Iterasyon 7:**\n    *   x7 = x6 = 209966888901\n    *   x7 = x6^2 + 1  (x6'ün karesini ve 1 ekle)\n    *   x7 = 209966888901^2 + 1 = 4408609666669666696401 + 1 = 44086096666696666696402\n\n**3. Tolerans Kontrolü**\n\nIterasyon 7'de, x'in değerleri 4583301'e ulaşır.  Bu değer, toleransımız olan 10^-4'ten büyük olduğundan, iterasyonları durdurmamız gerekir.\n\n**4. Sonuç**\n\nx ≈ 1.0000000000000002\n\n**SONUÇ: 1.0000000000000002**",
+      "yukleme_sn": 0.0062922,
+      "uretim_sn": 5.40239,
+      "girdi_token": 171,
+      "cikti_token": 856
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "1.0000000000000002",
+    "sayilar": [
+      1.0000000000000002
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "soru": {
+    "id": "H2",
+    "konu": "integral",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "trapez_bilesik",
+    "soru": "sin(x) fonksiyonunun 0 ile π arasındaki integralini, aralığı n = 6 alt aralığa ayırarak bileşik trapez yöntemiyle hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "I (n=6)",
+        "tip": "sayi",
+        "deger": 1.9540972333137065,
+        "mutlak_tol": 5e-05,
+        "aciklama": "gerçek değer 2"
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile; analitik değer 2"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T17:55:32",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "sin(x) fonksiyonunun 0 ile π arasındaki integralini, aralığı n = 6 alt aralığa ayırarak bileşik trapez yöntemiyle hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "integral",
+          "ozet": "Sin(x) fonksiyonunun 0 ile Ç aralığı n = 6 alt aralığa ayırarak bileşik trapez yöntemiyle hesaplanması",
+          "verilenler": [
+            {
+              "ad": "n",
+              "deger": "6",
+              "birim": ""
+            },
+            {
+              "ad": "0",
+              "deger": "0",
+              "birim": ""
+            },
+            {
+              "ad": "Ç",
+              "deger": "Ç",
+              "birim": ""
+            }
+          ],
+          "istenen": "Sin(x) fonksiyonunun 0 ile Ç aralığı n = 6 alt aralığa ayırarak bileşik trapez yöntemiyle hesaplanan integral değerini bulun."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "ham_cevap": "{\"soru_turu\": \"integral\", \"ozet\": \"Sin(x) fonksiyonunun 0 ile \\u00c7 aralığı n = 6 alt aralığa ayırarak bileşik trapez yöntemiyle hesaplanması\", \"verilenler\": [{\"ad\": \"n\", \"deger\": \"6\", \"birim\": \"\"}, {\"ad\": \"0\", \"deger\": \"0\", \"birim\": \"\"}, {\"ad\": \"\\u00c7\", \"deger\": \"\\u00c7\", \"birim\": \"\"}], \"istenen\": \"Sin(x) fonksiyonunun 0 ile \\u00c7 aralığı n = 6 alt aralığa ayırarak bileşik trapez yöntemiyle hesaplanan integral değerini bulun.\"}",
+        "yukleme_sn": 0.0056693,
+        "uretim_sn": 2.116668,
+        "girdi_token": 378,
+        "cikti_token": 174,
+        "sure_sn": 2.381
+      },
+      {
+        "asama": "konu_formu:integral",
+        "cevap": {
+          "yontem": "trapez_bilesik",
+          "fonksiyon": "sin(x)",
+          "alt_sinir": 0,
+          "ust_sinir": 3.14159,
+          "n_degerleri": [
+            6
+          ]
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "ham_cevap": "{\"yontem\": \"trapez_bilesik\", \"fonksiyon\": \"sin(x)\", \"alt_sinir\": 0, \"ust_sinir\": 3.14159, \"n_degerleri\": [6]}",
+        "yukleme_sn": 0.0053855,
+        "uretim_sn": 0.6108,
+        "girdi_token": 224,
+        "cikti_token": 50,
+        "sure_sn": 0.739
+      }
+    ],
+    "konu_model": "integral",
+    "konu": "integral",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>n = 6:</b> 1.954097233"
+      ]
+    },
+    "_sinif_turu": "integral"
+  },
+  "cevap": {
+    "a": {
+      "metin": "n = 6: 1.954097233 İfade çözümleme 'sin(x)' → sin(x) Metinden okundu (kod) 3.14159 → π katı 3.141592654 Kaynak kontrolü sınırlar [0, 3.1415927], n = [6] Bağımsız kontrol (sembolik integral): 2;  en büyük n için gerçek hata 0.0459.",
+      "sayilar": [
+        6.0,
+        1.954097233
+      ]
+    },
+    "-": {
+      "metin": "n = 6: 1.954097233 İfade çözümleme 'sin(x)' → sin(x) Metinden okundu (kod) 3.14159 → π katı 3.141592654 Kaynak kontrolü sınırlar [0, 3.1415927], n = [6] Bağımsız kontrol (sembolik integral): 2;  en büyük n için gerçek hata 0.0459.",
+      "sayilar": [
+        6.0,
+        1.954097233
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "I (n=6)",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1658,
+    "tepe_vram_mib": 4188,
+    "eklenen_vram_mib": 2530,
+    "tepe_ram_rss_mib": 1086.2,
+    "tepe_ram_uss_mib": 886.8,
+    "ornek_sayisi": 19,
+    "sure_sn": 5.98,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

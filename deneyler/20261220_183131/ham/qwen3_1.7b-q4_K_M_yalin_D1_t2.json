@@ -1,0 +1,97 @@
+{
+  "soru": {
+    "id": "D1",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "jacobi",
+    "soru": "10x1 - x2 + 2x3 = 6, -x1 + 11x2 - x3 + 3x4 = 25, 2x1 - x2 + 10x3 - x4 = -11, 3x2 - x3 + 8x4 = 15 sistemini Jacobi yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3, x4)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          2.0,
+          -1.0,
+          1.0
+        ],
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve (doğrudan çözüm); A·x = b kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T18:40:12",
+    "kosul": "yalin",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "10x1 - x2 + 2x3 = 6, -x1 + 11x2 - x3 + 3x4 = 25, 2x1 - x2 + 10x3 - x4 = -11, 3x2 - x3 + 8x4 = 15 sistemini Jacobi yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla çözünüz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": false,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 16.89,
+        "ham_cevap": "Verilen sistem:\n\n$$\n\\begin{aligned}\n10x_1 - x_2 + 2x_3 &= 6 \\quad \\text{(1)} \\\\\n-x_1 + 11x_2 - x_3 + 3x_4 &= 25 \\quad \\text{(2)} \\\\\n2x_1 - x_2 + 10x_3 - x_4 &= -11 \\quad \\text{(3)} \\\\\n3x_2 - x_3 + 8x_4 &= 15 \\quad \\text{(4)}\n\\end{aligned}\n$$\n\n### 1. **Sistemi Matris Formunda Göster**\n\nSistem matrisi:\n\n$$\n\\begin{bmatrix}\n10 & -1 & 2 & 0 \\\\\n-1 & 11 & -1 & 3 \\\\\n2 & -1 & 10 & -1 \\\\\n0 & 3 & -1 & 8\n\\end{bmatrix}\n\\begin{bmatrix}\nx_1 \\\\\nx_2 \\\\\nx_3 \\\\\nx_4\n\\end{bmatrix}\n=\n\\begin{bmatrix}\n6 \\\\\n25 \\\\\n-11 \\\\\n15\n\\end{bmatrix}\n$$\n\n### 2. **Jacobi Yöntemi**\n\nJacobi yöntemi, matrisin tersi bulunmaması durumunda kullanılır. Her değişkeni diğer değişkenlerden bağımsız olarak ifade ederiz.\n\n#### 1. Değişken (x₁):\n$$\nx_1 = \\frac{6 + x_2 - 2x_3}{10}\n$$\n\n#### 2. Değişken (x₂):\n$$\nx_2 = \\frac{25 + x_1 - 3x_4}{11}\n$$\n\n#### 3. Değişken (x₃):\n$$\nx_3 = \\frac{-11 - 2x_1 + x_2}{10}\n$$\n\n#### 4. Değişken (x₄):\n$$\nx_4 = \\frac{15 - 3x_2 + x_3}{8}\n$$\n\n### 3. **İterasyon Başlangıç Vektörü**\n\nBaşlangıç vektörü:\n\n$$\n\\mathbf{x}^{(0)} = \\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\\\ 0 \\end{bmatrix}\n$$\n\n### 4. **İterasyon Adımları**\n\nİterasyon adımları 10⁻⁴ toleransı ile devam edilir.\n\n---\n\n#### **İterasyon 1:**\n\n$$\n\\begin{aligned}\nx_1^{(1)} &= \\frac{6 + 0 - 0}{10} = 0.6 \\\\\nx_2^{(1)} &= \\frac{25 + 0 - 0}{11} = 2.2727 \\\\\nx_3^{(1)} &= \\frac{-11 - 0 + 0}{10} = -1.1 \\\\\nx_4^{(1)} &= \\frac{15 - 0 + (-1.1)}{8} = \\frac{13.9}{8} = 1.7375\n\\end{aligned}\n$$\n\n$$\n\\mathbf{x}^{(1)} = \\begin{bmatrix} 0.6 \\\\ 2.2727 \\\\ -1.1 \\\\ 1.7375 \\end{bmatrix}\n$$\n\n---\n\n#### **İterasyon 2:**\n\n$$\n\\begin{aligned}\nx_1^{(2)} &= \\frac{6 + 2.2727 - (-1.1)}{10} = \\frac{9.3727}{10} = 0.93727 \\\\\nx_2^{(2)} &= \\frac{25 + (-1.1) - 1.7375}{11} = \\frac{22.1625}{11} = 1.9238 \\\\\nx_3^{(2)} &= \\frac{-11 - 0.93727 + 2.2727}{10} = \\frac{-9.6645}{10} = -0.96645 \\\\\nx_4^{(2)} &= \\frac{15 - 2.2727 + (-0.96645)}{8} = \\frac{11.76085}{8} = 1.4701\n\\end{aligned}\n$$\n\n$$\n\\mathbf{x}^{(2)} = \\begin{bmatrix} 0.93727 \\\\ 1.9238 \\\\ -0.96645 \\\\ 1.4701 \\end{bmatrix}\n$$\n\n---\n\n#### **İterasyon 3:**\n\n$$\n\\begin{aligned}\nx_1^{(3)} &= \\frac{6 + 1.9238 - (-0.96645)}{10} = \\frac{8.88995}{10} = 0.888995 \\\\\nx_2^{(3)} &= \\frac{25 + (-0.96645) - 1.4701}{11} = \\frac{22.5635}{11} = 2.0512 \\\\\nx_3^{(3)} &= \\frac{-11 - 0.888995 + 1.9238}{10} = \\frac{-9.9652}{10} = -0.99652 \\\\\nx_4^{(3)} &= \\frac{15 - 1.9238 + (-0.99652)}{8} = \\frac{12.17968}{8} = 1.52246\n\\end{aligned}\n$$\n\n$$\n\\mathbf{x}^{(3)} = \\begin{bmatrix} 0.888995 \\\\ 2.0512 \\\\ -0.99652 \\\\ 1.52246 \\end{bmatrix}\n$$\n\n---\n\n#### **İterasyon 4:**\n\n$$\n\\begin{aligned}\nx_1^{(4)} &= \\frac{6 + 1.52246 - (-0.99652)}{10} = \\frac{8.51898}{10} = 0.851898 \\\\\nx_2^{(4)} &= \\frac{25 + (-0.99652) - 1.52246}{11} = \\frac{22.40602}{11} = 2.0369 \\\\\nx_3^{(4)} &= \\frac{-11 - 0.851898 + 1.52246}{10} = \\frac{-9.32944}{10} = -0.932944 \\\\\nx_4^{(4)} &= \\frac{15 - 1.52246 + (-0.932944)}{8} = \\frac{12.544096}{8} = 1.568012\n\\end{aligned}\n$$\n\n$$\n\\mathbf{x}^{(4)} = \\begin{bmatrix} 0.851898 \\\\ 2.0369 \\\\ -0.932944 \\\\ 1.568012 \\end{bmatrix}\n$$\n\n---\n\n#### **İterasyon 5:**\n\n$$\n\\begin{aligned}\nx_1^{(5)} &= \\frac{6 + 1.568012 - (-0.932944)}{10} = \\frac{8.500956}{10} = 0.850096 \\\\\nx_2^{(5)} &= \\frac{25 + (-0.932944) - 1.568012}{11} = \\frac{22.530044}{11} = 2.048186 \\\\\nx_3^{(5)} &= \\frac{-11 - 0.850096 + 1.568012}{10} = \\frac{-9.282084}{10} = -0.928208 \\\\\nx_4^{(5)} &= \\frac{15 - 1.568012 + (-0.928208)}{8} = \\frac{12.50378}{8} = 1.562972\n\\end{aligned}\n$$\n\n$$\n\\mathbf{x}^{(5)}",
+        "yukleme_sn": 0.0052442,
+        "uretim_sn": 16.652612,
+        "girdi_token": 270,
+        "cikti_token": 2048
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "",
+      "sayilar": [],
+      "sonuc_satiri_var": false,
+      "yarim_kaldi": true
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "-": {
+      "metin": "Verilen sistem:\n\n$$\n\\begin{aligned}\n10x_1 - x_2 + 2x_3 &= 6 \\quad \\text{(1)} \\\\\n-x_1 + 11x_2 - x_3 + 3x_4 &= 25 \\quad \\text{(2)} \\\\\n2x_1 - x_2 + 10x_3 - x_4 &= -11 \\quad \\text{(3)} \\\\\n3x_2 - x_3 + 8x_4 &= 15 \\quad \\text{(4)}\n\\end{aligned}\n$$\n\n### 1. **Sistemi Matris Formunda Göster**\n\nSistem matrisi:\n\n$$\n\\begin{bmatrix}\n10 & -1 & 2 & 0 \\\\\n-1 & 11 & -1 & 3 \\\\\n2 & -1 & 10 & -1 \\\\\n0 & 3 & -1 & 8\n\\end{bmatrix}\n\\begin{bmatrix}\nx_1 \\\\\nx_2 \\\\\nx_3 \\\\\nx_4\n\\end{bmatrix}\n=\n\\begin{bmatrix}\n6 \\\\\n25 \\\\\n-11 \\\\\n15\n\\end{bmatrix}\n$$\n\n### 2. **Jacobi Yöntemi**\n\nJacobi yöntemi, matrisin tersi bulunmaması durumunda kullanılır. Her değişkeni diğer değişkenlerden bağımsız olarak ifade ederiz.\n\n#### 1. Değişken (x₁):\n$$\nx_1 = \\frac{6 + x_2 - 2x_3}{10}\n$$\n\n#### 2. Değişken (x₂):\n$$\nx_2 = \\frac{25 + x_1 - 3x_4}{11}\n$$\n\n#### 3. Değişken (x₃):\n$$\nx_3 = \\frac{-11 - 2x_1 + x_2}{10}\n$$\n\n#### 4. Değişken (x₄):\n$$\nx_4 = \\frac{15 - 3x_2 + x_3}{8}\n$$\n\n### 3. **İterasyon Başlangıç Vektörü**\n\nBaşlangıç vektörü:\n\n$$\n\\mathbf{x}^{(0)} = \\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\\\ 0 \\end{bmatrix}\n$$\n\n### 4. **İterasyon Adımları**\n\nİterasyon adımları 10⁻⁴ toleransı ile devam edilir.\n\n---\n\n#### **İterasyon 1:**\n\n$$\n\\begin{aligned}\nx_1^{(1)} &= \\frac{6 + 0 - 0}{10} = 0.6 \\\\\nx_2^{(1)} &= \\frac{25 + 0 - 0}{11} = 2.2727 \\\\\nx_3^{(1)} &= \\frac{-11 - 0 + 0}{10} = -1.1 \\\\\nx_4^{(1)} &= \\frac{15 - 0 + (-1.1)}{8} = \\frac{13.9}{8} = 1.7375\n\\end{aligned}\n$$\n\n$$\n\\mathbf{x}^{(1)} = \\begin{bmatrix} 0.6 \\\\ 2.2727 \\\\ -1.1 \\\\ 1.7375 \\end{bmatrix}\n$$\n\n---\n\n#### **İterasyon 2:**\n\n$$\n\\begin{aligned}\nx_1^{(2)} &= \\frac{6 + 2.2727 - (-1.1)}{10} = \\frac{9.3727}{10} = 0.93727 \\\\\nx_2^{(2)} &= \\frac{25 + (-1.1) - 1.7375}{11} = \\frac{22.1625}{11} = 1.9238 \\\\\nx_3^{(2)} &= \\frac{-11 - 0.93727 + 2.2727}{10} = \\frac{-9.6645}{10} = -0.96645 \\\\\nx_4^{(2)} &= \\frac{15 - 2.2727 + (-0.96645)}{8} = \\frac{11.76085}{8} = 1.4701\n\\end{aligned}\n$$\n\n$$\n\\mathbf{x}^{(2)} = \\begin{bmatrix} 0.93727 \\\\ 1.9238 \\\\ -0.96645 \\\\ 1.4701 \\end{bmatrix}\n$$\n\n---\n\n#### **İterasyon 3:**\n\n$$\n\\begin{aligned}\nx_1^{(3)} &= \\frac{6 + 1.9238 - (-0.96645)}{10} = \\frac{8.88995}{10} = 0.888995 \\\\\nx_2^{(3)} &= \\frac{25 + (-0.96645) - 1.4701}{11} = \\frac{22.5635}{11} = 2.0512 \\\\\nx_3^{(3)} &= \\frac{-11 - 0.888995 + 1.9238}{10} = \\frac{-9.9652}{10} = -0.99652 \\\\\nx_4^{(3)} &= \\frac{15 - 1.9238 + (-0.99652)}{8} = \\frac{12.17968}{8} = 1.52246\n\\end{aligned}\n$$\n\n$$\n\\mathbf{x}^{(3)} = \\begin{bmatrix} 0.888995 \\\\ 2.0512 \\\\ -0.99652 \\\\ 1.52246 \\end{bmatrix}\n$$\n\n---\n\n#### **İterasyon 4:**\n\n$$\n\\begin{aligned}\nx_1^{(4)} &= \\frac{6 + 1.52246 - (-0.99652)}{10} = \\frac{8.51898}{10} = 0.851898 \\\\\nx_2^{(4)} &= \\frac{25 + (-0.99652) - 1.52246}{11} = \\frac{22.40602}{11} = 2.0369 \\\\\nx_3^{(4)} &= \\frac{-11 - 0.851898 + 1.52246}{10} = \\frac{-9.32944}{10} = -0.932944 \\\\\nx_4^{(4)} &= \\frac{15 - 1.52246 + (-0.932944)}{8} = \\frac{12.544096}{8} = 1.568012\n\\end{aligned}\n$$\n\n$$\n\\mathbf{x}^{(4)} = \\begin{bmatrix} 0.851898 \\\\ 2.0369 \\\\ -0.932944 \\\\ 1.568012 \\end{bmatrix}\n$$\n\n---\n\n#### **İterasyon 5:**\n\n$$\n\\begin{aligned}\nx_1^{(5)} &= \\frac{6 + 1.568012 - (-0.932944)}{10} = \\frac{8.500956}{10} = 0.850096 \\\\\nx_2^{(5)} &= \\frac{25 + (-0.932944) - 1.568012}{11} = \\frac{22.530044}{11} = 2.048186 \\\\\nx_3^{(5)} &= \\frac{-11 - 0.850096 + 1.568012}{10} = \\frac{-9.282084}{10} = -0.928208 \\\\\nx_4^{(5)} &= \\frac{15 - 1.568012 + (-0.928208)}{8} = \\frac{12.50378}{8} = 1.562972\n\\end{aligned}\n$$\n\n$$\n\\mathbf{x}^{(5)}",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3, x4)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1482,
+    "tepe_vram_mib": 3212,
+    "eklenen_vram_mib": 1730,
+    "tepe_ram_rss_mib": 975.6,
+    "tepe_ram_uss_mib": 774.7,
+    "ornek_sayisi": 59,
+    "sure_sn": 19.32,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

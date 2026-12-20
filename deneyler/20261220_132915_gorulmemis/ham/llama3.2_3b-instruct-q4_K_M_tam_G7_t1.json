@@ -1,0 +1,67 @@
+{
+  "soru": {
+    "id": "G7",
+    "konu": "sabit_nokta",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "x − 2·sin(x) = 0 denkleminin pozitif kökünü g(x) = 2·sin(x) iterasyon fonksiyonunu kullanarak x₀ = 2 başlangıcından sabit nokta yöntemiyle 10^-5 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "x*",
+        "tip": "sayi",
+        "deger": 1.895494267033981,
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "200 adımlık sıkı bisection (x − 2sin x); |g'(x*)| < 1 kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:34:11",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x − 2·sin(x) = 0 denkleminin pozitif kökünü g(x) = 2·sin(x) iterasyon fonksiyonunu kullanarak x₀ = 2 başlangıcından sabit nokta yöntemiyle 10^-5 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [],
+    "hata": "LLM HATASI: Unterminated string starting at: line 1 column 283 (char 282)",
+    "_sinif_turu": null
+  },
+  "cevap": {},
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "x*",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1398,
+    "tepe_vram_mib": 3930,
+    "eklenen_vram_mib": 2532,
+    "tepe_ram_rss_mib": 1059.0,
+    "tepe_ram_uss_mib": 859.9,
+    "ornek_sayisi": 38,
+    "sure_sn": 12.27,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

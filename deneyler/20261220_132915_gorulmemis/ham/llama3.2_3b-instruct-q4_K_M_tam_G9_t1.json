@@ -1,0 +1,139 @@
+{
+  "soru": {
+    "id": "G9",
+    "konu": "sabit_nokta",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sabit_nokta_sistem",
+    "soru": "x = 0,5·cos(y) ve y = 0,5·sin(x) sistemini (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-6 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "deger": [
+          0.48640515466592127,
+          0.23372550195872077
+        ],
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "500 iterasyon (daralma katsayısı ≤ 0,5); kalıntı ≈ 0 kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:34:32",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x = 0,5·cos(y) ve y = 0,5·sin(x) sistemini (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-6 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "x = 0,5·cos(y) ve y = 0,5·sin(x) sistemini sabit nokta iterasyonu ile 10^-6 toleransla çözme",
+          "verilenler": [
+            {
+              "ad": "x0",
+              "deger": "0",
+              "birim": ""
+            },
+            {
+              "ad": "y0",
+              "deger": "0",
+              "birim": ""
+            }
+          ],
+          "istenen": "x ve y degerlerini 10^-6 toleransla yaklaştırmak ve sistemde sabit nokta bulmak."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 2.068,
+        "ham_cevap": "{\"soru_turu\": \"sabit_nokta\", \"ozet\": \"x = 0,5·cos(y) ve y = 0,5·sin(x) sistemini sabit nokta iterasyonu ile 10^-6 toleransla çözme\", \"verilenler\": [{\"ad\": \"x0\", \"deger\": \"0\", \"birim\": \"\"}, {\"ad\": \"y0\", \"deger\": \"0\", \"birim\": \"\"}], \"istenen\": \"x ve y degerlerini 10^-6 toleransla yaklaştırmak ve sistemde sabit nokta bulmak.\"}",
+        "yukleme_sn": 0.0110629,
+        "uretim_sn": 1.772625,
+        "girdi_token": 395,
+        "cikti_token": 139
+      },
+      {
+        "asama": "konu_formu:sabit_nokta",
+        "cevap": {
+          "denklemler": [
+            "x = 0.5*cos(y)",
+            "y = 0.5*sin(x)"
+          ],
+          "baslangic": [
+            0,
+            0
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 0.851,
+        "ham_cevap": "{\"denklemler\": [\"x = 0.5*cos(y)\", \"y = 0.5*sin(x)\"], \"baslangic\": [0, 0], \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.005344,
+        "uretim_sn": 0.728466,
+        "girdi_token": 225,
+        "cikti_token": 57
+      }
+    ],
+    "konu_model": "sabit_nokta",
+    "konu": "sabit_nokta",
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 1e-06 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> iterasyon fonksiyonu çözümlenemedi (Cannot convert expression to float)."
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözülemedi: iterasyon fonksiyonu çözümlenemedi (Cannot convert expression to float). Metinden okundu (kod) model: ['x = 0.5*cos(y)', 'y = 0.5*sin(x)'] → soruda yazan: ['x = 0,5·cos(y)'] Metinden okundu (kod) başlangıç: model [0.0, 0.0] → soruda [0.0] İterasyon fonksiyonu g(x) = 0.5*cos(y) |g'(x₀)| < 1 0",
+      "sayilar": []
+    },
+    "-": {
+      "metin": "Çözülemedi: iterasyon fonksiyonu çözümlenemedi (Cannot convert expression to float). Metinden okundu (kod) model: ['x = 0.5*cos(y)', 'y = 0.5*sin(x)'] → soruda yazan: ['x = 0,5·cos(y)'] Metinden okundu (kod) başlangıç: model [0.0, 0.0] → soruda [0.0] İterasyon fonksiyonu g(x) = 0.5*cos(y) |g'(x₀)| < 1 0",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1385,
+    "tepe_vram_mib": 3989,
+    "eklenen_vram_mib": 2604,
+    "tepe_ram_rss_mib": 1117.5,
+    "tepe_ram_uss_mib": 918.3,
+    "ornek_sayisi": 18,
+    "sure_sn": 5.72,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

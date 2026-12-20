@@ -1,0 +1,106 @@
+{
+  "soru": {
+    "id": "H3",
+    "konu": "integral",
+    "turler": [
+      "coklu"
+    ],
+    "istenen_yontem": "trapez_basit, trapez_bilesik",
+    "soru": "e^x fonksiyonunun [0, 1] aralığındaki integralini (a) basit trapez kuralıyla, (b) dört alt aralıklı bileşik trapez kuralıyla yaklaşık olarak hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "basit trapez",
+        "tip": "sayi",
+        "deger": 1.8591409142295225,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "bileşik trapez n = 4",
+        "tip": "sayi",
+        "deger": 1.7272219045575166,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile; gerçek değer e − 1"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T17:38:38",
+    "kosul": "yalin",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "e^x fonksiyonunun [0, 1] aralığındaki integralini (a) basit trapez kuralıyla, (b) dört alt aralıklı bileşik trapez kuralıyla yaklaşık olarak hesaplayınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 26.092,
+        "ham_cevap": "Soru: e^x fonksiyonunun [0, 1] aralığındaki integralini (a) basit trapez kuralıyla, (b) dört alt aralıklı bileşik trapez kuralıyla yaklaşık olarak hesaplayınız.\n\nYöntem: \n\n(a) Basit Trapez Kuralı:\n\n1.  Fonksiyonu [0, 1] aralığındaki n sayısının (n = 1, 2, 3, ...) beingir.\n2.  Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n3.  Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n4.  Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n5.  Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n6.  Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n7.  Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n8.  Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n9.  Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n10. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n11. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n12. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n13. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n14. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n15. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n16. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n17. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n18. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n19. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n20. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n21. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n22. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n23. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n24. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n25. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n26. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n27. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n28. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n29. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n30. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n31. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n32. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n33. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n34. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n35. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n36. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n37. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n38. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n39. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n40. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n41. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n42. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n43. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n44. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n45. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n46. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n47. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n48. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n49. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n50. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n51. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n52. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n53. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n54. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n55. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n56. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n57. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n58. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n59. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n60. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n61. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n62. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n63. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n64. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n65. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n66. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n67. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n68. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n69. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n70. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n71. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n72. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n73. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n74. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n75. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n76. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n77. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n78. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n79. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n80. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n81. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n82. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n83. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n84. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n85. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n86. Her bir",
+        "yukleme_sn": 0.0059117,
+        "uretim_sn": 25.896721,
+        "girdi_token": 202,
+        "cikti_token": 2048
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "",
+      "sayilar": [],
+      "sonuc_satiri_var": false,
+      "yarim_kaldi": true
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "-": {
+      "metin": "Soru: e^x fonksiyonunun [0, 1] aralığındaki integralini (a) basit trapez kuralıyla, (b) dört alt aralıklı bileşik trapez kuralıyla yaklaşık olarak hesaplayınız.\n\nYöntem: \n\n(a) Basit Trapez Kuralı:\n\n1.  Fonksiyonu [0, 1] aralığındaki n sayısının (n = 1, 2, 3, ...) beingir.\n2.  Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n3.  Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n4.  Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n5.  Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n6.  Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n7.  Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n8.  Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n9.  Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n10. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n11. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n12. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n13. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n14. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n15. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n16. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n17. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n18. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n19. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n20. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n21. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n22. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n23. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n24. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n25. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n26. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n27. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n28. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n29. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n30. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n31. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n32. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n33. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n34. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n35. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n36. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n37. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n38. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n39. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n40. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n41. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n42. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n43. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n44. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n45. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n46. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n47. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n48. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n49. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n50. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n51. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n52. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n53. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n54. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n55. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n56. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n57. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n58. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n59. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n60. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n61. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n62. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n63. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n64. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n65. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n66. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n67. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n68. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n69. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n70. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n71. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n72. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n73. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n74. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n75. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n76. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n77. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n78. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n79. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n80. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n81. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n82. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n83. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n84. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n85. Her bir n sayısının (n = 1, 2, 3, ...) beingir.\n86. Her bir",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "basit trapez",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "b",
+        "ad": "bileşik trapez n = 4",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1442,
+    "tepe_vram_mib": 4192,
+    "eklenen_vram_mib": 2750,
+    "tepe_ram_rss_mib": 1018.5,
+    "tepe_ram_uss_mib": 819.4,
+    "ornek_sayisi": 89,
+    "sure_sn": 28.94,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

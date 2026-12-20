@@ -1,0 +1,92 @@
+{
+  "zaman": "2026-12-19T23:50:19",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için (a) basit trapez, (b) n = 4 ile bileşik trapez, (c) n = 8 ile bileşik trapez sonuçlarını hesaplayınız. (d) Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "integral",
+        "ozet": "sin(x) fonksiyonunun [0, π] aralığındaki integrali hesaplanır.",
+        "verilenler": [],
+        "istenen": "basit trapez sonuçlarını hesaplayınız."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.312,
+      "ham_cevap": "{\n\"soru_turu\": \"integral\",\n\"ozet\": \"sin(x) fonksiyonunun [0, π] aralığındaki integrali hesaplanır.\",\n\"verilenler\": [],\"istenen\": \"basit trapez sonuçlarını hesaplayınız.\"\n}",
+      "yukleme_sn": 0.0055417,
+      "uretim_sn": 0.918576,
+      "girdi_token": 432,
+      "cikti_token": 64
+    },
+    {
+      "asama": "konu_formu:integral:a",
+      "alt_soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için basit trapez hesaplayınız.",
+      "cevap": {
+        "yontem": "trapez_basit",
+        "fonksiyon": "sin(x)",
+        "alt_sinir": 0,
+        "ust_sinir": 0,
+        "n_degerleri": [
+          8,
+          16
+        ]
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.108,
+      "ham_cevap": "{\n  \"yontem\": \"trapez_basit\",\n  \"fonksiyon\": \"sin(x)\",\n  \"alt_sinir\": 0,\n  \"ust_sinir\": 0,\n  \"n_degerleri\": [8, 16]\n}",
+      "yukleme_sn": 0.0056678,
+      "uretim_sn": 1.001766,
+      "girdi_token": 204,
+      "cikti_token": 68
+    },
+    {
+      "asama": "konu_formu:integral:b",
+      "hata": "Expecting ',' delimiter: line 6 column 727 (char 819)"
+    },
+    {
+      "asama": "konu_formu:integral:c",
+      "hata": "Expecting ',' delimiter: line 6 column 727 (char 819)"
+    }
+  ],
+  "konu_model": "integral",
+  "konu": "integral",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "hesap",
+      "metin": "basit trapez,"
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "n = 4 ile bileşik trapez,"
+    },
+    {
+      "etiket": "c",
+      "tur": "hesap",
+      "metin": "n = 8 ile bileşik trapez sonuçlarını hesaplayınız."
+    },
+    {
+      "etiket": "d",
+      "tur": "analiz",
+      "metin": "Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız."
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>n = 1:</b> 0",
+      "<b>Çözülemedi:</b> dil modelinin cevabı okunamadı (Expecting ',' delimiter: line 6 column 727 (char 819)).",
+      "<b>Çözülemedi:</b> dil modelinin cevabı okunamadı (Expecting ',' delimiter: line 6 column 727 (char 819)).",
+      "<b>Gerçek değer:</b> 2,  <b>mutlak hata:</b> 2"
+    ]
+  }
+}

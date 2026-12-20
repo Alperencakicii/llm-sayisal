@@ -1,0 +1,2 @@
+﻿model,yukleme_sn,ilk_istek_sn,ollama_toplam_mib,ollama_vram_mib,tepe_vram_mib,eklenen_vram_mib,tepe_ram_rss_mib,tepe_ram_uss_mib
+qwen3:1.7b-q4_K_M,2.752,3.107,1628,1628,3230,1975,948.7,747.4

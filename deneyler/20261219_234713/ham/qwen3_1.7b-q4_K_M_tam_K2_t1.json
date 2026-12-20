@@ -1,0 +1,141 @@
+{
+  "soru": {
+    "id": "K2",
+    "konu": "kok_bulma",
+    "turler": [
+      "sozel"
+    ],
+    "istenen_yontem": "bisection",
+    "soru": "Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır; r metre cinsinden yarıçaptır. Deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini [1, 2] metre başlangıç aralığıyla bisection yöntemini kullanarak 10^-3 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "yarıçap r",
+        "tip": "sayi",
+        "deger": 1.336504617571976,
+        "mutlak_tol": 0.001,
+        "aciklama": "metre"
+      }
+    ],
+    "referans_yontemi": "sıkı bisection; çapraz kontrol analitik küp kök"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T23:47:54",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır; r metre cinsinden yarıçaptır. Deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini [1, 2] metre başlangıç aralığıyla bisection yöntemini kullanarak 10^-3 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "integral",
+          "ozet": "Deponun hacmi 10 m³ olması için yarıçapın ne olması gerektiğini bisection yöntemiyle bulunuz.",
+          "verilenler": [
+            {
+              "ad": "V",
+              "deger": "4/3·π·r³",
+              "birim": "m³"
+            },
+            {
+              "ad": "r",
+              "deger": "1",
+              "birim": "m"
+            },
+            {
+              "ad": "r",
+              "deger": "2",
+              "birim": "m"
+            }
+          ],
+          "istenen": "r değerini 10⁻³ toleransla bisection yöntemiyle bulunuz."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 2.306,
+        "ham_cevap": "{\n  \"soru_turu\": \"integral\",\n  \"ozet\": \"Deponun hacmi 10 m³ olması için yarıçapın ne olması gerektiğini bisection yöntemiyle bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"V\", \"deger\": \"4/3·π·r³\", \"birim\": \"m³\"},\n    {\"ad\": \"r\", \"deger\": \"1\", \"birim\": \"m\"},\n    {\"ad\": \"r\", \"deger\": \"2\", \"birim\": \"m\"}\n  ],\n  \"istenen\": \"r değerini 10⁻³ toleransla bisection yöntemiyle bulunuz.\"\n}",
+        "yukleme_sn": 0.0058491,
+        "uretim_sn": 1.962628,
+        "girdi_token": 467,
+        "cikti_token": 153
+      },
+      {
+        "asama": "konu_formu:kok_bulma",
+        "cevap": {
+          "yontem": "bisection",
+          "fonksiyon": "V = (4/3) * π * r^3",
+          "aralik": [
+            1,
+            2
+          ],
+          "baslangic_degerleri": [
+            1,
+            2
+          ],
+          "tolerans": 0.001,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 1.127,
+        "ham_cevap": "{\n  \"yontem\": \"bisection\",\n  \"fonksiyon\": \"V = (4/3) * π * r^3\",\n  \"aralik\": [1, 2],\n  \"baslangic_degerleri\": [1, 2],\n  \"tolerans\": 1e-3,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0056074,
+        "uretim_sn": 1.008264,
+        "girdi_token": 308,
+        "cikti_token": 85
+      }
+    ],
+    "konu_model": "integral",
+    "konu": "kok_bulma",
+    "konu_duzeltme": "Dil modeli soruyu 'integral' olarak sınıflandırdı; soruda yalnızca 'Kök bulma' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'kok_bulma' olarak düzeltti.",
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> yöntem tolerans içinde bir köke ulaşmadı."
+      ]
+    },
+    "_sinif_turu": "kok_bulma"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözülemedi: yöntem tolerans içinde bir köke ulaşmadı. İfade çözümleme 'V = (4/3) * π * r^3' → 4*pi*r**3/3 Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor f(a)·f(b) < 0  [1, 2] 4.18879 · 33.5103 Durma nedeni: Uygulanamaz: f(a) = 4.18879 ve f(b) = 33.5103 aynı işaretli; aralıkta işaret değişimi yok. Uyarı: Bisection'ın ön koşulu f(a)·f(b) < 0 sağlanmıyor.",
+      "sayilar": []
+    },
+    "-": {
+      "metin": "Çözülemedi: yöntem tolerans içinde bir köke ulaşmadı. İfade çözümleme 'V = (4/3) * π * r^3' → 4*pi*r**3/3 Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor f(a)·f(b) < 0  [1, 2] 4.18879 · 33.5103 Durma nedeni: Uygulanamaz: f(a) = 4.18879 ve f(b) = 33.5103 aynı işaretli; aralıkta işaret değişimi yok. Uyarı: Bisection'ın ön koşulu f(a)·f(b) < 0 sağlanmıyor.",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "yarıçap r",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1431,
+    "tepe_vram_mib": 3190,
+    "eklenen_vram_mib": 1759,
+    "tepe_ram_rss_mib": 1031.2,
+    "tepe_ram_uss_mib": 829.3,
+    "ornek_sayisi": 18,
+    "sure_sn": 5.64,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

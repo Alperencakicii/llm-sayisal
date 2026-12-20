@@ -1,0 +1,36 @@
+{
+  "zaman": "2026-12-20T15:58:07",
+  "kosul": "yalin",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "cos(x) − x^2 = 0 denkleminin pozitif kökünü, x0 = 1 başlangıç değeriyle Newton yöntemini kullanarak ε = 10^-6 için hesaplayınız.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": false,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 14.123,
+      "ham_cevap": "Verilen denklem:  \n$$\nf(x) = \\cos(x) - x^2 = 0\n$$  \nBaşlangıç değeri:  \n$$\nx_0 = 1\n$$  \nTolerans:  \n$$\n\\varepsilon = 10^{-6}\n$$\n\n---\n\n### **1. Newton Yöntemi**\n\nNewton yöntemi, aşağıdaki formülle verilir:\n\n$$\nx_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}\n$$\n\nBurada:\n- $ f(x) = \\cos(x) - x^2 $\n- $ f'(x) = -\\sin(x) - 2x $\n\n---\n\n### **2. Iterasyon Adımları**\n\nİterasyon adımlarını adım adım yapalım:\n\n#### **İterasyon 1:**\n- $ x_0 = 1 $\n- $ f(x_0) = \\cos(1) - 1^2 \\approx 0.5403023058681398 - 1 = -0.4596976941318602 $\n- $ f'(x_0) = -\\sin(1) - 2(1) \\approx -0.8414709848078965 - 2 = -2.8414709848078965 $\n- $ x_1 = x_0 - \\frac{f(x_0)}{f'(x_0)} \\approx 1 - \\frac{-0.4596976941318602}{-2.8414709848078965} \\approx 1 - 0.1612555323222222 = 0.8387444676777778 $\n\n#### **İterasyon 2:**\n- $ x_1 = 0.8387444676777778 $\n- $ f(x_1) = \\cos(0.8387444676777778) - (0.8387444676777778)^2 \\approx 0.6427876096865391 - 0.7031333333333333 = -0.0603457236467942 $\n- $ f'(x_1) = -\\sin(0.8387444676777778) - 2(0.8387444676777778) \\approx -0.7357588138331333 - 1.6774889353555556 = -2.4132477491886889 $\n- $ x_2 = x_1 - \\frac{f(x_1)}{f'(x_1)} \\approx 0.8387444676777778 - \\frac{-0.0603457236467942}{-2.4132477491886889} \\approx 0.8387444676777778 - 0.02502232333333333 = 0.8137221443444445 $\n\n#### **İterasyon 3:**\n- $ x_2 = 0.8137221443444445 $\n- $ f(x_2) = \\cos(0.8137221443444445) - (0.8137221443444445)^2 \\approx 0.6813343307136133 - 0.6623233333333333 = 0.0190110000002799 $\n- $ f'(x_2) = -\\sin(0.8137221443444445) - 2(0.8137221443444445) \\approx -0.7303333333333333 - 1.627444288688889 = -2.357777622 $\n- $ x_3 = x_2 - \\frac{f(x_2)}{f'(x_2)} \\approx 0.8137221443444445 - \\frac{0.0190110000002799}{-2.357777622} \\approx 0.8137221443444445 + 0.00804233333333333 = 0.8217644776777778 $\n\n#### **İterasyon 4:**\n- $ x_3 = 0.8217644776777778 $\n- $ f(x_3) = \\cos(0.8217644776777778) - (0.8217644776777778)^2 \\approx 0.6753333333333333 - 0.6753333333333333 = 0 $\n- $ f'(x_3) = -\\sin(0.8217644776777778) - 2(0.8217644776777778) \\approx -0.7413333333333333 - 1.6435289553555556 = -2.384862288688889 $\n- $ x_4 = x_3 - \\frac{f(x_3)}{f'(x_3)} \\approx 0.8217644776777778 - \\frac{0}{-2.384862288688889} = 0.8217644776777778 $\n\n---\n\n### **3. Sonuç**\n\nİterasyon adımlarını dikkatlice yaparak, $ x_3 $ değerinde denklem $ f(x) = 0 $ olduğu görülmektedir. Bu nedenle, **en son değer**:\n\n$$\n\\boxed{\\text{SONUÇ: (a) 0.8217644776777778}}\n$$",
+      "yukleme_sn": 0.0056546,
+      "uretim_sn": 13.892664,
+      "girdi_token": 215,
+      "cikti_token": 1702
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "(a) 0.8217644776777778",
+    "sayilar": [
+      0.8217644776777778
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

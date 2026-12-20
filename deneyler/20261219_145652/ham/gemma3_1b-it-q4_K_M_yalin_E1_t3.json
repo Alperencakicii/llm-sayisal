@@ -1,0 +1,87 @@
+{
+  "soru": {
+    "id": "E1",
+    "konu": "turev",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "merkezi fark",
+    "soru": "f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevini merkezi fark formülüyle h = 0,1 alarak hesaplayınız ve gerçek değerle karşılaştırınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "f'(1) ≈",
+        "tip": "sayi",
+        "deger": 0.53940225216976,
+        "mutlak_tol": 5e-05,
+        "aciklama": "gerçek cos(1) = 0.5403023"
+      }
+    ],
+    "referans_yontemi": "merkezi fark formülü doğrudan; gerçek değer analitik cos(1)"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:18:16",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevini merkezi fark formülüyle h = 0,1 alarak hesaplayınız ve gerçek değerle karşılaştırınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.919,
+        "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**1. Formül:**\n\nMerkezi Fark Formülü (Central Difference Formula) şu şekilde ifade edilir:\n\nh(x) = h(x-1) = f'(x-1) - f'(x)\n\nBurada:\n\n*   h(x) = x'in birinci türevi\n*   h(x-1) = x-1'in birinci türevi\n*   f'(x) = sin(x)'in birinci türevi\n\n**2. Hesaplama:**\n\n*   f(x) = sin(x)\n*   f'(x) = cos(x)\n\nŞimdi, h(x) = h(1) = cos(1) - cos(0) = cos(1) - 1\n\n**3. Hesaplama:**\n\n*   h(1) = cos(1) - 1 ≈ 0.5403 - 1 ≈ -0.4597\n\n**4. Gerçek Değerle Karşılaştırma:**\n\nGerçek değerimiz h(1) ≈ -0.4597'dir.\n\n**5. Sonuç:**\n\nSONUÇ: -0.4597",
+        "yukleme_sn": 0.0052036,
+        "uretim_sn": 1.848893,
+        "girdi_token": 185,
+        "cikti_token": 271
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "SONUÇ: -0.4597",
+      "sayilar": [
+        -0.4597
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "f'(1) ≈",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2365,
+    "tepe_vram_mib": 2365,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 1696.3,
+    "tepe_ram_uss_mib": 1485.9,
+    "ornek_sayisi": 7,
+    "sure_sn": 2.09,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

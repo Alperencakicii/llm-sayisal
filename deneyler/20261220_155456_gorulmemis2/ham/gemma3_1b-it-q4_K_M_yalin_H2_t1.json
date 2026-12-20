@@ -1,0 +1,96 @@
+{
+  "soru": {
+    "id": "H2",
+    "konu": "integral",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "trapez_bilesik",
+    "soru": "sin(x) fonksiyonunun 0 ile π arasındaki integralini, aralığı n = 6 alt aralığa ayırarak bileşik trapez yöntemiyle hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "I (n=6)",
+        "tip": "sayi",
+        "deger": 1.9540972333137065,
+        "mutlak_tol": 5e-05,
+        "aciklama": "gerçek değer 2"
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile; analitik değer 2"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T16:12:41",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "sin(x) fonksiyonunun 0 ile π arasındaki integralini, aralığı n = 6 alt aralığa ayırarak bileşik trapez yöntemiyle hesaplayınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 3.492,
+        "ham_cevap": "Tamam, bu soruyu adım adım çözelim. Bileşik trapez yöntemiyle sin(x) fonksiyonunun 0 ile π arasındaki integralini hesaplayacağız.\n\n**1. Bileşik Trapez yöntemi Kavramı**\n\nBileşik trapez yöntemi, bir fonksiyonun bir aralığın belirli bir bölümünde (örneğin, 0 ile π arasındaki bir bölüm) hesaplanması için kullanılır. Bu yöntemde, fonksiyonun değerini birkaç kez hesaplayarak, her bir hesaplamanın sonucu ile sonraki hesaplamanın sonucu arasındaki farkı kullanarak, fonksiyonun integralini hesaplarız.\n\n**2. Hesaplama Adımları**\n\n*   **Fonksiyonu Belirleme:**  `f(x) = sin(x)`\n*   **Aralık Belirleme:** 0 ile π arasındaki aralık `[0, π]`\n*   **İçerik Hesaplama:**  `∫[0, π] sin(x) dx`\n*   **Bileşik Hesaplama:**  Bu integralin, 6 eşit parçaya bölünerek, her bir parçayı ayrı ayrı hesaplayıp, sonra bunları birleştirerek sonuç elde edilir.\n\n**3. Bileşik Trapez Yöntemi Hesaplaması**\n\n1.  **1. Parça Hesaplama:**\n    *   `∫[0, π/2] sin(x) dx = [-cos(x)]|[0, π/2] = -cos(π/2) - (-cos(0)) = -0 - (-1) = 1`\n\n2.  **2. 2. Parça Hesaplama:**\n    *   `∫[π/2, π] sin(x) dx = [-cos(x)]|[π/2, π] = -cos(π) - (-cos(π/2)) = -(-1) - (-0) = 1 - 0 = 1`\n\n3.  **3.  Sonuç Hesaplama:**\n    *   `∫[0, π] sin(x) dx = 1 + 1 = 2`\n\n**4. Sonuç**\n\n`∫[0, π] sin(x) dx = 2`\n\n**SONUÇ: 2**",
+        "yukleme_sn": 0.0190607,
+        "uretim_sn": 3.19881,
+        "girdi_token": 178,
+        "cikti_token": 483
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "2",
+      "sayilar": [
+        2.0
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "-": {
+      "metin": "Tamam, bu soruyu adım adım çözelim. Bileşik trapez yöntemiyle sin(x) fonksiyonunun 0 ile π arasındaki integralini hesaplayacağız.\n\n**1. Bileşik Trapez yöntemi Kavramı**\n\nBileşik trapez yöntemi, bir fonksiyonun bir aralığın belirli bir bölümünde (örneğin, 0 ile π arasındaki bir bölüm) hesaplanması için kullanılır. Bu yöntemde, fonksiyonun değerini birkaç kez hesaplayarak, her bir hesaplamanın sonucu ile sonraki hesaplamanın sonucu arasındaki farkı kullanarak, fonksiyonun integralini hesaplarız.\n\n**2. Hesaplama Adımları**\n\n*   **Fonksiyonu Belirleme:**  `f(x) = sin(x)`\n*   **Aralık Belirleme:** 0 ile π arasındaki aralık `[0, π]`\n*   **İçerik Hesaplama:**  `∫[0, π] sin(x) dx`\n*   **Bileşik Hesaplama:**  Bu integralin, 6 eşit parçaya bölünerek, her bir parçayı ayrı ayrı hesaplayıp, sonra bunları birleştirerek sonuç elde edilir.\n\n**3. Bileşik Trapez Yöntemi Hesaplaması**\n\n1.  **1. Parça Hesaplama:**\n    *   `∫[0, π/2] sin(x) dx = [-cos(x)]|[0, π/2] = -cos(π/2) - (-cos(0)) = -0 - (-1) = 1`\n\n2.  **2. 2. Parça Hesaplama:**\n    *   `∫[π/2, π] sin(x) dx = [-cos(x)]|[π/2, π] = -cos(π) - (-cos(π/2)) = -(-1) - (-0) = 1 - 0 = 1`\n\n3.  **3.  Sonuç Hesaplama:**\n    *   `∫[0, π] sin(x) dx = 1 + 1 = 2`\n\n**4. Sonuç**\n\n`∫[0, π] sin(x) dx = 2`\n\n**SONUÇ: 2**",
+      "sayilar": [
+        2.0
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "I (n=6)",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 594,
+    "tepe_vram_mib": 1538,
+    "eklenen_vram_mib": 944,
+    "tepe_ram_rss_mib": 1043.7,
+    "tepe_ram_uss_mib": 843.1,
+    "ornek_sayisi": 19,
+    "sure_sn": 6.05,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

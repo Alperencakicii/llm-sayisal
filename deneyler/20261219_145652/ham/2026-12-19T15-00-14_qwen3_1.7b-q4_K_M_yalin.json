@@ -1,0 +1,34 @@
+{
+  "zaman": "2026-12-19T15:00:14",
+  "kosul": "yalin",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır; r metre cinsinden yarıçaptır. Deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini [1, 2] metre başlangıç aralığıyla bisection yöntemini kullanarak 10^-3 toleransla bulunuz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": false,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 17.172,
+      "ham_cevap": "Verilen problem:\n\n> Küresel bir su deposunun hacmi $ V = \\frac{4}{3} \\pi r^3 $ bağıntısıyla hesaplanır. Deponun hacmi $ V = 10 \\, \\text{m}^3 $ olması için yarıçapın ne olması gerektiğini, başlangıç aralığı [1, 2] metre olarak verilen bir bisection yöntemiyle, $ 10^{-3} $ toleransla bulunuz.\n\n---\n\n### **1. Yöntem ve Formülleri:**\n\nKullanılan yöntem: **Bisection yöntemi**  \n- **Amaç:** Bir fonksiyonun bir aralığında bir kökü bulmak.\n- **Kullanılan fonksiyon:** $ f(r) = \\frac{4}{3} \\pi r^3 - 10 $\n- **Ara adımlar:** $ r_1 = 1 $, $ r_2 = 2 $\n- **Tolerans:** $ 10^{-3} $\n- **İterasyon adımları:** $ r_1, r_2 $ aralığını ikiye böl, $ f(r) $ değerini hesapla, aralığı ayırdan sonra yeni aralıya geç.\n\n---\n\n### **2. İterasyon Adımları:**\n\n#### **İterasyon 1:**\n- $ r_1 = 1 $, $ r_2 = 2 $\n- $ f(1) = \\frac{4}{3} \\pi (1)^3 - 10 \\approx 4.18879 - 10 = -5.81121 $\n- $ f(2) = \\frac{4}{3} \\pi (2)^3 - 10 \\approx 33.51032 - 10 = 23.51032 $\n- $ f(1) < 0 $, $ f(2) > 0 $ → Aralı [1, 2] → yeni aralık [1, 2]\n\n#### **İterasyon 2:**\n- $ r_1 = 1 $, $ r_2 = 2 $\n- $ r_3 = \\frac{1 + 2}{2} = 1.5 $\n- $ f(1.5) = \\frac{4}{3} \\pi (1.5)^3 - 10 \\approx \\frac{4}{3} \\pi (3.375) - 10 \\approx 14.1372 - 10 = 4.1372 $\n- $ f(1.5) > 0 $, $ f(1) < 0 $ → Aralı [1, 1.5]\n\n#### **İterasyon 3:**\n- $ r_1 = 1 $, $ r_2 = 1.5 $\n- $ r_3 = \\frac{1 + 1.5}{2} = 1.25 $\n- $ f(1.25) = \\frac{4}{3} \\pi (1.25)^3 - 10 \\approx \\frac{4}{3} \\pi (1.953125) - 10 \\approx 8.639 - 10 = -1.361 $\n- $ f(1.25) < 0 $, $ f(1.5) > 0 $ → Aralı [1.25, 1.5]\n\n#### **İterasyon 4:**\n- $ r_1 = 1.25 $, $ r_2 = 1.5 $\n- $ r_3 = \\frac{1.25 + 1.5}{2} = 1.375 $\n- $ f(1.375) = \\frac{4}{3} \\pi (1.375)^3 - 10 \\approx \\frac{4}{3} \\pi (2.59375) - 10 \\approx 10.783 - 10 = 0.783 $\n- $ f(1.375) > 0 $, $ f(1.25) < 0 $ → Aralı [1.25, 1.375]\n\n#### **İterasyon 5:**\n- $ r_1 = 1.25 $, $ r_2 = 1.375 $\n- $ r_3 = \\frac{1.25 + 1.375}{2} = 1.3125 $\n- $ f(1.3125) = \\frac{4}{3} \\pi (1.3125)^3 - 10 \\approx \\frac{4}{3} \\pi (2.25) - 10 \\approx 9.4248 - 10 = -0.5752 $\n- $ f(1.3125) < 0 $, $ f(1.375) > 0 $ → Aralı [1.3125, 1.375]\n\n#### **İterasyon 6:**\n- $ r_1 = 1.3125 $, $ r_2 = 1.375 $\n- $ r_3 = \\frac{1.3125 + 1.375}{2} = 1.34375 $\n- $ f(1.34375) = \\frac{4}{3} \\pi (1.34375)^3 - 10 \\approx \\frac{4}{3} \\pi (2.466) - 10 \\approx 10.33 - 10 = 0.33 $\n- $ f(1.34375) > 0 $, $ f(1.3125) < 0 $ → Aralı [1.3125, 1.34375]\n\n#### **İterasyon 7:**\n- $ r_1 = 1.3125 $, $ r_2 = 1.34375 $\n- $ r_3 = \\frac{1.3125 + 1.34375}{2} = 1.328125 $\n- $ f(1.328125) = \\frac{4}{3} \\pi (1.328125)^3 - 10 \\approx \\frac{4}{3} \\pi (2.338) - 10 \\approx 9.76 - 10 = -0.24 $\n- $ f(1.328125) < 0 $, $ f(1.34375) > 0 $ → Aralı [1.328125, 1.34375]\n\n#### **İterasyon 8:**\n- $ r_1 = 1.328125 $, $ r_2 = 1.34375 $\n- $ r_3 = \\frac{1.328125 + 1.34375}{2} = 1.3359375 $\n- $ f(1.3359375) = \\frac{4}{3} \\pi (1.3359375)^3 - 10 \\approx \\frac{4}{3} \\pi (2.383) - 10 \\approx 9.93 - 10 = -0.07 $\n- $ f(1.3359375) < 0 $, $ f(1.34375) > 0 $ → Aralı [1.3359375, 1.34375]\n\n#### **İterasyon 9:**\n- $ r_1 = 1.3359375 $, $ r_2 = 1.34375 $\n- $ r_3 = \\frac{1.3359375 + 1.34375}{2} = 1.33984375 $\n- $ f(1.33984375) = \\frac{4}{3} \\pi (1.33984375)^3 - 10 \\approx \\frac{4}{3} \\pi (2.407) - 10 \\approx 10.13 - 10 = 0.13 $\n- $ f(1.33984375) > 0 $, $ f(1.3359375) < 0 $ → Aralı [1.3359375, 1.33984375]\n\n#### **İterasyon 10:**\n- $",
+      "yukleme_sn": 0.0052399,
+      "uretim_sn": 17.023351999,
+      "girdi_token": 262,
+      "cikti_token": 2048
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "",
+    "sayilar": [],
+    "sonuc_satiri_var": false,
+    "yarim_kaldi": true
+  }
+}

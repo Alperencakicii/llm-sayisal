@@ -1,0 +1,89 @@
+{
+  "soru": {
+    "id": "D2",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "sozel"
+    ],
+    "istenen_yontem": "gauss_seidel",
+    "soru": "Bir fabrika üç ürün üretmektedir; x, y ve z bu ürünlerin günlük üretim miktarlarıdır (ton). Kesim tezgâhı için 5x + y + z = 10 saat, montaj hattı için x + 4y + z = 12 saat, paketleme için x + y + 6z = 21 saat tam olarak kullanılmaktadır. Günlük üretim miktarlarını Gauss-Seidel yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x, y, z)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "mutlak_tol": 0.0001,
+        "aciklama": "ton"
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; A·x = b kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:33:00",
+    "kosul": "yalin",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "Bir fabrika üç ürün üretmektedir; x, y ve z bu ürünlerin günlük üretim miktarlarıdır (ton). Kesim tezgâhı için 5x + y + z = 10 saat, montaj hattı için x + 4y + z = 12 saat, paketleme için x + y + 6z = 21 saat tam olarak kullanılmaktadır. Günlük üretim miktarlarını Gauss-Seidel yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla bulunuz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 25.536,
+        "ham_cevap": "Bu problemi çözmek için, Gauss-Seidel yöntemi kullanacağız. Bu yöntemde, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz.\n\n1. Sıfır başlangıç vektörü oluşturalım:\n   x0 = 0\n   y0 = 0\n   z0 = 0\n\n2. Tolerans ve adımlarını belirleyelim:\n   tol = 10^-4\n   max_iter = 1000\n   eps = tol\n\n3. Formüller oluşturalım:\n   5x + y + z = 10\n   x + 4y + z = 12\n   x + y + 6z = 21\n\n4. Iterasyonlar yapalım:\n   - Iterasyon 0:\n     x1 = (10 - y0 - z0) / 5\n     y1 = (12 - x0 - z0) / 4\n     z1 = (21 - x0 - y0) / 6\n   - Iterasyon 1:\n     x2 = (10 - y1 - z1) / 5\n     y2 = (12 - x1 - z1) / 4\n     z2 = (21 - x1 - y1) / 6\n   - Iterasyon 2:\n     x3 = (10 - y2 - z2) / 5\n     y3 = (12 - x2 - z2) / 4\n     z3 = (21 - x2 - y2) / 6\n   ...\n   - Iterasyon max_iter:\n     x = (10 - y - z) / 5\n     y = (12 - x - z) / 4\n     z = (21 - x - y) / 6\n\n5. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n6. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n7. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n8. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n9. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n10. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n11. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n12. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n13. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n14. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n15. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n16. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n17. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n18. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n19. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n20. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n21. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n22. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n23. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n24. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n25. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n26. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n27. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n28. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n29. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n30. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Seidel yönteminin temelini oluşturuyor.\n\n31. Iterasyonları yaparken, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanıyoruz. Bu, Gauss-Se",
+        "yukleme_sn": 0.0065492,
+        "uretim_sn": 25.389764,
+        "girdi_token": 272,
+        "cikti_token": 2048
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "",
+      "sayilar": [],
+      "sonuc_satiri_var": false,
+      "yarim_kaldi": true
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x, y, z)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 4038,
+    "tepe_vram_mib": 4038,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 5407.4,
+    "tepe_ram_uss_mib": 5207.4,
+    "ornek_sayisi": 71,
+    "sure_sn": 25.75,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

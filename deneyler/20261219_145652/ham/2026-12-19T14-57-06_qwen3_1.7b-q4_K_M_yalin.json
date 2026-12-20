@@ -1,0 +1,36 @@
+{
+  "zaman": "2026-12-19T14:57:06",
+  "kosul": "yalin",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alarak hesaplayınız.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": false,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 17.222,
+      "ham_cevap": "Verilen fonksiyon:  \n$$ f(x) = e^{-x^2} $$  \nİntegrali [0, 1] aralığında **n = 4** adımla **bileşik trapez yöntemi** ile hesaplayalım.\n\n---\n\n### 1. **İntegrali Hesaplamak İçin Gerekli Kavramlar**\n\n- **Bileşik Trapez Yöntemi**:  \n  Verilen aralı [a, b]’yi n eşit parçaya bölerek, her bir parçanın ortasındaki fonksiyon değerini alıp, parçanın yüksekliği olarak hesaplayarak integrali yaklaşık olarak bulur.\n\n- **Formül**:  \n  $$\n  \\int_a^b f(x) \\, dx \\approx \\frac{h}{2} \\left[ f(x_0) + 2f(x_1) + 2f(x_2) + \\cdots + 2f(x_{n-1}) + f(x_n) \\right]\n  $$  \n  burada $ h = \\frac{b - a}{n} $, $ x_i = a + i \\cdot h $.\n\n---\n\n### 2. **Verilen Değerler**\n\n- $ a = 0 $, $ b = 1 $  \n- $ n = 4 $  \n- $ h = \\frac{1 - 0}{4} = 0.25 $\n\n---\n\n### 3. **İterasyon ve Hesaplama**\n\nİlk olarak, $ x_i = 0 + i \\cdot 0.25 $, $ i = 0, 1, 2, 3, 4 $, değerlerini hesaplayalım:\n\n| i | x_i  | f(x_i) = e^{-x_i^2} |\n|---|------|----------------------|\n| 0 | 0.0  | e^{0} = 1.0000        |\n| 1 | 0.25 | e^{-(0.25)^2} = e^{-0.0625} ≈ 0.9394 |\n| 2 | 0.50 | e^{-(0.5)^2} = e^{-0.25} ≈ 0.7788 |\n| 3 | 0.75 | e^{-(0.75)^2} = e^{-0.5625} ≈ 0.5675 |\n| 4 | 1.00 | e^{-(1.0)^2} = e^{-1} ≈ 0.3679 |\n\n---\n\n### 4. **Bileşik Trapez Yöntemi Uygulaması**\n\n$$\n\\int_0^1 e^{-x^2} \\, dx \\approx \\frac{h}{2} \\left[ f(0) + 2f(0.25) + 2f(0.5) + 2f(0.75) + f(1) \\right]\n$$\n\n$$\n\\approx \\frac{0.25}{2} \\left[ 1.0000 + 2(0.9394) + 2(0.7788) + 2(0.5675) + 0.3679 \\right]\n$$\n\n$$\n\\approx \\frac{0.125}{1} \\left[ 1.0000 + 1.8788 + 1.5576 + 1.1350 + 0.3679 \\right]\n$$\n\n$$\n\\approx 0.125 \\times (5.9803) \\approx 0.7475\n$$\n\n---\n\n### 5. **SONUÇ**\n\nSONUÇ: (a) **0.7475**\n\n---\n\n### 6. **İterasyon Tablosu (Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha Daha",
+      "yukleme_sn": 0.0052908,
+      "uretim_sn": 17.12974,
+      "girdi_token": 214,
+      "cikti_token": 2048
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "(a) 0.7475",
+    "sayilar": [
+      0.7475
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": true
+  }
+}

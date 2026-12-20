@@ -1,0 +1,171 @@
+{
+  "soru": {
+    "id": "D2",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "sozel"
+    ],
+    "istenen_yontem": "gauss_seidel",
+    "soru": "Bir fabrika üç ürün üretmektedir; x, y ve z bu ürünlerin günlük üretim miktarlarıdır (ton). Kesim tezgâhı için 5x + y + z = 10 saat, montaj hattı için x + 4y + z = 12 saat, paketleme için x + y + 6z = 21 saat tam olarak kullanılmaktadır. Günlük üretim miktarlarını Gauss-Seidel yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x, y, z)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "mutlak_tol": 0.0001,
+        "aciklama": "ton"
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; A·x = b kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T18:49:36",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "Bir fabrika üç ürün üretmektedir; x, y ve z bu ürünlerin günlük üretim miktarlarıdır (ton). Kesim tezgâhı için 5x + y + z = 10 saat, montaj hattı için x + 4y + z = 12 saat, paketleme için x + y + 6z = 21 saat tam olarak kullanılmaktadır. Günlük üretim miktarlarını Gauss-Seidel yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "dogrusal_sistem",
+          "ozet": "Bir fabrika üç ürün üretmektedir; x, y ve z bu ürünlerin günlük üretim miktarlarıdır (ton). Kesim tezgâhı için 5x + y + z = 10 saat, montaj hattı için x + 4y + z = 12 saat, paketleme için x + y + 6z = 21 saat tam olarak kullanılmaktadır. Günlük üretim miktarlarını Gauss-Seidel yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla bulunuz.",
+          "verilenler": [
+            {
+              "ad": "x",
+              "deger": "0",
+              "birim": "ton"
+            },
+            {
+              "ad": "y",
+              "deger": "0",
+              "birim": "ton"
+            },
+            {
+              "ad": "z",
+              "deger": "0",
+              "birim": "ton"
+            }
+          ],
+          "istenen": "Günlük üretim miktarlarını (x, y, z) Gauss-Seidel yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla bulunuz."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "ham_cevap": "{\n  \"soru_turu\": \"dogrusal_sistem\",\n  \"ozet\": \"Bir fabrika üç ürün üretmektedir; x, y ve z bu ürünlerin günlük üretim miktarlarıdır (ton). Kesim tezgâhı için 5x + y + z = 10 saat, montaj hattı için x + 4y + z = 12 saat, paketleme için x + y + 6z = 21 saat tam olarak kullanılmaktadır. Günlük üretim miktarlarını Gauss-Seidel yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"x\", \"deger\": \"0\", \"birim\": \"ton\"},\n    {\"ad\": \"y\", \"deger\": \"0\", \"birim\": \"ton\"},\n    {\"ad\": \"z\", \"deger\": \"0\", \"birim\": \"ton\"}\n  ],\n  \"istenen\": \"Günlük üretim miktarlarını (x, y, z) Gauss-Seidel yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla bulunuz.\"\n}",
+        "yukleme_sn": 0.0054054,
+        "uretim_sn": 2.257463,
+        "girdi_token": 499,
+        "cikti_token": 275,
+        "sure_sn": 2.529
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem",
+        "cevap": {
+          "yontem": "gauss_seidel",
+          "A": [
+            [
+              5,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1
+            ],
+            [
+              1,
+              1,
+              6
+            ]
+          ],
+          "b": [
+            10,
+            12,
+            21
+          ],
+          "baslangic": [
+            0,
+            0,
+            0
+          ],
+          "omega": 0,
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "ham_cevap": "{\n  \"yontem\": \"gauss_seidel\",\n  \"A\": [\n    [5, 1, 1],\n    [1, 4, 1],\n    [1, 1, 6]\n  ],\n  \"b\": [10, 12, 21],\n  \"baslangic\": [0, 0, 0],\n  \"omega\": 0,\n  \"tolerans\": 1e-4,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0055577,
+        "uretim_sn": 0.921125,
+        "girdi_token": 345,
+        "cikti_token": 112,
+        "sure_sn": 1.04
+      }
+    ],
+    "konu_model": "dogrusal_sistem",
+    "konu": "dogrusal_sistem",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Çözüm:</b> x ≈ 1.000007249,  y ≈ 1.999995068,  z ≈ 2.999999614"
+      ]
+    },
+    "_sinif_turu": "dogrusal_sistem"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözüm: x ≈ 1.000007249,  y ≈ 1.999995068,  z ≈ 2.999999614 Kaynak kontrolü bütün katsayılar soruda geçiyor Köşegen baskınlık sağlanıyor Spektral yarıçap ρ(T) 0.091287 Durma nedeni: 6. iterasyonda ||x_(k) - x_(k-1)||∞ = 4.379e-05 < tol = 0.0001. Artık ||Ax − b||∞ = 3.09e-05 Bağımsız kontrol (doğrudan çözüm): [1.0, 2.0, 3.0];  en büyük fark 7.25e-06",
+      "sayilar": [
+        1.000007249,
+        1.999995068,
+        2.999999614
+      ]
+    },
+    "-": {
+      "metin": "Çözüm: x ≈ 1.000007249,  y ≈ 1.999995068,  z ≈ 2.999999614 Kaynak kontrolü bütün katsayılar soruda geçiyor Köşegen baskınlık sağlanıyor Spektral yarıçap ρ(T) 0.091287 Durma nedeni: 6. iterasyonda ||x_(k) - x_(k-1)||∞ = 4.379e-05 < tol = 0.0001. Artık ||Ax − b||∞ = 3.09e-05 Bağımsız kontrol (doğrudan çözüm): [1.0, 2.0, 3.0];  en büyük fark 7.25e-06",
+      "sayilar": [
+        1.000007249,
+        1.999995068,
+        2.999999614
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x, y, z)",
+        "tip": "vektor",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1455,
+    "tepe_vram_mib": 3187,
+    "eklenen_vram_mib": 1732,
+    "tepe_ram_rss_mib": 1076.5,
+    "tepe_ram_uss_mib": 874.5,
+    "ornek_sayisi": 19,
+    "sure_sn": 6.02,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

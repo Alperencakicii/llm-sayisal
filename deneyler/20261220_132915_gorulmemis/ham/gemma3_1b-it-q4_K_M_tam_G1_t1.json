@@ -1,0 +1,87 @@
+{
+  "soru": {
+    "id": "G1",
+    "konu": "integral",
+    "turler": [
+      "sozel"
+    ],
+    "istenen_yontem": "trapez_bilesik",
+    "soru": "Bir depoya t dakika boyunca Q(t) = 20 + 4t − 0,3t^2 litre/dakika debiyle su akmaktadır. 0 ile 6. dakikalar arasında depoya giren toplam su miktarını, zaman aralığını 6 eşit parçaya bölerek trapez kuralıyla yaklaşık olarak hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "toplam su (trapez, n=6)",
+        "tip": "sayi",
+        "deger": 170.1,
+        "mutlak_tol": 5e-05,
+        "aciklama": "litre; gerçek değer 170,4"
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile; çapraz kontrol: analitik integral ve trapez hata formülü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:31:13",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "Bir depoya t dakika boyunca Q(t) = 20 + 4t − 0,3t^2 litre/dakika debiyle su akmaktadır. 0 ile 6. dakikalar arasında depoya giren toplam su miktarını, zaman aralığını 6 eşit parçaya bölerek trapez kuralıyla yaklaşık olarak hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "dogrusal_sistem",
+          "ozet": "Depoya giren toplam su miktarını yaklaşık olarak hesaplayacağız.",
+          "verilenler": [],
+          "istenen": "0 ile 6 dakika arasındaki depoya giren toplam su miktarını, zaman aralığını 6 eşit parçaya bölerek hesaplayınız."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.016,
+        "ham_cevap": "{\n\"soru_turu\": \"dogrusal_sistem\",\n\"ozet\": \"Depoya giren toplam su miktarını yaklaşık olarak hesaplayacağız.\",\n\"verilenler\": [],\n\"istenen\": \"0 ile 6 dakika arasındaki depoya giren toplam su miktarını, zaman aralığını 6 eşit parçaya bölerek hesaplayınız.\"\n}",
+        "yukleme_sn": 0.0050383,
+        "uretim_sn": 0.69736,
+        "girdi_token": 413,
+        "cikti_token": 86
+      }
+    ],
+    "konu_model": "dogrusal_sistem",
+    "konu": "integral",
+    "konu_duzeltme": "Dil modeli soruyu 'dogrusal_sistem' olarak sınıflandırdı; soruda yalnızca 'Sayısal integral' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'integral' olarak düzeltti.",
+    "hata": "LLM HATASI: Expecting value: line 6 column 728 (char 840)",
+    "_sinif_turu": "integral"
+  },
+  "cevap": {},
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "toplam su (trapez, n=6)",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1367,
+    "tepe_vram_mib": 2314,
+    "eklenen_vram_mib": 947,
+    "tepe_ram_rss_mib": 1088.9,
+    "tepe_ram_uss_mib": 893.0,
+    "ornek_sayisi": 28,
+    "sure_sn": 9.03,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

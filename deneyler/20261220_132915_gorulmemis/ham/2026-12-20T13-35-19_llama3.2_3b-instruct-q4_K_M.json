@@ -1,0 +1,108 @@
+{
+  "zaman": "2026-12-20T13:35:19",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "f(x) = cos(x) fonksiyonunun x = 0,5 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,2 ve (b) h = 0,1 için hesaplayınız. (c) Gerçek değer −cos(0,5) olduğuna göre h yarıya inince hatanın yaklaşık kaç kat azaldığını belirtiniz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "turev",
+        "ozet": "f(x) = cos(x) fonksiyonunun x = 0,5 noktasındaki ikinci türevini hesaplayiniz.",
+        "verilenler": [
+          {
+            "ad": "h",
+            "deger": "0.2",
+            "birim": ""
+          },
+          {
+            "ad": "h",
+            "deger": "0.1",
+            "birim": ""
+          }
+        ],
+        "istenen": "f(x) = cos(x) fonksiyonunun x = 0,5 noktasındaki ikinci türevini hesaplayiniz ve h yarıya inince hatanın yaklaşık kaç kat azaldığını belirtiniz."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 2.164,
+      "ham_cevap": "{\"soru_turu\": \"turev\", \"ozet\": \"f(x) = cos(x) fonksiyonunun x = 0,5 noktasındaki ikinci türevini hesaplayiniz.\", \"verilenler\": [{\"ad\": \"h\", \"deger\": \"0.2\", \"birim\": \"\"}, {\"ad\": \"h\", \"deger\": \"0.1\", \"birim\": \"\"}], \"istenen\": \"f(x) = cos(x) fonksiyonunun x = 0,5 noktasındaki ikinci türevini hesaplayiniz ve h yarıya inince hatanın yaklaşık kaç kat azaldığını belirtiniz.\"}",
+      "yukleme_sn": 0.0055076,
+      "uretim_sn": 1.887363,
+      "girdi_token": 422,
+      "cikti_token": 143
+    },
+    {
+      "asama": "konu_formu:turev:a",
+      "alt_soru": "f(x) = cos(x) fonksiyonunun x = 0,5 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,2 hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "cos(x)",
+        "nokta": 0.5,
+        "h_degerleri": [
+          0.2
+        ],
+        "fark_turu": "merkezi",
+        "mertebe": 2
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 0.721,
+      "ham_cevap": "{\"fonksiyon\": \"cos(x)\", \"nokta\": 0.5, \"h_degerleri\": [0.2], \"fark_turu\": \"merkezi\", \"mertebe\": 2}",
+      "yukleme_sn": 0.005362,
+      "uretim_sn": 0.584743,
+      "girdi_token": 209,
+      "cikti_token": 49
+    },
+    {
+      "asama": "konu_formu:turev:b",
+      "alt_soru": "f(x) = cos(x) fonksiyonunun x = 0,5 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 için hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "cos(x)",
+        "nokta": 0.5,
+        "h_degerleri": [
+          0.1
+        ],
+        "fark_turu": "merkezi",
+        "mertebe": 2
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 0.676,
+      "ham_cevap": "{\"fonksiyon\": \"cos(x)\", \"nokta\": 0.5, \"h_degerleri\": [0.1], \"fark_turu\": \"merkezi\", \"mertebe\": 2}",
+      "yukleme_sn": 0.0056114,
+      "uretim_sn": 0.586325,
+      "girdi_token": 210,
+      "cikti_token": 49
+    }
+  ],
+  "konu_model": "turev",
+  "konu": "turev",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "hesap",
+      "metin": "h = 0,2 ve"
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "h = 0,1 için hesaplayınız."
+    },
+    {
+      "etiket": "c",
+      "tur": "analiz",
+      "metin": "Gerçek değer −cos(0,5) olduğuna göre h yarıya inince hatanın yaklaşık kaç kat azaldığını belirtiniz."
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>h = 0.2:</b> -0.8746611843",
+      "<b>h = 0.1:</b> -0.8768514868",
+      "<b>Mutlak hatalar:</b> h = 0.2: 0.002921,  h = 0.1: 0.0007311;  h 0.2 → 0.1: hata yaklaşık 4 kat azalır"
+    ]
+  }
+}

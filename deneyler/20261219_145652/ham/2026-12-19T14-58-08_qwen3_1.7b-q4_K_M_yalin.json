@@ -1,0 +1,36 @@
+{
+  "zaman": "2026-12-19T14:58:08",
+  "kosul": "yalin",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t^2 + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. (a) Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız. (b) Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": false,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 12.017,
+      "ham_cevap": "Verilen hız fonksiyonu:  \n$$\nv(t) = 3t^2 + 2t\n$$  \nve zaman aralığı: $ t = 0 $ ile $ t = 4 $ saniye.  \n**(a) Düz bir yolda hareket eden bir aracın ilk 4 saniye içinde aldığı yolu bileşik trapez yöntemiyle $ n = 8 $ alt aralık kullanarak hesaplayınız.**\n\n---\n\n### **Ara Adımlar ve Yöntem**\n\nBileşik trapez yöntemi, bir fonksiyonun bir aralıktaki değişimini tahmin etmek için kullanılır. Bu yöntem, verilen fonksiyonun $ n $ adet alt aralıktan oluşmuş bir şekilde tanımlanır. Bu durumda, aralıklar eşit uzunlukta olur.\n\nVerilen fonksiyon:  \n$$\nv(t) = 3t^2 + 2t\n$$  \nve $ t = 0 $ ile $ t = 4 $ arasında $ n = 8 $ alt aralık kullanılır.  \nBu durumda, aralıklar:  \n$$\n\\Delta t = \\frac{4 - 0}{8} = 0.5 \\text{ s}\n$$\n\n---\n\n### **1. Adım: Alt Aralıkların Başlangıç ve Son Değerleri**\n\nAlt aralıklar:  \n$$\nt_0 = 0, \\quad t_1 = 0.5, \\quad t_2 = 1.0, \\quad t_3 = 1.5, \\quad t_4 = 2.0, \\quad t_5 = 2.5, \\quad t_6 = 3.0, \\quad t_7 = 3.5, \\quad t_8 = 4.0\n$$\n\n---\n\n### **2. Adım: Hız Değerleri Hesapla**\n\nHız fonksiyonu $ v(t) = 3t^2 + 2t $, bu yüzden hız değerleri:\n\n| $ t $   | $ v(t) $ |\n|----------|------------|\n| 0        | 0          |\n| 0.5      | $ 3(0.5)^2 + 2(0.5) = 0.75 + 1 = 1.75 $ |\n| 1.0      | $ 3(1)^2 + 2(1) = 3 + 2 = 5 $ |\n| 1.5      | $ 3(2.25) + 3 = 6.75 + 3 = 9.75 $ |\n| 2.0      | $ 3(4) + 4 = 12 + 4 = 16 $ |\n| 2.5      | $ 3(6.25) + 5 = 18.75 + 5 = 23.75 $ |\n| 3.0      | $ 3(9) + 6 = 27 + 6 = 33 $ |\n| 3.5      | $ 3(12.25) + 7 = 36.75 + 7 = 43.75 $ |\n| 4.0      | $ 3(16) + 8 = 48 + 8 = 56 $ |\n\n---\n\n### **3. Adım: Bileşik Trapez Yöntemi Uygulaması**\n\nBileşik trapez yöntemi, her bir alt aralığın integralini tahmin eder ve toplar:\n\n$$\n\\int_0^4 v(t) \\, dt \\approx \\sum_{i=1}^{n} \\frac{\\Delta t}{2} [v(t_{i-1}) + v(t_i)]\n$$\n\nBurada $ n = 8 $, $ \\Delta t = 0.5 $, ve $ v(t_{i-1}) $, $ v(t_i) $ değerleri yukarıdaki tablodan alınmıştır.\n\n---\n\n### **4. Adım: Toplam Hesapla**\n\n$$\n\\begin{aligned}\n\\text{Toplam} &= \\frac{0.5}{2} \\left[ v(0) + v(0.5) + v(1.0) + v(1.5) + v(2.0) + v(2.5) + v(3.0) + v(3.5) + v(4.0) \\right] \\\\\n&= \\frac{0.5}{2} \\left[ 0 + 1.75 + 5 + 9.75 + 16 + 23.75 + 33 + 43.75 + 56 \\right] \\\\\n&= \\frac{0.5}{2} \\left[ 186.5 \\right] \\\\\n&= 0.25 \\times 186.5 = 46.625\n\\end{aligned}\n$$\n\n---\n\n### **5. Adım: SONUÇ**\n\nSONUÇ: (a) **46.625**  \n\n---\n\n### **(b) Gerçek Yolu Analitik Olarak Bulalım**\n\nVerilen hız fonksiyonu:  \n$$\nv(t) = 3t^2 + 2t\n$$  \nBu fonksiyonun integrali:\n\n$$\n\\int_0^4 v(t) \\, dt = \\int_0^4 (3t^2 + 2t) \\, dt = \\left[ t^3 + t^2 \\right]_0^4 = 4^3 + 4^2 = 64 + 16 = 80\n$$\n\n---\n\n### **6. Adım: Trapez Sonucunun Mutlak Hatasını Veriniz**\n\nTrapez yönteminin mutlak hata oranı:\n\n$$\n\\text{Mutlak Hata} = \\left| \\text{Gerçek Değer} - \\text{Trapez Sonucu} \\right| = \\left| 80 - 46.625 \\right| = 33.375\n$$\n\n---\n\n### **SONUÇ:**\n\n(a) **46.625**  \n(b) **33.375**",
+      "yukleme_sn": 0.0082783,
+      "uretim_sn": 11.914326,
+      "girdi_token": 282,
+      "cikti_token": 1431
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "(a) 46.625",
+    "sayilar": [
+      46.625
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "zaman": "2026-12-19T15:38:00",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 alarak 10^-4 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 ile 10^-4 toleransla çözme",
+        "verilenler": [
+          {
+            "ad": "x0",
+            "deger": "1",
+            "birim": ""
+          },
+          {
+            "ad": "tolerans",
+            "deger": "10^-4",
+            "birim": ""
+          }
+        ],
+        "istenen": "x degeri 10^-4 toleransla yakınsan mı?"
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.592,
+      "ham_cevap": "{\"soru_turu\": \"sabit_nokta\", \"ozet\": \"x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 ile 10^-4 toleransla çözme\", \"verilenler\": [{\"ad\": \"x0\", \"deger\": \"1\", \"birim\": \"\"}, {\"ad\": \"tolerans\", \"deger\": \"10^-4\", \"birim\": \"\"}], \"istenen\": \"x degeri 10^-4 toleransla yakınsan mı?\"}",
+      "yukleme_sn": 0.0069383,
+      "uretim_sn": 1.503418,
+      "girdi_token": 368,
+      "cikti_token": 121
+    },
+    {
+      "asama": "konu_formu:sabit_nokta",
+      "cevap": {
+        "denklemler": [
+          "x = cos(x)",
+          "x0 = 1"
+        ],
+        "baslangic": [
+          -0.5403023058681398
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 0.812,
+      "ham_cevap": "{\"denklemler\": [\"x = cos(x)\", \"x0 = 1\"], \"baslangic\": [-0.5403023058681398], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0090043,
+      "uretim_sn": 0.637814,
+      "girdi_token": 198,
+      "cikti_token": 54
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> başlangıç değerleri soruda yok ([-0.5403023058681398])."
+    ]
+  }
+}

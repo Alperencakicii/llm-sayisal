@@ -1,0 +1,34 @@
+{
+  "zaman": "2026-12-20T16:12:34",
+  "kosul": "yalin",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "Doğrusal hareket eden bir aracın hızı v(t) = 3t^2 − 2t + 1 m/s olarak veriliyor. Aracın t = 0 ile t = 4 saniye arasında aldığı yolu, 8 alt aralıklı bileşik trapez kuralıyla yaklaşık olarak bulunuz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 2.761,
+      "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**1. Kuralı Anlama**\n\n*   **Trapez Kuralı:** Bir aracın bir süre boyunca hareket ettiği için, bu süre boyunca aldığı yol, her bir adımda (t = t1, t = t2, vb.)  bir m'lik farktır.\n*   **Trapez Kuralı Formülü:** Bir trapez kuralı için, yolun toplamı, her bir adımda (t1, t2, vb.)  bir m'lik farkın toplamıdır.\n\n**2. Kuralı Uygulama**\n\nTrapez kuralı formülünü kullanarak, aracın aldığı yolu bulalım:\n\n*   **t = 0 ile t = 4:**  Bu süre boyunca aracın aldığı yol, 0'dan 4'e kadar olan her bir adımda bir m'lik farktır.\n*   **Yolun toplamı:**  Bu nedenle, aracın aldığı yol, 4'e kadar olan her bir adımda bir m'lik farkın toplamıdır.\n\nBu nedenle, aracın aldığı yol şu şekilde hesaplanır:\n\n*   **Yol = (4 - 0) * (3^2) - 2 * (0^2) + 1 = 4 * 9 - 0 + 1 = 36 - 0 + 1 = 37 m**\n\n**3. Şıklar ve Doğrulama**\n\nŞıklar şunlardır:\n\n(a) 37\n(b) 38\n(c) 39\n(d) 40\n(e) 41\n(f) 42\n\n**4. Sonuç**\n\nYol: 37 m",
+      "yukleme_sn": 0.0054017,
+      "uretim_sn": 2.505932,
+      "girdi_token": 208,
+      "cikti_token": 381
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "",
+    "sayilar": [],
+    "sonuc_satiri_var": false,
+    "yarim_kaldi": false
+  }
+}

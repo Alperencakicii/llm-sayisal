@@ -1,0 +1,184 @@
+{
+  "soru": {
+    "id": "I2",
+    "konu": "integral",
+    "turler": [
+      "sozel",
+      "coklu"
+    ],
+    "istenen_yontem": "trapez_bilesik",
+    "soru": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t^2 + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. (a) Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız. (b) Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yol (trapez, n=8)",
+        "tip": "sayi",
+        "deger": 80.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "metre"
+      },
+      {
+        "sik": "b",
+        "ad": "mutlak hata",
+        "tip": "sayi",
+        "deger": 0.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "gerçek yol 80 m"
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile; gerçek değer analitik (t³ + t²)"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T12:33:51",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t^2 + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. (a) Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız. (b) Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "integral",
+          "ozet": "Düz bir yolda hareket eden bir aracın ilk 4 saniyede aldığı yolu hesaplamak",
+          "verilenler": [
+            {
+              "ad": "t",
+              "deger": "4",
+              "birim": "saniye"
+            },
+            {
+              "ad": "n",
+              "deger": "8",
+              "birim": ""
+            }
+          ],
+          "istenen": "Aracın ilk 4 saniyede aldığı yolu hesaplayiniz."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.661,
+        "ham_cevap": "{\"soru_turu\": \"integral\", \"ozet\": \"Düz bir yolda hareket eden bir aracın ilk 4 saniyede aldığı yolu hesaplamak\", \"verilenler\": [{\"ad\": \"t\", \"deger\": \"4\", \"birim\": \"saniye\"}, {\"ad\": \"n\", \"deger\": \"8\", \"birim\": \"\"}], \"istenen\": \"Aracın ilk 4 saniyede aldığı yolu hesaplayiniz.\"}",
+        "yukleme_sn": 0.0067892,
+        "uretim_sn": 1.377695,
+        "girdi_token": 442,
+        "cikti_token": 107
+      },
+      {
+        "asama": "konu_formu:integral:a",
+        "alt_soru": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t^2 + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız.",
+        "cevap": {
+          "yontem": "trapez_bilesik",
+          "fonksiyon": "3t^2 + 2t",
+          "alt_sinir": 0,
+          "ust_sinir": 4,
+          "n_degerleri": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 0.954,
+        "ham_cevap": "{\"yontem\": \"trapez_bilesik\", \"fonksiyon\": \"3t^2 + 2t\", \"alt_sinir\": 0, \"ust_sinir\": 4, \"n_degerleri\": [0, 1, 2, 3, 4]}",
+        "yukleme_sn": 0.005786,
+        "uretim_sn": 0.807793,
+        "girdi_token": 262,
+        "cikti_token": 65
+      }
+    ],
+    "konu_model": "integral",
+    "konu": "integral",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "hesap",
+        "metin": "Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız."
+      },
+      {
+        "etiket": "b",
+        "tur": "analiz",
+        "metin": "Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz."
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>n = 1:</b> 112,  <b>n = 2:</b> 88,  <b>n = 3:</b> 83.55555556,  <b>n = 4:</b> 82",
+        "<b>Mutlak hatalar:</b> n = 1: 32,  n = 2: 8,  n = 3: 3.556,  n = 4: 2;  n 3 → 4: hata yaklaşık 1.78 kat azalır"
+      ]
+    },
+    "_sinif_turu": "integral"
+  },
+  "cevap": {
+    "a": {
+      "metin": "n = 1: 112,  n = 2: 88,  n = 3: 83.55555556,  n = 4: 82 İfade çözümleme '3t^2 + 2t' → 3*t**2 + 2*t Kaynak kontrolü sınırlar [0, 4], n = [1, 2, 3, 4] Ardışık fark oranı ≈ 2.857 (O(h²) için beklenen ≈ 4). Bağımsız kontrol (sembolik integral): 80;  en büyük n için gerçek hata 2.",
+      "sayilar": [
+        1.0,
+        112.0,
+        2.0,
+        88.0,
+        3.0,
+        83.55555556,
+        4.0,
+        82.0
+      ]
+    },
+    "b": {
+      "metin": "Mutlak hatalar: n = 1: 32,  n = 2: 8,  n = 3: 3.556,  n = 4: 2;  n 3 → 4: hata yaklaşık 1.78 kat azalır n = 1 → 2 (adım 2 kat küçüldü): hata 32 → 8, yaklaşık 4 kat azalır; gözlenen mertebe ≈ 2.00. n = 2 → 3 (adım 1.5 kat küçüldü): hata 8 → 3.56, yaklaşık 2.25 kat azalır; gözlenen mertebe ≈ 2.00. n = 3 → 4 (adım 1.333 kat küçüldü): hata 3.56 → 2, yaklaşık 1.78 kat azalır; gözlenen mertebe ≈ 2.00. Hata adımın yaklaşık 2. kuvvetiyle azalıyor: kesme hatası O(h²). Basit trapez (n = 1) eğriyi uç noktalarını birleştiren tek bir doğru parçasıyla yaklaşıklar; eğrinin aralık içindeki biçimini hiç görmediği için hatası büyüktür (32). Gerçek değer 80 (analitik (sembolik) hesap; bağımsız kontrolden)",
+      "sayilar": [
+        1.0,
+        32.0,
+        2.0,
+        8.0,
+        3.0,
+        3.556,
+        4.0,
+        2.0,
+        3.0,
+        4.0,
+        1.78
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yol (trapez, n=8)",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "mutlak hata",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1138,
+    "tepe_vram_mib": 3668,
+    "eklenen_vram_mib": 2530,
+    "tepe_ram_rss_mib": 1118.3,
+    "tepe_ram_uss_mib": 919.5,
+    "ornek_sayisi": 18,
+    "sure_sn": 5.67,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

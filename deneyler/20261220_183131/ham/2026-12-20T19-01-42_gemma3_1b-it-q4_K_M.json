@@ -1,0 +1,64 @@
+{
+  "zaman": "2026-12-20T19:01:42",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alarak hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "dogrusal_sistem",
+        "ozet": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle 4 alınıyor.",
+        "verilenler": [],
+        "istenen": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle 4 alınıyor."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n\"soru_turu\": \"dogrusal_sistem\",\n\"ozet\": \"f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle 4 alınıyor.\",\n\"verilenler\": [],\n\"istenen\": \"f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle 4 alınıyor.\"\n}",
+      "yukleme_sn": 0.0056285,
+      "uretim_sn": 0.838088,
+      "girdi_token": 376,
+      "cikti_token": 114,
+      "sure_sn": 1.173
+    },
+    {
+      "asama": "konu_formu:integral",
+      "cevap": {
+        "yontem": "belirtilmemis",
+        "fonksiyon": "e^(-x^2)",
+        "alt_sinir": 0,
+        "ust_sinir": 1,
+        "n_degerleri": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"fonksiyon\": \"e^(-x^2)\",\n  \"alt_sinir\": 0,\n  \"ust_sinir\": 1,\n  \"n_degerleri\": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,",
+      "yukleme_sn": 0.0057192,
+      "uretim_sn": 6.908052,
+      "girdi_token": 216,
+      "cikti_token": 843,
+      "ilk_hata": "Expecting value: line 6 column 726 (char 819)",
+      "yeniden_denendi": true,
+      "ham_cevap_2": "{\n  \"yontem\": \"belirtilmemis\",\n  \"fonksiyon\": \"e^(-x^2)\",\n  \"alt_sinir\": 0,\n  \"ust_sinir\": 1,\n  \"n_degerleri\": [4, 4, 4, 4]\n}",
+      "sure_sn": 7.098
+    }
+  ],
+  "konu_model": "dogrusal_sistem",
+  "konu": "integral",
+  "konu_duzeltme": "Dil modeli soruyu 'dogrusal_sistem' olarak sınıflandırdı; soruda yalnızca 'Sayısal integral' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'integral' olarak düzeltti.",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>n = 4:</b> 0.7429840978,  <b>n = 4:</b> 0.7429840978,  <b>n = 4:</b> 0.7429840978,  <b>n = 4:</b> 0.7429840978"
+    ]
+  }
+}

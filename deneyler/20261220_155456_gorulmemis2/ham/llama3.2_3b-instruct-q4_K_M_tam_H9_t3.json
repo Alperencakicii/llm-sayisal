@@ -1,0 +1,145 @@
+{
+  "soru": {
+    "id": "H9",
+    "konu": "sabit_nokta",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sabit_nokta_sistem",
+    "soru": "u = (u^2 + v^2 + 8)/10 ve v = (u·v^2 + u + 8)/10 doğrusal olmayan sistemini (u, v) = (0, 0) başlangıcıyla sabit nokta iterasyonu kullanarak 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(u, v)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          1.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik çözüm (1, 1); kalıntı ≈ 0 ve adalet kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T16:46:27",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "u = (u^2 + v^2 + 8)/10 ve v = (u·v^2 + u + 8)/10 doğrusal olmayan sistemini (u, v) = (0, 0) başlangıcıyla sabit nokta iterasyonu kullanarak 10^-5 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "Doğrusal olmayan sistem (u, v) = (u^2 + v^2 + 8)/10 ve (u·v^2 + u + 8)/10'ni sabit nokta iterasyonuna uygulayarak 10^-5 toleransla 0, 0 başlangıcıyla çözme.",
+          "verilenler": [
+            {
+              "ad": "u",
+              "deger": "0",
+              "birim": ""
+            },
+            {
+              "ad": "v",
+              "deger": "0",
+              "birim": ""
+            }
+          ],
+          "istenen": "Sabit nokta iterasyonuna uygulanan sistemde u ve v degerlerinin ne kadar yakınsa, sistem çözülmüş sayılır."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "ham_cevap": "{\"soru_turu\": \"sabit_nokta\", \"ozet\": \"Doğrusal olmayan sistem (u, v) = (u^2 + v^2 + 8)/10 ve (u·v^2 + u + 8)/10'ni sabit nokta iterasyonuna uygulayarak 10^-5 toleransla 0, 0 başlangıcıyla çözme.\", \"verilenler\": [{\"ad\": \"u\", \"deger\": \"0\", \"birim\": \"\"}, {\"ad\": \"v\", \"deger\": \"0\", \"birim\": \"\"}], \"istenen\": \"Sabit nokta iterasyonuna uygulanan sistemde u ve v degerlerinin ne kadar yakınsa, sistem çözülmüş sayılır.\"}",
+        "yukleme_sn": 0.0061373,
+        "uretim_sn": 2.107373999,
+        "girdi_token": 407,
+        "cikti_token": 172,
+        "sure_sn": 2.387
+      },
+      {
+        "asama": "konu_formu:sabit_nokta",
+        "cevap": {
+          "denklemler": [
+            "u = (u^2 + v^2 + 8)/10",
+            "v = (u·v^2 + u + 8)/10"
+          ],
+          "baslangic": [
+            0,
+            0
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "ham_cevap": "{\"denklemler\": [\"u = (u^2 + v^2 + 8)/10\", \"v = (u·v^2 + u + 8)/10\"], \"baslangic\": [0, 0], \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0054142,
+        "uretim_sn": 0.873772,
+        "girdi_token": 237,
+        "cikti_token": 70,
+        "sure_sn": 1.0
+      }
+    ],
+    "konu_model": "sabit_nokta",
+    "konu": "sabit_nokta",
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 1e-05 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Çözüm:</b> u ≈ 0.9999972518,  v ≈ 0.9999972518"
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözüm: u ≈ 0.9999972518,  v ≈ 0.9999972518 Sistem u = u**2/10 + v**2/10 + 4/5; v = u*v**2/10 + u/10 + 4/5 ||J(X₀)||∞ < 1 0.1 Durma nedeni: 13. iterasyonda ||X_(n+1) - X_n||∞ = 4.122e-06 < tol = 1e-05.",
+      "sayilar": [
+        0.9999972518,
+        0.9999972518
+      ]
+    },
+    "-": {
+      "metin": "Çözüm: u ≈ 0.9999972518,  v ≈ 0.9999972518 Sistem u = u**2/10 + v**2/10 + 4/5; v = u*v**2/10 + u/10 + 4/5 ||J(X₀)||∞ < 1 0.1 Durma nedeni: 13. iterasyonda ||X_(n+1) - X_n||∞ = 4.122e-06 < tol = 1e-05.",
+      "sayilar": [
+        0.9999972518,
+        0.9999972518
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(u, v)",
+        "tip": "vektor",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1571,
+    "tepe_vram_mib": 4152,
+    "eklenen_vram_mib": 2581,
+    "tepe_ram_rss_mib": 1088.2,
+    "tepe_ram_uss_mib": 888.9,
+    "ornek_sayisi": 20,
+    "sure_sn": 6.22,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

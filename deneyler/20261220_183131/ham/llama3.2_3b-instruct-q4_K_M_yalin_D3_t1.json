@@ -1,0 +1,115 @@
+{
+  "soru": {
+    "id": "D3",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "hata_teshisi",
+      "coklu"
+    ],
+    "istenen_yontem": "jacobi",
+    "soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. (a) Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. (b) Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "deger": "yakinsamaz",
+        "anahtar_noktalar": [
+          "köşegen baskın değil",
+          "spektral yarıçap > 1",
+          "ıraksar"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          1.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": "sıra değiştirince köşegen baskın"
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; spektral yarıçap numpy.linalg.eigvals ile"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T19:22:54",
+    "kosul": "yalin",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. (a) Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. (b) Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 25.395,
+        "ham_cevap": "Soruyu çözmek için Jacobi yöntemiyle proceeds edeceğiz.\n\n(a) Sıfır başlangıçtan Jacobi iterasyonu yakınsa, denklemlerin sırayla kullanılması yeterli olacaktır. Jacobi yönteminde, her iterasyonda x ve y değişkenlerinin değişimini hesaplamak için her değişken için denklemlerin birincisini kullanırız. Bu nedenle, x + 2y = 3 ve 3x + y = 4 sisteminde, x ve y değişkenlerinin değişimini hesaplamak için her değişken için denklemlerin birincisini kullanabiliriz.\n\n(b) Sıfır başlangıçtan Jacobi iterasyonu yakınsa, denklemlerin sırayla kullanılması yeterli olacaktır. Jacobi yönteminde, her iterasyonda x ve y değişkenlerinin değişimini hesaplamak için her değişken için denklemlerin birincisini kullanırız. Bu nedenle, x + 2y = 3 ve 3x + y = 4 sisteminde, x ve y değişkenlerinin değişimini hesaplamak için her değişken için denklemlerin birincisini kullanabiliriz.\n\nSistemi Jacobi yöntemiyle 10^-5 toleransla çözme:\n\n1. x + 2y = 3 => x = 3 - 2y\n2. 3x + y = 4 => 3(3 - 2y) + y = 4\n\nDenklemlerin sırayla kullanılması yeterli olacaktır.\n\n3. x = 3 - 2y => 3 - 2y + 2y = 3 => x = 3\n4. 3x + y = 4 => 3(3) + y = 4 => 9 + y = 4 => y = -5\n\nx = 3 - 2y => 3 - 2(-5) = 13\n3x + y = 4 => 3(13) + (-5) = 34\n\nx = 3 - 2y => 3 - 2(34/3) = -59/3\n3x + y = 4 => 3(-59/3) + y = 4 => y = 121/3\n\nx = 3 - 2y => 3 - 2(121/3) = -77/3\n3x + y = 4 => 3(-77/3) + y = 4 => y = 25\n\nx = 3 - 2y => 3 - 2(25) = -47\n3x + y = 4 => 3(-47) + y = 4 => y = 139\n\nx = 3 - 2y => 3 - 2(139/3) = -229/3\n3x + y = 4 => 3(-229/3) + y = 4 => y = 307\n\nx = 3 - 2y => 3 - 2(307/3) = -605/3\n3x + y = 4 => 3(-605/3) + y = 4 => y = 601\n\nx = 3 - 2y => 3 - 2(601/3) = -1201/3\n3x + y = 4 => 3(-1201/3) + y = 4 => y = 1703\n\nx = 3 - 2y => 3 - 2(1703/3) = -3411/3\n3x + y = 4 => 3(-3411/3) + y = 4 => y = 2049\n\nx = 3 - 2y => 3 - 2(2049/3) = -4127/3\n3x + y = 4 => 3(-4127/3) + y = 4 => y = 2501\n\nx = 3 - 2y => 3 - 2(2501/3) = -5005/3\n3x + y = 4 => 3(-5005/3) + y = 4 => y = 2753\n\nx = 3 - 2y => 3 - 2(2753/3) = -5527/3\n3x + y = 4 => 3(-5527/3) + y = 4 => y = 3001\n\nx = 3 - 2y => 3 - 2(3001/3) = -6005/3\n3x + y = 4 => 3(-6005/3) + y = 4 => y = 3245\n\nx = 3 - 2y => 3 - 2(3245/3) = -6487/3\n3x + y = 4 => 3(-6487/3) + y = 4 => y = 3489\n\nx = 3 - 2y => 3 - 2(3489/3) = -6965/3\n3x + y = 4 => 3(-6965/3) + y = 4 => y = 3733\n\nx = 3 - 2y => 3 - 2(3733/3) = -7447/3\n3x + y = 4 => 3(-7447/3) + y = 4 => y = 3981\n\nx = 3 - 2y => 3 - 2(3981/3) = -7925/3\n3x + y = 4 => 3(-7925/3) + y = 4 => y = 4231\n\nx = 3 - 2y => 3 - 2(4231/3) = -8407/3\n3x + y = 4 => 3(-8407/3) + y = 4 => y = 4481\n\nx = 3 - 2y => 3 - 2(4481/3) = -8885/3\n3x + y = 4 => 3(-8885/3) + y = 4 => y = 4731\n\nx = 3 - 2y => 3 - 2(4731/3) = -9367/3\n3x + y = 4 => 3(-9367/3) + y = 4 => y = 4981\n\nx = 3 - 2y => 3 - 2(4981/3) = -9855/3\n3x + y = 4 => 3(-9855/3) + y = 4 => y = 5231\n\nx = 3 - 2y => 3 - 2(5231/3) = -10335/3\n3x + y = 4 => 3(-10335/3) + y = 4 => y = 5481\n\nx = 3 - 2y => 3 - 2(5481/3) = -10587/3\n3x + y = 4 => 3(-10587/3) + y = 4 => y = 5731\n\nx = 3 - 2y => 3 - 2(5731/3) = -10835/3\n3x + y = 4 => 3(-10835/3) + y = 4 => y = 5981\n\nx = 3 - 2y => 3 - 2(5981/3) = -11187/3\n3x + y = 4 => 3(-11187/3) + y = 4 => y = 6231\n\nx = 3 - 2y => 3 - 2(6231/3) = -11535/3\n3x + y = 4 => 3(-11535/3) + y = 4 => y = 6481\n\nx = 3 - 2y => 3 - 2(6481/3) = -11887/3\n3x + y = 4 => 3(-11887/3) + y = 4 => y = 6731\n\nx = 3 - 2y => 3 - 2(6731/3) = -12235/3\n3x + y = 4 => 3(-12235/3) + y = 4 => y = 6981\n\nx = 3 - 2y => 3 - 2(6981/3) = -12587/3\n3x + y = 4 => 3(-12587/3) + y = 4 => y = 7231\n\nx = 3 - 2y => 3 - 2(7231/3) = -12935/3\n3x + y = 4 => 3(-12935/3) + y = 4 => y = 7481\n\nx = 3 - 2y => 3 - 2(7481/3) = -13387/3\n3x + y = 4 => 3(-13387/3) + y = 4 => y = 7731\n\nx = 3 - 2y => 3 -",
+        "yukleme_sn": 0.0056483,
+        "uretim_sn": 25.187819,
+        "girdi_token": 254,
+        "cikti_token": 2048
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "",
+      "sayilar": [],
+      "sonuc_satiri_var": false,
+      "yarim_kaldi": true
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "-": {
+      "metin": "Soruyu çözmek için Jacobi yöntemiyle proceeds edeceğiz.\n\n(a) Sıfır başlangıçtan Jacobi iterasyonu yakınsa, denklemlerin sırayla kullanılması yeterli olacaktır. Jacobi yönteminde, her iterasyonda x ve y değişkenlerinin değişimini hesaplamak için her değişken için denklemlerin birincisini kullanırız. Bu nedenle, x + 2y = 3 ve 3x + y = 4 sisteminde, x ve y değişkenlerinin değişimini hesaplamak için her değişken için denklemlerin birincisini kullanabiliriz.\n\n(b) Sıfır başlangıçtan Jacobi iterasyonu yakınsa, denklemlerin sırayla kullanılması yeterli olacaktır. Jacobi yönteminde, her iterasyonda x ve y değişkenlerinin değişimini hesaplamak için her değişken için denklemlerin birincisini kullanırız. Bu nedenle, x + 2y = 3 ve 3x + y = 4 sisteminde, x ve y değişkenlerinin değişimini hesaplamak için her değişken için denklemlerin birincisini kullanabiliriz.\n\nSistemi Jacobi yöntemiyle 10^-5 toleransla çözme:\n\n1. x + 2y = 3 => x = 3 - 2y\n2. 3x + y = 4 => 3(3 - 2y) + y = 4\n\nDenklemlerin sırayla kullanılması yeterli olacaktır.\n\n3. x = 3 - 2y => 3 - 2y + 2y = 3 => x = 3\n4. 3x + y = 4 => 3(3) + y = 4 => 9 + y = 4 => y = -5\n\nx = 3 - 2y => 3 - 2(-5) = 13\n3x + y = 4 => 3(13) + (-5) = 34\n\nx = 3 - 2y => 3 - 2(34/3) = -59/3\n3x + y = 4 => 3(-59/3) + y = 4 => y = 121/3\n\nx = 3 - 2y => 3 - 2(121/3) = -77/3\n3x + y = 4 => 3(-77/3) + y = 4 => y = 25\n\nx = 3 - 2y => 3 - 2(25) = -47\n3x + y = 4 => 3(-47) + y = 4 => y = 139\n\nx = 3 - 2y => 3 - 2(139/3) = -229/3\n3x + y = 4 => 3(-229/3) + y = 4 => y = 307\n\nx = 3 - 2y => 3 - 2(307/3) = -605/3\n3x + y = 4 => 3(-605/3) + y = 4 => y = 601\n\nx = 3 - 2y => 3 - 2(601/3) = -1201/3\n3x + y = 4 => 3(-1201/3) + y = 4 => y = 1703\n\nx = 3 - 2y => 3 - 2(1703/3) = -3411/3\n3x + y = 4 => 3(-3411/3) + y = 4 => y = 2049\n\nx = 3 - 2y => 3 - 2(2049/3) = -4127/3\n3x + y = 4 => 3(-4127/3) + y = 4 => y = 2501\n\nx = 3 - 2y => 3 - 2(2501/3) = -5005/3\n3x + y = 4 => 3(-5005/3) + y = 4 => y = 2753\n\nx = 3 - 2y => 3 - 2(2753/3) = -5527/3\n3x + y = 4 => 3(-5527/3) + y = 4 => y = 3001\n\nx = 3 - 2y => 3 - 2(3001/3) = -6005/3\n3x + y = 4 => 3(-6005/3) + y = 4 => y = 3245\n\nx = 3 - 2y => 3 - 2(3245/3) = -6487/3\n3x + y = 4 => 3(-6487/3) + y = 4 => y = 3489\n\nx = 3 - 2y => 3 - 2(3489/3) = -6965/3\n3x + y = 4 => 3(-6965/3) + y = 4 => y = 3733\n\nx = 3 - 2y => 3 - 2(3733/3) = -7447/3\n3x + y = 4 => 3(-7447/3) + y = 4 => y = 3981\n\nx = 3 - 2y => 3 - 2(3981/3) = -7925/3\n3x + y = 4 => 3(-7925/3) + y = 4 => y = 4231\n\nx = 3 - 2y => 3 - 2(4231/3) = -8407/3\n3x + y = 4 => 3(-8407/3) + y = 4 => y = 4481\n\nx = 3 - 2y => 3 - 2(4481/3) = -8885/3\n3x + y = 4 => 3(-8885/3) + y = 4 => y = 4731\n\nx = 3 - 2y => 3 - 2(4731/3) = -9367/3\n3x + y = 4 => 3(-9367/3) + y = 4 => y = 4981\n\nx = 3 - 2y => 3 - 2(4981/3) = -9855/3\n3x + y = 4 => 3(-9855/3) + y = 4 => y = 5231\n\nx = 3 - 2y => 3 - 2(5231/3) = -10335/3\n3x + y = 4 => 3(-10335/3) + y = 4 => y = 5481\n\nx = 3 - 2y => 3 - 2(5481/3) = -10587/3\n3x + y = 4 => 3(-10587/3) + y = 4 => y = 5731\n\nx = 3 - 2y => 3 - 2(5731/3) = -10835/3\n3x + y = 4 => 3(-10835/3) + y = 4 => y = 5981\n\nx = 3 - 2y => 3 - 2(5981/3) = -11187/3\n3x + y = 4 => 3(-11187/3) + y = 4 => y = 6231\n\nx = 3 - 2y => 3 - 2(6231/3) = -11535/3\n3x + y = 4 => 3(-11535/3) + y = 4 => y = 6481\n\nx = 3 - 2y => 3 - 2(6481/3) = -11887/3\n3x + y = 4 => 3(-11887/3) + y = 4 => y = 6731\n\nx = 3 - 2y => 3 - 2(6731/3) = -12235/3\n3x + y = 4 => 3(-12235/3) + y = 4 => y = 6981\n\nx = 3 - 2y => 3 - 2(6981/3) = -12587/3\n3x + y = 4 => 3(-12587/3) + y = 4 => y = 7231\n\nx = 3 - 2y => 3 - 2(7231/3) = -12935/3\n3x + y = 4 => 3(-12935/3) + y = 4 => y = 7481\n\nx = 3 - 2y => 3 - 2(7481/3) = -13387/3\n3x + y = 4 => 3(-13387/3) + y = 4 => y = 7731\n\nx = 3 - 2y => 3 -",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "yok"
+      },
+      {
+        "sik": "b",
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1483,
+    "tepe_vram_mib": 4014,
+    "eklenen_vram_mib": 2531,
+    "tepe_ram_rss_mib": 1014.9,
+    "tepe_ram_uss_mib": 815.7,
+    "ornek_sayisi": 85,
+    "sure_sn": 27.94,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

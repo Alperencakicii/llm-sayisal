@@ -1,0 +1,160 @@
+{
+  "soru": {
+    "id": "D1",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "jacobi",
+    "soru": "10x1 - x2 + 2x3 = 6, -x1 + 11x2 - x3 + 3x4 = 25, 2x1 - x2 + 10x3 - x4 = -11, 3x2 - x3 + 8x4 = 15 sistemini Jacobi yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3, x4)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          2.0,
+          -1.0,
+          1.0
+        ],
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve (doğrudan çözüm); A·x = b kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T23:51:35",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "10x1 - x2 + 2x3 = 6, -x1 + 11x2 - x3 + 3x4 = 25, 2x1 - x2 + 10x3 - x4 = -11, 3x2 - x3 + 8x4 = 15 sistemini Jacobi yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "Sistemdeki değişkenleri çözerek, belirtilen koşulları sağlayan bir x değeri bulacağız.",
+          "verilenler": [],
+          "istenen": "x1, x2, x3, x4 değerlerini bulunuz."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.325,
+        "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"Sistemdeki değişkenleri çözerek, belirtilen koşulları sağlayan bir x değeri bulacağız.\",\n  \"verilenler\": [],\n  \"istenen\": \"x1, x2, x3, x4 değerlerini bulunuz.\"\n}",
+        "yukleme_sn": 0.0065689,
+        "uretim_sn": 0.924391,
+        "girdi_token": 436,
+        "cikti_token": 78
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem",
+        "cevap": {
+          "yontem": "belirtilmemis",
+          "A": [
+            [
+              -1,
+              2,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              -1,
+              0
+            ],
+            [
+              -1,
+              0,
+              2,
+              0
+            ],
+            [
+              -1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "b": [
+            6,
+            25,
+            -11,
+            15
+          ],
+          "baslangic": [
+            1,
+            -1,
+            2,
+            3
+          ],
+          "omega": 0.0001,
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 2.118,
+        "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"A\": [\n    [-1, 2, 0, 0],\n    [-1, 0, -1, 0],\n    [-1, 0, 2, 0],\n    [-1, 0, 0, 0]\n  ],\n  \"b\": [\n    6, 25, -11, 15\n  ],\n  \"baslangic\": [\n    1, -1, 2, 3\n  ],\n  \"omega\": 0.0001,\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0058094,
+        "uretim_sn": 1.977675,
+        "girdi_token": 292,
+        "cikti_token": 168
+      }
+    ],
+    "konu_model": "sabit_nokta",
+    "konu": "dogrusal_sistem",
+    "konu_duzeltme": "Dil modeli soruyu 'sabit_nokta' olarak sınıflandırdı; soruda yalnızca 'Doğrusal sistem' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'dogrusal_sistem' olarak düzeltti.",
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> Uygulanamaz: Köşegende sıfır var (satır [2, 4]): a_ii = 0 olduğu için bu satır kendi değişkenine bölünemez. Satırların yerini değiştirmeyi deneyin."
+      ]
+    },
+    "_sinif_turu": "dogrusal_sistem"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözülemedi: Uygulanamaz: Köşegende sıfır var (satır [2, 4]): a_ii = 0 olduğu için bu satır kendi değişkenine bölünemez. Satırların yerini değiştirmeyi deneyin. Kaynak kontrolü bütün katsayılar soruda geçiyor Köşegen baskınlık satır [1, 2, 4] sağlamıyor Durma nedeni: Uygulanamaz: Köşegende sıfır var (satır [2, 4]): a_ii = 0 olduğu için bu satır kendi değişkenine bölünemez. Satırların yerini değiştirmeyi deneyin.",
+      "sayilar": []
+    },
+    "-": {
+      "metin": "Çözülemedi: Uygulanamaz: Köşegende sıfır var (satır [2, 4]): a_ii = 0 olduğu için bu satır kendi değişkenine bölünemez. Satırların yerini değiştirmeyi deneyin. Kaynak kontrolü bütün katsayılar soruda geçiyor Köşegen baskınlık satır [1, 2, 4] sağlamıyor Durma nedeni: Uygulanamaz: Köşegende sıfır var (satır [2, 4]): a_ii = 0 olduğu için bu satır kendi değişkenine bölünemez. Satırların yerini değiştirmeyi deneyin.",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3, x4)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1500,
+    "tepe_vram_mib": 2421,
+    "eklenen_vram_mib": 921,
+    "tepe_ram_rss_mib": 1037.8,
+    "tepe_ram_uss_mib": 827.6,
+    "ornek_sayisi": 19,
+    "sure_sn": 6.15,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

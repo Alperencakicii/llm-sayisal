@@ -1,0 +1,87 @@
+{
+  "soru": {
+    "id": "K1",
+    "konu": "kok_bulma",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "newton_raphson",
+    "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "deger": 2.094551481542327,
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "200 adımlık sıkı bisection; çapraz kontrol numpy.roots"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:24:20",
+    "kosul": "yalin",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 6.38,
+        "ham_cevap": "Newton-Raphson yöntemiyle 0,0001 toleransla x^3 - 2x - 5 = 0 denkleminin kökünü bulmak için, aşağıdaki adımları takip edebiliriz:\n\n1. Initial guess: x0 = 2\n2. F(x) = x^3 - 2x - 5\n3. F'(x) = 3x^2 - 2\n\nAdım 1: F(x0) = F(2) = 2^3 - 2(2) - 5 = -3\nF'(x0) = F'(2) = 3(2)^2 - 2 = 10\n\nAdım 2: x1 = x0 - F(x0) / F'(x0) = 2 - (-3) / 10 = 2,3\n\nF(x1) = F(2,3) = (2,3)^3 - 2(2,3) - 5 = -0,117\nF'(x1) = F'(2,3) = 3(2,3)^2 - 2 = 17,9\n\nAdım 3: x2 = x1 - F(x1) / F'(x1) = 2,3 - (-0,117) / 17,9 = 2,294\n\nF(x2) = F(2,294) = (2,294)^3 - 2(2,294) - 5 = -0,0004\nF'(x2) = F'(2,294) = 3(2,294)^2 - 2 = 16,9\n\nAdım 4: x3 = x2 - F(x2) / F'(x2) = 2,294 - (-0,0004) / 16,9 = 2,294\n\nF(x3) = F(2,294) = (2,294)^3 - 2(2,294) - 5 = -0,0001\n\nBu adımlar, 0,0001 toleransla x^3 - 2x - 5 = 0 denkleminin kökünü bulmaya devam edebilir. Ancak, F(x3) = -0,0001, bu bahwa x3 = 2,294, ve bu değişim, denkleminin kökünü bulmaya yakın bir değer sunuyor.\n\nSONUÇ: x ≈ 2,294",
+        "yukleme_sn": 0.0053346,
+        "uretim_sn": 6.290855,
+        "girdi_token": 196,
+        "cikti_token": 531
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "x ≈ 2,294",
+      "sayilar": [
+        2.294
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 3947,
+    "tepe_vram_mib": 3947,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 2292.3,
+    "tepe_ram_uss_mib": 2092.5,
+    "ornek_sayisi": 21,
+    "sure_sn": 6.77,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

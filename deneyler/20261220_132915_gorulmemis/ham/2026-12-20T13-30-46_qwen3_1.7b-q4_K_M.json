@@ -1,0 +1,68 @@
+{
+  "zaman": "2026-12-20T13:30:46",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "f(x) = x·ln(x) fonksiyonunun x = 2 noktasındaki türevini ileri fark formülüyle h = 0,05 alarak hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "turev",
+        "ozet": "f(x) = x·ln(x) fonksiyonunun x = 2 noktasındaki türevini ileri fark formülüyle h = 0,05 alarak hesaplayınız.",
+        "verilenler": [
+          {
+            "ad": "x",
+            "deger": "2",
+            "birim": ""
+          },
+          {
+            "ad": "h",
+            "deger": "0.05",
+            "birim": ""
+          }
+        ],
+        "istenen": "f(x) = x·ln(x) fonksiyonunun x = 2 noktasındaki türevini ileri fark formülüyle h = 0,05 alarak hesaplayınız."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 1.642,
+      "ham_cevap": "{\n  \"soru_turu\": \"turev\",\n  \"ozet\": \"f(x) = x·ln(x) fonksiyonunun x = 2 noktasındaki türevini ileri fark formülüyle h = 0,05 alarak hesaplayınız.\",\n  \"verilenler\": [\n    {\"ad\": \"x\", \"deger\": \"2\", \"birim\": \"\"},\n    {\"ad\": \"h\", \"deger\": \"0.05\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"f(x) = x·ln(x) fonksiyonunun x = 2 noktasındaki türevini ileri fark formülüyle h = 0,05 alarak hesaplayınız.\"\n}",
+      "yukleme_sn": 0.0055357,
+      "uretim_sn": 1.382934,
+      "girdi_token": 413,
+      "cikti_token": 164
+    },
+    {
+      "asama": "konu_formu:turev",
+      "cevap": {
+        "fonksiyon": "x·ln(x)",
+        "nokta": 2,
+        "h_degerleri": [
+          0.05
+        ],
+        "fark_turu": "ileri",
+        "mertebe": 1
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.524,
+      "ham_cevap": "{\n  \"fonksiyon\": \"x·ln(x)\",\n  \"nokta\": 2,\n  \"h_degerleri\": [0.05],\n  \"fark_turu\": \"ileri\",\n  \"mertebe\": 1\n}",
+      "yukleme_sn": 0.005624,
+      "uretim_sn": 0.428287,
+      "girdi_token": 227,
+      "cikti_token": 58
+    }
+  ],
+  "konu_model": "turev",
+  "konu": "turev",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>h = 0.05:</b> 1.705544297"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "zaman": "2026-12-19T15:19:12",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için (a) basit trapez, (b) n = 4 ile bileşik trapez, (c) n = 8 ile bileşik trapez sonuçlarını hesaplayınız. (d) Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "integral",
+        "ozet": "sin(x) fonksiyonunun [0, π] aralığındaki integrali hesaplanır.",
+        "verilenler": [],
+        "istenen": "basit trapez sonuçlarını hesaplayınız."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 0.876,
+      "ham_cevap": "{\n\"soru_turu\": \"integral\",\n\"ozet\": \"sin(x) fonksiyonunun [0, π] aralığındaki integrali hesaplanır.\",\n\"verilenler\": [],\"istenen\": \"basit trapez sonuçlarını hesaplayınız.\"\n}",
+      "yukleme_sn": 0.0058665,
+      "uretim_sn": 0.709519,
+      "girdi_token": 432,
+      "cikti_token": 64
+    }
+  ],
+  "hata": "LLM HATASI: Expecting value: line 6 column 728 (char 819)"
+}

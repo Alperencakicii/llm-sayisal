@@ -1,0 +1,36 @@
+{
+  "zaman": "2026-12-20T19:09:24",
+  "kosul": "yalin",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alarak hesaplayınız.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 6.727,
+      "ham_cevap": "Bileşik Trapez Yöntemi:\n\nFonksiyonu [0, 1] aralığındaki integralini hesaplamak için, ilk olarak fonksiyonu [0, 1] aralığındaki n = 4 equal interval'a böleriz.\n\nΔx = (b - a) / n\n= (1 - 0) / 4\n= 0,25\n\nArdından, bu equal interval'a göre x değişkeni için n = 4 equal interval'a böleriz.\n\nx0 = 0\nx1 = 0 + Δx\n= 0 + 0,25\n= 0,25\nx2 = 0 + 2Δx\n= 0 + 2(0,25)\n= 0,5\nx3 = 0 + 3Δx\n= 0 + 3(0,25)\n= 0,75\nx4 = 0 + 4Δx\n= 0 + 4(0,25)\n= 1\n\nBu equal interval'a göre x değişkeni için fonksiyonu hesaplarız:\n\nf(x0) = e^(-x0^2)\n= e^-(0)^2\n= e^0\n= 1\n\nf(x1) = e^(-x1^2)\n= e^-(0,25)^2\n= e^(-0,0625)\n= 0,938\n\nf(x2) = e^(-x2^2)\n= e-(0,5)^2\n= e-0,25\n= 0,778\n\nf(x3) = e^(-x3^2)\n= e-(0,75)^2\n= e-0,5625\n= 0,568\n\nf(x4) = e^(-x4^2)\n= e-(1)^2\n= e-1\n= 0,367\n\nBileşik Trapez Formülleri:\n\nf(x0) + 2f(x1) + 2f(x2) + 2f(x3) + f(x4)\n\n= 1 + 2(0,938) + 2(0,778) + 2(0,568) + 0,367\n= 1 + 1,876 + 1,556 + 1,136 + 0,367\n= 5,795\n\nBileşik Trapez Yöntemi ile hesaplanan integral ≈ 5,795\n\nSONUÇ: 5,795",
+      "yukleme_sn": 0.0161592,
+      "uretim_sn": 6.511656,
+      "girdi_token": 197,
+      "cikti_token": 546
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "5,795",
+    "sayilar": [
+      5.795
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "soru": {
+    "id": "K4",
+    "konu": "kok_bulma",
+    "turler": [
+      "coklu"
+    ],
+    "istenen_yontem": "secant, regula_falsi, muller",
+    "soru": "x^2 - 2 = 0 denkleminin pozitif kökünü (a) x0 = 1, x1 = 2 başlangıç değerleriyle Secant, (b) [1, 2] aralığında Regula Falsi, (c) x0 = 0, x1 = 1, x2 = 2 değerleriyle Müller yöntemiyle 10^-6 toleransla bulunuz. Yöntemleri iterasyon sayısı bakımından karşılaştırınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "kök (Secant)",
+        "tip": "sayi",
+        "deger": 1.4142135623730951,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "kök (Regula Falsi)",
+        "tip": "sayi",
+        "deger": 1.4142135623730951,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      },
+      {
+        "sik": "c",
+        "ad": "kök (Müller)",
+        "tip": "sayi",
+        "deger": 1.4142135623730951,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik √2"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T19:16:39",
+    "kosul": "yalin",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x^2 - 2 = 0 denkleminin pozitif kökünü (a) x0 = 1, x1 = 2 başlangıç değerleriyle Secant, (b) [1, 2] aralığında Regula Falsi, (c) x0 = 0, x1 = 1, x2 = 2 değerleriyle Müller yöntemiyle 10^-6 toleransla bulunuz. Yöntemleri iterasyon sayısı bakımından karşılaştırınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 25.372,
+        "ham_cevap": "Secant yöntemi:\n\n1. Başlangıç değerleri x0 = 1, x1 = 2 verilir.\n2. F(x) = x^2 - 2, F'(x) = 2x\n3. F(x0) = F(1) = 1 - 2 = -1, F(x1) = F(2) = 4 - 2 = 2\n4. F(x0) ve F(x1) arasında bir değişim var, bu nedenle Secant yöntemi kullanılabilir.\n5. F(x0) ve F(x1) arasındaki değişim oranını Hesaplamamışız, bu nedenle Secant yöntemiyle bir iterasyon yapamayız.\n\nRegula Falsi yöntemi:\n\n1. Başlangıç değerleri [x0, x1] = [1, 2] verilir.\n2. F(x) = x^2 - 2, F'(x) = 2x\n3. F(x0) = F(1) = 1 - 2 = -1, F(x1) = F(2) = 4 - 2 = 2\n4. F(x0) ve F(x1) arasındaki değişim oranını Hesaplamamışız, bu nedenle Regula Falsi yöntemiyle bir iterasyon yapamayız.\n\nMüller yöntemi:\n\n1. Başlangıç değerleri x0 = 0, x1 = 1, x2 = 2 verilir.\n2. F(x) = x^2 - 2, F'(x) = 2x\n3. F(x0) = F(0) = 0 - 2 = -2, F(x1) = F(1) = 1 - 2 = -1, F(x2) = F(2) = 4 - 2 = 2\n4. F(x0) = -2, F(x1) = -1, F(x2) = 2\n5. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n6. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n7. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n8. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n9. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n10. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n11. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n12. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n13. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n14. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n15. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n16. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n17. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n18. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n19. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n20. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n21. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n22. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n23. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n24. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n25. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n26. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n27. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n28. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n29. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n30. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n31. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n32. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n33. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n34. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n35. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n36. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n37. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n38. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n39. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n40. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n41. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n42. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n43. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n44. F(x0) -",
+        "yukleme_sn": 0.0057771,
+        "uretim_sn": 25.156025,
+        "girdi_token": 261,
+        "cikti_token": 2048
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "",
+      "sayilar": [],
+      "sonuc_satiri_var": false,
+      "yarim_kaldi": true
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "-": {
+      "metin": "Secant yöntemi:\n\n1. Başlangıç değerleri x0 = 1, x1 = 2 verilir.\n2. F(x) = x^2 - 2, F'(x) = 2x\n3. F(x0) = F(1) = 1 - 2 = -1, F(x1) = F(2) = 4 - 2 = 2\n4. F(x0) ve F(x1) arasında bir değişim var, bu nedenle Secant yöntemi kullanılabilir.\n5. F(x0) ve F(x1) arasındaki değişim oranını Hesaplamamışız, bu nedenle Secant yöntemiyle bir iterasyon yapamayız.\n\nRegula Falsi yöntemi:\n\n1. Başlangıç değerleri [x0, x1] = [1, 2] verilir.\n2. F(x) = x^2 - 2, F'(x) = 2x\n3. F(x0) = F(1) = 1 - 2 = -1, F(x1) = F(2) = 4 - 2 = 2\n4. F(x0) ve F(x1) arasındaki değişim oranını Hesaplamamışız, bu nedenle Regula Falsi yöntemiyle bir iterasyon yapamayız.\n\nMüller yöntemi:\n\n1. Başlangıç değerleri x0 = 0, x1 = 1, x2 = 2 verilir.\n2. F(x) = x^2 - 2, F'(x) = 2x\n3. F(x0) = F(0) = 0 - 2 = -2, F(x1) = F(1) = 1 - 2 = -1, F(x2) = F(2) = 4 - 2 = 2\n4. F(x0) = -2, F(x1) = -1, F(x2) = 2\n5. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n6. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n7. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n8. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n9. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n10. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n11. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n12. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n13. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n14. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n15. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n16. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n17. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n18. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n19. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n20. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n21. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n22. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n23. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n24. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n25. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n26. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n27. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n28. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n29. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n30. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n31. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n32. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n33. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n34. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n35. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n36. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n37. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n38. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n39. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n40. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n41. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n42. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n43. F(x0) - F(x1) = -1, F(x1) - F(x2) = 3, F(x0) - F(x2) = -4\n44. F(x0) -",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "kök (Secant)",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "b",
+        "ad": "kök (Regula Falsi)",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "c",
+        "ad": "kök (Müller)",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1483,
+    "tepe_vram_mib": 4014,
+    "eklenen_vram_mib": 2531,
+    "tepe_ram_rss_mib": 1016.5,
+    "tepe_ram_uss_mib": 817.3,
+    "ornek_sayisi": 85,
+    "sure_sn": 27.99,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

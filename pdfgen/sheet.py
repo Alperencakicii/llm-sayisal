@@ -106,6 +106,9 @@ class Sik:
     sonuc: str = ""                              # 6) birimli nihai cevap
     yorum: list = field(default_factory=list)          # 6) yorum / başarısızlık açıklaması
     basarili: bool = True
+    # PDF'e yazılmaz; çok şıklı sorularda sonraki şıkların (hata analizi) kullanması için:
+    degerler: list = field(default_factory=list)       # [(parametre adı, parametre değeri, sonuç)] ör. ("n", 8, 80.5)
+    referans: object = None                            # bağımsız kontrolün verdiği gerçek değer (varsa)
 
 
 @dataclass
@@ -262,8 +265,10 @@ def cevap_kagidi_olustur(kagit: CevapKagidi, dosya_yolu) -> Path:
 
         A.append(Paragraph(f"4. Çözüm ({m(sik.etiket)})", S_BOLUM))
         if not (sik.formuller or sik.cozum_metni or sik.tablolar):
-            A.append(Paragraph("Bu şıkta iteratif bir hesap yoktur; gerekli değerler 3. bölümdeki "
-                               "kontrol tablosunda hesaplanmıştır.", S_KUCUK))
+            A.append(Paragraph("Bu şıkta iteratif bir hesap yoktur; gerekli değerler 3. bölümdeki kontrol tablosunda "
+                               "hesaplanmıştır." if sik.basarili else
+                               "Ön kontroller sağlanmadığı için hesaplama yapılmadı; nedeni 3. ve 6. bölümlerdedir.",
+                               S_KUCUK))
         for f in sik.formuller:
             A.append(Paragraph(f, S_FORMUL))
         for p in sik.cozum_metni:

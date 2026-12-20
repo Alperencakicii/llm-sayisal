@@ -1,0 +1,94 @@
+{
+  "zaman": "2026-12-20T16:25:31",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "f(x) = e^x fonksiyonunun x = 1 noktasındaki türevini ileri fark formülüyle (a) h = 0,1 ve (b) h = 0,05 için hesaplayınız. (c) Gerçek türev e olduğuna göre, h yarıya indirildiğinde hatanın yaklaşık kaç kat azaldığını yorumlayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kavram_aciklama",
+        "ozet": "e^x fonksiyonunun x = 1 noktasındaki türevini ileri fark formülü ile hesaplayarak, h = 0,1 ve h = 0,05 için buluruz.",
+        "verilenler": [],
+        "istenen": "e^x fonksiyonunun x = 1 noktasındaki türevini ileri fark formülüyle (a) h = 0,1 ve (b) h = 0,05 için hesaplayınız."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"e^x fonksiyonunun x = 1 noktasındaki türevini ileri fark formülü ile hesaplayarak, h = 0,1 ve h = 0,05 için buluruz.\",\n\"verilenler\": [],\n\"istenen\": \"e^x fonksiyonunun x = 1 noktasındaki türevini ileri fark formülüyle (a) h = 0,1 ve (b) h = 0,05 için hesaplayınız.\"\n}",
+      "yukleme_sn": 0.0054691,
+      "uretim_sn": 1.18155,
+      "girdi_token": 414,
+      "cikti_token": 129,
+      "sure_sn": 1.503
+    },
+    {
+      "asama": "konu_formu:turev:a",
+      "alt_soru": "f(x) = e^x fonksiyonunun x = 1 noktasındaki türevini ileri fark formülüyle h = 0,1 hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "e^x",
+        "nokta": 1,
+        "h_degerleri": [],
+        "fark_turu": "ileri",
+        "mertebe": 1
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"fonksiyon\": \"e^x\",\n  \"nokta\": 1,\n  \"h_degerleri\": [],\n  \"fark_turu\": \"ileri\",\n  \"mertebe\": 1\n}",
+      "yukleme_sn": 0.0053284,
+      "uretim_sn": 0.59831,
+      "girdi_token": 196,
+      "cikti_token": 57,
+      "sure_sn": 0.709
+    },
+    {
+      "asama": "konu_formu:turev:b",
+      "alt_soru": "f(x) = e^x fonksiyonunun x = 1 noktasındaki türevini ileri fark formülüyle h = 0,05 için hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "e^x",
+        "nokta": 1,
+        "h_degerleri": [],
+        "fark_turu": "ileri",
+        "mertebe": 1
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"fonksiyon\": \"e^x\",\n  \"nokta\": 1,\n  \"h_degerleri\": [],\n  \"fark_turu\": \"ileri\",\n  \"mertebe\": 1\n}",
+      "yukleme_sn": 0.0055226,
+      "uretim_sn": 0.546003,
+      "girdi_token": 198,
+      "cikti_token": 56,
+      "sure_sn": 0.641
+    }
+  ],
+  "konu_model": "kavram_aciklama",
+  "konu": "turev",
+  "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Sayısal türev' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'turev' olarak düzeltti.",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "hesap",
+      "metin": "h = 0,1 ve"
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "h = 0,05 için hesaplayınız."
+    },
+    {
+      "etiket": "c",
+      "tur": "analiz",
+      "metin": "Gerçek türev e olduğuna göre, h yarıya indirildiğinde hatanın yaklaşık kaç kat azaldığını yorumlayınız."
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>h = 0.1:</b> 2.858841955",
+      "<b>h = 0.05:</b> 2.787385792",
+      "<b>Mutlak hatalar:</b> h = 0.1: 0.1406,  h = 0.05: 0.0691;  h 0.1 → 0.05: hata yaklaşık 2.03 kat azalır"
+    ]
+  }
+}

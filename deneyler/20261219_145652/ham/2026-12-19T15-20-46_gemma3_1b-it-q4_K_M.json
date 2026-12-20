@@ -1,0 +1,60 @@
+{
+  "zaman": "2026-12-19T15:20:46",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "4x1 + 3x2 = 24, 3x1 + 4x2 - x3 = 30, -x2 + 4x3 = -24 sistemini SOR yöntemiyle ω = 1,25 alarak, (1, 1, 1) başlangıç vektörü ve 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "Sistemdeki değişkenleri çözerek, verilen koşulları sağlayan bir sayısal çözüm bulacağız.",
+        "verilenler": [],
+        "istenen": "ω = 1,25'i kullanarak sistemin çözümü."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 0.815,
+      "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"Sistemdeki değişkenleri çözerek, verilen koşulları sağlayan bir sayısal çözüm bulacağız.\",\n  \"verilenler\": [],\n  \"istenen\": \"ω = 1,25'i kullanarak sistemin çözümü.\"\n}",
+      "yukleme_sn": 0.0050283,
+      "uretim_sn": 0.692857,
+      "girdi_token": 418,
+      "cikti_token": 78
+    },
+    {
+      "asama": "konu_formu:sabit_nokta",
+      "cevap": {
+        "denklemler": [
+          "4x1 + 3x2 = 24",
+          "3x1 + 4x2 - x3 = 30",
+          "-x2 + 4x3 = -24"
+        ],
+        "baslangic": [
+          1,
+          1,
+          1
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 0.942,
+      "ham_cevap": "{\n  \"denklemler\": [\n    \"4x1 + 3x2 = 24\",\n    \"3x1 + 4x2 - x3 = 30\",\n    \"-x2 + 4x3 = -24\"\n  ],\n  \"baslangic\": [\n    1,\n    1,\n    1\n  ],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0049623,
+      "uretim_sn": 0.856703,
+      "girdi_token": 244,
+      "cikti_token": 112
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Çözüm:</b> 4x1 + 3x2 ≈ 24,  3x1 + 4x2 - x3 ≈ 30,  -x2 + 4x3 ≈ -24"
+    ]
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "soru": {
+    "id": "I3",
+    "konu": "integral",
+    "turler": [
+      "coklu",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "trapez_basit, trapez_bilesik",
+    "soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için (a) basit trapez, (b) n = 4 ile bileşik trapez, (c) n = 8 ile bileşik trapez sonuçlarını hesaplayınız. (d) Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "basit trapez",
+        "tip": "sayi",
+        "deger": 0.0,
+        "mutlak_tol": 5e-05,
+        "aciklama": "sin(0) = sin(π) = 0 → sonuç 0"
+      },
+      {
+        "sik": "b",
+        "ad": "n = 4",
+        "tip": "sayi",
+        "deger": 1.8961188979370398,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "c",
+        "ad": "n = 8",
+        "tip": "sayi",
+        "deger": 1.9742316019455508,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "d",
+        "ad": "yorum",
+        "tip": "karar",
+        "deger": "hata yaklaşık 4 kat azalır",
+        "anahtar_noktalar": [
+          "uç noktalarda fonksiyon 0",
+          "hata O(h²)",
+          "yaklaşık 4 kat"
+        ],
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile; hata oranı (2−I4)/(2−I8) ile kontrol"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T23:47:36",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için (a) basit trapez, (b) n = 4 ile bileşik trapez, (c) n = 8 ile bileşik trapez sonuçlarını hesaplayınız. (d) Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "integral",
+          "ozet": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için (a) basit trapez, (b) n = 4 ile bileşik trapez, (c) n = 8 ile bileşik trapez sonuçlarını hesaplayınız. (d) Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız.",
+          "verilenler": [
+            {
+              "ad": "f(x)",
+              "deger": "sin(x)",
+              "birim": ""
+            },
+            {
+              "ad": "a",
+              "deger": "0",
+              "birim": ""
+            },
+            {
+              "ad": "b",
+              "deger": "π",
+              "birim": ""
+            },
+            {
+              "ad": "n",
+              "deger": "4",
+              "birim": ""
+            },
+            {
+              "ad": "n",
+              "deger": "8",
+              "birim": ""
+            }
+          ],
+          "istenen": "Basit trapez, bileşik trapez (n=4 ve n=8) ve gerçek değer 2 olduğunda basit trapezın neden kötü sonuç verdiğini, n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 4.167,
+        "ham_cevap": "{\n  \"soru_turu\": \"integral\",\n  \"ozet\": \"f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için (a) basit trapez, (b) n = 4 ile bileşik trapez, (c) n = 8 ile bileşik trapez sonuçlarını hesaplayınız. (d) Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız.\",\n  \"verilenler\": [\n    {\"ad\": \"f(x)\", \"deger\": \"sin(x)\", \"birim\": \"\"},\n    {\"ad\": \"a\", \"deger\": \"0\", \"birim\": \"\"},\n    {\"ad\": \"b\", \"deger\": \"π\", \"birim\": \"\"},\n    {\"ad\": \"n\", \"deger\": \"4\", \"birim\": \"\"},\n    {\"ad\": \"n\", \"deger\": \"8\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"Basit trapez, bileşik trapez (n=4 ve n=8) ve gerçek değer 2 olduğunda basit trapezın neden kötü sonuç verdiğini, n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız.\"\n}",
+        "yukleme_sn": 0.0055592,
+        "uretim_sn": 3.814462,
+        "girdi_token": 486,
+        "cikti_token": 311
+      },
+      {
+        "asama": "konu_formu:integral:a",
+        "alt_soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için basit trapez hesaplayınız.",
+        "cevap": {
+          "yontem": "trapez_basit",
+          "fonksiyon": "sin(x)",
+          "alt_sinir": 0,
+          "ust_sinir": 3.141592653589793,
+          "n_degerleri": [
+            8,
+            16
+          ]
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 1.009,
+        "ham_cevap": "{\n  \"yontem\": \"trapez_basit\",\n  \"fonksiyon\": \"sin(x)\",\n  \"alt_sinir\": 0,\n  \"ust_sinir\": 3.141592653589793,\n  \"n_degerleri\": [8, 16]\n}",
+        "yukleme_sn": 0.0061276,
+        "uretim_sn": 0.903293,
+        "girdi_token": 235,
+        "cikti_token": 75
+      },
+      {
+        "asama": "konu_formu:integral:b",
+        "alt_soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için n = 4 ile bileşik trapez hesaplayınız.",
+        "cevap": {
+          "yontem": "trapez_bilesik",
+          "fonksiyon": "sin(x)",
+          "alt_sinir": 0,
+          "ust_sinir": 3.141592653589793,
+          "n_degerleri": [
+            4
+          ]
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.956,
+        "ham_cevap": "{\n  \"yontem\": \"trapez_bilesik\",\n  \"fonksiyon\": \"sin(x)\",\n  \"alt_sinir\": 0,\n  \"ust_sinir\": 3.141592653589793,\n  \"n_degerleri\": [4]\n}",
+        "yukleme_sn": 0.0056243,
+        "uretim_sn": 0.905282,
+        "girdi_token": 241,
+        "cikti_token": 71
+      },
+      {
+        "asama": "konu_formu:integral:c",
+        "alt_soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için n = 8 ile bileşik trapez sonuçlarını hesaplayınız.",
+        "cevap": {
+          "yontem": "trapez_bilesik",
+          "fonksiyon": "sin(x)",
+          "alt_sinir": 0,
+          "ust_sinir": 3.141592653589793,
+          "n_degerleri": [
+            8
+          ]
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.941,
+        "ham_cevap": "{\n  \"yontem\": \"trapez_bilesik\",\n  \"fonksiyon\": \"sin(x)\",\n  \"alt_sinir\": 0,\n  \"ust_sinir\": 3.141592653589793,\n  \"n_degerleri\": [8]\n}",
+        "yukleme_sn": 0.0056233,
+        "uretim_sn": 0.908425,
+        "girdi_token": 243,
+        "cikti_token": 71
+      }
+    ],
+    "konu_model": "integral",
+    "konu": "integral",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "hesap",
+        "metin": "basit trapez,"
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "n = 4 ile bileşik trapez,"
+      },
+      {
+        "etiket": "c",
+        "tur": "hesap",
+        "metin": "n = 8 ile bileşik trapez sonuçlarını hesaplayınız."
+      },
+      {
+        "etiket": "d",
+        "tur": "analiz",
+        "metin": "Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız."
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>n = 1:</b> 1.923670694e-16",
+        "<b>n = 4:</b> 1.896118898",
+        "<b>n = 8:</b> 1.974231602",
+        "<b>Mutlak hatalar:</b> n = 1: 2,  n = 4: 0.1039,  n = 8: 0.02577;  n 4 → 8: hata yaklaşık 4 kat azalır"
+      ]
+    },
+    "_sinif_turu": "integral"
+  },
+  "cevap": {
+    "a": {
+      "metin": "n = 1: 1.923670694e-16 İfade çözümleme 'sin(x)' → sin(x) Kaynak kontrolü sınırlar [0, 3.1415927], n = [1] Bağımsız kontrol (sembolik integral): 2;  en büyük n için gerçek hata 2.",
+      "sayilar": [
+        1.0,
+        1.923670694e-16
+      ]
+    },
+    "b": {
+      "metin": "n = 4: 1.896118898 İfade çözümleme 'sin(x)' → sin(x) Kaynak kontrolü sınırlar [0, 3.1415927], n = [4] Bağımsız kontrol (sembolik integral): 2;  en büyük n için gerçek hata 0.104.",
+      "sayilar": [
+        4.0,
+        1.896118898
+      ]
+    },
+    "c": {
+      "metin": "n = 8: 1.974231602 İfade çözümleme 'sin(x)' → sin(x) Kaynak kontrolü sınırlar [0, 3.1415927], n = [8] Bağımsız kontrol (sembolik integral): 2;  en büyük n için gerçek hata 0.0258.",
+      "sayilar": [
+        8.0,
+        1.974231602
+      ]
+    },
+    "d": {
+      "metin": "Mutlak hatalar: n = 1: 2,  n = 4: 0.1039,  n = 8: 0.02577;  n 4 → 8: hata yaklaşık 4 kat azalır n = 1 → 4 (adım 4 kat küçüldü): hata 2 → 0.104, yaklaşık 19 kat azalır; gözlenen mertebe ≈ 2.13. n = 4 → 8 (adım 2 kat küçüldü): hata 0.104 → 0.0258, yaklaşık 4 kat azalır; gözlenen mertebe ≈ 2.01. Hata adımın yaklaşık 2. kuvvetiyle azalıyor: kesme hatası O(h²). Basit trapez (n = 1) eğriyi uç noktalarını birleştiren tek bir doğru parçasıyla yaklaşıklar; eğrinin aralık içindeki biçimini hiç görmediği için hatası büyüktür (2). Yöntemlerin karşılaştırması: (a) n = 1 için hesap tablosu (h = 3.1415927): 2 iterasyon, 2 fonksiyon değerlendirmesi;  (b) n = 4 için hesap tablosu (h = 0.78539816): 5 iterasyon, 5 fonksiyon değerlendirmesi;  (c) n = 8 için hesap tablosu (h = 0.39269908): 9 iterasyon, 9 fonksiyon değerlendirmesi. Gerçek değer 2 (soru metninden)",
+      "sayilar": [
+        1.0,
+        2.0,
+        4.0,
+        0.1039,
+        8.0,
+        0.02577,
+        4.0,
+        8.0,
+        4.0
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 4,
+    "toplam_kalem": 4,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "basit trapez",
+        "tip": "sayi",
+        "durum": "dogru"
+      },
+      {
+        "sik": "b",
+        "ad": "n = 4",
+        "tip": "sayi",
+        "durum": "dogru"
+      },
+      {
+        "sik": "c",
+        "ad": "n = 8",
+        "tip": "sayi",
+        "durum": "dogru"
+      },
+      {
+        "sik": "d",
+        "ad": "yorum",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1431,
+    "tepe_vram_mib": 3194,
+    "eklenen_vram_mib": 1763,
+    "tepe_ram_rss_mib": 1052.6,
+    "tepe_ram_uss_mib": 850.7,
+    "ornek_sayisi": 29,
+    "sure_sn": 9.22,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

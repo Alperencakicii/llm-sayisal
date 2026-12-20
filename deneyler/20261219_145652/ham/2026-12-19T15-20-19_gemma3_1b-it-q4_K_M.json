@@ -1,0 +1,62 @@
+{
+  "zaman": "2026-12-19T15:20:19",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "10x1 - x2 + 2x3 = 6, -x1 + 11x2 - x3 + 3x4 = 25, 2x1 - x2 + 10x3 - x4 = -11, 3x2 - x3 + 8x4 = 15 sistemini Jacobi yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "Sistemdeki değişkenleri çözerek, belirtilen koşulları sağlayan bir x değeri bulacağız.",
+        "verilenler": [],
+        "istenen": "x1, x2, x3, x4 değerlerini bulunuz."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 0.793,
+      "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"Sistemdeki değişkenleri çözerek, belirtilen koşulları sağlayan bir x değeri bulacağız.\",\n  \"verilenler\": [],\n  \"istenen\": \"x1, x2, x3, x4 değerlerini bulunuz.\"\n}",
+      "yukleme_sn": 0.0055198,
+      "uretim_sn": 0.674694,
+      "girdi_token": 436,
+      "cikti_token": 78
+    },
+    {
+      "asama": "konu_formu:sabit_nokta",
+      "cevap": {
+        "denklemler": [
+          "10x1 - x2 + 2x3 = 6",
+          " -x1 + 11x2 - x3 + 3x4 = 25",
+          "2x1 - x2 + 10x3 - x4 = -11",
+          "3x2 - x3 + 8x4 = 15"
+        ],
+        "baslangic": [
+          -1,
+          0,
+          -1,
+          0
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.134,
+      "ham_cevap": "{\n  \"denklemler\": [\n    \"10x1 - x2 + 2x3 = 6\",\n    \" -x1 + 11x2 - x3 + 3x4 = 25\",\n    \"2x1 - x2 + 10x3 - x4 = -11\",\n    \"3x2 - x3 + 8x4 = 15\"\n  ],\n  \"baslangic\": [-1, 0, -1, 0],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0055381,
+      "uretim_sn": 1.009662,
+      "girdi_token": 262,
+      "cikti_token": 145
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> başlangıç değerleri soruda yok ([0.0])."
+    ]
+  }
+}

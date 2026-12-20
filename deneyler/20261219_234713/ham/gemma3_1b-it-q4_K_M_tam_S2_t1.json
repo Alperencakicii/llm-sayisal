@@ -1,0 +1,182 @@
+{
+  "soru": {
+    "id": "S2",
+    "konu": "sabit_nokta",
+    "turler": [
+      "hata_teshisi",
+      "coklu"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "deger": "yakinsamaz",
+        "anahtar_noktalar": [
+          "g'(x) = 2x",
+          "|g'(2)| = 4 > 1",
+          "ıraksar"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "sabit nokta",
+        "tip": "sayi",
+        "deger": 2.0,
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik kök x = 2; yakınsama |g'(x*)| ile"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T23:51:20",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "Bu problem, x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla arananı ve bu iterasyonun sonuçlarını değerlendirmeyi amaçlamaktadır.",
+          "verilenler": [],
+          "istenen": "Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 2.022,
+        "ham_cevap": "{\n\"soru_turu\": \"sabit_nokta\",\n\"ozet\": \"Bu problem, x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla arananı ve bu iterasyonun sonuçlarını değerlendirmeyi amaçlamaktadır.\",\n\"verilenler\": [],\n\"istenen\": \"Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.\"\n}",
+        "yukleme_sn": 0.0066369,
+        "uretim_sn": 1.628641,
+        "girdi_token": 444,
+        "cikti_token": 133
+      },
+      {
+        "asama": "konu_formu:sabit_nokta:a",
+        "alt_soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. 10^-5 toleransla",
+        "cevap": {
+          "denklemler": [
+            "x^2 - x - 2 = 0"
+          ],
+          "baslangic": [
+            1,
+            2
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.022,
+        "ham_cevap": "{\n  \"denklemler\": [\n    \"x^2 - x - 2 = 0\"\n  ],\n  \"baslangic\": [\n    1,\n    2\n  ],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0057623,
+        "uretim_sn": 0.897315,
+        "girdi_token": 238,
+        "cikti_token": 73
+      },
+      {
+        "asama": "konu_formu:sabit_nokta:b",
+        "alt_soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+        "cevap": {
+          "denklemler": [
+            "x^2 - x - 2 = 0",
+            "x = 2"
+          ],
+          "baslangic": [
+            1,
+            0
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.037,
+        "ham_cevap": "{\n  \"denklemler\": [\n    \"x^2 - x - 2 = 0\",\n    \"x = 2\"\n  ],\n  \"baslangic\": [\n    1,\n    0\n  ],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0057965,
+        "uretim_sn": 0.920351,
+        "girdi_token": 223,
+        "cikti_token": 81
+      }
+    ],
+    "konu_model": "sabit_nokta",
+    "konu": "sabit_nokta",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "karar",
+        "metin": "x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz."
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz."
+      }
+    ],
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 1e-05 (soru metninden)",
+      "tolerans 0.0001 → 1e-05 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> başlangıç değerleri soruda yok ([1.0]).",
+        "<b>Çözülemedi:</b> başlangıç değerleri soruda yok ([1.0])."
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözülemedi: başlangıç değerleri soruda yok ([1.0]). Karar verilemedi: yöntem soruda verilen değerlerle çalıştırılamadı. Başlangıç değeri başlangıç değerleri soruda yok ([1.0])",
+      "sayilar": []
+    },
+    "b": {
+      "metin": "Çözülemedi: başlangıç değerleri soruda yok ([1.0]). Form düzeltme (kod) iterasyon fonksiyonu olmayan satırlar atıldı: ['x = 2'] Başlangıç değeri başlangıç değerleri soruda yok ([1.0])",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "sabit nokta",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1515,
+    "tepe_vram_mib": 2443,
+    "eklenen_vram_mib": 928,
+    "tepe_ram_rss_mib": 1031.4,
+    "tepe_ram_uss_mib": 829.5,
+    "ornek_sayisi": 21,
+    "sure_sn": 6.79,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

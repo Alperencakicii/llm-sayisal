@@ -1,0 +1,60 @@
+{
+  "zaman": "2026-12-19T15:20:34",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. (a) Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. (b) Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kavram_aciklama",
+        "ozet": "Jacobi yöntemi ile sistemin çözümü.",
+        "verilenler": [
+          {
+            "ad": "x",
+            "deger": ": 3",
+            "birim": ""
+          }
+        ],
+        "istenen": "Gerekçelendiriniz. (a) Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. (b) Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.402,
+      "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"Jacobi yöntemi ile sistemin çözümü.\",\n\"verilenler\": [{ \"ad\": \"x\", \"deger\": \": 3\", \"birim\": \"\" }],\n\"istenen\": \"Gerekçelendiriniz. (a) Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. (b) Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.\"\n}",
+      "yukleme_sn": 0.005345,
+      "uretim_sn": 1.306132,
+      "girdi_token": 424,
+      "cikti_token": 141
+    },
+    {
+      "asama": "kavram_cevabi",
+      "cevap": "İşte ders notu parçalarının cevapları:\n\n**A) Denklemlerin Sırayla Kullanılmasına İlişkin**\n\n[1] Yakınsama koşulları: İteratif yöntem, iterasyon matrisinin spektral yarıçapı ρ(T) (özdeğerlerin mutlak değerce en büyüğü) 1'den küçükse her başlangıç için yakınsar; ρ(T) ne kadar küçükse yakınsama o kadar hızlıdır. [1]\n\n[2] A kesin köşegen baskın ise (her satırda |aᵢᵢ| > Σⱼ≠ᵢ |aᵢⱼ|) Jacobi ve Gauss-Seidel yakınsar; bu yeterli ama gerekli olmayan bir koşuldur. [2]\n\n[3] Simetrik pozitif tanımlı matrislerde Gauss-Seidel ve 0 < ω < 2 için SOR yakınsar. [3]\n\n[4] Köşegen baskın olmayan bir sistemde denklemlerin sırası değiştirilerek köşegen baskınlık sağlanabilir. [4]\n\n**B) Denklemlerin Sırasını Değiştirme**\n\n[1] Denklemlerin sırası değiştirilerek köşegen baskınlık sağlanabilir. [1]\n\n[2] Gerekirse denklemlerin sırasını değiştirilerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz. [2]",
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 2.164,
+      "ham_cevap": "İşte ders notu parçalarının cevapları:\n\n**A) Denklemlerin Sırayla Kullanılmasına İlişkin**\n\n[1] Yakınsama koşulları: İteratif yöntem, iterasyon matrisinin spektral yarıçapı ρ(T) (özdeğerlerin mutlak değerce en büyüğü) 1'den küçükse her başlangıç için yakınsar; ρ(T) ne kadar küçükse yakınsama o kadar hızlıdır. [1]\n\n[2] A kesin köşegen baskın ise (her satırda |aᵢᵢ| > Σⱼ≠ᵢ |aᵢⱼ|) Jacobi ve Gauss-Seidel yakınsar; bu yeterli ama gerekli olmayan bir koşuldur. [2]\n\n[3] Simetrik pozitif tanımlı matrislerde Gauss-Seidel ve 0 < ω < 2 için SOR yakınsar. [3]\n\n[4] Köşegen baskın olmayan bir sistemde denklemlerin sırası değiştirilerek köşegen baskınlık sağlanabilir. [4]\n\n**B) Denklemlerin Sırasını Değiştirme**\n\n[1] Denklemlerin sırası değiştirilerek köşegen baskınlık sağlanabilir. [1]\n\n[2] Gerekirse denklemlerin sırasını değiştirilerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz. [2]",
+      "yukleme_sn": 0.0058808,
+      "uretim_sn": 2.067786999,
+      "girdi_token": 444,
+      "cikti_token": 301
+    }
+  ],
+  "rag": [
+    {
+      "kaynak": "Doğrusal sistemler için iteratif yöntemler: Jacobi, Gauss-Seidel, SOR › Yakınsama koşulları (dogrusal_sistem.md)",
+      "puan": 22.934,
+      "kapsama": 0.47
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "İşte ders notu parçalarının cevapları:<br/><b>A) Denklemlerin Sırayla Kullanılmasına İlişkin</b><br/>[1] Yakınsama koşulları: İteratif yöntem, iterasyon matrisinin spektral yarıçapı ρ(T) (özdeğerlerin mutlak değerce en büyüğü) 1'den küçükse her başlangıç için yakınsar; ρ(T) ne kadar küçükse yakınsama o kadar hızlıdır. [1]<br/>[2] A kesin köşegen baskın ise (her satırda |aᵢᵢ| &gt; Σⱼ≠ᵢ |aᵢⱼ|) Jacobi ve Gauss-Seidel yakınsar; bu yeterli ama gerekli olmayan bir koşuldur. [2]<br/>[3] Simetrik pozitif tanımlı matrislerde Gauss-Seidel ve 0 &lt; ω &lt; 2 için SOR yakınsar. [3]<br/>[4] Köşegen baskın olmayan bir sistemde denklemlerin sırası değiştirilerek köşegen baskınlık sağlanabilir. [4]<br/><b>B) Denklemlerin Sırasını Değiştirme</b><br/>[1] Denklemlerin sırası değiştirilerek köşegen baskınlık sağlanabilir. [1]<br/>[2] Gerekirse denklemlerin sırasını değiştirilerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz. [2]"
+    ]
+  }
+}

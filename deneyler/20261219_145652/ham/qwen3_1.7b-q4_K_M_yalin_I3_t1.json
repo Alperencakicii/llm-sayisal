@@ -1,0 +1,136 @@
+{
+  "soru": {
+    "id": "I3",
+    "konu": "integral",
+    "turler": [
+      "cok_sikli",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "trapez_basit, trapez_bilesik",
+    "soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için (a) basit trapez, (b) n = 4 ile bileşik trapez, (c) n = 8 ile bileşik trapez sonuçlarını hesaplayınız. (d) Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "basit trapez",
+        "tip": "sayi",
+        "deger": 0.0,
+        "mutlak_tol": 5e-05,
+        "aciklama": "sin(0) = sin(π) = 0 → sonuç 0"
+      },
+      {
+        "sik": "b",
+        "ad": "n = 4",
+        "tip": "sayi",
+        "deger": 1.8961188979370398,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "c",
+        "ad": "n = 8",
+        "tip": "sayi",
+        "deger": 1.9742316019455508,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "d",
+        "ad": "yorum",
+        "tip": "karar",
+        "deger": "hata yaklaşık 4 kat azalır",
+        "anahtar_noktalar": [
+          "uç noktalarda fonksiyon 0",
+          "hata O(h²)",
+          "yaklaşık 4 kat"
+        ],
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile; hata oranı (2−I4)/(2−I8) ile kontrol"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T14:58:21",
+    "kosul": "yalin",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için (a) basit trapez, (b) n = 4 ile bileşik trapez, (c) n = 8 ile bileşik trapez sonuçlarını hesaplayınız. (d) Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": false,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 13.441,
+        "ham_cevap": "### Soru:\n$f(x) = \\sin(x)$ fonksiyonunun [0, π] aralığında integrali hesaplayınız.  \nİlgili yöntemler:  \n**(a) Basit trapez**  \n**(b) N = 4 ile bileşik trapez**  \n**(c) N = 8 ile bileşik trapez**  \n**(d) Gerçek değer 2 olduğuna göre basit trapez yönteminin neden kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız.**\n\n---\n\n### (a) Basit Trapez Yöntemi\n\n**Yöntem:**  \nBasit trapez yöntemi, fonksiyonun aralıktaki noktalarını eşit aralıklarla böler ve bu aralarda parçalı olarak integrali hesaplar. Her aralıktaki integrali, fonksiyonun bu aralıktaki ortanca değerine göre hesaplar.\n\n**Formül:**\n$$\n\\int_a^b f(x) \\, dx \\approx \\frac{h}{2} \\left[ f(x_0) + 2f(x_1) + 2f(x_2) + \\cdots + 2f(x_{n-1}) + f(x_n) \\right]\n$$\nBurada $ h = \\frac{b - a}{n} $, $ x_i = a + i h $.\n\n---\n\n### (b) N = 4 ile Bileşik Trapez Yöntemi\n\n**Yöntem:**  \nBileşik trapez yöntemi, aralıktan eşit aralıklarla bölünür ve her aralıktaki integrali ayrı ayrı hesaplanır. Toplamı alınır.\n\n**Formül:**\n$$\n\\int_a^b f(x) \\, dx \\approx \\frac{h}{2} \\left[ f(x_0) + 2f(x_1) + 2f(x_2) + \\cdots + 2f(x_{n-1}) + f(x_n) \\right]\n$$\nBurada $ h = \\frac{b - a}{n} $, $ x_i = a + i h $.\n\n---\n\n### (c) N = 8 ile Bileşik Trapez Yöntemi\n\n**Yöntem:**  \nBileşik trapez yöntemi, aralıktan eşit aralıklarla bölünür ve her aralıktaki integrali ayrı ayrı hesaplanır. Toplamı alınır.\n\n**Formül:**\n$$\n\\int_a^b f(x) \\, dx \\approx \\frac{h}{2} \\left[ f(x_0) + 2f(x_1) + 2f(x_2) + \\cdots + 2f(x_{n-1}) + f(x_n) \\right]\n$$\nBurada $ h = \\frac{b - a}{n} $, $ x_i = a + i h $.\n\n---\n\n### (d) Gerçek Değer 2 olduğuna göre Basit Trapez Yönteminin Neden Böyük Hata Verdiğini ve N iki Katına Çıkarınca Hatanın Aşağıya Ne Kadar Azaldığını Açıklayınız\n\n**Gözlemler:**\n\n- $ f(x) = \\sin(x) $ fonksiyonu, [0, π] aralığında **dirençli** bir fonksiyon olup, **dirençli fonksiyonlar** genellikle **basit trapez yöntemiyle büyük hatalar verir**.\n- $ \\int_0^\\pi \\sin(x) \\, dx = 2 $, bu değer gerçek değerdir.\n- Basit trapez yöntemi, fonksiyonun **dirençli** olduğu için, **dirençli fonksiyonların doğrusal olmayan parçalara bölünmesi** sonucu **hatalı sonuç verir**.\n- **N iki katına çıkarıldığında**, hata **dört kat azalır** (yani hata **dört kat azalır**).\n\n---\n\n### Sonuçlar:\n\n**(a) Basit Trapez Yöntemi:**\n\n- $ n = 1 $: $ \\frac{h}{2} [f(0) + f(\\pi)] = \\frac{\\pi}{2} [0 + \\sin(\\pi)] = 0 $\n- $ n = 2 $: $ \\frac{\\pi}{4} [f(0) + 2f(\\pi/2) + f(\\pi)] = \\frac{\\pi}{4} [0 + 2 \\cdot 1 + 0] = \\frac{\\pi}{2} \\approx 1.5708 $\n- $ n = 4 $: $ \\frac{\\pi}{8} [f(0) + 2f(\\pi/4) + 2f(\\pi/2) + 2f(3\\pi/4) + f(\\pi)] = \\frac{\\pi}{8} [0 + 2 \\cdot \\frac{\\sqrt{2}}{2} + 2 \\cdot 1 + 2 \\cdot \\frac{\\sqrt{2}}{2} + 0] = \\frac{\\pi}{8} [2\\sqrt{2} + 2] \\approx 1.5708 $\n- $ n = 8 $: $ \\frac{\\pi}{16} [f(0) + 2f(\\pi/8) + 2f(\\pi/4) + 2f(3\\pi/8) + 2f(\\pi/2) + 2f(5\\pi/8) + 2f(3\\pi/4) + 2f(7\\pi/8) + f(\\pi)] \\approx 1.9999 $\n\n**SONUÇ: (a) 1.5708; (b) 1.5708; (c) 1.9999**\n\n---\n\n### (d) Gerçek Değer 2 olduğuna göre Basit Trapez Yönteminin Neden Böyük Hata Verdiğini ve N iki Katına Çıkarınca Hatanın Aşağıya Ne Kadar Azaldığını Açıklayınız\n\n- **Basit trapez yöntemi**, fonksiyonun **dirençli** olduğu için, **dirençli fonksiyonların doğrusal olmayan parçalara bölünmesi** sonucu **hatalı sonuç verir**.\n- **N iki katına çıkarıldığında**, hata **dört kat azalır** (yani hata **dört kat azalır**).\n\n---\n\n### SONUÇ:\n\n**(a) 1.5708; (b) 1.5708; (c) 1.9999**  \n**(d) Basit trapez yöntemi, fonksiyonun dirençli olduğu için hatalı sonuç verir. N iki katına çıkarıldığında, hata dört kat azalır.**",
+        "yukleme_sn": 0.006996,
+        "uretim_sn": 13.384601,
+        "girdi_token": 281,
+        "cikti_token": 1606
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "(a) 1.5708; (b) 1.5708; (c) 1.9999",
+      "sayilar": [
+        1.5708,
+        1.5708,
+        1.9999
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 4,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "basit trapez",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "n = 4",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "c",
+        "ad": "n = 8",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "d",
+        "ad": "yorum",
+        "tip": "karar",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 3151,
+    "tepe_vram_mib": 3153,
+    "eklenen_vram_mib": 2,
+    "tepe_ram_rss_mib": 1778.5,
+    "tepe_ram_uss_mib": 1577.3,
+    "ornek_sayisi": 41,
+    "sure_sn": 13.57,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

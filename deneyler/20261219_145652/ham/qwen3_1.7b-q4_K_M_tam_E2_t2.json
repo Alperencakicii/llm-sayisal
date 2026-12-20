@@ -1,0 +1,209 @@
+{
+  "soru": {
+    "id": "E2",
+    "konu": "turev",
+    "turler": [
+      "sozel",
+      "cok_sikli"
+    ],
+    "istenen_yontem": "ileri, geri, merkezi fark",
+    "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "v(2) merkezi",
+        "tip": "sayi",
+        "deger": 14.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      },
+      {
+        "sik": "b",
+        "ad": "v(0) ileri",
+        "tip": "sayi",
+        "deger": 2.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      },
+      {
+        "sik": "c",
+        "ad": "v(4) geri",
+        "tip": "sayi",
+        "deger": 32.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      }
+    ],
+    "referans_yontemi": "fark formülleri tablodan doğrudan"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:10:48",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "dogrusal_sistem",
+          "ozet": "Bir aracın konumu verilen tablolarda verilmiştir. (a) t=2 s anındaki hızı merkezi farkla, (b) t=0 s anındaki hızı ileri farkla, (c) t=4 s anındaki hızı geri farkla hesaplayınız.",
+          "verilenler": [
+            {
+              "ad": "t (s)",
+              "deger": "0",
+              "birim": "s"
+            },
+            {
+              "ad": "x (m)",
+              "deger": "0",
+              "birim": "m"
+            },
+            {
+              "ad": "t (s)",
+              "deger": "1",
+              "birim": "s"
+            },
+            {
+              "ad": "x (m)",
+              "deger": "2.5",
+              "birim": "m"
+            },
+            {
+              "ad": "t (s)",
+              "deger": "2",
+              "birim": "s"
+            },
+            {
+              "ad": "x (m)",
+              "deger": "12",
+              "birim": "m"
+            },
+            {
+              "ad": "t (s)",
+              "deger": "3",
+              "birim": "s"
+            },
+            {
+              "ad": "x (m)",
+              "deger": "31.5",
+              "birim": "m"
+            },
+            {
+              "ad": "t (s)",
+              "deger": "4",
+              "birim": "s"
+            },
+            {
+              "ad": "x (m)",
+              "deger": "64",
+              "birim": "m"
+            }
+          ],
+          "istenen": "t = 2 s anındaki hızı merkezi farkla, t = 0 s anındaki hızı ileri farkla, t = 4 s anındaki hızı geri farkla hesaplayınız."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 3.236,
+        "ham_cevap": "{\n  \"soru_turu\": \"dogrusal_sistem\",\n  \"ozet\": \"Bir aracın konumu verilen tablolarda verilmiştir. (a) t=2 s anındaki hızı merkezi farkla, (b) t=0 s anındaki hızı ileri farkla, (c) t=4 s anındaki hızı geri farkla hesaplayınız.\",\n  \"verilenler\": [\n    {\"ad\": \"t (s)\", \"deger\": \"0\", \"birim\": \"s\"},\n    {\"ad\": \"x (m)\", \"deger\": \"0\", \"birim\": \"m\"},\n    {\"ad\": \"t (s)\", \"deger\": \"1\", \"birim\": \"s\"},\n    {\"ad\": \"x (m)\", \"deger\": \"2.5\", \"birim\": \"m\"},\n    {\"ad\": \"t (s)\", \"deger\": \"2\", \"birim\": \"s\"},\n    {\"ad\": \"x (m)\", \"deger\": \"12\", \"birim\": \"m\"},\n    {\"ad\": \"t (s)\", \"deger\": \"3\", \"birim\": \"s\"},\n    {\"ad\": \"x (m)\", \"deger\": \"31.5\", \"birim\": \"m\"},\n    {\"ad\": \"t (s)\", \"deger\": \"4\", \"birim\": \"s\"},\n    {\"ad\": \"x (m)\", \"deger\": \"64\", \"birim\": \"m\"}\n  ],\n  \"istenen\": \"t = 2 s anındaki hızı merkezi farkla, t = 0 s anındaki hızı ileri farkla, t = 4 s anındaki hızı geri farkla hesaplayınız.\"\n}",
+        "yukleme_sn": 0.0067106,
+        "uretim_sn": 3.14157,
+        "girdi_token": 492,
+        "cikti_token": 391
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem",
+        "cevap": {
+          "yontem": "belirtilmemis",
+          "A": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              0,
+              2.5,
+              12,
+              31.5,
+              64
+            ]
+          ],
+          "b": [
+            0,
+            2.5,
+            12,
+            31.5,
+            64
+          ],
+          "baslangic": [
+            0
+          ],
+          "omega": 0,
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 1.121,
+        "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"A\": [\n    [0, 1, 2, 3, 4],\n    [0, 2.5, 12, 31.5, 64]\n  ],\n  \"b\": [0, 2.5, 12, 31.5, 64],\n  \"baslangic\": [0],\n  \"omega\": 0,\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0054695,
+        "uretim_sn": 1.023549,
+        "girdi_token": 338,
+        "cikti_token": 128
+      }
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> A kare değil veya b'nin boyutu uyumsuz (A: [5, 5], b: 5)."
+      ]
+    },
+    "_sinif_turu": "dogrusal_sistem"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "v(2) merkezi",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "v(0) ileri",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "c",
+        "ad": "v(4) geri",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 3192,
+    "tepe_vram_mib": 3192,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 7493.5,
+    "tepe_ram_uss_mib": 7286.7,
+    "ornek_sayisi": 13,
+    "sure_sn": 4.89,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

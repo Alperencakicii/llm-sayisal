@@ -1,0 +1,79 @@
+{
+  "zaman": "2026-12-20T18:47:15",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır; r metre cinsinden yarıçaptır. Deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini [1, 2] metre başlangıç aralığıyla bisection yöntemini kullanarak 10^-3 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "integral",
+        "ozet": "Deponun hacmi 10 m³ olması için yarıçapın ne olması gerektiğini bisection yöntemiyle bulunuz.",
+        "verilenler": [
+          {
+            "ad": "V",
+            "deger": "4/3·π·r³",
+            "birim": "m³"
+          },
+          {
+            "ad": "r",
+            "deger": "1",
+            "birim": "m"
+          },
+          {
+            "ad": "r",
+            "deger": "2",
+            "birim": "m"
+          }
+        ],
+        "istenen": "r değerini 10⁻³ toleransla bisection yöntemiyle bulunuz."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"soru_turu\": \"integral\",\n  \"ozet\": \"Deponun hacmi 10 m³ olması için yarıçapın ne olması gerektiğini bisection yöntemiyle bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"V\", \"deger\": \"4/3·π·r³\", \"birim\": \"m³\"},\n    {\"ad\": \"r\", \"deger\": \"1\", \"birim\": \"m\"},\n    {\"ad\": \"r\", \"deger\": \"2\", \"birim\": \"m\"}\n  ],\n  \"istenen\": \"r değerini 10⁻³ toleransla bisection yöntemiyle bulunuz.\"\n}",
+      "yukleme_sn": 0.0057353,
+      "uretim_sn": 1.326605,
+      "girdi_token": 467,
+      "cikti_token": 153,
+      "sure_sn": 1.594
+    },
+    {
+      "asama": "konu_formu:kok_bulma",
+      "cevap": {
+        "yontem": "bisection",
+        "fonksiyon": "V = (4/3) * π * r^3",
+        "aralik": [
+          1,
+          2
+        ],
+        "baslangic_degerleri": [
+          1,
+          2
+        ],
+        "tolerans": 0.001,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"yontem\": \"bisection\",\n  \"fonksiyon\": \"V = (4/3) * π * r^3\",\n  \"aralik\": [1, 2],\n  \"baslangic_degerleri\": [1, 2],\n  \"tolerans\": 1e-3,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0055319,
+      "uretim_sn": 0.669625,
+      "girdi_token": 308,
+      "cikti_token": 85,
+      "sure_sn": 0.782
+    }
+  ],
+  "konu_model": "integral",
+  "konu": "kok_bulma",
+  "konu_duzeltme": "Dil modeli soruyu 'integral' olarak sınıflandırdı; soruda yalnızca 'Kök bulma' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'kok_bulma' olarak düzeltti.",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Kök:</b> r ≈ 1.336547852"
+    ]
+  }
+}

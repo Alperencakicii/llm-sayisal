@@ -1,0 +1,73 @@
+{
+  "zaman": "2026-12-20T13:29:23",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "Bir depoya t dakika boyunca Q(t) = 20 + 4t − 0,3t^2 litre/dakika debiyle su akmaktadır. 0 ile 6. dakikalar arasında depoya giren toplam su miktarını, zaman aralığını 6 eşit parçaya bölerek trapez kuralıyla yaklaşık olarak hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "integral",
+        "ozet": "0 ile 6 dakikalar arasında depoya giren toplam su miktarını, zaman aralığını 6 eşit parçaya bölerek trapez kuralıyla yaklaşık olarak hesaplayınız.",
+        "verilenler": [
+          {
+            "ad": "Q(t)",
+            "deger": "20 + 4t − 0.3t²",
+            "birim": "litre/dakika"
+          },
+          {
+            "ad": "t",
+            "deger": "0",
+            "birim": "dakika"
+          },
+          {
+            "ad": "t",
+            "deger": "6",
+            "birim": "dakika"
+          }
+        ],
+        "istenen": "0 ile 6 dakikalar arasında depoya giren toplam su miktarını trapez kuralı ile yaklaşık olarak hesaplayınız."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 1.934,
+      "ham_cevap": "{\n  \"soru_turu\": \"integral\",\n  \"ozet\": \"0 ile 6 dakikalar arasında depoya giren toplam su miktarını, zaman aralığını 6 eşit parçaya bölerek trapez kuralıyla yaklaşık olarak hesaplayınız.\",\n  \"verilenler\": [\n    {\"ad\": \"Q(t)\", \"deger\": \"20 + 4t − 0.3t²\", \"birim\": \"litre/dakika\"},\n    {\"ad\": \"t\", \"deger\": \"0\", \"birim\": \"dakika\"},\n    {\"ad\": \"t\", \"deger\": \"6\", \"birim\": \"dakika\"}\n  ],\n  \"istenen\": \"0 ile 6 dakikalar arasında depoya giren toplam su miktarını trapez kuralı ile yaklaşık olarak hesaplayınız.\"\n}",
+      "yukleme_sn": 0.0058771,
+      "uretim_sn": 1.676841,
+      "girdi_token": 461,
+      "cikti_token": 198
+    },
+    {
+      "asama": "konu_formu:integral",
+      "cevap": {
+        "yontem": "trapez_bilesik",
+        "fonksiyon": "Q(t) = 20 + 4t - 0.3t^2",
+        "alt_sinir": 0,
+        "ust_sinir": 6,
+        "n_degerleri": [
+          6
+        ]
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.679,
+      "ham_cevap": "{\n  \"yontem\": \"trapez_bilesik\",\n  \"fonksiyon\": \"Q(t) = 20 + 4t - 0.3t^2\",\n  \"alt_sinir\": 0,\n  \"ust_sinir\": 6,\n  \"n_degerleri\": [6]\n}",
+      "yukleme_sn": 0.0054756,
+      "uretim_sn": 0.572261,
+      "girdi_token": 291,
+      "cikti_token": 72
+    }
+  ],
+  "konu_model": "integral",
+  "konu": "integral",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>n = 6:</b> 170.1"
+    ]
+  }
+}

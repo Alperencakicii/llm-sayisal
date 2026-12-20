@@ -1,0 +1,74 @@
+{
+  "zaman": "2026-12-20T13:30:18",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "x = 0,5·cos(y) ve y = 0,5·sin(x) sistemini (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-6 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "x = 0,5·cos(y) ve y = 0,5·sin(x) sistemini (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-6 toleransla çözünüz.",
+        "verilenler": [
+          {
+            "ad": "x",
+            "deger": "0.5·cos(y)",
+            "birim": ""
+          },
+          {
+            "ad": "y",
+            "deger": "0.5·sin(x)",
+            "birim": ""
+          }
+        ],
+        "istenen": "x ve y değerlerini 10^-6 toleransla bulun"
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 1.663,
+      "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"x = 0,5·cos(y) ve y = 0,5·sin(x) sistemini (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-6 toleransla çözünüz.\",\n  \"verilenler\": [\n    {\"ad\": \"x\", \"deger\": \"0.5·cos(y)\", \"birim\": \"\"},\n    {\"ad\": \"y\", \"deger\": \"0.5·sin(x)\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"x ve y değerlerini 10^-6 toleransla bulun\"\n}",
+      "yukleme_sn": 0.0055,
+      "uretim_sn": 1.399147,
+      "girdi_token": 431,
+      "cikti_token": 165
+    },
+    {
+      "asama": "konu_formu:sabit_nokta",
+      "cevap": {
+        "denklemler": [
+          "x = 0.5 * cos(y)",
+          "y = 0.5 * sin(x)"
+        ],
+        "baslangic": [
+          0.0,
+          0.0
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.654,
+      "ham_cevap": "{\n  \"denklemler\": [\"x = 0.5 * cos(y)\", \"y = 0.5 * sin(x)\"],\n  \"baslangic\": [0.0, 0.0],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0192404,
+      "uretim_sn": 0.550146,
+      "girdi_token": 247,
+      "cikti_token": 73
+    }
+  ],
+  "konu_model": "sabit_nokta",
+  "konu": "sabit_nokta",
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-06 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> iterasyon fonksiyonu çözümlenemedi (Cannot convert expression to float)."
+    ]
+  }
+}

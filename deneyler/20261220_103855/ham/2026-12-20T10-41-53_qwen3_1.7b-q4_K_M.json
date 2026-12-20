@@ -1,0 +1,71 @@
+{
+  "zaman": "2026-12-20T10:41:53",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.",
+        "verilenler": [
+          {
+            "ad": "x",
+            "deger": "0",
+            "birim": ""
+          },
+          {
+            "ad": "y",
+            "deger": "0",
+            "birim": ""
+          }
+        ],
+        "istenen": "x ve y değerlerinin 10^-5 toleransla yakınsak bir çözümü"
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 2.116,
+      "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.\",\n  \"verilenler\": [\n    {\"ad\": \"x\", \"deger\": \"0\", \"birim\": \"\"},\n    {\"ad\": \"y\", \"deger\": \"0\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"x ve y değerlerinin 10^-5 toleransla yakınsak bir çözümü\"\n}",
+      "yukleme_sn": 0.0059083,
+      "uretim_sn": 1.855459,
+      "girdi_token": 491,
+      "cikti_token": 220
+    },
+    {
+      "asama": "konu_formu:sabit_nokta",
+      "cevap": {
+        "denklemler": [
+          "x = (x² + y² + 8)/10",
+          "y = (x·y² + x + 8)/10"
+        ],
+        "baslangic": [
+          0,
+          0
+        ],
+        "tolerans": 1e-05,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.731,
+      "ham_cevap": "{\n  \"denklemler\": [\n    \"x = (x² + y² + 8)/10\",\n    \"y = (x·y² + x + 8)/10\"\n  ],\n  \"baslangic\": [0, 0],\n  \"tolerans\": 1e-5,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0052501,
+      "uretim_sn": 0.615811,
+      "girdi_token": 307,
+      "cikti_token": 82
+    }
+  ],
+  "konu_model": "sabit_nokta",
+  "konu": "sabit_nokta",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Çözüm:</b> x ≈ 0.9999972518,  y ≈ 0.9999972518"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "zaman": "2026-12-20T17:48:32",
+  "kosul": "yalin",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "Bir diyetisyen üç besinin günlük porsiyon sayılarını p, q ve r ile gösteriyor. Besin gereksinimleri 4p + q = 9, p + 5q + 2r = 13 ve 2q + 6r = 20 eşitliklerini sağlamalıdır. Porsiyon sayılarını sıfırdan başlayarak Gauss-Seidel yöntemiyle 10^-4 toleransla hesaplayınız.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 27.489,
+      "ham_cevap": "Bu problemi çözmek için, Gauss-Seidel yöntemiyle p, q ve r değişkenlerini hesaplayacağız.\n\nEşitlikleri:\n1) 4p + q = 9\n2) p + 5q + 2r = 13\n3) 2q + 6r = 20\n\nGauss-Seidel yöntemi:\n1) Her bir değişken için, önceki değişkenlerin değerlerini kullanmak suretiyle, yeni değişkenin değerini hesaplayın.\n2) Bu prosesi, her iteration için repeat edin.\n3) Iterasyon complete olduğunda, desired toleransı karşılayacak kadar iterasyon yapın.\n\nIterasyon 1:\nq = 9 - 4p\nq = 9 - 4(0) = 9\nq = 9\n\np + 5q + 2r = 13\np + 5(9) + 2r = 13\np + 45 + 2r = 13\np + 2r = -32\n\n2q + 6r = 20\n2(9) + 6r = 20\n18 + 6r = 20\n6r = 2\nr = 1/3\n\np = -32 - 2r\np = -32 - 2(1/3)\np = -32 - 2/3\np = -32 - 0.67\np = -32.67\n\nq = 9\nr = 1/3\n\nIterasyon 2:\nq = 9 - 4p\nq = 9 - 4(-32.67)\nq = 9 + 131.68\nq = 140.68\n\np + 5q + 2r = 13\np + 5(140.68) + 2(1/3) = 13\np + 703.4 + 2/3 = 13\np + 703.4 + 0.67 = 13\np + 703.67 = 13\np = 13 - 703.67\np = -690.67\n\nq = 140.68\nr = 1/3\n\nIterasyon 3:\nq = 9 - 4p\nq = 9 - 4(-690.67)\nq = 9 + 2762.68\nq = 2771.68\n\np + 5q + 2r = 13\np + 5(2771.68) + 2(1/3) = 13\np + 13857.4 + 2/3 = 13\np + 13857.4 + 0.67 = 13\np + 13857.67 = 13\np = 13 - 13857.67\np = -13844.67\n\nq = 2771.68\nr = 1/3\n\nIterasyon 4:\nq = 9 - 4p\nq = 9 - 4(-13844.67)\nq = 9 + 55378.68\nq = 55387.68\n\np + 5q + 2r = 13\np + 5(55387.68) + 2(1/3) = 13\np + 276938.4 + 2/3 = 13\np + 276938.4 + 0.67 = 13\np + 276938.67 = 13\np = 13 - 276938.67\np = -276925.67\n\nq = 55387.68\nr = 1/3\n\nIterasyon 5:\nq = 9 - 4p\nq = 9 - 4(-276925.67)\nq = 9 + 1107702.68\nq = 1107711.68\n\np + 5q + 2r = 13\np + 5(1107711.68) + 2(1/3) = 13\np + 5538557.4 + 2/3 = 13\np + 5538557.4 + 0.67 = 13\np + 5538557.67 = 13\np = 13 - 5538557.67\np = -5538544.67\n\nq = 1107711.68\nr = 1/3\n\nIterasyon 6:\nq = 9 - 4p\nq = 9 - 4(-5538544.67)\nq = 9 + 22194178.68\nq = 22194287.68\n\np + 5q + 2r = 13\np + 5(22194287.68) + 2(1/3) = 13\np + 110971423.4 + 2/3 = 13\np + 110971423.4 + 0.67 = 13\np + 110971423.67 = 13\np = 13 - 110971423.67\np = -110971410.67\n\nq = 22194287.68\nr = 1/3\n\nIterasyon 7:\nq = 9 - 4p\nq = 9 - 4(-110971410.67)\nq = 9 + 443885643.68\nq = 443885652.68\n\np + 5q + 2r = 13\np + 5(443885652.68) + 2(1/3) = 13\np + 2219428260 + 2/3 = 13\np + 2219428260 + 0.67 = 13\np + 2219428260.67 = 13\np = 13 - 2219428260.67\np = -2219428247.67\n\nq = 443885652.68\nr = 1/3\n\nIterasyon 8:\nq = 9 - 4p\nq = 9 - 4(-2219428247.67)\nq = 9 + 88737129391.68\nq = 88737130300.68\n\np + 5q + 2r = 13\np + 5(88737130300.68) + 2(1/3) = 13\np + 443586651500 + 2/3 = 13\np + 443586651500 + 0.67 = 13\np + 443586651500.67 = 13\np = 13 - 443586651500.67\np = -443586651387.67\n\nq = 88737130300.68\nr = 1/3\n\nIterasyon 9:\nq = 9 - 4p\nq = 9 - 4(-443586651387.67)\nq = 9 + 1774264605561.68\nq = 1774264605670.68\n\np + 5q + 2r = 13\np + 5(1774264605670.68) + 2(1/3) = 13\np + 8873023018300 + 2/3 = 13\np + 8873023018300 + 0.67 = 13\np + 8873023018300.67 = 13\np = 13 - 8873023018300.67\np = -8873023017887.67\n\nq = 1774264605670.68\nr = 1/3\n\nIterasyon 10:\nq = 9 - 4p\nq = 9 - 4(-8873023017887.67)\nq = 9 + 35412092097431.68\nq = 35412092097439.68\n\np + 5q + 2r = 13\np + 5(35412092097439.68) + 2(1/3) = 13\np + 177060604162970 + 2/3 = 13\np + 177060604162970 + 0.67 = 13\np + 177060604162970.67 = 13\np = 13 - 177060604162970.67\np = -177060604140957.67\n\nq = 35412092097439.68\nr = 1/3\n\nIterasyon 11:\nq = 9 - 4p\nq = 9 - 4(-177060604140957.67)\nq = 9 + 708425236583821.68\nq = 708425236583830.68\n\np + 5q + 2r = 13\np + 5(708425236583830.68) + 2(1/3) = 13\np + 3541226182919130 + 2/3 = 13\np + 3541226182919130 + 0.67 = 13\np + 3541226182919130.67 = 13\np = 13 - 3541226182919130.67\np = -3541226182919117.67\n\nq = 708425236583830.68\nr = 1/3\n\nIterasyon 12:\nq = 9 - 4p",
+      "yukleme_sn": 0.0060863,
+      "uretim_sn": 27.271733,
+      "girdi_token": 249,
+      "cikti_token": 2048
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "",
+    "sayilar": [],
+    "sonuc_satiri_var": false,
+    "yarim_kaldi": true
+  }
+}

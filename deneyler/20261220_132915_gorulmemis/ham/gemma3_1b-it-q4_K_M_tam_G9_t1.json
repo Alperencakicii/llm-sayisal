@@ -1,0 +1,143 @@
+{
+  "soru": {
+    "id": "G9",
+    "konu": "sabit_nokta",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sabit_nokta_sistem",
+    "soru": "x = 0,5·cos(y) ve y = 0,5·sin(x) sistemini (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-6 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "deger": [
+          0.48640515466592127,
+          0.23372550195872077
+        ],
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "500 iterasyon (daralma katsayısı ≤ 0,5); kalıntı ≈ 0 kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:32:18",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "x = 0,5·cos(y) ve y = 0,5·sin(x) sistemini (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-6 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "dogrusal_sistem",
+          "ozet": "Sistem, x ve y değerlerini sabit nokta iterasyonu ile 10^-6 toleransla çözmektedir.",
+          "verilenler": [
+            {
+              "ad": "x",
+              "deger": "0,5·cos(y)",
+              "birim": "cos(y)"
+            },
+            {
+              "ad": "y",
+              "deger": "0,5·sin(x)",
+              "birim": "sin(x)"
+            }
+          ],
+          "istenen": "x ve y değerlerini 10^-6 toleransla çözmek."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.564,
+        "ham_cevap": "{\n  \"soru_turu\": \"dogrusal_sistem\",\n  \"ozet\": \"Sistem, x ve y değerlerini sabit nokta iterasyonu ile 10^-6 toleransla çözmektedir.\",\n  \"verilenler\": [\n    {\n      \"ad\": \"x\",\n      \"deger\": \"0,5·cos(y)\",\n      \"birim\": \"cos(y)\"\n    },\n    {\n      \"ad\": \"y\",\n      \"deger\": \"0,5·sin(x)\",\n      \"birim\": \"sin(x)\"\n    }\n  ],\n  \"istenen\": \"x ve y değerlerini 10^-6 toleransla çözmek.\"\n}",
+        "yukleme_sn": 0.0056653,
+        "uretim_sn": 1.248745,
+        "girdi_token": 393,
+        "cikti_token": 166
+      },
+      {
+        "asama": "konu_formu:sabit_nokta",
+        "cevap": {
+          "denklemler": [
+            "x = 0,5·cos(y) and y = 0,5·sin(x)",
+            "x0 = 0,0",
+            "y0 = 0,0",
+            "max_iter = 100",
+            "tolerans = 0.0001"
+          ],
+          "baslangic": [
+            0.0,
+            0.0
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.193,
+        "ham_cevap": "{\"denklemler\": [\n    \"x = 0,5·cos(y) and y = 0,5·sin(x)\",\n    \"x0 = 0,0\",\n    \"y0 = 0,0\",\n    \"max_iter = 100\",\n    \"tolerans = 0.0001\"\n], \"baslangic\": [\n    0.0,\n    0.0\n], \"tolerans\": 0.0001, \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0059479,
+        "uretim_sn": 1.099102,
+        "girdi_token": 219,
+        "cikti_token": 126
+      }
+    ],
+    "konu_model": "dogrusal_sistem",
+    "konu": "sabit_nokta",
+    "konu_duzeltme": "Dil modeli soruyu 'dogrusal_sistem' olarak sınıflandırdı; soruda yalnızca 'Sabit nokta iterasyonu' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'sabit_nokta' olarak düzeltti.",
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 1e-06 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> iterasyon fonksiyonu çözümlenemedi (Cannot convert expression to float)."
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözülemedi: iterasyon fonksiyonu çözümlenemedi (Cannot convert expression to float). Metinden okundu (kod) model: ['x = 0,5·cos(y) and y = 0,5·sin(x)', 'x0 = 0,0', 'y0 = 0,0', 'max_iter = 100', 'tolerans = 0.0001'] → soruda yazan: ['x = 0,5·cos(y)'] Metinden okundu (kod) başlangıç: model [0.0, 0.0] → soruda [0.0] İterasyon fonksiyonu g(x) = 0.5*cos(y) |g'(x₀)| < 1 0",
+      "sayilar": []
+    },
+    "-": {
+      "metin": "Çözülemedi: iterasyon fonksiyonu çözümlenemedi (Cannot convert expression to float). Metinden okundu (kod) model: ['x = 0,5·cos(y) and y = 0,5·sin(x)', 'x0 = 0,0', 'y0 = 0,0', 'max_iter = 100', 'tolerans = 0.0001'] → soruda yazan: ['x = 0,5·cos(y)'] Metinden okundu (kod) başlangıç: model [0.0, 0.0] → soruda [0.0] İterasyon fonksiyonu g(x) = 0.5*cos(y) |g'(x₀)| < 1 0",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1367,
+    "tepe_vram_mib": 2312,
+    "eklenen_vram_mib": 945,
+    "tepe_ram_rss_mib": 1076.4,
+    "tepe_ram_uss_mib": 867.6,
+    "ornek_sayisi": 17,
+    "sure_sn": 5.49,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

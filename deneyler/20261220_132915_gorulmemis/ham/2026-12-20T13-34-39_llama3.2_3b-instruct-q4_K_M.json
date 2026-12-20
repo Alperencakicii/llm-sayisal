@@ -1,0 +1,100 @@
+{
+  "zaman": "2026-12-20T13:34:39",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "Aşağıdaki sistemi Gauss-Seidel yöntemiyle, başlangıç vektörünü (0, 0, 0) alarak 10^-5 toleransla çözünüz: 8a + b − c = 8;  a − 7b + 2c = −4;  2a + b + 9c = 12.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "dogrusal_sistem",
+        "ozet": "Gauss-Seidel yöntemiyle sistem 8a + b - c = 8, a - 7b + 2c = -4, 2a + b + 9c = 12'nı çözme",
+        "verilenler": [
+          {
+            "ad": "a",
+            "deger": "0",
+            "birim": ""
+          },
+          {
+            "ad": "b",
+            "deger": "0",
+            "birim": ""
+          },
+          {
+            "ad": "c",
+            "deger": "0",
+            "birim": ""
+          }
+        ],
+        "istenen": "Sistem 10^-5 toleransla çözülürken, x1, x2, x3 degerleri ne olur?"
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 2.261,
+      "ham_cevap": "{\"soru_turu\": \"dogrusal_sistem\", \"ozet\": \"Gauss-Seidel yöntemiyle sistem 8a + b - c = 8, a - 7b + 2c = -4, 2a + b + 9c = 12'nı çözme\", \"verilenler\": [{\"ad\": \"a\", \"deger\": \"0\", \"birim\": \"\"}, {\"ad\": \"b\", \"deger\": \"0\", \"birim\": \"\"}, {\"ad\": \"c\", \"deger\": \"0\", \"birim\": \"\"}], \"istenen\": \"Sistem 10^-5 toleransla çözülürken, x1, x2, x3 degerleri ne olur?\"}",
+      "yukleme_sn": 0.0056571,
+      "uretim_sn": 1.996838,
+      "girdi_token": 416,
+      "cikti_token": 165
+    },
+    {
+      "asama": "konu_formu:dogrusal_sistem",
+      "cevap": {
+        "yontem": "gauss_seidel",
+        "A": [
+          [
+            8,
+            -1,
+            -1
+          ],
+          [
+            1,
+            -7,
+            2
+          ],
+          [
+            2,
+            1,
+            9
+          ]
+        ],
+        "b": [
+          8,
+          -4,
+          12
+        ],
+        "baslangic": [
+          0,
+          0,
+          0
+        ],
+        "omega": 0,
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.355,
+      "ham_cevap": "{\"yontem\": \"gauss_seidel\", \"A\": [[8, -1, -1], [1, -7, 2], [2, 1, 9]], \"b\": [8, -4, 12], \"baslangic\": [0, 0, 0], \"omega\": 0, \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0058141,
+      "uretim_sn": 1.204031,
+      "girdi_token": 275,
+      "cikti_token": 93
+    }
+  ],
+  "konu_model": "dogrusal_sistem",
+  "konu": "dogrusal_sistem",
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-05 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Çözüm:</b> a ≈ 1.000000187,  b ≈ 1.000000146,  c ≈ 0.9999999422"
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "soru": {
+    "id": "I1",
+    "konu": "integral",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "trapez_bilesik",
+    "soru": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alarak hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "I(n=4)",
+        "tip": "sayi",
+        "deger": 0.7429840978003812,
+        "mutlak_tol": 5e-05,
+        "aciklama": "bileşik trapez, h = 0.25"
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile doğrudan; çapraz kontrol: n büyükken √π/2·erf(1)"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:12:10",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alarak hesaplayınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 4.19,
+        "ham_cevap": "Tamam, f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alarak hesaplayalım.\n\n**1. Bileşik Trapez yöntemi Formülü**\n\nBileşik trapez yöntemi, bir fonksiyonun bir aralığındaki integralini hesaplamak için aşağıdaki formülü kullanır:\n\n∫<sub>a</sub><sup>b</sup> f(x) dx ≈ (h/2) * [f(a) + 2f(x<sub>1</sub>) + 2f(x<sub>2</sub>) + ... + 2f(x<sub>n-1</sub>) + f(b)]\n\nBurada:\n\n*   `a` ve `b` integrasyonun başlangıç ve bitiş noktalarıdır.\n*   `n`  integrasyonün tekrarlanma sayısıdır.\n*   `h = (b - a) / n`  (h, integrasyonun bir adım uzunluğudur)\n\n**2. Uygulama**\n\n*   `a = 0` ve `b = 1`\n*   `n = 4`\n\nŞimdi formülü uygulayalım:\n\n∫<sub>0</sub><sup>1</sup> e^(-x²) dx ≈ (1/2) * [e^(-0²) + 2 * e^(-0) + 2 * e^(-1) + 2 * e^(-2) + e^(-3)]\n\n**3. Hesaplama**\n\nŞimdi her terimi ayrı ayrı hesaplayalım:\n\n*   e^(-0²) = 1\n*   2 * e^(-0) = 2\n*   2 * e^(-1) = 2 * 0.3679 = 0.7358\n*   2 * e^(-2) = 2 * 0.1353 = 0.2706\n*   e^(-3) ≈ 0.0497\n\nŞimdi toplamı elde edelim:\n\n∫<sub>0</sub><sup>1</sup> e^(-x²) dx ≈ (1/2) * [1 + 2 + 0.7358 + 0.2706 + 0.0497]\n≈ (1/2) * [3.0561]\n≈ 1.52805\n\n**SONUÇ: 1.52805**\n\n**Özet:**\n\nBileşik trapez yöntemiyle [0, 1] aralığındaki integralin değeri yaklaşık olarak 1.52805'tir.  Bu değer,  f(x) = e^(-x²) fonksiyonunun [0, 1] aralığındaki integralini yaklaşık olarak 1.52805 olarak hesaplamamızı sağlar.",
+        "yukleme_sn": 0.0055545,
+        "uretim_sn": 4.062844,
+        "girdi_token": 180,
+        "cikti_token": 609
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "1.52805",
+      "sayilar": [
+        1.52805
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "I(n=4)",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2398,
+    "tepe_vram_mib": 2401,
+    "eklenen_vram_mib": 3,
+    "tepe_ram_rss_mib": 1009.4,
+    "tepe_ram_uss_mib": 799.4,
+    "ornek_sayisi": 14,
+    "sure_sn": 4.36,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "zaman": "2026-12-20T16:46:19",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "u = (u^2 + v^2 + 8)/10 ve v = (u·v^2 + u + 8)/10 doğrusal olmayan sistemini (u, v) = (0, 0) başlangıcıyla sabit nokta iterasyonu kullanarak 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "Doğrusal olmayan sistem (u, v) = (u^2 + v^2 + 8)/10 ve (u·v^2 + u + 8)/10'ni sabit nokta iterasyonuna uygulayarak 10^-5 toleransla 0, 0 başlangıcıyla çözme.",
+        "verilenler": [
+          {
+            "ad": "u",
+            "deger": "0",
+            "birim": ""
+          },
+          {
+            "ad": "v",
+            "deger": "0",
+            "birim": ""
+          }
+        ],
+        "istenen": "Sabit nokta iterasyonuna uygulanan sistemde u ve v degerlerinin ne kadar yakınsa, sistem çözülmüş sayılır."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"soru_turu\": \"sabit_nokta\", \"ozet\": \"Doğrusal olmayan sistem (u, v) = (u^2 + v^2 + 8)/10 ve (u·v^2 + u + 8)/10'ni sabit nokta iterasyonuna uygulayarak 10^-5 toleransla 0, 0 başlangıcıyla çözme.\", \"verilenler\": [{\"ad\": \"u\", \"deger\": \"0\", \"birim\": \"\"}, {\"ad\": \"v\", \"deger\": \"0\", \"birim\": \"\"}], \"istenen\": \"Sabit nokta iterasyonuna uygulanan sistemde u ve v degerlerinin ne kadar yakınsa, sistem çözülmüş sayılır.\"}",
+      "yukleme_sn": 0.0061246,
+      "uretim_sn": 2.123773,
+      "girdi_token": 407,
+      "cikti_token": 172,
+      "sure_sn": 2.395
+    },
+    {
+      "asama": "konu_formu:sabit_nokta",
+      "cevap": {
+        "denklemler": [
+          "u = (u^2 + v^2 + 8)/10",
+          "v = (u·v^2 + u + 8)/10"
+        ],
+        "baslangic": [
+          0,
+          0
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"denklemler\": [\"u = (u^2 + v^2 + 8)/10\", \"v = (u·v^2 + u + 8)/10\"], \"baslangic\": [0, 0], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0054324,
+      "uretim_sn": 0.906126,
+      "girdi_token": 237,
+      "cikti_token": 70,
+      "sure_sn": 1.032
+    }
+  ],
+  "konu_model": "sabit_nokta",
+  "konu": "sabit_nokta",
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-05 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Çözüm:</b> u ≈ 0.9999972518,  v ≈ 0.9999972518"
+    ]
+  }
+}

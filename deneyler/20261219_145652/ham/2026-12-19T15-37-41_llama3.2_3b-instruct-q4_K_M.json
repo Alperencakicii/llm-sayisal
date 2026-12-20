@@ -1,0 +1,69 @@
+{
+  "zaman": "2026-12-19T15:37:41",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır; r metre cinsinden yarıçaptır. Deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini [1, 2] metre başlangıç aralığıyla bisection yöntemini kullanarak 10^-3 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır ve deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini bulmak istiyoruz.",
+        "verilenler": [
+          {
+            "ad": "r",
+            "deger": "1",
+            "birim": ""
+          },
+          {
+            "ad": "V",
+            "deger": "10",
+            "birim": "m³"
+          }
+        ],
+        "istenen": "r değişkeninin değerini bulmak."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.814,
+      "ham_cevap": "{\"soru_turu\": \"sabit_nokta\", \"ozet\": \"Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır ve deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini bulmak istiyoruz.\", \"verilenler\": [{\"ad\": \"r\", \"deger\": \"1\", \"birim\": \"\"}, {\"ad\": \"V\", \"deger\": \"10\", \"birim\": \"m\\u00b3\"}], \"istenen\": \"r değişkeninin değerini bulmak.\"}",
+      "yukleme_sn": 0.0061538,
+      "uretim_sn": 1.721845,
+      "girdi_token": 428,
+      "cikti_token": 141
+    },
+    {
+      "asama": "konu_formu:sabit_nokta",
+      "cevap": {
+        "denklemler": [
+          "V = (4/3) * π * r^3",
+          "10 = (4/3) * π * r^3"
+        ],
+        "baslangic": [
+          1,
+          2
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 0.893,
+      "ham_cevap": "{\"denklemler\": [\"V = (4/3) * π * r^3\", \"10 = (4/3) * π * r^3\"], \"baslangic\": [1, 2], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0060364,
+      "uretim_sn": 0.768926,
+      "girdi_token": 258,
+      "cikti_token": 66
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> iterasyon fonksiyonu çözümlenemedi (İzin verilmeyen karakter: ' (4/3) * π * r^3')."
+    ]
+  }
+}

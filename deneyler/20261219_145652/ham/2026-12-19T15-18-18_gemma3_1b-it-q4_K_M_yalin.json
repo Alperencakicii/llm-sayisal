@@ -1,0 +1,36 @@
+{
+  "zaman": "2026-12-19T15:18:18",
+  "kosul": "yalin",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 3.768,
+      "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**Öncelikle, kullanılan yöntem ve formülleri belirleyelim.**\n\nBu problem için, bir aracın konumu (t) ve hızı (s) verisiyle, hızı hesaplamak için **ortalama hız yöntemini** kullanacağız.  Bu yöntem, verilerdeki ortalamayı kullanarak hızın hesaplanması için uygundur.\n\n**1. (a) t = 2 s anındaki hızı merkezi farkla hesaplama:**\n\n*   **Formül:**  `h = (s - t) / t`\n*   **Hesaplama:**\n    *   t = 2 s\n    *   s = 2 s\n    *   h = (2 - 2) / 2 = 0 m/s\n*   **SONUÇ:** h = 0 m/s\n\n**2. (b) t = 0 s anındaki hızı ileri farkla hesaplama:**\n\n*   **Formül:** `h = h_t + (s - t) * a`\n    *   Burada `a` ileri farkı temsil eder.\n*   **Hesaplama:**\n    *   h_t = 0 m/s\n    *   s = 0 s\n    *   a = 0 (İleri fark, zamanla değişmez)\n*   **SONUÇ:** h = 0 m/s\n\n**3. (c) t = 4 s anındaki hızı geri farkla hesaplama:**\n\n*   **Formül:** `h = h_t - (s - t) * a`\n    *   Burada `a` geri farkı temsil eder.\n*   **Hesaplama:**\n    *   h_t = 0 m/s\n    *   s = 4 s\n    *   a = -1 (Geri fark, zamanla değişmez)\n*   **SONUÇ:** h = 0 m/s\n\n**Özet:**\n\n*   (a) t = 2 s anındaki hızı merkezi farkla: h = 0 m/s\n*   (b) t = 0 s anındaki hızı ileri farkla: h = 0 m/s\n*   (c) t = 4 s anındaki hızı geri farkla: h = 0 m/s\n\nUmarım bu açıklama soruyu çözmenize yardımcı olmuştur! Başka sorularınız varsa lütfen çekinmeyin.",
+      "yukleme_sn": 0.00535,
+      "uretim_sn": 3.705277,
+      "girdi_token": 252,
+      "cikti_token": 544
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "h = 0 m/s",
+    "sayilar": [
+      0.0
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

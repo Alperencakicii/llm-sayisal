@@ -1,0 +1,36 @@
+{
+  "zaman": "2026-12-19T14:54:39",
+  "kosul": "yalin",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": false,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 12.39,
+      "ham_cevap": "Verilen denklem:  \n$$\nf(x) = x^3 - 2x - 5\n$$  \nİtiraf:  \n$$\nx_0 = 2\n$$  \nTolerans:  \n$$\n\\varepsilon = 0.0001\n$$\n\n---\n\n### **1. Newton-Raphson Yöntemi**\n\nNewton-Raphson yöntemi, bir fonksiyonun türevinin bilinmesi gerekir. Bu yöntemin genel formu:\n\n$$\nx_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}\n$$\n\nBurada:\n- $ x_n $: iterasyon sayısı\n- $ f(x) $: fonksiyon\n- $ f'(x) $: fonksiyonun türevi\n\n---\n\n### **2. Fonksiyon ve Türevi**\n\n$$\nf(x) = x^3 - 2x - 5 \\\\\nf'(x) = 3x^2 - 2\n$$\n\n---\n\n### **3. Iterasyonlar**\n\nİterasyon başlangıç noktası: $ x_0 = 2 $\n\n| Iterasyon | $ x_n $ | $ f(x_n) $ | $ f'(x_n) $ | $ x_{n+1} $ |\n|-----------|-----------|---------------|----------------|----------------|\n| 0         | 2         | $ f(2) = 8 - 4 - 5 = -1 $ | $ f'(2) = 3(4) - 2 = 10 $ | $ x_1 = 2 - \\frac{-1}{10} = 2.1 $ |\n| 1         | 2.1       | $ f(2.1) = (2.1)^3 - 2(2.1) - 5 = 9.261 - 4.2 - 5 = 0.061 $ | $ f'(2.1) = 3(4.41) - 2 = 12.23 $ | $ x_2 = 2.1 - \\frac{0.061}{12.23} \\approx 2.099 $ |\n| 2         | 2.099     | $ f(2.099) \\approx (2.099)^3 - 2(2.099) - 5 \\approx 9.28 - 4.198 - 5 = 0.082 $ | $ f'(2.099) \\approx 3(4.40) - 2 = 12.2 $ | $ x_3 \\approx 2.099 - \\frac{0.082}{12.2} \\approx 2.096 $ |\n| 3         | 2.096     | $ f(2.096) \\approx (2.096)^3 - 2(2.096) - 5 \\approx 9.24 - 4.192 - 5 = 0.048 $ | $ f'(2.096) \\approx 3(4.40) - 2 = 12.2 $ | $ x_4 \\approx 2.096 - \\frac{0.048}{12.2} \\approx 2.094 $ |\n| 4         | 2.094     | $ f(2.094) \\approx (2.094)^3 - 2(2.094) - 5 \\approx 9.22 - 4.188 - 5 = 0.032 $ | $ f'(2.094) \\approx 12.2 $ | $ x_5 \\approx 2.094 - \\frac{0.032}{12.2} \\approx 2.092 $ |\n| 5         | 2.092     | $ f(2.092) \\approx (2.092)^3 - 2(2.092) - 5 \\approx 9.21 - 4.184 - 5 = 0.026 $ | $ f'(2.092) \\approx 12.2 $ | $ x_6 \\approx 2.092 - \\frac{0.026}{12.2} \\approx 2.090 $ |\n| 6         | 2.090     | $ f(2.090) \\approx (2.090)^3 - 2(2.090) - 5 \\approx 9.19 - 4.18 - 5 = 0.01 $ | $ f'(2.090) \\approx 12.2 $ | $ x_7 \\approx 2.090 - \\frac{0.01}{12.2} \\approx 2.089 $ |\n| 7         | 2.089     | $ f(2.089) \\approx (2.089)^3 - 2(2.089) - 5 \\approx 9.16 - 4.178 - 5 = 0.002 $ | $ f'(2.089) \\approx 12.2 $ | $ x_8 \\approx 2.089 - \\frac{0.002}{12.2} \\approx 2.088 $ |\n| 8         | 2.088     | $ f(2.088) \\approx (2.088)^3 - 2(2.088) - 5 \\approx 9.14 - 4.176 - 5 = -0.036 $ | $ f'(2.088) \\approx 12.2 $ | $ x_9 \\approx 2.088 - \\frac{-0.036}{12.2} \\approx 2.089 $ |\n\n---\n\n### **4. Sonuç**\n\nİterasyonlar sonunda, $ x_8 \\approx 2.088 $, $ x_9 \\approx 2.089 $ arasında değer değişiyor. Bu noktada, $ f(x) $ değeri 0'a yaklaşıyor. Bu nedenle, **en son iterasyon değerini alırız**.\n\n---\n\n### **5. Sonuç**\n\nSONUÇ: (a) **2.089**",
+      "yukleme_sn": 0.0057291,
+      "uretim_sn": 12.275402,
+      "girdi_token": 211,
+      "cikti_token": 1506
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "(a) 2.089",
+    "sayilar": [
+      2.089
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

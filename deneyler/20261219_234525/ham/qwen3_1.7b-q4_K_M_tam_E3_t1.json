@@ -1,0 +1,226 @@
+{
+  "soru": {
+    "id": "E3",
+    "konu": "turev",
+    "turler": [
+      "coklu",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "merkezi fark (ikinci türev)",
+    "soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "f''(0), h=0.1",
+        "tip": "sayi",
+        "deger": 1.0008336111607228,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "f''(0), h=0.01",
+        "tip": "sayi",
+        "deger": 1.000008333360558,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      },
+      {
+        "sik": "c",
+        "ad": "yorum",
+        "tip": "karar",
+        "deger": "hata yaklaşık 100 kat azalır",
+        "anahtar_noktalar": [
+          "kesme hatası O(h²)",
+          "h 10 kat küçülünce hata ~100 kat azalır"
+        ],
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "ikinci türev merkezi fark formülü doğrudan; gerçek değer e^0 = 1"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T23:46:20",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "turev",
+          "ozet": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 ve h = 0,01 için hesaplayınız ve hataları karşılaştırın.",
+          "verilenler": [
+            {
+              "ad": "f(x)",
+              "deger": "e^x",
+              "birim": ""
+            },
+            {
+              "ad": "h",
+              "deger": "0,1",
+              "birim": ""
+            },
+            {
+              "ad": "h",
+              "deger": "0,01",
+              "birim": ""
+            }
+          ],
+          "istenen": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 ve h = 0,01 için hesaplayınız ve hataları karşılaştırın."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 2.082,
+        "ham_cevap": "{\n  \"soru_turu\": \"turev\",\n  \"ozet\": \"f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 ve h = 0,01 için hesaplayınız ve hataları karşılaştırın.\",\n  \"verilenler\": [\n    {\"ad\": \"f(x)\", \"deger\": \"e^x\", \"birim\": \"\"},\n    {\"ad\": \"h\", \"deger\": \"0,1\", \"birim\": \"\"},\n    {\"ad\": \"h\", \"deger\": \"0,01\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 ve h = 0,01 için hesaplayınız ve hataları karşılaştırın.\"\n}",
+        "yukleme_sn": 0.0058511,
+        "uretim_sn": 1.785148,
+        "girdi_token": 460,
+        "cikti_token": 216
+      },
+      {
+        "asama": "konu_formu:turev:a",
+        "alt_soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "e^x",
+          "nokta": 0,
+          "h_degerleri": [
+            0.1
+          ],
+          "fark_turu": "merkezi",
+          "mertebe": 2
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.536,
+        "ham_cevap": "{\n  \"fonksiyon\": \"e^x\",\n  \"nokta\": 0,\n  \"h_degerleri\": [0.1],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 2\n}",
+        "yukleme_sn": 0.0054396,
+        "uretim_sn": 0.439522,
+        "girdi_token": 225,
+        "cikti_token": 57
+      },
+      {
+        "asama": "konu_formu:turev:b",
+        "alt_soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,01 için hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "e^x",
+          "nokta": 0,
+          "h_degerleri": [
+            0.01
+          ],
+          "fark_turu": "merkezi",
+          "mertebe": 2
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.506,
+        "ham_cevap": "{\n  \"fonksiyon\": \"e^x\",\n  \"nokta\": 0,\n  \"h_degerleri\": [0.01],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 2\n}",
+        "yukleme_sn": 0.0054793,
+        "uretim_sn": 0.446773,
+        "girdi_token": 227,
+        "cikti_token": 58
+      }
+    ],
+    "konu_model": "turev",
+    "konu": "turev",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "hesap",
+        "metin": "h = 0,1 ve"
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "h = 0,01 için hesaplayınız."
+      },
+      {
+        "etiket": "c",
+        "tur": "analiz",
+        "metin": "Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız."
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>h = 0.1:</b> 1.000833611",
+        "<b>h = 0.01:</b> 1.000008333",
+        "<b>Mutlak hatalar:</b> h = 0.1: 0.0008336,  h = 0.01: 8.333e-06;  h 0.1 → 0.01: hata yaklaşık 100 kat azalır"
+      ]
+    },
+    "_sinif_turu": "turev"
+  },
+  "cevap": {
+    "a": {
+      "metin": "h = 0.1: 1.000833611 İfade çözümleme 'e^x' → exp(x) Formül f''(x) ≈ [f(x-h) - 2f(x) + f(x+h)] / h^2 Bağımsız kontrol (sembolik türev): 1;  h = 0.1 için gerçek hata 0.000834. h küçüldükçe kesme hatası azalır; ancak çok küçük h'de yuvarlama hatası (≈ ε/h) büyür.",
+      "sayilar": [
+        0.1,
+        1.000833611
+      ]
+    },
+    "b": {
+      "metin": "h = 0.01: 1.000008333 İfade çözümleme 'e^x' → exp(x) Formül f''(x) ≈ [f(x-h) - 2f(x) + f(x+h)] / h^2 Bağımsız kontrol (sembolik türev): 1;  h = 0.01 için gerçek hata 8.33e-06. h küçüldükçe kesme hatası azalır; ancak çok küçük h'de yuvarlama hatası (≈ ε/h) büyür.",
+      "sayilar": [
+        0.01,
+        1.000008333
+      ]
+    },
+    "c": {
+      "metin": "Mutlak hatalar: h = 0.1: 0.0008336,  h = 0.01: 8.333e-06;  h 0.1 → 0.01: hata yaklaşık 100 kat azalır h = 0.1 → 0.01 (adım 10 kat küçüldü): hata 0.000834 → 8.33e-06, yaklaşık 100 kat azalır; gözlenen mertebe ≈ 2.00. Hata adımın yaklaşık 2. kuvvetiyle azalıyor: kesme hatası O(h²). Yöntemlerin karşılaştırması: (a) h = 0.1 için hesap tablosu: 3 iterasyon, 3 fonksiyon değerlendirmesi;  (b) h = 0.01 için hesap tablosu: 3 iterasyon, 3 fonksiyon değerlendirmesi. Gerçek değer 1 (soru metninden)",
+      "sayilar": [
+        0.1,
+        0.0008336,
+        0.01,
+        8.333e-06,
+        0.1,
+        0.01,
+        100.0
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 3,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "f''(0), h=0.1",
+        "tip": "sayi",
+        "durum": "dogru"
+      },
+      {
+        "sik": "b",
+        "ad": "f''(0), h=0.01",
+        "tip": "sayi",
+        "durum": "dogru"
+      },
+      {
+        "sik": "c",
+        "ad": "yorum",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1304,
+    "tepe_vram_mib": 3047,
+    "eklenen_vram_mib": 1743,
+    "tepe_ram_rss_mib": 1042.2,
+    "tepe_ram_uss_mib": 839.2,
+    "ornek_sayisi": 17,
+    "sure_sn": 5.29,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

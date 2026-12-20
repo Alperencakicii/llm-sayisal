@@ -1,0 +1,14 @@
+{
+  "zaman": "2026-12-20T13:33:35",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "g(x) = 1/(1 + x^2) fonksiyonu için [0, 1] aralığında (a) n = 2 ve (b) n = 4 alarak bileşik trapez kuralını uygulayınız. (c) Gerçek değer π/4 olduğuna göre iki sonucun mutlak hatalarını bulup alt aralık sayısı iki katına çıkınca hatanın yaklaşık kaç kat azaldığını yorumlayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [],
+  "hata": "LLM HATASI: Invalid \\uXXXX escape: line 1 column 1209 (char 1208)"
+}

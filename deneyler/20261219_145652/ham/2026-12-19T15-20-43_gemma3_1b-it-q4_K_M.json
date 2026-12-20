@@ -1,0 +1,76 @@
+{
+  "zaman": "2026-12-19T15:20:43",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "4x1 + 3x2 = 24, 3x1 + 4x2 - x3 = 30, -x2 + 4x3 = -24 sistemini SOR yöntemiyle ω = 1,25 alarak, (1, 1, 1) başlangıç vektörü ve 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "Sistemdeki değişkenleri çözerek, verilen koşulları sağlayan bir sayısal çözüm bulacağız.",
+        "verilenler": [
+          {
+            "ad": "x1",
+            "deger": ".",
+            "birim": ""
+          },
+          {
+            "ad": "x2",
+            "deger": ".",
+            "birim": ""
+          },
+          {
+            "ad": "x3",
+            "deger": ".",
+            "birim": ""
+          }
+        ],
+        "istenen": "x1, x2, x3'ün değerlerini bulmak ve bu değerleri, 10^-5 toleransla çözmek."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.667,
+      "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"Sistemdeki değişkenleri çözerek, verilen koşulları sağlayan bir sayısal çözüm bulacağız.\",\n  \"verilenler\": [\n    {\n      \"ad\": \"x1\",\n      \"deger\": \".\",\n      \"birim\": \"\"\n    },\n    {\n      \"ad\": \"x2\",\n      \"deger\": \".\",\n      \"birim\": \"\"\n    },\n    {\n      \"ad\": \"x3\",\n      \"deger\": \".\",\n      \"birim\": \"\"\n    }\n  ],\n  \"istenen\": \"x1, x2, x3'ün değerlerini bulmak ve bu değerleri, 10^-5 toleransla çözmek.\"\n}",
+      "yukleme_sn": 0.0058516,
+      "uretim_sn": 1.512646,
+      "girdi_token": 418,
+      "cikti_token": 186
+    },
+    {
+      "asama": "konu_formu:sabit_nokta",
+      "cevap": {
+        "denklemler": [
+          "4x1 + 3x2 = 24",
+          "3x1 + 4x2 - x3 = 30",
+          "-x2 + 4x3 = -24"
+        ],
+        "baslangic": [
+          1,
+          1,
+          1
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 0.996,
+      "ham_cevap": "{\n  \"denklemler\": [\n    \"4x1 + 3x2 = 24\",\n    \"3x1 + 4x2 - x3 = 30\",\n    \"-x2 + 4x3 = -24\"\n  ],\n  \"baslangic\": [\n    1,\n    1,\n    1\n  ],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0057023,
+      "uretim_sn": 0.871514,
+      "girdi_token": 244,
+      "cikti_token": 112
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Çözüm:</b> 4x1 + 3x2 ≈ 24,  3x1 + 4x2 - x3 ≈ 30,  -x2 + 4x3 ≈ -24"
+    ]
+  }
+}

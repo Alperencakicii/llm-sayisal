@@ -1,0 +1,143 @@
+{
+  "soru": {
+    "id": "H7",
+    "konu": "sabit_nokta",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "x^3 + x − 1 = 0 denklemini x = 1/(1 + x^2) biçiminde yazarak, x0 = 0,5 değerinden başlayan sabit nokta iterasyonuyla 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "x*",
+        "tip": "sayi",
+        "deger": 0.6823278038280194,
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "200 adımlık sıkı bisection (x³ + x − 1); |g'(x*)| < 1 kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T17:21:14",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "x^3 + x − 1 = 0 denklemini x = 1/(1 + x^2) biçiminde yazarak, x0 = 0,5 değerinden başlayan sabit nokta iterasyonuyla 10^-5 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "x^3 + x − 1 = 0 denklemini x = 1/(1 + x^2) biçiminde yazarak, x0 = 0,5 değerinden başlayan sabit nokta iterasyonuyla 10^-5 toleransla çözünüz.",
+          "verilenler": [
+            {
+              "ad": "x",
+              "deger": "0,5",
+              "birim": ""
+            },
+            {
+              "ad": "x^3",
+              "deger": "0,5",
+              "birim": ""
+            },
+            {
+              "ad": "x",
+              "deger": "0,5",
+              "birim": ""
+            }
+          ],
+          "istenen": "x değerinin 10^-5 toleransla yakınsama sonucu"
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"x^3 + x − 1 = 0 denklemini x = 1/(1 + x^2) biçiminde yazarak, x0 = 0,5 değerinden başlayan sabit nokta iterasyonuyla 10^-5 toleransla çözünüz.\",\n  \"verilenler\": [\n    {\"ad\": \"x\", \"deger\": \"0,5\", \"birim\": \"\"},\n    {\"ad\": \"x^3\", \"deger\": \"0,5\", \"birim\": \"\"},\n    {\"ad\": \"x\", \"deger\": \"0,5\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"x değerinin 10^-5 toleransla yakınsama sonucu\"\n}",
+        "yukleme_sn": 0.0054433,
+        "uretim_sn": 1.526216,
+        "girdi_token": 430,
+        "cikti_token": 183,
+        "sure_sn": 1.787
+      },
+      {
+        "asama": "konu_formu:sabit_nokta",
+        "cevap": {
+          "denklemler": [
+            "x = 1/(1 + x²)"
+          ],
+          "baslangic": [
+            0.5
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "ham_cevap": "{\n  \"denklemler\": [\"x = 1/(1 + x²)\"],\n  \"baslangic\": [0.5],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0051312,
+        "uretim_sn": 0.426969,
+        "girdi_token": 246,
+        "cikti_token": 57,
+        "sure_sn": 0.505
+      }
+    ],
+    "konu_model": "sabit_nokta",
+    "konu": "sabit_nokta",
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 1e-05 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>x* ≈ 0.6823244257</b>"
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "cevap": {
+    "a": {
+      "metin": "x* ≈ 0.6823244257 İterasyon fonksiyonu g(x) = 1/(x**2 + 1) |g'(x₀)| < 1 0.64 Durma nedeni: 24. iterasyonda |x_(n+1) - x_n| = 8.695e-06 < tol = 1e-05.",
+      "sayilar": [
+        0.6823244257
+      ]
+    },
+    "-": {
+      "metin": "x* ≈ 0.6823244257 İterasyon fonksiyonu g(x) = 1/(x**2 + 1) |g'(x₀)| < 1 0.64 Durma nedeni: 24. iterasyonda |x_(n+1) - x_n| = 8.695e-06 < tol = 1e-05.",
+      "sayilar": [
+        0.6823244257
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "x*",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1353,
+    "tepe_vram_mib": 3093,
+    "eklenen_vram_mib": 1740,
+    "tepe_ram_rss_mib": 1057.5,
+    "tepe_ram_uss_mib": 856.2,
+    "ornek_sayisi": 15,
+    "sure_sn": 4.64,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

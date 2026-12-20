@@ -1,0 +1,56 @@
+{
+  "zaman": "2026-12-20T13:32:46",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "f(x) = x·ln(x) fonksiyonunun x = 2 noktasındaki türevini ileri fark formülüyle h = 0,05 alarak hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kavram_aciklama",
+        "ozet": "İleri fark formülü ile f(x) = x*ln(x) fonksiyonunun x = 2 noktasındaki türevini hesaplayacağız.",
+        "verilenler": [],
+        "istenen": "h = 0,05"
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.021,
+      "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"İleri fark formülü ile f(x) = x*ln(x) fonksiyonunun x = 2 noktasındaki türevini hesaplayacağız.\",\n\"verilenler\": [],\n\"istenen\": \"h = 0,05\"\n}",
+      "yukleme_sn": 0.0112039,
+      "uretim_sn": 0.691174,
+      "girdi_token": 376,
+      "cikti_token": 82
+    },
+    {
+      "asama": "konu_formu:turev",
+      "cevap": {
+        "fonksiyon": "ln(x)",
+        "nokta": 2,
+        "h_degerleri": [],
+        "fark_turu": "ileri",
+        "mertebe": 1
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 0.666,
+      "ham_cevap": "{\n  \"fonksiyon\": \"ln(x)\",\n  \"nokta\": 2,\n  \"h_degerleri\": [],\n  \"fark_turu\": \"ileri\",\n  \"mertebe\": 1\n}",
+      "yukleme_sn": 0.0054461,
+      "uretim_sn": 0.574473,
+      "girdi_token": 202,
+      "cikti_token": 57
+    }
+  ],
+  "konu_model": "kavram_aciklama",
+  "konu": "turev",
+  "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Sayısal türev' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'turev' olarak düzeltti.",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>h = 0.05:</b> 0.4938522518"
+    ]
+  }
+}

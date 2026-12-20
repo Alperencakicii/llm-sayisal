@@ -1,0 +1,112 @@
+{
+  "zaman": "2026-12-20T17:21:20",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "Bir reaksiyonda denge derişimi x (mol/L), x^2 + x − 3 = 0 denklemini sağlamaktadır. (a) Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı? (b) x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "Bir reaksiyonda denge derişimi x (mol/L), x^2 + x − 3 = 0 denklemini sağlamaktadır. (a) Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı? (b) x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz.",
+        "verilenler": [
+          {
+            "ad": "x",
+            "deger": "1",
+            "birim": ""
+          },
+          {
+            "ad": "x^2",
+            "deger": "1",
+            "birim": ""
+          },
+          {
+            "ad": "3",
+            "deger": "3",
+            "birim": ""
+          }
+        ],
+        "istenen": "Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı? (b) x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"Bir reaksiyonda denge derişimi x (mol/L), x^2 + x − 3 = 0 denklemini sağlamaktadır. (a) Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı? (b) x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"x\", \"deger\": \"1\", \"birim\": \"\"},\n    {\"ad\": \"x^2\", \"deger\": \"1\", \"birim\": \"\"},\n    {\"ad\": \"3\", \"deger\": \"3\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı? (b) x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz.\"\n}",
+      "yukleme_sn": 0.0054677,
+      "uretim_sn": 2.396514,
+      "girdi_token": 484,
+      "cikti_token": 289,
+      "sure_sn": 2.706
+    },
+    {
+      "asama": "konu_formu:sabit_nokta:a",
+      "alt_soru": "Bir reaksiyonda denge derişimi x (mol/L), x^2 + x − 3 = 0 denklemini sağlamaktadır. Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı? 10^-5 toleransla",
+      "cevap": {
+        "denklemler": [
+          "x = 3 - x^2"
+        ],
+        "baslangic": [
+          1
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"denklemler\": [\"x = 3 - x^2\"],\n  \"baslangic\": [1],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0053937,
+      "uretim_sn": 0.395393,
+      "girdi_token": 265,
+      "cikti_token": 53,
+      "sure_sn": 0.538
+    },
+    {
+      "asama": "konu_formu:sabit_nokta:b",
+      "alt_soru": "Bir reaksiyonda denge derişimi x (mol/L), x^2 + x − 3 = 0 denklemini sağlamaktadır. x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz.",
+      "cevap": {
+        "denklemler": [
+          "x = √(3 - x)"
+        ],
+        "baslangic": [
+          1.0
+        ],
+        "tolerans": 1e-05,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"denklemler\": [\"x = √(3 - x)\"],\n  \"baslangic\": [1.0],\n  \"tolerans\": 1e-5,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0056309,
+      "uretim_sn": 0.40248,
+      "girdi_token": 257,
+      "cikti_token": 54,
+      "sure_sn": 0.455
+    }
+  ],
+  "konu_model": "sabit_nokta",
+  "konu": "sabit_nokta",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "karar",
+      "metin": "Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı?"
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz."
+    }
+  ],
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-05 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Karar: Hayır, yakınsamaz.</b> Gerekçe: Azami iterasyon sayısına (100) ulaşıldı; tolerans sağlanamadı. Uyarı: Başlangıçta |g'(x0)| = 2 ≥ 1: bu düzenleme yakınsamayabilir (yakınsama için kök çevresinde |g'(x)| < 1 gerekir). |g'(x₀)| < 1: 2",
+      "<b>x* ≈ 1.30277679</b>"
+    ]
+  }
+}

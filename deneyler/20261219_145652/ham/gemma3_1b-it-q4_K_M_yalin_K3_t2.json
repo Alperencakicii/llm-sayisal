@@ -1,0 +1,106 @@
+{
+  "soru": {
+    "id": "K3",
+    "konu": "kok_bulma",
+    "turler": [
+      "hata_teshisi",
+      "cok_sikli"
+    ],
+    "istenen_yontem": "newton_raphson",
+    "soru": "f(x) = x^3 - 3x + 1 denklemi için (a) x0 = 1 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Gerekçesini açıklayınız. (b) x0 = 0 başlangıç değeriyle Newton-Raphson yöntemini 10^-6 toleransla uygulayarak kökü bulunuz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "uygulanabilirlik",
+        "tip": "karar",
+        "deger": "uygulanamaz",
+        "anahtar_noktalar": [
+          "f'(1) = 0",
+          "teğet yatay",
+          "sıfıra bölme"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "kök",
+        "tip": "sayi",
+        "deger": 0.3472963553338606,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "f'(x) analitik; kök sıkı bisection, çapraz kontrol numpy.roots"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:14:24",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "f(x) = x^3 - 3x + 1 denklemi için (a) x0 = 1 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Gerekçesini açıklayınız. (b) x0 = 0 başlangıç değeriyle Newton-Raphson yöntemini 10^-6 toleransla uygulayarak kökü bulunuz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 8.588,
+        "ham_cevap": "**a) Newton-Raphson Yöntemi ile x0 = 1 Başlangıç Değeriyle Uygulanabilir mi?**\n\nEvet, x0 = 1 başlangıç değeriyle Newton-Raphson yöntemi ile denklemin kökünü bulmak mümkündür.\n\n**Gerekçe:**\n\nNewton-Raphson yöntemi, bir fonksiyonun kökünü bulmak için iteratif bir yöntemdir. Bu yöntemin temelinde, bir başlangıç değeriyle başlayıp, fonksiyonun değerini küçük adımlarla değiştirerek, fonksiyonun değerindeki küçük değişiklikler sayesinde kökün yakınında bir değer bulmaktır.\n\nBu durumda, denklemin kökünü bulmak için şu adımları izleyebiliriz:\n\n1. **Başlangıç Değeri:** x0 = 1\n2. **İterasyonlar:**\n   * x1 = x0 - f(x0) = 1 - (1^3 - 3*1 + 1) = 1 - 1 - 3 + 1 = -2\n   * x2 = x1 - f(x1) = -2 - (-2)^3 - 3*(-2) + 1 = -2 - (-8) + 6 + 1 = -2 + 8 + 6 + 1 = 13\n   * x3 = x2 - f(x2) = 13 - (13^3 - 3*13 + 1) = 13 - 2187 + 39 + 1 = 13 - 2187 + 40 = -2134\n   * ... ve bu şekilde devam eder.\n\n3. **Tolerans:**  10^-6 tolerans kullanmak için, her iterasyonda fonksiyonun değerini (f(x0))'dan biraz daha küçük bir değerle karşılaştırmak ve bu değeri kontrol etmek önemlidir.  Bu, iterasyonların bir noktaya ulaşmasını önler.\n\n4. **İterasyon Sayısı:**  Newton-Raphson yöntemi, iterasyon sayısını belirleyen bir limit belirlemez.  Bu nedenle, iterasyon sayısını belirlemek için bir limit belirlemek yerine, iterasyon sayısını kontrol etmek önemlidir.  Bu durumda, iterasyon sayısını kontrol etmek için,  x1'den x2'ye kadar olan farkın (x2 - x1)  bir eşik değerinden küçük olmasını bekleyebiliriz.  Bu eşiği, tolerans değerine göre ayarlayabiliriz.\n\n**Sonuç:**\n\nx0 = 1 başlangıç değeriyle Newton-Raphson yöntemi, denklemin kökünü bulmak için kullanılabilir.  Bu yöntem, iterasyon sayısını kontrol ederek, kökün yakınında bir değer bulmaya yardımcı olur.\n\n**b) x0 = 0 Başlangıç Değeriyle Newton-Raphson Yöntemini 10^-6 Toleransla Uygulayın**\n\nx0 = 0 başlangıç değeriyle Newton-Raphson yöntemini 10^-6 toleransla uygulayarak kökünü bulalım.\n\n1. **İterasyonlar:**\n   * x1 = x0 - f(x0) = 0 - (0^3 - 3*0 + 1) = 0 - 0 - 0 + 1 = 1\n   * x2 = x1 - f(x1) = 1 - (1^3 - 3*1 + 1) = 1 - 1 - 3 + 1 = -2\n   * x3 = x2 - f(x2) = -2 - (-2)^3 - 3*(-2) + 1 = -2 - (-8) + 6 + 1 = -2 + 8 + 6 + 1 = 13\n   * x4 = x3 - f(x3) = 13 - (13^3 - 3*13 + 1) = 13 - 2187 + 39 + 1 = 13 - 2187 + 40 = -2134\n   * ... ve bu şekilde devam eder.\n\n2. **Tolerans:** 10^-6 tolerans kullanmak için, her iterasyonda fonksiyonun değerini (f(x0))'dan biraz daha küçük bir değerle karşılaştırmak ve bu değeri kontrol etmek önemlidir.\n\n3. **İterasyon Sayısı:**  Newton-Raphson yöntemi, iterasyon sayısını belirleyen bir limit belirlemez.  Bu nedenle, iterasyon sayısını belirlemek için bir limit belirlemek yerine, iterasyon sayısını kontrol etmek önemlidir.  Bu durumda, iterasyon sayısını kontrol etmek için, x1'den x2'ye kadar olan farkın (x2 - x1)  bir eşik değerinden küçük olmasını bekleyebiliriz.  Bu eşiği, tolerans değerine göre ayarlayabiliriz.\n\n**Sonuç:**\n\nx0 = 0 başlangıç değeriyle Newton-Raphson yöntemi, denklemin kökünü bulmak için kullanılabilir.  Bu yöntem, iterasyon sayısını kontrol ederek, kökün yakınında bir değer bulmaya yardımcı olur.\n\n**NOT:**  Newton-Raphson yönteminin, kök bulma işleminin doğruluğu için, fonksiyonun bir \"kök\" (yani, fonksiyonun değerinin sıfır olduğu noktası)  olması gerekir.  Bu durumda, denklemin kökünü bulmak için,  x0 = 1  olması gerekir.  Bu nedenle, bu yöntem, denklemin kökünü bulmak için kullanılabilir.",
+        "yukleme_sn": 0.005803,
+        "uretim_sn": 8.530646,
+        "girdi_token": 224,
+        "cikti_token": 1248
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "x0 = 0 başlangıç değeriyle Newton-Raphson yöntemi, denklemin kökünü bulmak için kullanılabilir. Bu yöntem, iterasyon sayısını kontrol ederek, kökün yakınında bir değer bulmaya yardımcı olur.",
+      "sayilar": [
+        0.0
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "uygulanabilirlik",
+        "tip": "karar",
+        "durum": "yok"
+      },
+      {
+        "sik": "b",
+        "ad": "kök",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2348,
+    "tepe_vram_mib": 2348,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 1269.6,
+    "tepe_ram_uss_mib": 1059.3,
+    "ornek_sayisi": 27,
+    "sure_sn": 8.89,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "soru": {
+    "id": "K1",
+    "konu": "kok_bulma",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "newton_raphson",
+    "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "deger": 2.094551481542327,
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "200 adımlık sıkı bisection; çapraz kontrol numpy.roots"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T12:34:06",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kok_bulma",
+          "ozet": "x^3 - 2x - 5 = 0 denkleminin kökünü bulmak",
+          "verilenler": [
+            {
+              "ad": "x",
+              "deger": "2",
+              "birim": ""
+            }
+          ],
+          "istenen": "x^3 - 2x - 5 = 0 denkleminin kökünü bulan x degeri."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.457,
+        "ham_cevap": "{\"soru_turu\": \"kok_bulma\", \"ozet\": \"x^3 - 2x - 5 = 0 denkleminin kökünü bulmak\", \"verilenler\": [{\"ad\": \"x\", \"deger\": \"2\", \"birim\": \"\"}], \"istenen\": \"x^3 - 2x - 5 = 0 denkleminin kökünü bulan x degeri.\"}",
+        "yukleme_sn": 0.0057784,
+        "uretim_sn": 1.207585,
+        "girdi_token": 381,
+        "cikti_token": 97
+      },
+      {
+        "asama": "konu_formu:kok_bulma",
+        "cevap": {
+          "yontem": "newton_raphson",
+          "fonksiyon": "x^3 - 2x - 5",
+          "aralik": [
+            0,
+            10
+          ],
+          "baslangic_degerleri": [
+            2
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.038,
+        "ham_cevap": "{\"yontem\": \"newton_raphson\", \"fonksiyon\": \"x^3 - 2x - 5\", \"aralik\": [0, 10], \"baslangic_degerleri\": [2], \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0055787,
+        "uretim_sn": 0.901325,
+        "girdi_token": 233,
+        "cikti_token": 69
+      }
+    ],
+    "konu_model": "kok_bulma",
+    "konu": "kok_bulma",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Kök:</b> x ≈ 2.094552237"
+      ]
+    },
+    "_sinif_turu": "kok_bulma"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Kök: x ≈ 2.094552237 İfade çözümleme 'x^3 - 2x - 5' → x**3 - 2*x - 5 Kaynak kontrolü [10.0] soruda yok → yok sayıldı İşaret değişimi taraması [2, 2.1] Türev (sembolik) f'(x) = 3*x**2 - 2 Durma nedeni: 2. iterasyonda |f(x)| = 8.434e-06 < tol = 0.0001. Artık: |f(2.0945522)| = 8.43e-06;  2 iterasyon, 5 fonksiyon değerlendirmesi.",
+      "sayilar": [
+        2.094552237
+      ]
+    },
+    "-": {
+      "metin": "Kök: x ≈ 2.094552237 İfade çözümleme 'x^3 - 2x - 5' → x**3 - 2*x - 5 Kaynak kontrolü [10.0] soruda yok → yok sayıldı İşaret değişimi taraması [2, 2.1] Türev (sembolik) f'(x) = 3*x**2 - 2 Durma nedeni: 2. iterasyonda |f(x)| = 8.434e-06 < tol = 0.0001. Artık: |f(2.0945522)| = 8.43e-06;  2 iterasyon, 5 fonksiyon değerlendirmesi.",
+      "sayilar": [
+        2.094552237
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1138,
+    "tepe_vram_mib": 3668,
+    "eklenen_vram_mib": 2530,
+    "tepe_ram_rss_mib": 1109.8,
+    "tepe_ram_uss_mib": 910.9,
+    "ornek_sayisi": 17,
+    "sure_sn": 5.32,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

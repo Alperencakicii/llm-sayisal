@@ -1,0 +1,75 @@
+{
+  "zaman": "2026-12-19T15:08:42",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kok_bulma",
+        "ozet": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+        "verilenler": [
+          {
+            "ad": "x",
+            "deger": "x^3",
+            "birim": ""
+          },
+          {
+            "ad": "x",
+            "deger": "- 2x",
+            "birim": ""
+          },
+          {
+            "ad": "x",
+            "deger": "- 5",
+            "birim": ""
+          }
+        ],
+        "istenen": "x^3 - 2x - 5 = 0 denkleminin kökünü 0,0001 toleransla Newton-Raphson yöntemiyle x0 = 2 ile bulunuz."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 1.73,
+      "ham_cevap": "{\n  \"soru_turu\": \"kok_bulma\",\n  \"ozet\": \"x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"x\", \"deger\": \"x^3\", \"birim\": \"\"},\n    {\"ad\": \"x\", \"deger\": \"- 2x\", \"birim\": \"\"},\n    {\"ad\": \"x\", \"deger\": \"- 5\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"x^3 - 2x - 5 = 0 denkleminin kökünü 0,0001 toleransla Newton-Raphson yöntemiyle x0 = 2 ile bulunuz.\"\n}",
+      "yukleme_sn": 0.006275,
+      "uretim_sn": 1.663287,
+      "girdi_token": 416,
+      "cikti_token": 192
+    },
+    {
+      "asama": "konu_formu:kok_bulma",
+      "cevap": {
+        "yontem": "newton_raphson",
+        "fonksiyon": "x^3 - 2x - 5",
+        "aralik": [
+          2,
+          3
+        ],
+        "baslangic_degerleri": [
+          2
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.83,
+      "ham_cevap": "{\n  \"yontem\": \"newton_raphson\",\n  \"fonksiyon\": \"x^3 - 2x - 5\",\n  \"aralik\": [2, 3],\n  \"baslangic_degerleri\": [2],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.005496,
+      "uretim_sn": 0.744814,
+      "girdi_token": 257,
+      "cikti_token": 83
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Kök:</b> x ≈ 2.094551482"
+    ]
+  }
+}

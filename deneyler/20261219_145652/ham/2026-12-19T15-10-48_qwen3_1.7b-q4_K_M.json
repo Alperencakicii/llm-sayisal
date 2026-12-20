@@ -1,0 +1,129 @@
+{
+  "zaman": "2026-12-19T15:10:48",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "dogrusal_sistem",
+        "ozet": "Bir aracın konumu verilen tablolarda verilmiştir. (a) t=2 s anındaki hızı merkezi farkla, (b) t=0 s anındaki hızı ileri farkla, (c) t=4 s anındaki hızı geri farkla hesaplayınız.",
+        "verilenler": [
+          {
+            "ad": "t (s)",
+            "deger": "0",
+            "birim": "s"
+          },
+          {
+            "ad": "x (m)",
+            "deger": "0",
+            "birim": "m"
+          },
+          {
+            "ad": "t (s)",
+            "deger": "1",
+            "birim": "s"
+          },
+          {
+            "ad": "x (m)",
+            "deger": "2.5",
+            "birim": "m"
+          },
+          {
+            "ad": "t (s)",
+            "deger": "2",
+            "birim": "s"
+          },
+          {
+            "ad": "x (m)",
+            "deger": "12",
+            "birim": "m"
+          },
+          {
+            "ad": "t (s)",
+            "deger": "3",
+            "birim": "s"
+          },
+          {
+            "ad": "x (m)",
+            "deger": "31.5",
+            "birim": "m"
+          },
+          {
+            "ad": "t (s)",
+            "deger": "4",
+            "birim": "s"
+          },
+          {
+            "ad": "x (m)",
+            "deger": "64",
+            "birim": "m"
+          }
+        ],
+        "istenen": "t = 2 s anındaki hızı merkezi farkla, t = 0 s anındaki hızı ileri farkla, t = 4 s anındaki hızı geri farkla hesaplayınız."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 3.236,
+      "ham_cevap": "{\n  \"soru_turu\": \"dogrusal_sistem\",\n  \"ozet\": \"Bir aracın konumu verilen tablolarda verilmiştir. (a) t=2 s anındaki hızı merkezi farkla, (b) t=0 s anındaki hızı ileri farkla, (c) t=4 s anındaki hızı geri farkla hesaplayınız.\",\n  \"verilenler\": [\n    {\"ad\": \"t (s)\", \"deger\": \"0\", \"birim\": \"s\"},\n    {\"ad\": \"x (m)\", \"deger\": \"0\", \"birim\": \"m\"},\n    {\"ad\": \"t (s)\", \"deger\": \"1\", \"birim\": \"s\"},\n    {\"ad\": \"x (m)\", \"deger\": \"2.5\", \"birim\": \"m\"},\n    {\"ad\": \"t (s)\", \"deger\": \"2\", \"birim\": \"s\"},\n    {\"ad\": \"x (m)\", \"deger\": \"12\", \"birim\": \"m\"},\n    {\"ad\": \"t (s)\", \"deger\": \"3\", \"birim\": \"s\"},\n    {\"ad\": \"x (m)\", \"deger\": \"31.5\", \"birim\": \"m\"},\n    {\"ad\": \"t (s)\", \"deger\": \"4\", \"birim\": \"s\"},\n    {\"ad\": \"x (m)\", \"deger\": \"64\", \"birim\": \"m\"}\n  ],\n  \"istenen\": \"t = 2 s anındaki hızı merkezi farkla, t = 0 s anındaki hızı ileri farkla, t = 4 s anındaki hızı geri farkla hesaplayınız.\"\n}",
+      "yukleme_sn": 0.0067106,
+      "uretim_sn": 3.14157,
+      "girdi_token": 492,
+      "cikti_token": 391
+    },
+    {
+      "asama": "konu_formu:dogrusal_sistem",
+      "cevap": {
+        "yontem": "belirtilmemis",
+        "A": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            0,
+            2.5,
+            12,
+            31.5,
+            64
+          ]
+        ],
+        "b": [
+          0,
+          2.5,
+          12,
+          31.5,
+          64
+        ],
+        "baslangic": [
+          0
+        ],
+        "omega": 0,
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 1.121,
+      "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"A\": [\n    [0, 1, 2, 3, 4],\n    [0, 2.5, 12, 31.5, 64]\n  ],\n  \"b\": [0, 2.5, 12, 31.5, 64],\n  \"baslangic\": [0],\n  \"omega\": 0,\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0054695,
+      "uretim_sn": 1.023549,
+      "girdi_token": 338,
+      "cikti_token": 128
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> A kare değil veya b'nin boyutu uyumsuz (A: [5, 5], b: 5)."
+    ]
+  }
+}

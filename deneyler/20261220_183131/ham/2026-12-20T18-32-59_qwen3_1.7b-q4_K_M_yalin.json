@@ -1,0 +1,36 @@
+{
+  "zaman": "2026-12-20T18:32:59",
+  "kosul": "yalin",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için (a) basit trapez, (b) n = 4 ile bileşik trapez, (c) n = 8 ile bileşik trapez sonuçlarını hesaplayınız. (d) Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": false,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 16.9,
+      "ham_cevap": "### Soru:\n$f(x) = \\sin(x)$ fonksiyonunun [0, π] aralığında integrali hesaplayınız.  \nİlgili yöntemler:  \n**(a) Basit trapez**  \n**(b) Bileşik trapez, n = 4**  \n**(c) Bileşik trapez, n = 8**  \n**(d) Gerçek değer 2 olduğuna göre basit trapez yönteminin nasıl kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız.**\n\n---\n\n### (a) Basit Trapez Yöntemi (n = 1)\n\n**Yöntem:**  \nBasit trapez yöntemi, fonksiyonun aralıktaki noktalarını eşit aralıklarla böler ve bu aralarda trapez alanını toplar.\n\n**Ara Adımları:**\n\n1. Aralıktaki noktalar: $x_0 = 0$, $x_1 = \\pi/2$, $x_2 = \\pi$\n2. Noktaları eşit aralıklarla böler:  \n   $h = \\frac{\\pi - 0}{2} = \\frac{\\pi}{2}$\n3. Trapez alanları:\n   - $A_1 = \\frac{1}{2} \\cdot h \\cdot [f(0) + f(\\pi/2)]$\n   - $A_2 = \\frac{1}{2} \\cdot h \\cdot [f(\\pi/2) + f(\\pi)]$\n4. Toplam alan:  \n   $A = A_1 + A_2 = \\frac{1}{2} \\cdot \\frac{\\pi}{2} \\cdot [f(0) + f(\\pi/2) + f(\\pi/2) + f(\\pi)]$\n\n**Hesap:**\n\n- $f(0) = \\sin(0) = 0$\n- $f(\\pi/2) = \\sin(\\pi/2) = 1$\n- $f(\\pi) = \\sin(\\pi) = 0$\n\n$$\nA = \\frac{1}{2} \\cdot \\frac{\\pi}{2} \\cdot [0 + 1 + 1 + 0] = \\frac{1}{2} \\cdot \\frac{\\pi}{2} \\cdot 2 = \\frac{\\pi}{2}\n$$\n\n**SONUÇ (a):**  \nSONUÇ: (a) $\\frac{\\pi}{2}$\n\n---\n\n### (b) Bileşik Trapez Yöntemi (n = 4)\n\n**Yöntem:**  \nBileşik trapez yöntemi, aralıktan eşit parçalara bölerek her parçada trapez alanını hesaplar ve toplar.\n\n**Ara Adımları:**\n\n1. Aralıktaki noktalar: $x_0 = 0$, $x_1 = \\pi/8$, $x_2 = \\pi/4$, $x_3 = 3\\pi/8$, $x_4 = \\pi$\n2. Noktaları eşit aralıklarla böler:  \n   $h = \\frac{\\pi - 0}{4} = \\frac{\\pi}{4}$\n3. Trapez alanları:\n   - $A_1 = \\frac{1}{2} \\cdot h \\cdot [f(0) + f(\\pi/8)]$\n   - $A_2 = \\frac{1}{2} \\cdot h \\cdot [f(\\pi/8) + f(\\pi/4)]$\n   - $A_3 = \\frac{1}{2} \\cdot h \\cdot [f(\\pi/4) + f(3\\pi/8)]$\n   - $A_4 = \\frac{1}{2} \\cdot h \\cdot [f(3\\pi/8) + f(\\pi)]$\n4. Toplam alan:  \n   $A = A_1 + A_2 + A_3 + A_4$\n\n**Hesap:**\n\n- $f(0) = 0$\n- $f(\\pi/8) = \\sin(\\pi/8) \\approx 0.3827$\n- $f(\\pi/4) = \\sin(\\pi/4) \\approx 0.7071$\n- $f(3\\pi/8) = \\sin(3\\pi/8) \\approx 0.9239$\n- $f(\\pi) = 0$\n\n$$\nA = \\frac{1}{2} \\cdot \\frac{\\pi}{4} \\cdot [0 + 0.3827 + 0.7071 + 0.9239 + 0] \\\\\n= \\frac{1}{2} \\cdot \\frac{\\pi}{4} \\cdot (2.0137) \\\\\n= \\frac{\\pi}{8} \\cdot 2.0137 \\approx 0.7854 \\cdot 2.0137 \\approx 1.582\n$$\n\n**SONUÇ (b):**  \nSONUÇ: (b) $1.582$\n\n---\n\n### (c) Bileşik Trapez Yöntemi (n = 8)\n\n**Yöntem:**  \nBileşik trapez yöntemi, aralıktan 8 eşit parçalara bölerek her parçada trapez alanını hesaplar ve toplar.\n\n**Ara Adımları:**\n\n1. Aralıktaki noktalar: $x_0 = 0$, $x_1 = \\pi/8$, $x_2 = 2\\pi/8$, ..., $x_8 = \\pi$\n2. Noktaları eşit aralıklarla böler:  \n   $h = \\frac{\\pi - 0}{8} = \\frac{\\pi}{8}$\n3. Trapez alanları:\n   - $A_1 = \\frac{1}{2} \\cdot h \\cdot [f(0) + f(\\pi/8)]$\n   - $A_2 = \\frac{1}{2} \\cdot h \\cdot [f(\\pi/8) + f(2\\pi/8)]$\n   - ...\n   - $A_8 = \\frac{1}{2} \\cdot h \\cdot [f(7\\pi/8) + f(\\pi)]$\n4. Toplam alan:  \n   $A = A_1 + A_2 + \\cdots + A_8$\n\n**Hesap:**\n\n- $f(x) = \\sin(x)$, $x = 0, \\pi/8, 2\\pi/8, ..., \\pi$\n- $f(0) = 0$, $f(\\pi) = 0$\n- $f(\\pi/8) \\approx 0.3827$, $f(2\\pi/8) = f(\\pi/4) \\approx 0.7071$, $f(3\\pi/8) \\approx 0.9239$, $f(4\\pi/8) = f(\\pi/2) = 1$, $f(5\\pi/8) \\approx 0.9239$, $f(6\\pi/8) = f(3\\pi/4) \\approx 0.7071$, $f(7\\pi/8) \\approx 0.3827$\n\n$$\nA = \\frac{1}{2} \\cdot \\frac{\\pi}{8} \\cdot [0 + 0.3827 + 0.7071 + 0.9239 + 1 + 0.9239 + 0.7071 + 0.3827 + 0] \\\\\n= \\frac{1}{2} \\cdot \\frac{\\pi}{8} \\cdot (4.2134) \\\\\n= \\frac{\\pi}{16} \\cdot 4.2134 \\approx 0.19635 \\cdot 4.2134 \\approx 0.830\n$$\n\n**SONUÇ (c):**  \nSONUÇ: (c) $0.830$\n\n---\n\n### (d) Gerçek Değer 2 olduğuna göre Basit Trapez Yönteminin Neden Böylesi\n\n**Açıklama:**\n\n- Gerçek integral:  \n  $$\n  \\int_0^\\pi \\sin(x) \\, dx = -\\cos(\\pi) + \\cos(0) = -(-1) + 1 = 2\n  $$\n\n- Basit trapez yöntemi, fonksiyonun doğrusal yaklaşıkı alır.  \n  $f(x)$ fonksiyonu, [0, π] aralığında doğrusal değildir.  \n  Özellikle, $f(x) = \\sin(x)$, $x = 0$ ve $x = \\pi$ noktalarında 0, $x = \\pi/2$ noktasında 1 değer",
+      "yukleme_sn": 0.0055708,
+      "uretim_sn": 16.67366,
+      "girdi_token": 281,
+      "cikti_token": 2048
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "(c) 0.830",
+    "sayilar": [
+      0.83
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": true
+  }
+}

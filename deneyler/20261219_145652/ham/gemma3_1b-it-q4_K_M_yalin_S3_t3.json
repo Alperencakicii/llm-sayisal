@@ -1,0 +1,91 @@
+{
+  "soru": {
+    "id": "S3",
+    "konu": "sabit_nokta",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sabit_nokta_sistem",
+    "soru": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          1.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik çözüm (1, 1), denklemlere yerine koyarak kontrol"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:16:05",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 7.621,
+        "ham_cevap": "Tamam, bu problemin çözümünü adım adım ve formüllerle birlikte açıklayalım.\n\n**1. Sistemdeki Denklemleri Yazma**\n\nVerilen sistemler şunlardır:\n\n*   x² - 10x + y² + 8 = 0\n*   x·y² + x - 10y + 8 = 0\n\n**2. Çözüm için Formüller**\n\nBu sistemin çözümü için, genellikle **Newton-Raphson yöntemi** kullanılır. Bu yöntemde, bir başlangıç değeriyle başlayıp, iterasyonlarla çözümü yakalamaya çalışırız.\n\n*   **Newton-Raphson Yöntemi:** Bu yöntem, bir fonksiyonun minimumunu (veya maksimumunu) bulmak için kullanılır.  Bu durumda, fonksiyonumuz `f(x, y) = x² - 10x + y² + 8 - 0` ve `g(x, y) = x·y² + x - 10y + 8 - 0`'dır.  Bu iki fonksiyonun çözümü, aşağıdaki şekilde elde edilir:\n\n    x = 0\n    y = 0\n\n*   **Başlangıç Değeri:**  Çözüm bulmak için bir başlangıç değeri seçmek önemlidir. Bu durumda, başlangıç değeri 0'dır.\n\n**3. Iterasyonlar (Newton-Raphson Yöntemi)**\n\nNewton-Raphson yöntemini uygulamak için, aşağıdaki iterasyonları kullanabiliriz:\n\n*   **İlk Iterasyon:**\n    *   x₁ = 0\n    *   y₁ = 0\n*   **İkinci Iterasyon:**\n    *   x₂ = 0\n    *   y₂ = 0\n*   **Üçüncü Iterasyon:**\n    *   x₂ = 0\n    *   y₂ = 0\n*   **Bu şekilde devam ederek, x ve y'nin değerlerini iteratif olarak güncelleyebiliriz.**\n\n**4. Çözümün Belirlenmesi**\n\nBaşlangıç değerleri (x₀, y₀) = (0, 0) ve tolerans (ε) = 10⁻⁵ olarak belirlendiğinde, aşağıdaki şekilde çözümü elde ederiz:\n\n*   x = 0\n*   y = 0\n\n**5. Sonuç**\n\nÇözüm:\n\nSONUÇ: (0, 0)\n\n**6.  Sistemdeki Denklemlerin Düzenlenmesi**\n\nSoruda verilen denklemleri, daha basit bir şekilde düzenleyelim:\n\n*   x² - 10x + y² + 8 = 0  =>  x² - 10x + y² = -8\n*   x·y² + x - 10y + 8 = 0  =>  x(y² + 1) - 10y + 8 = 0\n\nBu denklemleri, Newton-Raphson yöntemini kullanarak çözmek için kullanabiliriz.\n\n**7.  Çözümün Kontrolü**\n\nÇözümleri kontrol etmek için, denklemleri çözebiliriz:\n\n*   x² - 10x + y² = -8  =>  x² - 10x + y² = -8\n*   x(y² + 1) - 10y + 8 = 0  =>  x(y² + 1) = 10y - 8\n\nBu denklemleri çözerek, x ve y'nin değerlerini bulabiliriz.\n\n**8.  Sonuç**\n\nÇözüm:\n\nSONUÇ: (0, 0)\n\n**9.  Sistemdeki Denklemlerin Düzenlenmesi (Tekrar)**\n\nSoruda verilen denklemleri, daha basit bir şekilde düzenleyelim:\n\n*   x² - 10x + y² + 8 = 0  =>  x² - 10x + y² = -8\n*   x·y² + x - 10y + 8 = 0  =>  x(y² + 1) - 10y + 8 = 0\n\nBu denklemleri, Newton-Raphson yöntemini kullanarak çözmek için kullanabiliriz.\n\n**10. Çözümün Kontrolü**\n\nÇözümleri kontrol etmek için, denklemleri çözebiliriz:\n\n*   x² - 10x + y² = -8  =>  x² - 10x + y² = -8\n*   x(y² + 1) - 10y + 8 = 0  =>  x(y² + 1) = 10y - 8\n\nBu denklemleri çözerek, x ve y'nin değerlerini bulabiliriz.\n\n**11. Sonuç**\n\nÇözüm:\n\nSONUÇ: (0, 0)\n\nBu çözüm, verilen denklemleri kullanarak elde edilir.",
+        "yukleme_sn": 0.0058536,
+        "uretim_sn": 7.546691,
+        "girdi_token": 252,
+        "cikti_token": 1098
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "(0, 0)",
+      "sayilar": [
+        0.0,
+        0.0
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2364,
+    "tepe_vram_mib": 2364,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 1484.5,
+    "tepe_ram_uss_mib": 1274.1,
+    "ornek_sayisi": 24,
+    "sure_sn": 7.8,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

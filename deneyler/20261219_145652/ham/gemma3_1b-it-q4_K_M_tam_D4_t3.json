@@ -1,0 +1,115 @@
+{
+  "soru": {
+    "id": "D4",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sor",
+    "soru": "4x1 + 3x2 = 24, 3x1 + 4x2 - x3 = 30, -x2 + 4x3 = -24 sistemini SOR yöntemiyle ω = 1,25 alarak, (1, 1, 1) başlangıç vektörü ve 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3)",
+        "tip": "vektor",
+        "deger": [
+          2.999999999999999,
+          4.000000000000001,
+          -4.999999999999999
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; A·x = b kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:20:48",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "4x1 + 3x2 = 24, 3x1 + 4x2 - x3 = 30, -x2 + 4x3 = -24 sistemini SOR yöntemiyle ω = 1,25 alarak, (1, 1, 1) başlangıç vektörü ve 10^-5 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "Sistemdeki değişkenleri çözerek, verilen koşulları sağlayan bir sayısal çözüm bulacağız.",
+          "verilenler": [],
+          "istenen": "ω = 1,25'i kullanarak sistemin çözümü."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.802,
+        "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"Sistemdeki değişkenleri çözerek, verilen koşulları sağlayan bir sayısal çözüm bulacağız.\",\n  \"verilenler\": [],\n  \"istenen\": \"ω = 1,25'i kullanarak sistemin çözümü.\"\n}",
+        "yukleme_sn": 0.0053646,
+        "uretim_sn": 0.704987,
+        "girdi_token": 418,
+        "cikti_token": 78
+      },
+      {
+        "asama": "konu_formu:sabit_nokta",
+        "cevap": {
+          "denklemler": [
+            "4x1 + 3x2 = 24",
+            "3x1 + 4x2 - x3 = 30",
+            "-x2 + 4x3 = -24"
+          ],
+          "baslangic": [
+            1,
+            1,
+            1
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.987,
+        "ham_cevap": "{\n  \"denklemler\": [\n    \"4x1 + 3x2 = 24\",\n    \"3x1 + 4x2 - x3 = 30\",\n    \"-x2 + 4x3 = -24\"\n  ],\n  \"baslangic\": [\n    1,\n    1,\n    1\n  ],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0056076,
+        "uretim_sn": 0.87516,
+        "girdi_token": 244,
+        "cikti_token": 112
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Çözüm:</b> 4x1 + 3x2 ≈ 24,  3x1 + 4x2 - x3 ≈ 30,  -x2 + 4x3 ≈ -24"
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2367,
+    "tepe_vram_mib": 2367,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 1914.5,
+    "tepe_ram_uss_mib": 1703.8,
+    "ornek_sayisi": 7,
+    "sure_sn": 2.08,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

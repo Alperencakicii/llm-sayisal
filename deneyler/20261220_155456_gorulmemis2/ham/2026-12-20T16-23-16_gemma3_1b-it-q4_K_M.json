@@ -1,0 +1,99 @@
+{
+  "zaman": "2026-12-20T16:23:16",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "Bir reaksiyonda denge derişimi x (mol/L), x^2 + x − 3 = 0 denklemini sağlamaktadır. (a) Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı? (b) x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kavram_aciklama",
+        "ozet": "Denge derişimi denklemini çözerek x = 3 - x^2 formunda elde edilen x değeri, Newton yöntemini kullanarak yakınsar.",
+        "verilenler": [],
+        "istenen": "x = 3 - x^2'den başlayarak derişimi 10^-5 toleransla bulunuz."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"Denge derişimi denklemini çözerek x = 3 - x^2 formunda elde edilen x değeri, Newton yöntemini kullanarak yakınsar.\",\n\"verilenler\": [],\n\"istenen\": \"x = 3 - x^2'den başlayarak derişimi 10^-5 toleransla bulunuz.\"\n}",
+      "yukleme_sn": 0.0061635,
+      "uretim_sn": 0.909151,
+      "girdi_token": 440,
+      "cikti_token": 99,
+      "sure_sn": 1.247
+    },
+    {
+      "asama": "konu_formu:sabit_nokta:a",
+      "alt_soru": "Bir reaksiyonda denge derişimi x (mol/L), x^2 + x − 3 = 0 denklemini sağlamaktadır. Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı? 10^-5 toleransla",
+      "cevap": {
+        "denklemler": [
+          "x = 3 - x^2"
+        ],
+        "baslangic": [
+          1
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"denklemler\": [\n    \"x = 3 - x^2\"\n  ],\n  \"baslangic\": [\n    1\n  ],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0054456,
+      "uretim_sn": 0.546811,
+      "girdi_token": 234,
+      "cikti_token": 66,
+      "sure_sn": 0.656
+    },
+    {
+      "asama": "konu_formu:sabit_nokta:b",
+      "alt_soru": "Bir reaksiyonda denge derişimi x (mol/L), x^2 + x − 3 = 0 denklemini sağlamaktadır. x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz.",
+      "cevap": {
+        "denklemler": [
+          "x^2 + x - 3 = 0",
+          "x = √(3 - x)"
+        ],
+        "baslangic": [
+          1
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"denklemler\": [\n    \"x^2 + x - 3 = 0\",\n    \"x = √(3 - x)\"\n  ],\n  \"baslangic\": [\n    1\n  ],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0055376,
+      "uretim_sn": 0.651356,
+      "girdi_token": 228,
+      "cikti_token": 79,
+      "sure_sn": 0.74
+    }
+  ],
+  "konu_model": "kavram_aciklama",
+  "konu": "sabit_nokta",
+  "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Sabit nokta iterasyonu' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'sabit_nokta' olarak düzeltti.",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "karar",
+      "metin": "Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı?"
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz."
+    }
+  ],
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-05 (soru metninden)",
+    "tolerans 0.0001 → 1e-05 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Karar: Hayır, yakınsamaz.</b> Gerekçe: Azami iterasyon sayısına (100) ulaşıldı; tolerans sağlanamadı. Uyarı: Başlangıçta |g'(x0)| = 2 ≥ 1: bu düzenleme yakınsamayabilir (yakınsama için kök çevresinde |g'(x)| < 1 gerekir). |g'(x₀)| < 1: 2",
+      "<b>x* ≈ 1.30277679</b>"
+    ]
+  }
+}

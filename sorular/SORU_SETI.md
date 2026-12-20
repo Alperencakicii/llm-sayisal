@@ -163,7 +163,7 @@ Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2,
 f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.
 
 - (a) **f''(0), h=0.1**: 1.000833611 (±5e-05)
-- (b) **f''(0), h=0.01**: 1.000008333 (±5e-05)
+- (b) **f''(0), h=0.01**: 1.000008333 (±1e-06)
 - (c) **yorum**: hata yaklaşık 100 kat azalır — anahtar: kesme hatası O(h²); h 10 kat küçülünce hata ~100 kat azalır
 
 *Referans:* ikinci türev merkezi fark formülü doğrudan; gerçek değer e^0 = 1

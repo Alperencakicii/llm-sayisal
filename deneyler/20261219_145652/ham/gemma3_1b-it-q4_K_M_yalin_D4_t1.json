@@ -1,0 +1,91 @@
+{
+  "soru": {
+    "id": "D4",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sor",
+    "soru": "4x1 + 3x2 = 24, 3x1 + 4x2 - x3 = 30, -x2 + 4x3 = -24 sistemini SOR yöntemiyle ω = 1,25 alarak, (1, 1, 1) başlangıç vektörü ve 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3)",
+        "tip": "vektor",
+        "deger": [
+          2.999999999999999,
+          4.000000000000001,
+          -4.999999999999999
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; A·x = b kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:17:26",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "4x1 + 3x2 = 24, 3x1 + 4x2 - x3 = 30, -x2 + 4x3 = -24 sistemini SOR yöntemiyle ω = 1,25 alarak, (1, 1, 1) başlangıç vektörü ve 10^-5 toleransla çözünüz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 14.224,
+        "ham_cevap": "SONUÇ: 1.25\n\nİşte çözüm adımları:\n\n**1. Sistemleri Yazma:**\n\n*   Sistem 1: 4x1 + 3x2 = 24\n*   Sistem 2: 3x1 + 4x2 - x3 = 30\n*   Sistem 3: -x2 + 4x3 = -24\n\n**2. Her Bir Sistem için Çözüm Kurma:**\n\n*   **Sistem 1:** 4x1 + 3x2 = 24\n    *   4x1 = 24 - 3x2\n    *   x1 = (24 - 3x2) / 4\n    *   x1 = 6 - (3/4)x2\n\n*   **Sistem 2:** 3x1 + 4x2 - x3 = 30\n    *   3x1 = 30 - 4x2 + x3\n    *   x1 = (30 - 4x2 + x3) / 3\n\n*   **Sistem 3:** -x2 + 4x3 = -24\n    *   -x2 = -24 + 4x3\n    *   x2 = 24 - 4x3\n\n**3. Parametreleri Yerine Koyma:**\n\n*   x1 = 6 - (3/4)x2\n*   x2 = 24 - 4x3\n\n**4.  Parametreleri Birleştirme:**\n\n*   x1 = 6 - (3/4)x2\n*   x2 = 24 - 4x3\n\n**5.  Parametreleri Birleştirme ve Çözüm Kurma:**\n\nŞimdi, x1 ve x2'yi birleştirerek, x3'ü bulabiliriz.\n\nx1 + x2 = 6 - (3/4)x2 + 24 - 4x3 = 30 - (3/4)x2 - 4x3\nx1 + x2 = 30 - (3/4)x2 - 4x3\n\nBu, bir denklemimiz haline gelir.  Bu denklemden, x3'ü bulabiliriz.\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3 + 30\n\nx3 = (3/4)x2 - 4x3",
+        "yukleme_sn": 0.0054873,
+        "uretim_sn": 14.143106,
+        "girdi_token": 222,
+        "cikti_token": 2048
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "1.25",
+      "sayilar": [
+        1.25
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": true
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2364,
+    "tepe_vram_mib": 2364,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 1605.9,
+    "tepe_ram_uss_mib": 1395.4,
+    "ornek_sayisi": 43,
+    "sure_sn": 14.34,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

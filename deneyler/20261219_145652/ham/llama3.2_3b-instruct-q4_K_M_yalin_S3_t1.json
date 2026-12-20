@@ -1,0 +1,88 @@
+{
+  "soru": {
+    "id": "S3",
+    "konu": "sabit_nokta",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sabit_nokta_sistem",
+    "soru": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          1.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik çözüm (1, 1), denklemlere yerine koyarak kontrol"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:30:04",
+    "kosul": "yalin",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 25.434,
+        "ham_cevap": "Bu soruyu çözmek için, ilk olarak x ve y değişkenlerini 10^-5 toleransla sabit nokta iterasyonuna uygulayacağız.\n\n1. **Sabit Nokta Iterasyonu**: \n   - **Iterasyon Formülleri**:\n     - x_new = (x_old^2 + y_old^2 + 8)/10\n     - y_new = (x_old·y_old^2 + x_old + 8)/10\n   - **Iterasyon Adımı**:\n     1. x_old ve y_old değişkenlerini x_new ve y_new ile değiştirin.\n     2. Iterasyon Adımı 1'i tekrarlayın.\n\n2. **Iterasyon Adımı**:\n   - **Iterasyon Adımı 1**:\n     - x_old = (x_old^2 + y_old^2 + 8)/10\n     - y_old = (x_old·y_old^2 + x_old + 8)/10\n   - **Iterasyon Adımı 2**:\n     - x_new = (x_old^2 + y_old^2 + 8)/10\n     - y_new = (x_old·y_old^2 + x_old + 8)/10\n   - **Iterasyon Adımı 3**:\n     - x_old = x_new\n     - y_old = y_new\n\n3. **Iterasyon Adımı**:\n   - **Iterasyon Adımı 1**:\n     - x_old = (x_old^2 + y_old^2 + 8)/10\n     - y_old = (x_old·y_old^2 + x_old + 8)/10\n   - **Iterasyon Adımı 2**:\n     - x_new = (x_old^2 + y_old^2 + 8)/10\n     - y_new = (x_old·y_old^2 + x_old + 8)/10\n   - **Iterasyon Adımı 3**:\n     - x_old = x_new\n     - y_old = y_new\n\n4. **Iterasyon Adımı**:\n   - **Iterasyon Adımı 1**:\n     - x_old = (x_old^2 + y_old^2 + 8)/10\n     - y_old = (x_old·y_old^2 + x_old + 8)/10\n   - **Iterasyon Adımı 2**:\n     - x_new = (x_old^2 + y_old^2 + 8)/10\n     - y_new = (x_old·y_old^2 + x_old + 8)/10\n   - **Iterasyon Adımı 3**:\n     - x_old = x_new\n     - y_old = y_new\n\n5. **Iterasyon Adımı**:\n   - **Iterasyon Adımı 1**:\n     - x_old = (x_old^2 + y_old^2 + 8)/10\n     - y_old = (x_old·y_old^2 + x_old + 8)/10\n   - **Iterasyon Adımı 2**:\n     - x_new = (x_old^2 + y_old^2 + 8)/10\n     - y_new = (x_old·y_old^2 + x_old + 8)/10\n   - **Iterasyon Adımı 3**:\n     - x_old = x_new\n     - y_old = y_new\n\n6. **Iterasyon Adımı**:\n   - **Iterasyon Adımı 1**:\n     - x_old = (x_old^2 + y_old^2 + 8)/10\n     - y_old = (x_old·y_old^2 + x_old + 8)/10\n   - **Iterasyon Adımı 2**:\n     - x_new = (x_old^2 + y_old^2 + 8)/10\n     - y_new = (x_old·y_old^2 + x_old + 8)/10\n   - **Iterasyon Adımı 3**:\n     - x_old = x_new\n     - y_old = y_new\n\n7. **Iterasyon Adımı**:\n   - **Iterasyon Adımı 1**:\n     - x_old = (x_old^2 + y_old^2 + 8)/10\n     - y_old = (x_old·y_old^2 + x_old + 8)/10\n   - **Iterasyon Adımı 2**:\n     - x_new = (x_old^2 + y_old^2 + 8)/10\n     - y_new = (x_old·y_old^2 + x_old + 8)/10\n   - **Iterasyon Adımı 3**:\n     - x_old = x_new\n     - y_old = y_new\n\n8. **Iterasyon Adımı**:\n   - **Iterasyon Adımı 1**:\n     - x_old = (x_old^2 + y_old^2 + 8)/10\n     - y_old = (x_old·y_old^2 + x_old + 8)/10\n   - **Iterasyon Adımı 2**:\n     - x_new = (x_old^2 + y_old^2 + 8)/10\n     - y_new = (x_old·y_old^2 + x_old + 8)/10\n   - **Iterasyon Adımı 3**:\n     - x_old = x_new\n     - y_old = y_new\n\n9. **Iterasyon Adımı**:\n   - **Iterasyon Adımı 1**:\n     - x_old = (x_old^2 + y_old^2 + 8)/10\n     - y_old = (x_old·y_old^2 + x_old + 8)/10\n   - **Iterasyon Adımı 2**:\n     - x_new = (x_old^2 + y_old^2 + 8)/10\n     - y_new = (x_old·y_old^2 + x_old + 8)/10\n   - **Iterasyon Adımı 3**:\n     - x_old = x_new\n     - y_old = y_new\n\n10. **Iterasyon Adımı**:\n    - **Iterasyon Adımı 1**:\n      - x_old = (x_old^2 + y_old^2 + 8)/10\n      - y_old = (x_old·y_old^2 + x_old + 8)/10\n    - **Iterasyon Adımı 2**:\n      - x_new = (x_old^2 + y_old^2 + 8)/10\n      - y_new = (x_old·y_old^2 + x_old + 8)/10\n    - **Iterasyon Adımı 3**:\n      - x_old = x_new\n      - y_old = y_new\n\n11. **Iterasyon Adımı**:\n    - **Iterasyon Adımı 1**:\n      - x_old = (x_old^2 + y_old^2 + 8)/10\n      - y_old = (x_old·y_old^2 + x_old + 8)/10\n    - **Iterasyon Adımı 2**:\n      - x_new = (x_old^2 + y_old^2 + 8)/10\n      - y_new = (x_old·y_old^2 + x_old + 8)/10\n    - **Iterasyon Adımı 3**:\n      - x_old = x_new\n      - y_old = y_new\n\n12. **Iterasyon Adımı**:\n    - **Iterasyon Adımı 1**:\n      - x_old = (x_old^2 + y_old^2 + 8)/10\n      - y_old = (x_old·y_old^2 + x_old + 8)/10\n    - **Iterasyon Adımı 2**:\n      - x_new = (x_old^2 + y_old^2 + 8)/10\n      - y_new = (x_old·y_old^2 + x_old + 8)/10\n    - **Iterasyon Adımı 3**:\n      - x_old = x_new\n      - y_old = y_new\n\n13. **Iterasyon Adımı**:\n    - **Iterasyon Adımı 1**:\n      - x_old = (x_old^2 + y_old^2 + 8)/10\n      - y_old = (x_old·y_old^2 + x_old + 8)/10\n    - **Iterasyon Adımı 2**:\n      - x_new = (x_old^2 + y_old^2 + 8)/10\n      - y_new = (x_old·y_old^2 + x_old + 8)/10\n    - **Iterasyon Adımı 3**:\n      - x_old = x_new\n      - y_old = y_new\n\n14. **Iterasyon Adımı**:\n    - **Iterasyon Adımı 1**:\n      - x_old = (x_old^2 + y_old^2 + 8)/10\n      - y_old = (x_old·y_old^2 + x_old + 8)/10\n    - **Iterasyon Adımı 2**:\n      - x_new = (x_old^2 + y_old^2 + 8)/10\n      - y_new = (x_old·y_old^2 + x_old +",
+        "yukleme_sn": 0.0068398,
+        "uretim_sn": 25.355402,
+        "girdi_token": 262,
+        "cikti_token": 2048
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "",
+      "sayilar": [],
+      "sonuc_satiri_var": false,
+      "yarim_kaldi": true
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 3947,
+    "tepe_vram_mib": 3947,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 4171.4,
+    "tepe_ram_uss_mib": 3971.5,
+    "ornek_sayisi": 74,
+    "sure_sn": 25.62,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

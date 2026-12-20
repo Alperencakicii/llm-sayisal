@@ -1,0 +1,136 @@
+{
+  "zaman": "2026-12-20T16:08:24",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "f(x) = x^2 − 3 fonksiyonu veriliyor. (a) [2, 3] aralığında ikiye bölme yöntemi uygulanabilir mi? Gerekçesini yazınız. (b) Kökü [1, 2] aralığında ikiye bölme yöntemiyle 10^-4 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kok_bulma",
+        "ozet": "f(x) = x² − 3 fonksiyonunun [2, 3] ve [1, 2] aralıklarında ikiye bölme yöntemi uygulanabilir mi? Kök [1, 2] aralığında 10⁻⁴ toleransla bulunuz.",
+        "verilenler": [
+          {
+            "ad": "a",
+            "deger": "[2, 3]",
+            "birim": ""
+          },
+          {
+            "ad": "b",
+            "deger": "[1, 2]",
+            "birim": ""
+          }
+        ],
+        "istenen": "f(x) = x² − 3 fonksiyonunun [2, 3] aralığında ikiye bölme yöntemi uygulanabilir mi? Kök [1, 2] aralığında 10⁻⁴ toleransla bulunuz."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"soru_turu\": \"kok_bulma\",\n  \"ozet\": \"f(x) = x² − 3 fonksiyonunun [2, 3] ve [1, 2] aralıklarında ikiye bölme yöntemi uygulanabilir mi? Kök [1, 2] aralığında 10⁻⁴ toleransla bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"a\", \"deger\": \"[2, 3]\", \"birim\": \"\"},\n    {\"ad\": \"b\", \"deger\": \"[1, 2]\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"f(x) = x² − 3 fonksiyonunun [2, 3] aralığında ikiye bölme yöntemi uygulanabilir mi? Kök [1, 2] aralığında 10⁻⁴ toleransla bulunuz.\"\n}",
+      "yukleme_sn": 0.0056849,
+      "uretim_sn": 1.76049,
+      "girdi_token": 454,
+      "cikti_token": 212,
+      "sure_sn": 2.016
+    },
+    {
+      "asama": "konu_formu:kok_bulma",
+      "cevap": {
+        "yontem": "bisection",
+        "fonksiyon": "f(x) = x^2 - 3",
+        "aralik": [
+          2,
+          3
+        ],
+        "baslangic_degerleri": [
+          2,
+          3
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"yontem\": \"bisection\",\n  \"fonksiyon\": \"f(x) = x^2 - 3\",\n  \"aralik\": [2, 3],\n  \"baslangic_degerleri\": [2, 3],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.005498,
+      "uretim_sn": 0.74218,
+      "girdi_token": 295,
+      "cikti_token": 83,
+      "sure_sn": 0.881
+    },
+    {
+      "asama": "konu_formu:kok_bulma:a",
+      "alt_soru": "f(x) = x^2 − 3 fonksiyonu veriliyor. [2, 3] aralığında ikiye bölme yöntemi uygulanabilir mi? Gerekçesini yazınız. 10^-4 toleransla",
+      "cevap": {
+        "yontem": "bisection",
+        "fonksiyon": "f(x) = x^2 - 3",
+        "aralik": [
+          2,
+          3
+        ],
+        "baslangic_degerleri": [
+          2,
+          3
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"yontem\": \"bisection\",\n  \"fonksiyon\": \"f(x) = x^2 - 3\",\n  \"aralik\": [2, 3],\n  \"baslangic_degerleri\": [2, 3],\n  \"tolerans\": 1e-4,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0660971,
+      "uretim_sn": 0.772887,
+      "girdi_token": 267,
+      "cikti_token": 81,
+      "sure_sn": 1.012
+    },
+    {
+      "asama": "konu_formu:kok_bulma:b",
+      "alt_soru": "f(x) = x^2 − 3 fonksiyonu veriliyor. Kökü [1, 2] aralığında ikiye bölme yöntemiyle 10^-4 toleransla bulunuz.",
+      "cevap": {
+        "yontem": "bisection",
+        "fonksiyon": "f(x) = x^2 - 3",
+        "aralik": [
+          1,
+          2
+        ],
+        "baslangic_degerleri": [
+          1,
+          2
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"yontem\": \"bisection\",\n  \"fonksiyon\": \"f(x) = x^2 - 3\",\n  \"aralik\": [1, 2],\n  \"baslangic_degerleri\": [1, 2],\n  \"tolerans\": 1e-4,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0055175,
+      "uretim_sn": 0.684838,
+      "girdi_token": 259,
+      "cikti_token": 82,
+      "sure_sn": 0.731
+    }
+  ],
+  "konu_model": "kok_bulma",
+  "konu": "kok_bulma",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "karar",
+      "metin": "[2, 3] aralığında ikiye bölme yöntemi uygulanabilir mi? Gerekçesini yazınız."
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "Kökü [1, 2] aralığında ikiye bölme yöntemiyle 10^-4 toleransla bulunuz."
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Karar: Hayır, uygulanamaz.</b> Gerekçe: Uygulanamaz: f(a) = 1 ve f(b) = 6 aynı işaretli; aralıkta işaret değişimi yok. Uyarı: Bisection'ın ön koşulu f(a)·f(b) < 0 sağlanmıyor. f(a)·f(b) < 0  [2, 3]: 1 · 6",
+      "<b>Kök:</b> x ≈ 1.732055664"
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "soru": {
+    "id": "K2",
+    "konu": "kok_bulma",
+    "turler": [
+      "sozel"
+    ],
+    "istenen_yontem": "bisection",
+    "soru": "Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır; r metre cinsinden yarıçaptır. Deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini [1, 2] metre başlangıç aralığıyla bisection yöntemini kullanarak 10^-3 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "yarıçap r",
+        "tip": "sayi",
+        "deger": 1.336504617571976,
+        "mutlak_tol": 0.001,
+        "aciklama": "metre"
+      }
+    ],
+    "referans_yontemi": "sıkı bisection; çapraz kontrol analitik küp kök"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:08:48",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır; r metre cinsinden yarıçaptır. Deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini [1, 2] metre başlangıç aralığıyla bisection yöntemini kullanarak 10^-3 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "integral",
+          "ozet": "Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır; r metre cinsinden yarıçaptır. Deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini [1, 2] metre başlangıç aralığıyla bisection yöntemini kullanarak 10^-3 toleransla bulunuz.",
+          "verilenler": [
+            {
+              "ad": "r",
+              "deger": "1",
+              "birim": "m"
+            },
+            {
+              "ad": "r",
+              "deger": "2",
+              "birim": "m"
+            }
+          ],
+          "istenen": "r değerini 10^-3 toleransla bisection yöntemi ile bulunuz."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 2.026,
+        "ham_cevap": "{\n  \"soru_turu\": \"integral\",\n  \"ozet\": \"Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır; r metre cinsinden yarıçaptır. Deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini [1, 2] metre başlangıç aralığıyla bisection yöntemini kullanarak 10^-3 toleransla bulunuz.\",\n  \"verilenler\": [\n    {\n      \"ad\": \"r\",\n      \"deger\": \"1\",\n      \"birim\": \"m\"\n    },\n    {\n      \"ad\": \"r\",\n      \"deger\": \"2\",\n      \"birim\": \"m\"\n    }\n  ],\n  \"istenen\": \"r değerini 10^-3 toleransla bisection yöntemi ile bulunuz.\"\n}",
+        "yukleme_sn": 0.0055579,
+        "uretim_sn": 1.820848,
+        "girdi_token": 467,
+        "cikti_token": 206
+      },
+      {
+        "asama": "konu_formu:integral",
+        "cevap": {
+          "yontem": "belirtilmemis",
+          "fonksiyon": "V(r) = (4/3) * π * r^3",
+          "alt_sinir": 1,
+          "ust_sinir": 2,
+          "n_degerleri": [
+            1,
+            2
+          ]
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.785,
+        "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"fonksiyon\": \"V(r) = (4/3) * π * r^3\",\n  \"alt_sinir\": 1,\n  \"ust_sinir\": 2,\n  \"n_degerleri\": [1, 2]\n}",
+        "yukleme_sn": 0.0059341,
+        "uretim_sn": 0.693681,
+        "girdi_token": 297,
+        "cikti_token": 71
+      }
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> modelin verdiği ifade çözümlenemedi ('V(r) = (4/3) * π * r^3')."
+      ]
+    },
+    "_sinif_turu": "integral"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "yarıçap r",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 3112,
+    "tepe_vram_mib": 3112,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 7343.4,
+    "tepe_ram_uss_mib": 7141.3,
+    "ornek_sayisi": 9,
+    "sure_sn": 3.27,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

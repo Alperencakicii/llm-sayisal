@@ -1,0 +1,36 @@
+{
+  "zaman": "2026-12-20T18:37:48",
+  "kosul": "yalin",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": false,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 16.085,
+      "ham_cevap": "Verilen denklem:  \n$$\nx^2 - x - 2 = 0\n$$\n\n### (a) $ x = x^2 - 2 $ düzenlemesiyle $ x_0 = 2.5 $ başlangıç değerinden iterasyon yakınsar mı?\n\n---\n\n### 1. **İterasyon Yöntemi ve Formülleri**\n\nİterasyon yöntemi:  \n$$\nx_{n+1} = x_n^2 - 2\n$$\n\nBu yöntem, **sabit nokta iterasyonu** olarak bilinir.  \nİterasyonun yakınsama koşulu:  \n$$\n|k| < 1 \\quad \\text{olmalı} \\quad \\text{yani} \\quad |x_{n+1} - x_n| < 1\n$$\n\n---\n\n### 2. **İterasyonun Yakınsama Koşulu**\n\nİterasyonun yakınsama koşulu, **sabit nokta iterasyonu** için:\n\n$$\n|k| < 1 \\quad \\text{yani} \\quad |x_{n+1} - x_n| < 1\n$$\n\nBurada $ k $, iterasyonun adım sayısıdır.\n\n---\n\n### 3. **İterasyonun Adımları**\n\nVerilen başlangıç değer: $ x_0 = 2.5 $\n\nİterasyonu:\n\n$$\n\\begin{align*}\nx_1 &= x_0^2 - 2 = (2.5)^2 - 2 = 6.25 - 2 = 4.25 \\\\\nx_2 &= (4.25)^2 - 2 = 18.0625 - 2 = 16.0625 \\\\\nx_3 &= (16.0625)^2 - 2 \\approx 257.999 - 2 = 255.999 \\\\\nx_4 &= (255.999)^2 - 2 \\approx 65499.9 - 2 = 65497.9 \\\\\n\\end{align*}\n$$\n\nİterasyonun adım sayısı $ |x_{n+1} - x_n| $:\n\n- $ |x_1 - x_0| = |4.25 - 2.5| = 1.75 $\n- $ |x_2 - x_1| = |16.0625 - 4.25| = 11.8125 $\n- $ |x_3 - x_2| = |255.999 - 16.0625| = 239.9365 $\n- $ |x_4 - x_3| = |65497.9 - 255.999| = 65241.9 $\n\nİterasyonun adım sayısı $ |x_{n+1} - x_n| $ **artıyor**, yani **yakınsama koşulu sağlanmıyor**.\n\n---\n\n### 4. **Sonuç (a)**\n\nİterasyon yöntemi **yakınsama koşulu sağlanmıyor**, yani **yakınsama yoktur**.\n\n---\n\n### (b) $ x = \\sqrt{x + 2} $ düzenlemesiyle $ x_0 = 2.5 $ alarak $ 10^{-5} $ toleransla kökü bulunuz.\n\n---\n\n### 1. **İterasyon Yöntemi ve Formülleri**\n\nİterasyon yöntemi:  \n$$\nx_{n+1} = \\sqrt{x_n + 2}\n$$\n\nBu yöntem, **sabit nokta iterasyonu** olarak bilinir.\n\n---\n\n### 2. **İterasyonun Adımları**\n\nVerilen başlangıç değer: $ x_0 = 2.5 $\n\nİterasyonu:\n\n$$\n\\begin{align*}\nx_1 &= \\sqrt{2.5 + 2} = \\sqrt{4.5} \\approx 2.1213 \\\\\nx_2 &= \\sqrt{2.1213 + 2} = \\sqrt{4.1213} \\approx 2.0301 \\\\\nx_3 &= \\sqrt{2.0301 + 2} = \\sqrt{4.0301} \\approx 2.0075 \\\\\nx_4 &= \\sqrt{2.0075 + 2} = \\sqrt{4.0075} \\approx 2.0019 \\\\\nx_5 &= \\sqrt{2.0019 + 2} = \\sqrt{4.0019} \\approx 2.000475 \\\\\nx_6 &= \\sqrt{2.000475 + 2} = \\sqrt{4.000475} \\approx 2.000119 \\\\\nx_7 &= \\sqrt{2.000119 + 2} = \\sqrt{4.000119} \\approx 2.000029 \\\\\nx_8 &= \\sqrt{2.000029 + 2} = \\sqrt{4.000029} \\approx 2.000007 \\\\\nx_9 &= \\sqrt{2.000007 + 2} = \\sqrt{4.000007} \\approx 2.0000019 \\\\\nx_{10} &= \\sqrt{2.0000019 + 2} = \\sqrt{4.0000019} \\approx 2.00000047 \\\\\n\\end{align*}\n$$\n\n---\n\n### 3. **İterasyonun Adımları ve Tolerans**\n\n- $ x_1 = 2.1213 $, $ |x_1 - x_0| = 0.6213 $\n- $ x_2 = 2.0301 $, $ |x_2 - x_1| = 0.0912 $\n- $ x_3 = 2.0075 $, $ |x_3 - x_2| = 0.0226 $\n- $ x_4 = 2.0019 $, $ |x_4 - x_3| = 0.0056 $\n- $ x_5 = 2.000475 $, $ |x_5 - x_4| = 0.000475 $\n- $ x_6 = 2.000119 $, $ |x_6 - x_5| = 0.000356 $\n- $ x_7 = 2.000029 $, $ |x_7 - x_6| = 0.00009 $\n- $ x_8 = 2.000007 $, $ |x_8 - x_7| = 0.000022 $\n- $ x_9 = 2.0000019 $, $ |x_9 - x_8| = 0.0000051 $\n- $ x_{10} = 2.00000047 $, $ |x_{10} - x_9| = 0.00000053 $\n\nİterasyonun adım sayısı $ |x_{n+1} - x_n| $ **düşüyor**, yani **yakınsama koşulu sağlanıyor**.\n\n---\n\n### 4. **Sonuç (b)**\n\nİterasyon yöntemi **yakınsama koşulu sağlanıyor**, yani **yakınsama vardır**.\n\n---\n\n### **SONUÇ:**\n\n(a) $ x = x^2 - 2 $ düzenlemesiyle $ x_0 = 2.5 $ başlangıç değerinden iterasyon **yakınsama koşulu sağlanmıyor**, yani **yakınsama yoktur**.\n\n(b) $ x = \\sqrt{x + 2} $ düzenlemesiyle $ x_0 = 2.5 $ alarak $ 10^{-5} $ toleransla kökü:\n\n$$\n\\boxed{SONUÇ: (b) \\ 2.00000047}\n$$",
+      "yukleme_sn": 0.0059306,
+      "uretim_sn": 15.847697,
+      "girdi_token": 288,
+      "cikti_token": 1926
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "(b) 2.00000047",
+    "sayilar": [
+      2.00000047
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

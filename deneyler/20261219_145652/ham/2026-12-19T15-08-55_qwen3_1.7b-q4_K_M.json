@@ -1,0 +1,72 @@
+{
+  "zaman": "2026-12-19T15:08:55",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır; r metre cinsinden yarıçaptır. Deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini [1, 2] metre başlangıç aralığıyla bisection yöntemini kullanarak 10^-3 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "integral",
+        "ozet": "Deponun hacmi 10 m³ olmak üzere, yarıçapın ne olması gerektiğini bisection yöntemiyle bulunuz.",
+        "verilenler": [
+          {
+            "ad": "V",
+            "deger": "4/3·π·r³",
+            "birim": "m³"
+          },
+          {
+            "ad": "r",
+            "deger": "1",
+            "birim": "m"
+          },
+          {
+            "ad": "r",
+            "deger": "2",
+            "birim": "m"
+          }
+        ],
+        "istenen": "r değerini 10⁻³ toleransla bisection yöntemiyle bulunuz."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 1.515,
+      "ham_cevap": "{\n  \"soru_turu\": \"integral\",\n  \"ozet\": \"Deponun hacmi 10 m³ olmak üzere, yarıçapın ne olması gerektiğini bisection yöntemiyle bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"V\", \"deger\": \"4/3·π·r³\", \"birim\": \"m³\"},\n    {\"ad\": \"r\", \"deger\": \"1\", \"birim\": \"m\"},\n    {\"ad\": \"r\", \"deger\": \"2\", \"birim\": \"m\"}\n  ],\n  \"istenen\": \"r değerini 10⁻³ toleransla bisection yöntemiyle bulunuz.\"\n}",
+      "yukleme_sn": 0.0055966,
+      "uretim_sn": 1.382214,
+      "girdi_token": 467,
+      "cikti_token": 155
+    },
+    {
+      "asama": "konu_formu:integral",
+      "cevap": {
+        "yontem": "belirtilmemis",
+        "fonksiyon": "V(r) = (4/3) * π * r^3",
+        "alt_sinir": 1,
+        "ust_sinir": 2,
+        "n_degerleri": [
+          1,
+          2
+        ]
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.765,
+      "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"fonksiyon\": \"V(r) = (4/3) * π * r^3\",\n  \"alt_sinir\": 1,\n  \"ust_sinir\": 2,\n  \"n_degerleri\": [1, 2]\n}",
+      "yukleme_sn": 0.0106009,
+      "uretim_sn": 0.698896,
+      "girdi_token": 297,
+      "cikti_token": 71
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> modelin verdiği ifade çözümlenemedi ('V(r) = (4/3) * π * r^3')."
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "soru": {
+    "id": "K1",
+    "konu": "kok_bulma",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "newton_raphson",
+    "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "deger": 2.094551481542327,
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "200 adımlık sıkı bisection; çapraz kontrol numpy.roots"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T19:12:00",
+    "kosul": "yalin",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 9.764,
+        "ham_cevap": "Newton-Raphson yöntemiyle 0,0001 toleransla denkleminin kökünü bulmak için aşağıdaki adımları takip edebiliriz:\n\n1. Denkleminde x0 = 2 olan kök bulan x0 = 2'yi alalım.\n\n2. F(x) = x^3 - 2x - 5\nF'(x) = 3x^2 - 2\n\n3. Newton-Raphson formülleri:\nx1 = x0 - F(x0) / F'(x0)\n\n4. x0 = 2 için F(x0) = 2^3 - 2(2) - 5 = 8 - 4 - 5 = -1\nF'(x0) = 3(2)^2 - 2 = 12 - 2 = 10\n\n5. x1 = 2 - (-1) / 10 = 2 + 0.1 = 2.1\n\n6. x1 = 2.1 için F(x1) = 2.1^3 - 2(2.1) - 5 = 9.261 - 4.2 - 5 = 0.061\nF'(x1) = 3(2.1)^2 - 2 = 14.29 - 2 = 12.29\n\n7. x1 = 2.1 için Newton-Raphson formülleri:\nx2 = 2.1 - 0.061 / 12.29 ≈ 2.099\n\n8. x2 = 2.099 için F(x2) = 2.099^3 - 2(2.099) - 5 ≈ 0.0003\nF'(x2) = 3(2.099)^2 - 2 ≈ 14.25 - 2 = 12.25\n\n9. x2 = 2.099 için Newton-Raphson formülleri:\nx3 = 2.099 - 0.0003 / 12.25 ≈ 2.0985\n\n10. x3 = 2.0985 için F(x3) = 2.0985^3 - 2(2.0985) - 5 ≈ -0.0001\nF'(x3) = 3(2.0985)^2 - 2 ≈ 14.25 - 2 = 12.25\n\n11. x3 = 2.0985 için Newton-Raphson formülleri:\nx4 = 2.0985 - (-0.0001) / 12.25 ≈ 2.0985\n\n12. x4 = 2.0985 için F(x4) = 2.0985^3 - 2(2.0985) - 5 ≈ -0.0001\nF'(x4) = 3(2.0985)^2 - 2 ≈ 14.25 - 2 = 12.25\n\n13. x4 = 2.0985 için Newton-Raphson formülleri:\nx5 = 2.0985 - (-0.0001) / 12.25 ≈ 2.0985\n\nBu adımlar, 0,0001 toleransla denkleminin kökünü bulmak için devam edebilir. Ancak, x4 = 2.0985 için F(x4) = -0.0001 ve F'(x4) = 12.25, x5 = 2.0985 için F(x5) = -0.0001 ve F'(x5) = 12.25, bu denkleminin kökünü bulmak için daha fazla iterasyon needed değildir.\n\nSONUÇ: 2.0985",
+        "yukleme_sn": 0.0056791,
+        "uretim_sn": 9.572642,
+        "girdi_token": 196,
+        "cikti_token": 804
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "2.0985",
+      "sayilar": [
+        2.0985
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "-": {
+      "metin": "Newton-Raphson yöntemiyle 0,0001 toleransla denkleminin kökünü bulmak için aşağıdaki adımları takip edebiliriz:\n\n1. Denkleminde x0 = 2 olan kök bulan x0 = 2'yi alalım.\n\n2. F(x) = x^3 - 2x - 5\nF'(x) = 3x^2 - 2\n\n3. Newton-Raphson formülleri:\nx1 = x0 - F(x0) / F'(x0)\n\n4. x0 = 2 için F(x0) = 2^3 - 2(2) - 5 = 8 - 4 - 5 = -1\nF'(x0) = 3(2)^2 - 2 = 12 - 2 = 10\n\n5. x1 = 2 - (-1) / 10 = 2 + 0.1 = 2.1\n\n6. x1 = 2.1 için F(x1) = 2.1^3 - 2(2.1) - 5 = 9.261 - 4.2 - 5 = 0.061\nF'(x1) = 3(2.1)^2 - 2 = 14.29 - 2 = 12.29\n\n7. x1 = 2.1 için Newton-Raphson formülleri:\nx2 = 2.1 - 0.061 / 12.29 ≈ 2.099\n\n8. x2 = 2.099 için F(x2) = 2.099^3 - 2(2.099) - 5 ≈ 0.0003\nF'(x2) = 3(2.099)^2 - 2 ≈ 14.25 - 2 = 12.25\n\n9. x2 = 2.099 için Newton-Raphson formülleri:\nx3 = 2.099 - 0.0003 / 12.25 ≈ 2.0985\n\n10. x3 = 2.0985 için F(x3) = 2.0985^3 - 2(2.0985) - 5 ≈ -0.0001\nF'(x3) = 3(2.0985)^2 - 2 ≈ 14.25 - 2 = 12.25\n\n11. x3 = 2.0985 için Newton-Raphson formülleri:\nx4 = 2.0985 - (-0.0001) / 12.25 ≈ 2.0985\n\n12. x4 = 2.0985 için F(x4) = 2.0985^3 - 2(2.0985) - 5 ≈ -0.0001\nF'(x4) = 3(2.0985)^2 - 2 ≈ 14.25 - 2 = 12.25\n\n13. x4 = 2.0985 için Newton-Raphson formülleri:\nx5 = 2.0985 - (-0.0001) / 12.25 ≈ 2.0985\n\nBu adımlar, 0,0001 toleransla denkleminin kökünü bulmak için devam edebilir. Ancak, x4 = 2.0985 için F(x4) = -0.0001 ve F'(x4) = 12.25, x5 = 2.0985 için F(x5) = -0.0001 ve F'(x5) = 12.25, bu denkleminin kökünü bulmak için daha fazla iterasyon needed değildir.\n\nSONUÇ: 2.0985",
+      "sayilar": [
+        2.0985
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1483,
+    "tepe_vram_mib": 4014,
+    "eklenen_vram_mib": 2531,
+    "tepe_ram_rss_mib": 1016.1,
+    "tepe_ram_uss_mib": 816.9,
+    "ornek_sayisi": 38,
+    "sure_sn": 12.33,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

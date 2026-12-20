@@ -1,0 +1,63 @@
+{
+  "zaman": "2026-12-20T17:34:33",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "x^3 + x − 1 = 0 denklemini x = 1/(1 + x^2) biçiminde yazarak, x0 = 0,5 değerinden başlayan sabit nokta iterasyonuyla 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kok_bulma",
+        "ozet": "Denklemi x = 1/(1 + x^2) biçiminde çözüyoruz.",
+        "verilenler": [],
+        "istenen": "x0 = 0.5 değerinden başlayan sabit nokta iterasyonuyla 10^-5 toleransla x'i bulmak."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n\"soru_turu\": \"kok_bulma\",\n\"ozet\": \"Denklemi x = 1/(1 + x^2) biçiminde çözüyoruz.\",\n\"verilenler\": [],\n\"istenen\": \"x0 = 0.5 değerinden başlayan sabit nokta iterasyonuyla 10^-5 toleransla x'i bulmak.\"\n}",
+      "yukleme_sn": 0.0078526,
+      "uretim_sn": 0.83105,
+      "girdi_token": 392,
+      "cikti_token": 89,
+      "sure_sn": 1.151
+    },
+    {
+      "asama": "konu_formu:sabit_nokta",
+      "cevap": {
+        "denklemler": [
+          "x^3 + x - 1 = 0"
+        ],
+        "baslangic": [
+          5,
+          0
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"denklemler\": [\n    \"x^3 + x - 1 = 0\"\n  ],\n  \"baslangic\": [\n    5,\n    0\n  ],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0174951,
+      "uretim_sn": 0.576027,
+      "girdi_token": 218,
+      "cikti_token": 73,
+      "sure_sn": 0.689
+    }
+  ],
+  "konu_model": "kok_bulma",
+  "konu": "sabit_nokta",
+  "konu_duzeltme": "Dil modeli soruyu 'kok_bulma' olarak sınıflandırdı; soruda yalnızca 'Sabit nokta iterasyonu' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'sabit_nokta' olarak düzeltti.",
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-05 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>x* ≈ 0.6823244257</b>"
+    ]
+  }
+}

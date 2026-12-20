@@ -1,0 +1,96 @@
+{
+  "soru": {
+    "id": "E1",
+    "konu": "turev",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "merkezi fark",
+    "soru": "f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevini merkezi fark formülüyle h = 0,1 alarak hesaplayınız ve gerçek değerle karşılaştırınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "f'(1) ≈",
+        "tip": "sayi",
+        "deger": 0.53940225216976,
+        "mutlak_tol": 5e-05,
+        "aciklama": "gerçek cos(1) = 0.5403023"
+      }
+    ],
+    "referans_yontemi": "merkezi fark formülü doğrudan; gerçek değer analitik cos(1)"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T18:44:02",
+    "kosul": "yalin",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevini merkezi fark formülüyle h = 0,1 alarak hesaplayınız ve gerçek değerle karşılaştırınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": false,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 3.904,
+        "ham_cevap": "Verilen fonksiyon:  \n$$\nf(x) = \\sin(x)\n$$\n\nHesaplanacak nokta:  \n$$\nx = 1\n$$\n\nHesaplanacak türev:  \n$$\nf'(1) \\text{ (birinci türev)}\n$$\n\n### Yöntem: Merkezi Difăr Formülü\n\nMerkezi fark formülü, bir fonksiyonun bir noktadaki türevini hesaplamak için kullanılır:\n\n$$\nf'(x) \\approx \\frac{f(x + h) - f(x - h)}{2h}\n$$\n\nBurada:\n- $ h = 0.1 $\n- $ x = 1 $\n\n---\n\n### ARA ADIMLAR\n\n1. $ f(1 + 0.1) = f(1.1) = \\sin(1.1) $\n2. $ f(1 - 0.1) = f(0.9) = \\sin(0.9) $\n3. $ f'(1) \\approx \\frac{f(1.1) - f(0.9)}{2 \\cdot 0.1} $\n\n---\n\n### Hesap\n\n1. $ f(1.1) = \\sin(1.1) \\approx 0.8912071112 $\n2. $ f(0.9) = \\sin(0.9) \\approx 0.7833269508 $\n3. $ f'(1) \\approx \\frac{0.8912071112 - 0.7833269508}{0.2} \\approx \\frac{0.1078801604}{0.2} \\approx 0.539400802 $\n\n---\n\n### Gerçek Değer\n\n$$\nf'(1) = \\cos(1) \\approx 0.5403023059\n$$\n\n---\n\n### SONUÇ\n\nSONUÇ: (b) $ 0.539400802 $",
+        "yukleme_sn": 0.0056482,
+        "uretim_sn": 3.683868,
+        "girdi_token": 215,
+        "cikti_token": 470
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "(b) 0.539400802",
+      "sayilar": [
+        0.539400802
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "b": {
+      "metin": " 0.539400802 Verilen fonksiyon:  \n$$\nf(x) = \\sin(x)\n$$\n\nHesaplanacak nokta:  \n$$\nx = 1\n$$\n\nHesaplanacak türev:  \n$$\nf'(1) \\text{ (birinci türev)}\n$$\n\n### Yöntem: Merkezi Difăr Formülü\n\nMerkezi fark formülü, bir fonksiyonun bir noktadaki türevini hesaplamak için kullanılır:\n\n$$\nf'(x) \\approx \\frac{f(x + h) - f(x - h)}{2h}\n$$\n\nBurada:\n- $ h = 0.1 $\n- $ x = 1 $\n\n---\n\n### ARA ADIMLAR\n\n1. $ f(1 + 0.1) = f(1.1) = \\sin(1.1) $\n2. $ f(1 - 0.1) = f(0.9) = \\sin(0.9) $\n3. $ f'(1) \\approx \\frac{f(1.1) - f(0.9)}{2 \\cdot 0.1} $\n\n---\n\n### Hesap\n\n1. $ f(1.1) = \\sin(1.1) \\approx 0.8912071112 $\n2. $ f(0.9) = \\sin(0.9) \\approx 0.7833269508 $\n3. $ f'(1) \\approx \\frac{0.8912071112 - 0.7833269508}{0.2} \\approx \\frac{0.1078801604}{0.2} \\approx 0.539400802 $\n\n---\n\n### Gerçek Değer\n\n$$\nf'(1) = \\cos(1) \\approx 0.5403023059\n$$\n\n---\n\n### SONUÇ\n\nSONUÇ: (b) $ 0.539400802 $",
+      "sayilar": [
+        0.539400802
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "f'(1) ≈",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1607,
+    "tepe_vram_mib": 3190,
+    "eklenen_vram_mib": 1583,
+    "tepe_ram_rss_mib": 974.6,
+    "tepe_ram_uss_mib": 773.6,
+    "ornek_sayisi": 20,
+    "sure_sn": 6.3,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

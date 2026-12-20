@@ -1,0 +1,96 @@
+{
+  "soru": {
+    "id": "I1",
+    "konu": "integral",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "trapez_bilesik",
+    "soru": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alarak hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "I(n=4)",
+        "tip": "sayi",
+        "deger": 0.7429840978003812,
+        "mutlak_tol": 5e-05,
+        "aciklama": "bileşik trapez, h = 0.25"
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile doğrudan; çapraz kontrol: n büyükken √π/2·erf(1)"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T18:31:39",
+    "kosul": "yalin",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alarak hesaplayınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": false,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 8.152,
+        "ham_cevap": "Verilen fonksiyon:  \n$$\nf(x) = e^{-x^2}\n$$  \nİntegrali [0, 1] aralığında **bileşik trapez yöntemi** ile **n = 4** ile hesaplayalım.\n\n---\n\n### **1. Yöntem ve Formülleri:**\n\nBileşik trapez yöntemi, fonksiyonun verilen aralıda doğrusal olarak tahmin edilmesiyle yapılan bir yöntemdir. Bu yöntem, aralıktaki noktaları doğrusal olarak modelleyerek integrali tahmin eder.\n\n**Formül:**\n\n$$\n\\int_a^b f(x) \\, dx \\approx \\frac{h}{2} \\left[ f(x_0) + 2f(x_1) + 2f(x_2) + \\cdots + 2f(x_{n-1}) + f(x_n) \\right]\n$$\n\nBurada:\n- $ a $ ve $ b $: integralin sınırları\n- $ n $: parçalara bölünmüş aralıklar sayısı\n- $ h = \\frac{b - a}{n} $: bir aralığın genişliği\n- $ x_i $: $ i $-inci parçanın başlangıç noktası\n\n---\n\n### **2. Verilen Değerler:**\n\n- $ a = 0 $\n- $ b = 1 $\n- $ n = 4 $\n- $ h = \\frac{1 - 0}{4} = 0.25 $\n\n---\n\n### **3. Ara Adımları:**\n\nİlk olarak, aralıktaki noktaları belirleyelim:\n\n$$\nx_0 = 0 \\\\\nx_1 = 0.25 \\\\\nx_2 = 0.5 \\\\\nx_3 = 0.75 \\\\\nx_4 = 1\n$$\n\nŞimdi, $ f(x) = e^{-x^2} $ değerlerini hesaplayalım:\n\n$$\n\\begin{align*}\nf(x_0) &= f(0) = e^{-0^2} = e^0 = 1 \\\\\nf(x_1) &= f(0.25) = e^{-(0.25)^2} = e^{-0.0625} \\approx 0.9394 \\\\\nf(x_2) &= f(0.5) = e^{-(0.5)^2} = e^{-0.25} \\approx 0.7788 \\\\\nf(x_3) &= f(0.75) = e^{-(0.75)^2} = e^{-0.5625} \\approx 0.5675 \\\\\nf(x_4) &= f(1) = e^{-1^2} = e^{-1} \\approx 0.3679\n\\end{align*}\n$$\n\n---\n\n### **4. Bileşik Trapez Yöntemi Uygulaması:**\n\n$$\n\\int_0^1 e^{-x^2} \\, dx \\approx \\frac{h}{2} \\left[ f(x_0) + 2f(x_1) + 2f(x_2) + 2f(x_3) + f(x_4) \\right]\n$$\n\n$$\n\\approx \\frac{0.25}{2} \\left[ 1 + 2(0.9394) + 2(0.7788) + 2(0.5675) + 0.3679 \\right]\n$$\n\n$$\n\\approx \\frac{0.125}{1} \\left[ 1 + 1.8788 + 1.5576 + 1.135 + 0.3679 \\right]\n$$\n\n$$\n\\approx 0.125 \\times (5.9383) \\approx 0.7423\n$$\n\n---\n\n### **5. SONUÇ:**\n\nSONUÇ: (a) **0.7423**\n\n---\n\n### **6. Not:**\n\n- Yöntem: Bileşik Trapez Yöntemi\n- Tolerans: $ 10^{-3} $\n- Adım sayısı: $ n = 4 $\n\n---\n\n### **Sonuç:**\n\n$$\n\\boxed{SONUÇ: (a) \\ 0.7423}\n$$",
+        "yukleme_sn": 0.0057184,
+        "uretim_sn": 7.927753,
+        "girdi_token": 214,
+        "cikti_token": 994
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "(a) 0.7423",
+      "sayilar": [
+        0.7423
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "a": {
+      "metin": " 0.7423 Verilen fonksiyon:  \n$$\nf(x) = e^{-x^2}\n$$  \nİntegrali [0, 1] aralığında **bileşik trapez yöntemi** ile **n = 4** ile hesaplayalım.\n\n---\n\n### **1. Yöntem ve Formülleri:**\n\nBileşik trapez yöntemi, fonksiyonun verilen aralıda doğrusal olarak tahmin edilmesiyle yapılan bir yöntemdir. Bu yöntem, aralıktaki noktaları doğrusal olarak modelleyerek integrali tahmin eder.\n\n**Formül:**\n\n$$\n\\int_a^b f(x) \\, dx \\approx \\frac{h}{2} \\left[ f(x_0) + 2f(x_1) + 2f(x_2) + \\cdots + 2f(x_{n-1}) + f(x_n) \\right]\n$$\n\nBurada:\n- $ a $ ve $ b $: integralin sınırları\n- $ n $: parçalara bölünmüş aralıklar sayısı\n- $ h = \\frac{b - a}{n} $: bir aralığın genişliği\n- $ x_i $: $ i $-inci parçanın başlangıç noktası\n\n---\n\n### **2. Verilen Değerler:**\n\n- $ a = 0 $\n- $ b = 1 $\n- $ n = 4 $\n- $ h = \\frac{1 - 0}{4} = 0.25 $\n\n---\n\n### **3. Ara Adımları:**\n\nİlk olarak, aralıktaki noktaları belirleyelim:\n\n$$\nx_0 = 0 \\\\\nx_1 = 0.25 \\\\\nx_2 = 0.5 \\\\\nx_3 = 0.75 \\\\\nx_4 = 1\n$$\n\nŞimdi, $ f(x) = e^{-x^2} $ değerlerini hesaplayalım:\n\n$$\n\\begin{align*}\nf(x_0) &= f(0) = e^{-0^2} = e^0 = 1 \\\\\nf(x_1) &= f(0.25) = e^{-(0.25)^2} = e^{-0.0625} \\approx 0.9394 \\\\\nf(x_2) &= f(0.5) = e^{-(0.5)^2} = e^{-0.25} \\approx 0.7788 \\\\\nf(x_3) &= f(0.75) = e^{-(0.75)^2} = e^{-0.5625} \\approx 0.5675 \\\\\nf(x_4) &= f(1) = e^{-1^2} = e^{-1} \\approx 0.3679\n\\end{align*}\n$$\n\n---\n\n### **4. Bileşik Trapez Yöntemi Uygulaması:**\n\n$$\n\\int_0^1 e^{-x^2} \\, dx \\approx \\frac{h}{2} \\left[ f(x_0) + 2f(x_1) + 2f(x_2) + 2f(x_3) + f(x_4) \\right]\n$$\n\n$$\n\\approx \\frac{0.25}{2} \\left[ 1 + 2(0.9394) + 2(0.7788) + 2(0.5675) + 0.3679 \\right]\n$$\n\n$$\n\\approx \\frac{0.125}{1} \\left[ 1 + 1.8788 + 1.5576 + 1.135 + 0.3679 \\right]\n$$\n\n$$\n\\approx 0.125 \\times (5.9383) \\approx 0.7423\n$$\n\n---\n\n### **5. SONUÇ:**\n\nSONUÇ: (a) **0.7423**\n\n---\n\n### **6. Not:**\n\n- Yöntem: Bileşik Trapez Yöntemi\n- Tolerans: $ 10^{-3} $\n- Adım sayısı: $ n = 4 $\n\n---\n\n### **Sonuç:**\n\n$$\n\\boxed{SONUÇ: (a) \\ 0.7423}\n$$",
+      "sayilar": [
+        0.7423
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "I(n=4)",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1479,
+    "tepe_vram_mib": 3212,
+    "eklenen_vram_mib": 1733,
+    "tepe_ram_rss_mib": 974.8,
+    "tepe_ram_uss_mib": 774.0,
+    "ornek_sayisi": 33,
+    "sure_sn": 10.64,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

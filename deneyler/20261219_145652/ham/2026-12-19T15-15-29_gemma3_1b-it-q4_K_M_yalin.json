@@ -1,0 +1,38 @@
+{
+  "zaman": "2026-12-19T15:15:29",
+  "kosul": "yalin",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 10.573,
+      "ham_cevap": "Tamamdır, bu soruyu adım adım çözelim.\n\n**Soru 1: x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranması**\n\n**A. x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz.**\n\n**Çözüm:**\n\nBu problemi, sabit nokta iterasyonu ile çözmek için, x = 2'ye yakın olan x değerlerini takip ederek iterasyonları yapabiliriz.\n\n1.  **Başlangıç Değerleri:**\n    *   x₀ = 2,5\n    *   f(x₀) = 0\n\n2.  **Iterasyonlar:**\n    *   **Iterasyon 1:**\n        *   f'(x₀) = 2x - 1\n        *   x₁ = x₀ + f'(x₀) / (2x₀) = 2,5 + (2 * 2 - 1) / (2 * 2) = 2,5 + 3 / 4 = 2,5 + 0,75 = 3,25\n    *   **Iterasyon 2:**\n        *   f'(x₁) = 2x₁ - 1 = 2 * 3,25 - 1 = 6,5 - 1 = 5,5\n        *   x₂ = x₁ + f'(x₁) / (2x₁) = 3,25 + 5,5 / (2 * 3,25) = 3,25 + 5,5 / 6,5 = 3,25 + 0,869 = 4,119\n    *   **Iterasyon 3:**\n        *   f'(x₂) = 2x₂ - 1 = 2 * 4,119 - 1 = 8,238 - 1 = 7,238\n        *   x₃ = x₂ + f'(x₂) / (2x₂) = 4,119 + 7,238 / (2 * 4,119) = 4,119 + 7,238 / 8,238 = 4,119 + 0,869 = 4,988\n    *   **Iterasyon 4:**\n        *   f'(x₃) = 2x₃ - 1 = 2 * 4,988 - 1 = 9,976 - 1 = 8,976\n        *   x₄ = x₃ + f'(x₃) / (2x₃) = 4,988 + 8,976 / (2 * 4,988) = 4,988 + 8,976 / 9,976 = 4,988 + 0,901 = 5,889\n\n3.  **Yakınsama Koşulu:**\n    *   x = 2'ye yakın olan x değerleri, iterasyonları artırarak yakınsar.  Bu, iterasyonların yakınsamanın hızını belirleyen bir yakınsama koşuludır.\n\n**Sonuç:**  x = 2'ye yakın olan x değerleri, iterasyonları artırarak yakınsar. Yakınsama koşulu, iterasyonların hızının artmasıyla birlikte, x değerlerinin 2'ye yaklaştığını gösterir.\n\n**Soru 2: x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.**\n\n**Çözüm:**\n\nBu problemi,  x = 2'ye yakın olan x değerlerini takip ederek iterasyon yapabiliriz.\n\n1.  **Başlangıç Değerleri:**\n    *   x₀ = 2,5\n    *   f(x₀) = 0\n\n2.  **Iterasyonlar:**\n    *   **Iterasyon 1:**\n        *   f'(x₀) = 1\n        *   x₁ = x₀ + f'(x₀) / (2x₀) = 2,5 + 1 / (2 * 2,5) = 2,5 + 1 / 5 = 2,5 + 0,2 = 2,7\n    *   **Iterasyon 2:**\n        *   f'(x₁) = 1\n        *   x₂ = x₁ + f'(x₁) / (2x₁) = 2,7 + 1 / (2 * 2,7) = 2,7 + 1 / 5,4 = 2,7 + 0,181 = 2,881\n    *   **Iterasyon 3:**\n        *   f'(x₂) = 1\n        *   x₃ = x₂ + f'(x₂) / (2x₂) = 2,881 + 1 / (2 * 2,881) = 2,881 + 1 / 5,762 = 2,881 + 0,173 = 2,954\n    *   **Iterasyon 4:**\n        *   f'(x₃) = 1\n        *   x₄ = x₃ + f'(x₃) / (2x₃) = 2,954 + 1 / (2 * 2,954) = 2,954 + 1 / 5,908 = 2,954 + 0,163 = 3,117\n\n3.  **Tolerans:**\n    *   Tolerans = 10^-5 = 0,00001\n\n4.  **Kökün Bulunması:**\n    *   x = √(x + 2)\n    *   x = √(2,954 + 2) = √(3,954) ≈ 1,989\n\n5.  **Yakınsama Koşulu:**\n    *   x = 2'ye yakın olan x değerleri, iterasyonları artırarak yakınsar.  Bu, iterasyonların hızının artmasıyla birlikte, x değerlerinin 2'ye yaklaştığını gösterir.\n\n**SONUÇ:**\nx = 2'ye yakın olan x değerleri, iterasyonları artırarak yakınsar. Yakınsama koşulu, iterasyonların hızının artmasıyla birlikte, x değerlerinin 2'ye yaklaştığını gösterir. Yakınsama koşulu, iterasyonların hızının artmasıyla birlikte, x değerlerinin 2'ye yaklaştığını gösterir.",
+      "yukleme_sn": 0.0051684,
+      "uretim_sn": 10.498966,
+      "girdi_token": 248,
+      "cikti_token": 1528
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "x = 2'ye yakın olan x değerleri, iterasyonları artırarak yakınsar. Yakınsama koşulu, iterasyonların hızının artmasıyla birlikte, x değerlerinin 2'ye yaklaştığını gösterir. Yakınsama koşulu, iterasyonların hızının artmasıyla birlikte, x değerlerinin 2'ye yaklaştığını gösterir.",
+    "sayilar": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

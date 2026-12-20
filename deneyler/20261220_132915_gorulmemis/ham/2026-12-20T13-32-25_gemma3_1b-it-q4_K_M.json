@@ -1,0 +1,80 @@
+{
+  "zaman": "2026-12-20T13:32:25",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "Aşağıdaki sistemi Gauss-Seidel yöntemiyle, başlangıç vektörünü (0, 0, 0) alarak 10^-5 toleransla çözünüz: 8a + b − c = 8;  a − 7b + 2c = −4;  2a + b + 9c = 12.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "dogrusal_sistem",
+        "ozet": "Gauss-Seidel yöntemiyle 10^-5 toleransla sistemin çözümü.",
+        "verilenler": [
+          {
+            "ad": "a",
+            "deger": ": 8",
+            "birim": ""
+          },
+          {
+            "ad": "b",
+            "deger": "-7",
+            "birim": ""
+          },
+          {
+            "ad": "c",
+            "deger": "2",
+            "birim": ""
+          }
+        ],
+        "istenen": "sistemin çözümü."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.501,
+      "ham_cevap": "{\n  \"soru_turu\": \"dogrusal_sistem\",\n  \"ozet\": \"Gauss-Seidel yöntemiyle 10^-5 toleransla sistemin çözümü.\",\n  \"verilenler\": [\n    {\"ad\": \"a\", \"deger\": \": 8\", \"birim\": \"\"},\n    {\"ad\": \"b\", \"deger\": \"-7\", \"birim\": \"\"},\n    {\"ad\": \"c\", \"deger\": \"2\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"sistemin çözümü.\"\n}",
+      "yukleme_sn": 0.0057274,
+      "uretim_sn": 1.160358,
+      "girdi_token": 413,
+      "cikti_token": 138
+    },
+    {
+      "asama": "konu_formu:dogrusal_sistem",
+      "cevap": {
+        "yontem": "gauss_seidel",
+        "A": [],
+        "b": [
+          -4,
+          0,
+          0
+        ],
+        "baslangic": [],
+        "omega": 0,
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.054,
+      "ham_cevap": "{\"yontem\": \"gauss_seidel\", \"A\": [ \n    ],\n \"b\": [-4, 0, 0],\n \"baslangic\": [ \n    ],\n \"omega\": 0,\n \"tolerans\": 0.0001,\n \"max_iter\": 100\n }",
+      "yukleme_sn": 0.0059943,
+      "uretim_sn": 0.938603,
+      "girdi_token": 269,
+      "cikti_token": 78
+    }
+  ],
+  "konu_model": "dogrusal_sistem",
+  "konu": "dogrusal_sistem",
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-05 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Çözüm:</b> a ≈ 1.000000187,  b ≈ 1.000000146,  c ≈ 0.9999999422"
+    ]
+  }
+}

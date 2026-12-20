@@ -1,0 +1,37 @@
+{
+  "zaman": "2026-12-19T22:34:37",
+  "kosul": "yalin",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": false,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 10.446,
+      "ham_cevap": "Verilen fonksiyon:  \n$$ f(x) = e^x $$  \nİkinci türevi:  \n$$ f''(x) = e^x $$  \nBu durumda, $ f''(0) = e^0 = 1 $.\n\n### (a) $ h = 0.1 $\n\n**Merkezi fark formülü:**\n$$\nf''(x) \\approx \\frac{f(x + h) - 2f(x) + f(x - h)}{h^2}\n$$\n\n**Verilen değer:**\n- $ x = 0 $\n- $ h = 0.1 $\n\n**İterasyonlar:**\n\n1. $ x_0 = 0 $\n2. $ x_1 = 0 + 0.1 = 0.1 $\n3. $ x_2 = 0 - 0.1 = -0.1 $\n4. $ x_3 = 0.1 + 0.1 = 0.2 $\n5. $ x_4 = -0.1 + 0.1 = 0 $\n\n**Hesaplamalar:**\n\n- $ f(0.1) = e^{0.1} \\approx 1.10517 $\n- $ f(-0.1) = e^{-0.1} \\approx 0.904837 $\n- $ f(0) = e^0 = 1 $\n\n**İkinci türev tahmini:**\n$$\n\\frac{f(0.1) - 2f(0) + f(-0.1)}{0.1^2} = \\frac{1.10517 - 2(1) + 0.904837}{0.01} = \\frac{0.010007}{0.01} = 0.10007\n$$\n\n**SONUÇ (a):**  \nSONUÇ: (a) 0.10007\n\n---\n\n### (b) $ h = 0.01 $\n\n**İterasyonlar:**\n\n1. $ x_0 = 0 $\n2. $ x_1 = 0 + 0.01 = 0.01 $\n3. $ x_2 = 0 - 0.01 = -0.01 $\n4. $ x_3 = 0.01 + 0.01 = 0.02 $\n5. $ x_4 = -0.01 + 0.01 = 0 $\n\n**Hesaplamalar:**\n\n- $ f(0.01) = e^{0.01} \\approx 1.01005 $\n- $ f(-0.01) = e^{-0.01} \\approx 0.99005 $\n- $ f(0) = 1 $\n\n**İkinci türev tahmini:**\n$$\n\\frac{f(0.01) - 2f(0) + f(-0.01)}{0.01^2} = \\frac{1.01005 - 2(1) + 0.99005}{0.0001} = \\frac{0.0001}{0.0001} = 1\n$$\n\n**SONUÇ (b):**  \nSONUÇ: (b) 1\n\n---\n\n### (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.\n\n- (a) Sonucu: 0.10007  \n- (b) Sonucu: 1\n\n**Hatalar:**\n\n- (a) Hata: $ |0.10007 - 1| = 0.89993 $\n- (b) Hata: $ |1 - 1| = 0 $\n\n**Hata mertebesi:**  \n- (a) Hata mertebesi: $ \\log_{10}(0.89993) \\approx -0.04 $\n- (b) Hata mertebesi: 0\n\n**Yorum:**\n\n- (a) Sonucu, $ h = 0.1 $ için hata mertebesi $ -0.04 $, yani $ O(h^2) $ seviyesinde hata.\n- (b) Sonucu, $ h = 0.01 $ için hata mertebesi 0, yani hata sıfırdır.\n\n**Sonuç:**  \n- (a) Hata mertebesi $ O(h^2) $, (b) hata mertebesi $ O(1) $  \n- (a) sonucu daha hata açısından daha iyi (daha yakın gerçek değer)  \n- (b) sonucu hata mertebesi 0, yani hata sıfırdır.\n\n---\n\n### SONUÇ:  \nSONUÇ: (a) 0.10007; (b) 1",
+      "yukleme_sn": 0.005577,
+      "uretim_sn": 10.40173,
+      "girdi_token": 255,
+      "cikti_token": 1141
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "SONUÇ: (a) 0.10007; (b) 1",
+    "sayilar": [
+      0.10007,
+      1.0
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

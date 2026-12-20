@@ -1,0 +1,129 @@
+{
+  "soru": {
+    "id": "H7",
+    "konu": "sabit_nokta",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "x^3 + x − 1 = 0 denklemini x = 1/(1 + x^2) biçiminde yazarak, x0 = 0,5 değerinden başlayan sabit nokta iterasyonuyla 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "x*",
+        "tip": "sayi",
+        "deger": 0.6823278038280194,
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "200 adımlık sıkı bisection (x³ + x − 1); |g'(x*)| < 1 kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T17:34:27",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "x^3 + x − 1 = 0 denklemini x = 1/(1 + x^2) biçiminde yazarak, x0 = 0,5 değerinden başlayan sabit nokta iterasyonuyla 10^-5 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kok_bulma",
+          "ozet": "Denklemi x = 1/(1 + x^2) biçiminde çözüyoruz.",
+          "verilenler": [],
+          "istenen": "x0 = 0.5 değerinden başlayan sabit nokta iterasyonuyla 10^-5 toleransla x'i bulmak."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n\"soru_turu\": \"kok_bulma\",\n\"ozet\": \"Denklemi x = 1/(1 + x^2) biçiminde çözüyoruz.\",\n\"verilenler\": [],\n\"istenen\": \"x0 = 0.5 değerinden başlayan sabit nokta iterasyonuyla 10^-5 toleransla x'i bulmak.\"\n}",
+        "yukleme_sn": 0.0062859,
+        "uretim_sn": 0.792192,
+        "girdi_token": 392,
+        "cikti_token": 89,
+        "sure_sn": 1.113
+      },
+      {
+        "asama": "konu_formu:sabit_nokta",
+        "cevap": {
+          "denklemler": [
+            "x^3 + x - 1 = 0"
+          ],
+          "baslangic": [
+            5,
+            0
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n  \"denklemler\": [\n    \"x^3 + x - 1 = 0\"\n  ],\n  \"baslangic\": [\n    5,\n    0\n  ],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0055692,
+        "uretim_sn": 0.603457,
+        "girdi_token": 218,
+        "cikti_token": 73,
+        "sure_sn": 0.726
+      }
+    ],
+    "konu_model": "kok_bulma",
+    "konu": "sabit_nokta",
+    "konu_duzeltme": "Dil modeli soruyu 'kok_bulma' olarak sınıflandırdı; soruda yalnızca 'Sabit nokta iterasyonu' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'sabit_nokta' olarak düzeltti.",
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 1e-05 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>x* ≈ 0.6823244257</b>"
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "cevap": {
+    "a": {
+      "metin": "x* ≈ 0.6823244257 Metinden okundu (kod) model: ['x^3 + x - 1 = 0'] → soruda yazan: ['x = 1/(1 + x^2)'] Metinden okundu (kod) başlangıç: model [5.0, 0.0] → soruda [0.5] İterasyon fonksiyonu g(x) = 1/(x**2 + 1) |g'(x₀)| < 1 0.64 Durma nedeni: 24. iterasyonda |x_(n+1) - x_n| = 8.695e-06 < tol = 1e-05.",
+      "sayilar": [
+        0.6823244257
+      ]
+    },
+    "-": {
+      "metin": "x* ≈ 0.6823244257 Metinden okundu (kod) model: ['x^3 + x - 1 = 0'] → soruda yazan: ['x = 1/(1 + x^2)'] Metinden okundu (kod) başlangıç: model [5.0, 0.0] → soruda [0.5] İterasyon fonksiyonu g(x) = 1/(x**2 + 1) |g'(x₀)| < 1 0.64 Durma nedeni: 24. iterasyonda |x_(n+1) - x_n| = 8.695e-06 < tol = 1e-05.",
+      "sayilar": [
+        0.6823244257
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "x*",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1611,
+    "tepe_vram_mib": 2715,
+    "eklenen_vram_mib": 1104,
+    "tepe_ram_rss_mib": 1052.9,
+    "tepe_ram_uss_mib": 855.9,
+    "ornek_sayisi": 15,
+    "sure_sn": 4.68,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

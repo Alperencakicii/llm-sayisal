@@ -1,0 +1,117 @@
+{
+  "soru": {
+    "id": "K3",
+    "konu": "kok_bulma",
+    "turler": [
+      "hata_teshisi",
+      "coklu"
+    ],
+    "istenen_yontem": "newton_raphson",
+    "soru": "f(x) = x^3 - 3x + 1 denklemi için (a) x0 = 1 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Gerekçesini açıklayınız. (b) x0 = 0 başlangıç değeriyle Newton-Raphson yöntemini 10^-6 toleransla uygulayarak kökü bulunuz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "uygulanabilirlik",
+        "tip": "karar",
+        "deger": "uygulanamaz",
+        "anahtar_noktalar": [
+          "f'(1) = 0",
+          "teğet yatay",
+          "sıfıra bölme"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "kök",
+        "tip": "sayi",
+        "deger": 0.3472963553338606,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "f'(x) analitik; kök sıkı bisection, çapraz kontrol numpy.roots"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T18:35:48",
+    "kosul": "yalin",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "f(x) = x^3 - 3x + 1 denklemi için (a) x0 = 1 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Gerekçesini açıklayınız. (b) x0 = 0 başlangıç değeriyle Newton-Raphson yöntemini 10^-6 toleransla uygulayarak kökü bulunuz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": false,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 8.102,
+        "ham_cevap": "### (a) **x₀ = 1 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi?**\n\n**Gerekçesi:**\n\nNewton-Raphson yöntemi, bir fonksiyonun türevinin bilinmesi gerekir. Bu fonksiyonun türevi:\n\n$$\nf(x) = x^3 - 3x + 1 \\quad \\Rightarrow \\quad f'(x) = 3x^2 - 3\n$$\n\nVerilen başlangıç değeri $ x_0 = 1 $, bu değer için $ f'(x_0) $ hesaplanabilir:\n\n$$\nf'(1) = 3(1)^2 - 3 = 3 - 3 = 0\n$$\n\nYani, $ f'(1) = 0 $, bu durumda Newton-Raphson yöntemi **kullanılamaz**, çünkü bu nokta bir dengesel nokta (stationary point) olur. Bu nedenle, bu başlangıç değeri **Newton-Raphson yöntemi uygulanamaz**.\n\n---\n\n### (b) **x₀ = 0 başlangıç değeriyle Newton-Raphson yöntemi 10⁻⁶ toleransla uygulanarak kökü bulunuz.**\n\n**Ara Adımları:**\n\nNewton-Raphson formülü:\n\n$$\nx_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}\n$$\n\nVerilen fonksiyon:\n\n$$\nf(x) = x^3 - 3x + 1, \\quad f'(x) = 3x^2 - 3\n$$\n\n**İterasyonlar:**\n\n| n | x_n     | f(x_n)     | f'(x_n)     | x_{n+1}     |\n|---|---------|-------------|--------------|--------------|\n| 0 | 0       | 0³ - 3·0 + 1 = 1 | 3·0² - 3 = -3 | 0 - 1/(-3) = 1/3 ≈ 0.3333 |\n| 1 | 1/3 ≈ 0.3333 | (1/27) - 1 + 1 = 1/27 ≈ 0.0370 | 3·(1/9) - 3 = 1/3 - 3 = -8/3 ≈ -2.6667 | 0.3333 - (0.0370)/(-2.6667) ≈ 0.3333 + 0.0138 ≈ 0.3471 |\n| 2 | 0.3471  | (0.3471)^3 - 3·0.3471 + 1 ≈ 0.0419 - 1.0413 + 1 ≈ 0.0006 | 3·(0.3471)^2 - 3 ≈ 3·0.1205 - 3 ≈ 0.3615 - 3 = -2.6385 | 0.3471 - (0.0006)/(-2.6385) ≈ 0.3471 + 0.0002 ≈ 0.3473 |\n| 3 | 0.3473  | (0.3473)^3 - 3·0.3473 + 1 ≈ 0.0418 - 1.0419 + 1 ≈ 0.0000 | 3·(0.3473)^2 - 3 ≈ 0.3618 - 3 = -2.6382 | 0.3473 - (0.0000)/(-2.6382) ≈ 0.3473 |\n\n**Sonuç:**\n\nİterasyonlar sonunda $ x_n $, 10⁻⁶ toleransı altında **0.3473** değerine ulaşmıştır.\n\n---\n\n### SONUÇ:\n\n**(b) SONUÇ: (b) 0.3473**",
+        "yukleme_sn": 0.0056953,
+        "uretim_sn": 7.869457,
+        "girdi_token": 258,
+        "cikti_token": 976
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "(b) SONUÇ: (b) 0.3473",
+      "sayilar": [
+        0.3473
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "b": {
+      "metin": " 0.3473 ### (a) **x₀ = 1 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi?**\n\n**Gerekçesi:**\n\nNewton-Raphson yöntemi, bir fonksiyonun türevinin bilinmesi gerekir. Bu fonksiyonun türevi:\n\n$$\nf(x) = x^3 - 3x + 1 \\quad \\Rightarrow \\quad f'(x) = 3x^2 - 3\n$$\n\nVerilen başlangıç değeri $ x_0 = 1 $, bu değer için $ f'(x_0) $ hesaplanabilir:\n\n$$\nf'(1) = 3(1)^2 - 3 = 3 - 3 = 0\n$$\n\nYani, $ f'(1) = 0 $, bu durumda Newton-Raphson yöntemi **kullanılamaz**, çünkü bu nokta bir dengesel nokta (stationary point) olur. Bu nedenle, bu başlangıç değeri **Newton-Raphson yöntemi uygulanamaz**.\n\n---\n\n### (b) **x₀ = 0 başlangıç değeriyle Newton-Raphson yöntemi 10⁻⁶ toleransla uygulanarak kökü bulunuz.**\n\n**Ara Adımları:**\n\nNewton-Raphson formülü:\n\n$$\nx_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}\n$$\n\nVerilen fonksiyon:\n\n$$\nf(x) = x^3 - 3x + 1, \\quad f'(x) = 3x^2 - 3\n$$\n\n**İterasyonlar:**\n\n| n | x_n     | f(x_n)     | f'(x_n)     | x_{n+1}     |\n|---|---------|-------------|--------------|--------------|\n| 0 | 0       | 0³ - 3·0 + 1 = 1 | 3·0² - 3 = -3 | 0 - 1/(-3) = 1/3 ≈ 0.3333 |\n| 1 | 1/3 ≈ 0.3333 | (1/27) - 1 + 1 = 1/27 ≈ 0.0370 | 3·(1/9) - 3 = 1/3 - 3 = -8/3 ≈ -2.6667 | 0.3333 - (0.0370)/(-2.6667) ≈ 0.3333 + 0.0138 ≈ 0.3471 |\n| 2 | 0.3471  | (0.3471)^3 - 3·0.3471 + 1 ≈ 0.0419 - 1.0413 + 1 ≈ 0.0006 | 3·(0.3471)^2 - 3 ≈ 3·0.1205 - 3 ≈ 0.3615 - 3 = -2.6385 | 0.3471 - (0.0006)/(-2.6385) ≈ 0.3471 + 0.0002 ≈ 0.3473 |\n| 3 | 0.3473  | (0.3473)^3 - 3·0.3473 + 1 ≈ 0.0418 - 1.0419 + 1 ≈ 0.0000 | 3·(0.3473)^2 - 3 ≈ 0.3618 - 3 = -2.6382 | 0.3473 - (0.0000)/(-2.6382) ≈ 0.3473 |\n\n**Sonuç:**\n\nİterasyonlar sonunda $ x_n $, 10⁻⁶ toleransı altında **0.3473** değerine ulaşmıştır.\n\n---\n\n### SONUÇ:\n\n**(b) SONUÇ: (b) 0.3473**",
+      "sayilar": [
+        0.3473
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 1,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "uygulanabilirlik",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "dogru",
+        "havuzdan": true
+      },
+      {
+        "sik": "b",
+        "ad": "kök",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1482,
+    "tepe_vram_mib": 3238,
+    "eklenen_vram_mib": 1756,
+    "tepe_ram_rss_mib": 973.6,
+    "tepe_ram_uss_mib": 772.8,
+    "ornek_sayisi": 33,
+    "sure_sn": 10.53,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

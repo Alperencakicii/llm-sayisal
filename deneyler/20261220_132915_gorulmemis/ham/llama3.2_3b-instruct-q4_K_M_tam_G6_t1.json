@@ -1,0 +1,210 @@
+{
+  "soru": {
+    "id": "G6",
+    "konu": "kok_bulma",
+    "turler": [
+      "coklu",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "newton_raphson",
+    "soru": "f(x) = x^3 − 3x^2 + 2 fonksiyonu için (a) x0 = 2 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Nedenini açıklayınız. (b) x0 = 2,5 alarak Newton-Raphson yöntemiyle kökü 10^-6 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "uygulanabilirlik",
+        "tip": "karar",
+        "deger": "uygulanamaz",
+        "anahtar_noktalar": [
+          "f'(2) = 0",
+          "teğet yatay",
+          "sıfıra bölme"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "kök",
+        "tip": "sayi",
+        "deger": 2.732050807568877,
+        "mutlak_tol": 1e-06,
+        "aciklama": "1 + √3"
+      }
+    ],
+    "referans_yontemi": "analitik: f = (x − 1)(x² − 2x − 2) → 1 + √3; f'(2) = 0"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:34:02",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "f(x) = x^3 − 3x^2 + 2 fonksiyonu için (a) x0 = 2 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Nedenini açıklayınız. (b) x0 = 2,5 alarak Newton-Raphson yöntemiyle kökü 10^-6 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kok_bulma",
+          "ozet": "f(x) = x^3 - 3x^2 + 2 fonksiyonunun kökü bulmak",
+          "verilenler": [],
+          "istenen": "f(x) = x^3 - 3x^2 + 2 fonksiyonunun kökü nedir?"
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.248,
+        "ham_cevap": "{\"soru_turu\": \"kok_bulma\", \"ozet\": \"f(x) = x^3 - 3x^2 + 2 fonksiyonunun kökü bulmak\", \"verilenler\": [], \"istenen\": \"f(x) = x^3 - 3x^2 + 2 fonksiyonunun kökü nedir?\"}",
+        "yukleme_sn": 0.0075417,
+        "uretim_sn": 0.977809,
+        "girdi_token": 421,
+        "cikti_token": 77
+      },
+      {
+        "asama": "konu_formu:kok_bulma",
+        "cevap": {
+          "yontem": "newton_raphson",
+          "fonksiyon": "x^3 - 3x^2 + 2",
+          "aralik": [
+            0,
+            10
+          ],
+          "baslangic_degerleri": [
+            2
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.132,
+        "ham_cevap": "{\"yontem\": \"newton_raphson\", \"fonksiyon\": \"x^3 - 3x^2 + 2\", \"aralik\": [0, 10], \"baslangic_degerleri\": [2], \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.005286,
+        "uretim_sn": 0.997843,
+        "girdi_token": 273,
+        "cikti_token": 72
+      },
+      {
+        "asama": "konu_formu:kok_bulma:a",
+        "alt_soru": "f(x) = x^3 − 3x^2 + 2 fonksiyonu için x0 = 2 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Nedenini açıklayınız. 10^-6 toleransla",
+        "cevap": {
+          "yontem": "newton_raphson",
+          "fonksiyon": "x^3 - 3x^2 + 2",
+          "aralik": [
+            0,
+            10
+          ],
+          "baslangic_degerleri": [
+            2
+          ],
+          "tolerans": 1e-06,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.07,
+        "ham_cevap": "{\"yontem\": \"newton_raphson\", \"fonksiyon\": \"x^3 - 3x^2 + 2\", \"aralik\": [0, 10], \"baslangic_degerleri\": [2], \"tolerans\": 0.000001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0056224,
+        "uretim_sn": 1.000805,
+        "girdi_token": 246,
+        "cikti_token": 72
+      },
+      {
+        "asama": "konu_formu:kok_bulma:b",
+        "alt_soru": "f(x) = x^3 − 3x^2 + 2 fonksiyonu için x0 = 2,5 alarak Newton-Raphson yöntemiyle kökü 10^-6 toleransla bulunuz.",
+        "cevap": {
+          "yontem": "newton_raphson",
+          "fonksiyon": "x^3 - 3x^2 + 2",
+          "aralik": [
+            2,
+            10
+          ],
+          "baslangic_degerleri": [
+            2.5
+          ],
+          "tolerans": 1e-06,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.045,
+        "ham_cevap": "{\"yontem\": \"newton_raphson\", \"fonksiyon\": \"x^3 - 3x^2 + 2\", \"aralik\": [2, 10], \"baslangic_degerleri\": [2.5], \"tolerans\": 0.000001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0054374,
+        "uretim_sn": 0.982921,
+        "girdi_token": 237,
+        "cikti_token": 74
+      }
+    ],
+    "konu_model": "kok_bulma",
+    "konu": "kok_bulma",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "karar",
+        "metin": "x0 = 2 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Nedenini açıklayınız."
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "x0 = 2,5 alarak Newton-Raphson yöntemiyle kökü 10^-6 toleransla bulunuz."
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Karar: Hayır, uygulanamaz.</b> Gerekçe: 1. iterasyonda f'(x) = 0 ≈ 0: teğet yatay, x eksenini kesmiyor (sıfıra bölme). Uyarı: Türevin sıfır olduğu bir noktaya gelindi; farklı bir başlangıç değeri deneyin.",
+        "<b>Kök:</b> x ≈ 2.732050808"
+      ]
+    },
+    "_sinif_turu": "kok_bulma"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Karar: Hayır, uygulanamaz. Gerekçe: 1. iterasyonda f'(x) = 0 ≈ 0: teğet yatay, x eksenini kesmiyor (sıfıra bölme). Uyarı: Türevin sıfır olduğu bir noktaya gelindi; farklı bir başlangıç değeri deneyin. Bu şık bir karar sorusu: yöntem soruda verilen değerlerle çalıştırıldı ve karar yöntemin kendi kontrollerinden (durma nedeni, ön koşullar) kod tarafından çıkarıldı. İfade çözümleme 'x^3 - 3x^2 + 2' → x**3 - 3*x**2 + 2 Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor Türev (sembolik) f'(x) = 3*x**2 - 6*x Durma nedeni: 1. iterasyonda f'(x) = 0 ≈ 0: teğet yatay, x eksenini kesmiyor (sıfıra bölme). Uyarı: Türevin sıfır olduğu bir noktaya gelindi; farklı bir başlangıç değeri deneyin.",
+      "sayilar": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "b": {
+      "metin": "Kök: x ≈ 2.732050808 Yöntemlerin karşılaştırması: (a) newton_raphson: 0 iterasyon, 2 fonksiyon değerlendirmesi;  (b) newton_raphson: 4 iterasyon, 9 fonksiyon değerlendirmesi. İfade çözümleme 'x^3 - 3x^2 + 2' → x**3 - 3*x**2 + 2 Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor Türev (sembolik) f'(x) = 3*x**2 - 6*x Durma nedeni: 4. iterasyonda |f(x)| = 6.951e-10 < tol = 1e-06. Artık: |f(2.7320508)| = 6.95e-10;  4 iterasyon, 9 fonksiyon değerlendirmesi.",
+      "sayilar": [
+        2.732050808
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 2,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "uygulanabilirlik",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "dogru"
+      },
+      {
+        "sik": "b",
+        "ad": "kök",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1407,
+    "tepe_vram_mib": 3955,
+    "eklenen_vram_mib": 2548,
+    "tepe_ram_rss_mib": 1122.8,
+    "tepe_ram_uss_mib": 923.4,
+    "ornek_sayisi": 23,
+    "sure_sn": 7.53,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

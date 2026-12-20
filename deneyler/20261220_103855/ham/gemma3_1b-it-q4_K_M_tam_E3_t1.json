@@ -1,0 +1,193 @@
+{
+  "soru": {
+    "id": "E3",
+    "konu": "turev",
+    "turler": [
+      "coklu",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "merkezi fark (ikinci türev)",
+    "soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "f''(0), h=0.1",
+        "tip": "sayi",
+        "deger": 1.0008336111607228,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "f''(0), h=0.01",
+        "tip": "sayi",
+        "deger": 1.000008333360558,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      },
+      {
+        "sik": "c",
+        "ad": "yorum",
+        "tip": "karar",
+        "deger": "hata yaklaşık 100 kat azalır",
+        "anahtar_noktalar": [
+          "kesme hatası O(h²)",
+          "h 10 kat küçülünce hata ~100 kat azalır"
+        ],
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "ikinci türev merkezi fark formülü doğrudan; gerçek değer e^0 = 1"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T10:46:12",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kavram_aciklama",
+          "ozet": "Merkezi fark formülü ile f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevi hesaplanır.",
+          "verilenler": [],
+          "istenen": "Merkezi fark formülü ile f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevi'ni h = 0.1 ve h = 0.01 için hesaplayınız."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.304,
+        "ham_cevap": "{\n  \"soru_turu\": \"kavram_aciklama\",\n  \"ozet\": \"Merkezi fark formülü ile f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevi hesaplanır.\",\n  \"verilenler\": [],\n  \"istenen\": \"Merkezi fark formülü ile f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevi'ni h = 0.1 ve h = 0.01 için hesaplayınız.\"\n}",
+        "yukleme_sn": 0.0055971,
+        "uretim_sn": 0.98491,
+        "girdi_token": 414,
+        "cikti_token": 123
+      },
+      {
+        "asama": "konu_formu:turev:a",
+        "alt_soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "e^x",
+          "nokta": 0,
+          "h_degerleri": [],
+          "fark_turu": "merkezi",
+          "mertebe": 2
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.664,
+        "ham_cevap": "{\n  \"fonksiyon\": \"e^x\",\n  \"nokta\": 0,\n  \"h_degerleri\": [],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 2\n}",
+        "yukleme_sn": 0.0049035,
+        "uretim_sn": 0.560534,
+        "girdi_token": 197,
+        "cikti_token": 58
+      },
+      {
+        "asama": "konu_formu:turev:b",
+        "alt_soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,01 için hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "e^x",
+          "nokta": 0,
+          "h_degerleri": [],
+          "fark_turu": "merkezi",
+          "mertebe": 2
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.588,
+        "ham_cevap": "{\n  \"fonksiyon\": \"e^x\",\n  \"nokta\": 0,\n  \"h_degerleri\": [],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 2\n}",
+        "yukleme_sn": 0.0050386,
+        "uretim_sn": 0.491423,
+        "girdi_token": 199,
+        "cikti_token": 57
+      }
+    ],
+    "konu_model": "kavram_aciklama",
+    "konu": "turev",
+    "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Sayısal türev' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'turev' olarak düzeltti.",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "hesap",
+        "metin": "h = 0,1 ve"
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "h = 0,01 için hesaplayınız."
+      },
+      {
+        "etiket": "c",
+        "tur": "analiz",
+        "metin": "Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız."
+      }
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> adım büyüklüğü h soruda verilmemiş.",
+        "<b>Çözülemedi:</b> adım büyüklüğü h soruda verilmemiş.",
+        "<b>Çözülemedi:</b> karşılaştırma için gerçek değer ya da önceki şıkların sayısal sonuçları bulunamadı."
+      ]
+    },
+    "_sinif_turu": "turev"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözülemedi: adım büyüklüğü h soruda verilmemiş. İfade çözümleme 'e^x' → exp(x)",
+      "sayilar": []
+    },
+    "b": {
+      "metin": "Çözülemedi: adım büyüklüğü h soruda verilmemiş. İfade çözümleme 'e^x' → exp(x)",
+      "sayilar": []
+    },
+    "c": {
+      "metin": "Çözülemedi: karşılaştırma için gerçek değer ya da önceki şıkların sayısal sonuçları bulunamadı. ",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "f''(0), h=0.1",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "f''(0), h=0.01",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "c",
+        "ad": "yorum",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1131,
+    "tepe_vram_mib": 2076,
+    "eklenen_vram_mib": 945,
+    "tepe_ram_rss_mib": 1067.6,
+    "tepe_ram_uss_mib": 867.2,
+    "ornek_sayisi": 16,
+    "sure_sn": 4.97,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

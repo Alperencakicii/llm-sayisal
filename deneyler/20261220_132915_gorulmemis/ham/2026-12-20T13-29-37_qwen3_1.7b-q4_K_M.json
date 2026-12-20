@@ -1,0 +1,108 @@
+{
+  "zaman": "2026-12-20T13:29:37",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "g(x) = 1/(1 + x^2) fonksiyonu için [0, 1] aralığında (a) n = 2 ve (b) n = 4 alarak bileşik trapez kuralını uygulayınız. (c) Gerçek değer π/4 olduğuna göre iki sonucun mutlak hatalarını bulup alt aralık sayısı iki katına çıkınca hatanın yaklaşık kaç kat azaldığını yorumlayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "integral",
+        "ozet": "g(x) = 1/(1 + x^2) fonksiyonu için [0, 1] aralığında n = 2 ve n = 4 alarak bileşik trapez kuralını uygulayarak integrali hesaplayınız ve gerçek değer π/4 ile mutlak hataları bulunuz.",
+        "verilenler": [
+          {
+            "ad": "n",
+            "deger": "2",
+            "birim": ""
+          },
+          {
+            "ad": "n",
+            "deger": "4",
+            "birim": ""
+          }
+        ],
+        "istenen": "g(x) = 1/(1 + x^2) fonksiyonu için [0, 1] aralığında n = 2 ve n = 4 alarak bileşik trapez kuralını uygulayarak integrali hesaplayınız ve gerçek değer π/4 ile mutlak hataları bulunuz."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 2.131,
+      "ham_cevap": "{\n  \"soru_turu\": \"integral\",\n  \"ozet\": \"g(x) = 1/(1 + x^2) fonksiyonu için [0, 1] aralığında n = 2 ve n = 4 alarak bileşik trapez kuralını uygulayarak integrali hesaplayınız ve gerçek değer π/4 ile mutlak hataları bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"n\", \"deger\": \"2\", \"birim\": \"\"},\n    {\"ad\": \"n\", \"deger\": \"4\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"g(x) = 1/(1 + x^2) fonksiyonu için [0, 1] aralığında n = 2 ve n = 4 alarak bileşik trapez kuralını uygulayarak integrali hesaplayınız ve gerçek değer π/4 ile mutlak hataları bulunuz.\"\n}",
+      "yukleme_sn": 0.0062275,
+      "uretim_sn": 1.875368,
+      "girdi_token": 481,
+      "cikti_token": 224
+    },
+    {
+      "asama": "konu_formu:integral:a",
+      "alt_soru": "g(x) = 1/(1 + x^2) fonksiyonu için [0, 1] aralığında n = 2 hesaplayınız.",
+      "cevap": {
+        "yontem": "trapez_basit",
+        "fonksiyon": "g(x) = 1/(1 + x^2)",
+        "alt_sinir": 0,
+        "ust_sinir": 1,
+        "n_degerleri": [
+          2
+        ]
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.631,
+      "ham_cevap": "{\n  \"yontem\": \"trapez_basit\",\n  \"fonksiyon\": \"g(x) = 1/(1 + x^2)\",\n  \"alt_sinir\": 0,\n  \"ust_sinir\": 1,\n  \"n_degerleri\": [2]\n}",
+      "yukleme_sn": 0.0060648,
+      "uretim_sn": 0.522563,
+      "girdi_token": 237,
+      "cikti_token": 65
+    },
+    {
+      "asama": "konu_formu:integral:b",
+      "alt_soru": "g(x) = 1/(1 + x^2) fonksiyonu için [0, 1] aralığında n = 4 alarak bileşik trapez kuralını uygulayınız.",
+      "cevap": {
+        "yontem": "trapez_bilesik",
+        "fonksiyon": "g(x) = 1/(1 + x**2)",
+        "alt_sinir": 0,
+        "ust_sinir": 1,
+        "n_degerleri": [
+          4
+        ]
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.564,
+      "ham_cevap": "{\n  \"yontem\": \"trapez_bilesik\",\n  \"fonksiyon\": \"g(x) = 1/(1 + x**2)\",\n  \"alt_sinir\": 0,\n  \"ust_sinir\": 1,\n  \"n_degerleri\": [4]\n}",
+      "yukleme_sn": 0.0057601,
+      "uretim_sn": 0.527895,
+      "girdi_token": 249,
+      "cikti_token": 65
+    }
+  ],
+  "konu_model": "integral",
+  "konu": "integral",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "hesap",
+      "metin": "n = 2 ve"
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "n = 4 alarak bileşik trapez kuralını uygulayınız."
+    },
+    {
+      "etiket": "c",
+      "tur": "analiz",
+      "metin": "Gerçek değer π/4 olduğuna göre iki sonucun mutlak hatalarını bulup alt aralık sayısı iki katına çıkınca hatanın yaklaşık kaç kat azaldığını yorumlayınız."
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>n = 1:</b> 0.75",
+      "<b>n = 4:</b> 0.7827941176",
+      "<b>Mutlak hatalar:</b> n = 1: 0.0354,  n = 4: 0.002604;  n 1 → 4: hata yaklaşık 14 kat azalır"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "zaman": "2026-12-20T16:31:15",
+  "kosul": "yalin",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "x^3 + x − 1 = 0 denklemini x = 1/(1 + x^2) biçiminde yazarak, x0 = 0,5 değerinden başlayan sabit nokta iterasyonuyla 10^-5 toleransla çözünüz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 7.413,
+      "ham_cevap": "Bu problemi çözmek için, x = 1/(1 + x^2) formunu x^3 + x − 1 = 0 denkleminin bir formuna dönüştürebiliriz. Bu formu bulmak için, x^3 + x − 1 = 0'yu x = 1/(1 + x^2) ile eşleştirebiliriz.\n\nx^3 + x − 1 = 0\nx^3 = 1 - x\nx^3 = 1 - x\nx = 1 - x^(-3)\nx = 1 - (1/(1 + x^2))^(-3)\nx = 1 - (1 + x^2)^(-3)\n\nBu formu x = 1/(1 + x^2) ile eşleştirdiğimizden, x = 1/(1 + x^2) formunu x^3 + x − 1 = 0 denkleminin bir formuna dönüştürebildik.\n\nSabit nokta iterasyonunu kullanmak için, x0 = 0.5 değerinden başlayan iterasyonları yapabiliriz. Iterasyonlar:\n\nx1 = 1 - (1 + x0^2)^(-3)\nx1 = 1 - (1 + 0.25)^(-3)\nx1 = 1 - (1.25)^(-3)\nx1 = 1 - 0.008\nx1 = 0.992\n\nx2 = 1 - (1 + x1^2)^(-3)\nx2 = 1 - (1 + 0.992^2)^(-3)\nx2 = 1 - (1 + 0.98304)^(-3)\nx2 = 1 - 0.009\nx2 = 0.991\n\nx3 = 1 - (1 + x2^2)^(-3)\nx3 = 1 - (1 + 0.991^2)^(-3)\nx3 = 1 - (1 + 0.9801)^(-3)\nx3 = 1 - 0.009\nx3 = 0.991\n\nx4 = 1 - (1 + x3^2)^(-3)\nx4 = 1 - (1 + 0.991^2)^(-3)\nx4 = 1 - (1 + 0.9801)^(-3)\nx4 = 1 - 0.009\nx4 = 0.991\n\nBu iterasyonlar, x0 = 0.5 değerinden başlayan sabit nokta iterasyonuyla 10^-5 toleransla 0.991 değerine ulaşmaktadır.\n\nSONUÇ: 0.991",
+      "yukleme_sn": 0.0062383,
+      "uretim_sn": 7.221742,
+      "girdi_token": 209,
+      "cikti_token": 588
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "0.991",
+    "sayilar": [
+      0.991
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "soru": {
+    "id": "E2",
+    "konu": "turev",
+    "turler": [
+      "sozel",
+      "cok_sikli"
+    ],
+    "istenen_yontem": "ileri, geri, merkezi fark",
+    "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "v(2) merkezi",
+        "tip": "sayi",
+        "deger": 14.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      },
+      {
+        "sik": "b",
+        "ad": "v(0) ileri",
+        "tip": "sayi",
+        "deger": 2.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      },
+      {
+        "sik": "c",
+        "ad": "v(4) geri",
+        "tip": "sayi",
+        "deger": 32.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      }
+    ],
+    "referans_yontemi": "fark formülleri tablodan doğrudan"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:39:28",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kavram_aciklama",
+          "ozet": "Hızın farklı zamanlarda farklı yöntemlerle hesaplanması",
+          "verilenler": [
+            {
+              "ad": "t (s)",
+              "deger": "[0, 1, 2, 3, 4]",
+              "birim": ""
+            },
+            {
+              "ad": "x (m)",
+              "deger": "[0, 2.5, 12, 31.5, 64]",
+              "birim": ""
+            }
+          ],
+          "istenen": "Hızın farklı zamanlarda hesaplanması ve sonuçları."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.632,
+        "ham_cevap": "{\"soru_turu\": \"kavram_aciklama\", \"ozet\": \"Hızın farklı zamanlarda farklı yöntemlerle hesaplanması\", \"verilenler\": [{\"ad\": \"t (s)\", \"deger\": \"[0, 1, 2, 3, 4]\", \"birim\": \"\"}, {\"ad\": \"x (m)\", \"deger\": \"[0, 2.5, 12, 31.5, 64]\", \"birim\": \"\"}], \"istenen\": \"Hızın farklı zamanlarda hesaplanması ve sonuçları.\"}",
+        "yukleme_sn": 0.005501,
+        "uretim_sn": 1.570736,
+        "girdi_token": 446,
+        "cikti_token": 127
+      }
+    ],
+    "rag": [],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Notlarda bu soruyla ilgili bir bölüm bulunamadı.</b>"
+      ]
+    },
+    "_sinif_turu": "kavram_aciklama"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "v(2) merkezi",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "v(0) ileri",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "c",
+        "ad": "v(4) geri",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 4038,
+    "tepe_vram_mib": 4038,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 7125.6,
+    "tepe_ram_uss_mib": 6925.5,
+    "ornek_sayisi": 6,
+    "sure_sn": 2.03,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

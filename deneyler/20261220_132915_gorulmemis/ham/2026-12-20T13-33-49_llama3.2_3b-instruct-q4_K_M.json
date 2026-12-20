@@ -1,0 +1,73 @@
+{
+  "zaman": "2026-12-20T13:33:49",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "e^(-x) = x denkleminin kökünü x0 = 0 ve x1 = 1 başlangıç değerleriyle sekant yöntemini kullanarak 10^-6 hassasiyetle bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kok_bulma",
+        "ozet": "E^(-x) = x denkleminin kökünü bulmak",
+        "verilenler": [
+          {
+            "ad": "x0",
+            "deger": "0",
+            "birim": ""
+          },
+          {
+            "ad": "x1",
+            "deger": "1",
+            "birim": ""
+          }
+        ],
+        "istenen": "E^(-x) = x denkleminin kökünü 10^-6 hassasiyetle bulmak."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.624,
+      "ham_cevap": "{\"soru_turu\": \"kok_bulma\", \"ozet\": \"E^(-x) = x denkleminin kökünü bulmak\", \"verilenler\": [{\"ad\": \"x0\", \"deger\": \"0\", \"birim\": \"\"}, {\"ad\": \"x1\", \"deger\": \"1\", \"birim\": \"\"}], \"istenen\": \"E^(-x) = x denkleminin kökünü 10^-6 hassasiyetle bulmak.\"}",
+      "yukleme_sn": 0.0056845,
+      "uretim_sn": 1.348293,
+      "girdi_token": 385,
+      "cikti_token": 110
+    },
+    {
+      "asama": "konu_formu:kok_bulma",
+      "cevap": {
+        "yontem": "secant",
+        "fonksiyon": "e^(-x) - x",
+        "aralik": [
+          0,
+          1
+        ],
+        "baslangic_degerleri": [
+          0,
+          1
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 0.994,
+      "ham_cevap": "{\"yontem\": \"secant\", \"fonksiyon\": \"e^(-x) - x\", \"aralik\": [0, 1], \"baslangic_degerleri\": [0, 1], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0055753,
+      "uretim_sn": 0.857935,
+      "girdi_token": 237,
+      "cikti_token": 66
+    }
+  ],
+  "konu_model": "kok_bulma",
+  "konu": "kok_bulma",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Kök:</b> x ≈ 0.5671703584"
+    ]
+  }
+}

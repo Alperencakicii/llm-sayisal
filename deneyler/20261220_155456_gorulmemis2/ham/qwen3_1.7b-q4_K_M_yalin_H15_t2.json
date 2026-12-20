@@ -1,0 +1,136 @@
+{
+  "soru": {
+    "id": "H15",
+    "konu": "turev",
+    "turler": [
+      "coklu",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "ileri_fark",
+    "soru": "f(x) = e^x fonksiyonunun x = 1 noktasındaki türevini ileri fark formülüyle (a) h = 0,1 ve (b) h = 0,05 için hesaplayınız. (c) Gerçek türev e olduğuna göre, h yarıya indirildiğinde hatanın yaklaşık kaç kat azaldığını yorumlayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "f'(1), h=0,1",
+        "tip": "sayi",
+        "deger": 2.858841954873883,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "f'(1), h=0,05",
+        "tip": "sayi",
+        "deger": 2.7873857920823752,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "c",
+        "ad": "yorum",
+        "tip": "karar",
+        "deger": "hata yaklaşık 2 kat azalır",
+        "anahtar_noktalar": [
+          "ileri fark O(h)",
+          "yaklaşık 2 kat"
+        ],
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "ileri fark formülü doğrudan; gerçek değer e"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T16:06:13",
+    "kosul": "yalin",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "f(x) = e^x fonksiyonunun x = 1 noktasındaki türevini ileri fark formülüyle (a) h = 0,1 ve (b) h = 0,05 için hesaplayınız. (c) Gerçek türev e olduğuna göre, h yarıya indirildiğinde hatanın yaklaşık kaç kat azaldığını yorumlayınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": false,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 6.871,
+        "ham_cevap": "Verilen fonksiyon:  \n$$ f(x) = e^x $$  \nİlk nokta: $ x = 1 $  \nİlk fark formülü:  \n$$ f'(x) \\approx \\frac{f(x + h) - f(x - h)}{2h} $$\n\n---\n\n## (a) $ h = 0.1 $\n\n### 1. Ara Adımlar:\n- $ x_0 = 1 $\n- $ h = 0.1 $\n- $ f'(x) \\approx \\frac{f(x + h) - f(x - h)}{2h} $\n\n### 2. Hesaplamalar:\n\n#### $ x_0 = 1 $\n- $ f(1) = e^1 \\approx 2.71828 $\n- $ f(1 + 0.1) = f(1.1) = e^{1.1} \\approx 3.004166 $\n- $ f(1 - 0.1) = f(0.9) = e^{0.9} \\approx 2.459603 $\n\n#### 3. İterasyon:\n$$\nf'(1) \\approx \\frac{3.004166 - 2.459603}{2 \\times 0.1} = \\frac{0.544563}{0.2} = 2.722815\n$$\n\n---\n\n## (b) $ h = 0.05 $\n\n### 1. Ara Adımlar:\n- $ x_0 = 1 $\n- $ h = 0.05 $\n- $ f'(x) \\approx \\frac{f(x + h) - f(x - h)}{2h} $\n\n### 2. Hesaplamalar:\n\n#### $ x_0 = 1 $\n- $ f(1) = e^1 \\approx 2.71828 $\n- $ f(1 + 0.05) = f(1.05) = e^{1.05} \\approx 2.85779 $\n- $ f(1 - 0.05) = f(0.95) = e^{0.95} \\approx 2.58503 $\n\n#### 3. İterasyon:\n$$\nf'(1) \\approx \\frac{2.85779 - 2.58503}{2 \\times 0.05} = \\frac{0.27276}{0.1} = 2.7276\n$$\n\n---\n\n## (c) Gerçek Türev ve Hata Hali\n\n- Gerçek türev: $ f'(1) = e^1 = 2.71828 $\n- $ h = 0.1 $: $ f'(1) \\approx 2.722815 $ → Hata: $ 2.722815 - 2.71828 = 0.004535 $\n- $ h = 0.05 $: $ f'(1) \\approx 2.7276 $ → Hata: $ 2.7276 - 2.71828 = 0.00932 $\n\n### 4. Hata Katı Azalma:\n\n- Hata $ h $'ye göre doğru olarak azalıyor.\n- Hata $ h $'ye göre yaklaşık olarak **2 kat** azalıyor (0.004535 → 0.00932, yani 2 kat daha büyük).\n\n---\n\n### SONUÇ:\n\nSONUÇ: (a) 2.722815; (b) 2.7276",
+        "yukleme_sn": 0.0054606,
+        "uretim_sn": 6.647067,
+        "girdi_token": 253,
+        "cikti_token": 849
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "SONUÇ: (a) 2.722815; (b) 2.7276",
+      "sayilar": [
+        2.722815,
+        2.7276
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "a": {
+      "metin": " 2.722815;  Verilen fonksiyon:  \n$$ f(x) = e^x $$  \nİlk nokta: $ x = 1 $  \nİlk fark formülü:  \n$$ f'(x) \\approx \\frac{f(x + h) - f(x - h)}{2h} $$\n\n---\n\n## (a) $ h = 0.1 $\n\n### 1. Ara Adımlar:\n- $ x_0 = 1 $\n- $ h = 0.1 $\n- $ f'(x) \\approx \\frac{f(x + h) - f(x - h)}{2h} $\n\n### 2. Hesaplamalar:\n\n#### $ x_0 = 1 $\n- $ f(1) = e^1 \\approx 2.71828 $\n- $ f(1 + 0.1) = f(1.1) = e^{1.1} \\approx 3.004166 $\n- $ f(1 - 0.1) = f(0.9) = e^{0.9} \\approx 2.459603 $\n\n#### 3. İterasyon:\n$$\nf'(1) \\approx \\frac{3.004166 - 2.459603}{2 \\times 0.1} = \\frac{0.544563}{0.2} = 2.722815\n$$\n\n---\n\n## (b) $ h = 0.05 $\n\n### 1. Ara Adımlar:\n- $ x_0 = 1 $\n- $ h = 0.05 $\n- $ f'(x) \\approx \\frac{f(x + h) - f(x - h)}{2h} $\n\n### 2. Hesaplamalar:\n\n#### $ x_0 = 1 $\n- $ f(1) = e^1 \\approx 2.71828 $\n- $ f(1 + 0.05) = f(1.05) = e^{1.05} \\approx 2.85779 $\n- $ f(1 - 0.05) = f(0.95) = e^{0.95} \\approx 2.58503 $\n\n#### 3. İterasyon:\n$$\nf'(1) \\approx \\frac{2.85779 - 2.58503}{2 \\times 0.05} = \\frac{0.27276}{0.1} = 2.7276\n$$\n\n---\n\n## (c) Gerçek Türev ve Hata Hali\n\n- Gerçek türev: $ f'(1) = e^1 = 2.71828 $\n- $ h = 0.1 $: $ f'(1) \\approx 2.722815 $ → Hata: $ 2.722815 - 2.71828 = 0.004535 $\n- $ h = 0.05 $: $ f'(1) \\approx 2.7276 $ → Hata: $ 2.7276 - 2.71828 = 0.00932 $\n\n### 4. Hata Katı Azalma:\n\n- Hata $ h $'ye göre doğru olarak azalıyor.\n- Hata $ h $'ye göre yaklaşık olarak **2 kat** azalıyor (0.004535 → 0.00932, yani 2 kat daha büyük).\n\n---\n\n### SONUÇ:\n\nSONUÇ: (a) 2.722815; (b) 2.7276",
+      "sayilar": [
+        2.722815
+      ]
+    },
+    "b": {
+      "metin": " 2.7276 Verilen fonksiyon:  \n$$ f(x) = e^x $$  \nİlk nokta: $ x = 1 $  \nİlk fark formülü:  \n$$ f'(x) \\approx \\frac{f(x + h) - f(x - h)}{2h} $$\n\n---\n\n## (a) $ h = 0.1 $\n\n### 1. Ara Adımlar:\n- $ x_0 = 1 $\n- $ h = 0.1 $\n- $ f'(x) \\approx \\frac{f(x + h) - f(x - h)}{2h} $\n\n### 2. Hesaplamalar:\n\n#### $ x_0 = 1 $\n- $ f(1) = e^1 \\approx 2.71828 $\n- $ f(1 + 0.1) = f(1.1) = e^{1.1} \\approx 3.004166 $\n- $ f(1 - 0.1) = f(0.9) = e^{0.9} \\approx 2.459603 $\n\n#### 3. İterasyon:\n$$\nf'(1) \\approx \\frac{3.004166 - 2.459603}{2 \\times 0.1} = \\frac{0.544563}{0.2} = 2.722815\n$$\n\n---\n\n## (b) $ h = 0.05 $\n\n### 1. Ara Adımlar:\n- $ x_0 = 1 $\n- $ h = 0.05 $\n- $ f'(x) \\approx \\frac{f(x + h) - f(x - h)}{2h} $\n\n### 2. Hesaplamalar:\n\n#### $ x_0 = 1 $\n- $ f(1) = e^1 \\approx 2.71828 $\n- $ f(1 + 0.05) = f(1.05) = e^{1.05} \\approx 2.85779 $\n- $ f(1 - 0.05) = f(0.95) = e^{0.95} \\approx 2.58503 $\n\n#### 3. İterasyon:\n$$\nf'(1) \\approx \\frac{2.85779 - 2.58503}{2 \\times 0.05} = \\frac{0.27276}{0.1} = 2.7276\n$$\n\n---\n\n## (c) Gerçek Türev ve Hata Hali\n\n- Gerçek türev: $ f'(1) = e^1 = 2.71828 $\n- $ h = 0.1 $: $ f'(1) \\approx 2.722815 $ → Hata: $ 2.722815 - 2.71828 = 0.004535 $\n- $ h = 0.05 $: $ f'(1) \\approx 2.7276 $ → Hata: $ 2.7276 - 2.71828 = 0.00932 $\n\n### 4. Hata Katı Azalma:\n\n- Hata $ h $'ye göre doğru olarak azalıyor.\n- Hata $ h $'ye göre yaklaşık olarak **2 kat** azalıyor (0.004535 → 0.00932, yani 2 kat daha büyük).\n\n---\n\n### SONUÇ:\n\nSONUÇ: (a) 2.722815; (b) 2.7276",
+      "sayilar": [
+        2.7276
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "f'(1), h=0,1",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "f'(1), h=0,05",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "c",
+        "ad": "yorum",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1324,
+    "tepe_vram_mib": 3055,
+    "eklenen_vram_mib": 1731,
+    "tepe_ram_rss_mib": 1012.8,
+    "tepe_ram_uss_mib": 812.1,
+    "ornek_sayisi": 30,
+    "sure_sn": 9.63,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

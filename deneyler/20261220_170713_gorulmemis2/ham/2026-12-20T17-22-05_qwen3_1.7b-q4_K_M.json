@@ -1,0 +1,92 @@
+{
+  "zaman": "2026-12-20T17:22:05",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "Katsayı matrisi A = [[5, −1, 1], [2, 8, −1], [−1, 1, 4]] ve sağ taraf vektörü b = [10, 11, 3] olan Ax = b sistemini, x(0) = (0, 0, 0) alarak Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "dogrusal_sistem",
+        "ozet": "Katsayı matrisi A = [[5, −1, 1], [2, 8, −1], [−1, 1, 4]] ve sağ taraf vektörü b = [10, 11, 3] olan Ax = b sistemini, x(0) = (0, 0, 0) alarak Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+        "verilenler": [
+          {
+            "ad": "A",
+            "deger": "[[5, −1, 1], [2, 8, −1], [−1, 1, 4]]",
+            "birim": ""
+          },
+          {
+            "ad": "b",
+            "deger": "[10, 11, 3]",
+            "birim": ""
+          }
+        ],
+        "istenen": "x(10^-5) değerini bulun."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"soru_turu\": \"dogrusal_sistem\",\n  \"ozet\": \"Katsayı matrisi A = [[5, −1, 1], [2, 8, −1], [−1, 1, 4]] ve sağ taraf vektörü b = [10, 11, 3] olan Ax = b sistemini, x(0) = (0, 0, 0) alarak Jacobi yöntemiyle 10^-5 toleransla çözünüz.\",\n  \"verilenler\": [\n    {\"ad\": \"A\", \"deger\": \"[[5, −1, 1], [2, 8, −1], [−1, 1, 4]]\", \"birim\": \"\"},\n    {\"ad\": \"b\", \"deger\": \"[10, 11, 3]\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"x(10^-5) değerini bulun.\"\n}",
+      "yukleme_sn": 0.0063559,
+      "uretim_sn": 1.817226,
+      "girdi_token": 464,
+      "cikti_token": 217,
+      "sure_sn": 2.064
+    },
+    {
+      "asama": "konu_formu:dogrusal_sistem",
+      "cevap": {
+        "yontem": "jacobi",
+        "A": [
+          [
+            5,
+            -1,
+            1
+          ],
+          [
+            2,
+            8,
+            -1
+          ],
+          [
+            -1,
+            1,
+            4
+          ]
+        ],
+        "b": [
+          10,
+          11,
+          3
+        ],
+        "baslangic": [
+          0,
+          0,
+          0
+        ],
+        "omega": 0,
+        "tolerans": 1e-05,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"yontem\": \"jacobi\",\n  \"A\": [\n    [5, -1, 1],\n    [2, 8, -1],\n    [-1, 1, 4]\n  ],\n  \"b\": [10, 11, 3],\n  \"baslangic\": [0, 0, 0],\n  \"omega\": 0,\n  \"tolerans\": 1e-5,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0055977,
+      "uretim_sn": 0.872769,
+      "girdi_token": 310,
+      "cikti_token": 109,
+      "sure_sn": 1.004
+    }
+  ],
+  "konu_model": "dogrusal_sistem",
+  "konu": "dogrusal_sistem",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Çözüm:</b> x1 ≈ 1.99999842,  x2 ≈ 1.000001654,  x3 ≈ 0.9999995816"
+    ]
+  }
+}

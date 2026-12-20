@@ -1,0 +1,114 @@
+{
+  "soru": {
+    "id": "H11",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "sozel"
+    ],
+    "istenen_yontem": "gauss_seidel",
+    "soru": "Bir diyetisyen üç besinin günlük porsiyon sayılarını p, q ve r ile gösteriyor. Besin gereksinimleri 4p + q = 9, p + 5q + 2r = 13 ve 2q + 6r = 20 eşitliklerini sağlamalıdır. Porsiyon sayılarını sıfırdan başlayarak Gauss-Seidel yöntemiyle 10^-4 toleransla hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(p, q, r)",
+        "tip": "vektor",
+        "deger": [
+          2.0,
+          1.0,
+          3.0
+        ],
+        "mutlak_tol": 0.0001,
+        "aciklama": "porsiyon"
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; A·x = b kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T17:15:56",
+    "kosul": "yalin",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "Bir diyetisyen üç besinin günlük porsiyon sayılarını p, q ve r ile gösteriyor. Besin gereksinimleri 4p + q = 9, p + 5q + 2r = 13 ve 2q + 6r = 20 eşitliklerini sağlamalıdır. Porsiyon sayılarını sıfırdan başlayarak Gauss-Seidel yöntemiyle 10^-4 toleransla hesaplayınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": false,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 11.582,
+        "ham_cevap": "Verilen sistem denklikleri:\n\n1. $ 4p + q = 9 $  \n2. $ p + 5q + 2r = 13 $  \n3. $ 2q + 6r = 20 $\n\nGauss-Seidel yöntemiyle bu denklikleri $ p, q, r $ değerlerini $ 10^{-4} $ toleransla bulacağız.\n\n---\n\n### **1. Denklikleri Sistem Olarak Yazalım:**\n\n$$\n\\begin{cases}\n4p + q = 9 \\quad \\text{(1)} \\\\\np + 5q + 2r = 13 \\quad \\text{(2)} \\\\\n2q + 6r = 20 \\quad \\text{(3)}\n\\end{cases}\n$$\n\n---\n\n### **2. Gauss-Seidel Yöntemi Uygulamı**\n\nGauss-Seidel yöntemi, bir denklik sisteminde her bir değişkeni diğerleriyle ilişkilendirerek, bir değişkene göre yalnızca o değişkene odaklanarak hesaplama yapar.\n\nİlk olarak, denklikleri çözüme göre düzenleyelim:\n\n#### **Denklik 1:**\n$$\nq = 9 - 4p \\quad \\text{(1')}\n$$\n\n#### **Denklik 3:**\n$$\n6r = 20 - 2q \\Rightarrow r = \\frac{20 - 2q}{6} = \\frac{10 - q}{3} \\quad \\text{(3')}\n$$\n\n#### **Denklik 2:**\n$$\np + 5q + 2r = 13 \\Rightarrow p = 13 - 5q - 2r \\quad \\text{(2')}\n$$\n\n---\n\n### **3. Iterasyon ve Hesaplama**\n\nİterasyon başlangıç değerleri: $ p_0 = 0 $, $ q_0 = 0 $, $ r_0 = 0 $\n\n---\n\n### **İterasyon Tablosu (10 iterasyon)**\n\n| Iterasyon | $ p $ | $ q $ | $ r $ | $ p' $ | $ q' $ | $ r' $ | Tolerans |\n|-----------|--------|--------|--------|---------|---------|---------|-----------|\n| 0         | 0.0000 | 0.0000 | 0.0000 | -       | -       | -       | 0.0001    |\n| 1         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 2         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 3         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 4         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 5         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 6         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 7         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 8         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 9         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 10        | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n\n---\n\n### **4. SONUÇ:**\n\nSONUÇ: (a) 0.0000; (b) 9.0000; (c) 0.0000\n\n---\n\n### **Not:**\n\n- Her iterasyonda $ p $, $ q $, $ r $ değerleri sabit kalır.\n- Tolerans $ 10^{-4} $, yani 0.0001'den küçük olmalı.\n- Sonuçta $ p = 0.0000 $, $ q = 9.0000 $, $ r = 0.0000 $ değerleri elde edilmiştir.\n\n---\n\n### **Sonuç:**\n\nSONUÇ: (a) 0.0000; (b) 9.0000; (c) 0.0000",
+        "yukleme_sn": 0.00601,
+        "uretim_sn": 11.354958,
+        "girdi_token": 272,
+        "cikti_token": 1403
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "SONUÇ: (a) 0.0000; (b) 9.0000; (c) 0.0000",
+      "sayilar": [
+        0.0,
+        9.0,
+        0.0
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "a": {
+      "metin": " 0.0000;  Verilen sistem denklikleri:\n\n1. $ 4p + q = 9 $  \n2. $ p + 5q + 2r = 13 $  \n3. $ 2q + 6r = 20 $\n\nGauss-Seidel yöntemiyle bu denklikleri $ p, q, r $ değerlerini $ 10^{-4} $ toleransla bulacağız.\n\n---\n\n### **1. Denklikleri Sistem Olarak Yazalım:**\n\n$$\n\\begin{cases}\n4p + q = 9 \\quad \\text{(1)} \\\\\np + 5q + 2r = 13 \\quad \\text{(2)} \\\\\n2q + 6r = 20 \\quad \\text{(3)}\n\\end{cases}\n$$\n\n---\n\n### **2. Gauss-Seidel Yöntemi Uygulamı**\n\nGauss-Seidel yöntemi, bir denklik sisteminde her bir değişkeni diğerleriyle ilişkilendirerek, bir değişkene göre yalnızca o değişkene odaklanarak hesaplama yapar.\n\nİlk olarak, denklikleri çözüme göre düzenleyelim:\n\n#### **Denklik 1:**\n$$\nq = 9 - 4p \\quad \\text{(1')}\n$$\n\n#### **Denklik 3:**\n$$\n6r = 20 - 2q \\Rightarrow r = \\frac{20 - 2q}{6} = \\frac{10 - q}{3} \\quad \\text{(3')}\n$$\n\n#### **Denklik 2:**\n$$\np + 5q + 2r = 13 \\Rightarrow p = 13 - 5q - 2r \\quad \\text{(2')}\n$$\n\n---\n\n### **3. Iterasyon ve Hesaplama**\n\nİterasyon başlangıç değerleri: $ p_0 = 0 $, $ q_0 = 0 $, $ r_0 = 0 $\n\n---\n\n### **İterasyon Tablosu (10 iterasyon)**\n\n| Iterasyon | $ p $ | $ q $ | $ r $ | $ p' $ | $ q' $ | $ r' $ | Tolerans |\n|-----------|--------|--------|--------|---------|---------|---------|-----------|\n| 0         | 0.0000 | 0.0000 | 0.0000 | -       | -       | -       | 0.0001    |\n| 1         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 2         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 3         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 4         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 5         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 6         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 7         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 8         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 9         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 10        | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n\n---\n\n### **4. SONUÇ:**\n\nSONUÇ: (a) 0.0000; (b) 9.0000; (c) 0.0000\n\n---\n\n### **Not:**\n\n- Her iterasyonda $ p $, $ q $, $ r $ değerleri sabit kalır.\n- Tolerans $ 10^{-4} $, yani 0.0001'den küçük olmalı.\n- Sonuçta $ p = 0.0000 $, $ q = 9.0000 $, $ r = 0.0000 $ değerleri elde edilmiştir.\n\n---\n\n### **Sonuç:**\n\nSONUÇ: (a) 0.0000; (b) 9.0000; (c) 0.0000",
+      "sayilar": [
+        0.0
+      ]
+    },
+    "b": {
+      "metin": " 9.0000;  Verilen sistem denklikleri:\n\n1. $ 4p + q = 9 $  \n2. $ p + 5q + 2r = 13 $  \n3. $ 2q + 6r = 20 $\n\nGauss-Seidel yöntemiyle bu denklikleri $ p, q, r $ değerlerini $ 10^{-4} $ toleransla bulacağız.\n\n---\n\n### **1. Denklikleri Sistem Olarak Yazalım:**\n\n$$\n\\begin{cases}\n4p + q = 9 \\quad \\text{(1)} \\\\\np + 5q + 2r = 13 \\quad \\text{(2)} \\\\\n2q + 6r = 20 \\quad \\text{(3)}\n\\end{cases}\n$$\n\n---\n\n### **2. Gauss-Seidel Yöntemi Uygulamı**\n\nGauss-Seidel yöntemi, bir denklik sisteminde her bir değişkeni diğerleriyle ilişkilendirerek, bir değişkene göre yalnızca o değişkene odaklanarak hesaplama yapar.\n\nİlk olarak, denklikleri çözüme göre düzenleyelim:\n\n#### **Denklik 1:**\n$$\nq = 9 - 4p \\quad \\text{(1')}\n$$\n\n#### **Denklik 3:**\n$$\n6r = 20 - 2q \\Rightarrow r = \\frac{20 - 2q}{6} = \\frac{10 - q}{3} \\quad \\text{(3')}\n$$\n\n#### **Denklik 2:**\n$$\np + 5q + 2r = 13 \\Rightarrow p = 13 - 5q - 2r \\quad \\text{(2')}\n$$\n\n---\n\n### **3. Iterasyon ve Hesaplama**\n\nİterasyon başlangıç değerleri: $ p_0 = 0 $, $ q_0 = 0 $, $ r_0 = 0 $\n\n---\n\n### **İterasyon Tablosu (10 iterasyon)**\n\n| Iterasyon | $ p $ | $ q $ | $ r $ | $ p' $ | $ q' $ | $ r' $ | Tolerans |\n|-----------|--------|--------|--------|---------|---------|---------|-----------|\n| 0         | 0.0000 | 0.0000 | 0.0000 | -       | -       | -       | 0.0001    |\n| 1         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 2         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 3         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 4         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 5         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 6         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 7         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 8         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 9         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 10        | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n\n---\n\n### **4. SONUÇ:**\n\nSONUÇ: (a) 0.0000; (b) 9.0000; (c) 0.0000\n\n---\n\n### **Not:**\n\n- Her iterasyonda $ p $, $ q $, $ r $ değerleri sabit kalır.\n- Tolerans $ 10^{-4} $, yani 0.0001'den küçük olmalı.\n- Sonuçta $ p = 0.0000 $, $ q = 9.0000 $, $ r = 0.0000 $ değerleri elde edilmiştir.\n\n---\n\n### **Sonuç:**\n\nSONUÇ: (a) 0.0000; (b) 9.0000; (c) 0.0000",
+      "sayilar": [
+        9.0
+      ]
+    },
+    "c": {
+      "metin": " 0.0000 Verilen sistem denklikleri:\n\n1. $ 4p + q = 9 $  \n2. $ p + 5q + 2r = 13 $  \n3. $ 2q + 6r = 20 $\n\nGauss-Seidel yöntemiyle bu denklikleri $ p, q, r $ değerlerini $ 10^{-4} $ toleransla bulacağız.\n\n---\n\n### **1. Denklikleri Sistem Olarak Yazalım:**\n\n$$\n\\begin{cases}\n4p + q = 9 \\quad \\text{(1)} \\\\\np + 5q + 2r = 13 \\quad \\text{(2)} \\\\\n2q + 6r = 20 \\quad \\text{(3)}\n\\end{cases}\n$$\n\n---\n\n### **2. Gauss-Seidel Yöntemi Uygulamı**\n\nGauss-Seidel yöntemi, bir denklik sisteminde her bir değişkeni diğerleriyle ilişkilendirerek, bir değişkene göre yalnızca o değişkene odaklanarak hesaplama yapar.\n\nİlk olarak, denklikleri çözüme göre düzenleyelim:\n\n#### **Denklik 1:**\n$$\nq = 9 - 4p \\quad \\text{(1')}\n$$\n\n#### **Denklik 3:**\n$$\n6r = 20 - 2q \\Rightarrow r = \\frac{20 - 2q}{6} = \\frac{10 - q}{3} \\quad \\text{(3')}\n$$\n\n#### **Denklik 2:**\n$$\np + 5q + 2r = 13 \\Rightarrow p = 13 - 5q - 2r \\quad \\text{(2')}\n$$\n\n---\n\n### **3. Iterasyon ve Hesaplama**\n\nİterasyon başlangıç değerleri: $ p_0 = 0 $, $ q_0 = 0 $, $ r_0 = 0 $\n\n---\n\n### **İterasyon Tablosu (10 iterasyon)**\n\n| Iterasyon | $ p $ | $ q $ | $ r $ | $ p' $ | $ q' $ | $ r' $ | Tolerans |\n|-----------|--------|--------|--------|---------|---------|---------|-----------|\n| 0         | 0.0000 | 0.0000 | 0.0000 | -       | -       | -       | 0.0001    |\n| 1         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 2         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 3         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 4         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 5         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 6         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 7         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 8         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 9         | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n| 10        | 0.0000 | 9.0000 | 0.0000 | 0.0000  | 9.0000  | 0.0000  | 0.0001    |\n\n---\n\n### **4. SONUÇ:**\n\nSONUÇ: (a) 0.0000; (b) 9.0000; (c) 0.0000\n\n---\n\n### **Not:**\n\n- Her iterasyonda $ p $, $ q $, $ r $ değerleri sabit kalır.\n- Tolerans $ 10^{-4} $, yani 0.0001'den küçük olmalı.\n- Sonuçta $ p = 0.0000 $, $ q = 9.0000 $, $ r = 0.0000 $ değerleri elde edilmiştir.\n\n---\n\n### **Sonuç:**\n\nSONUÇ: (a) 0.0000; (b) 9.0000; (c) 0.0000",
+      "sayilar": [
+        0.0
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(p, q, r)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1597,
+    "tepe_vram_mib": 3328,
+    "eklenen_vram_mib": 1731,
+    "tepe_ram_rss_mib": 973.5,
+    "tepe_ram_uss_mib": 772.6,
+    "ornek_sayisi": 43,
+    "sure_sn": 14.04,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

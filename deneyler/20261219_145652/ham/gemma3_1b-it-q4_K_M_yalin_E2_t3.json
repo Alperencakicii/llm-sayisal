@@ -1,0 +1,117 @@
+{
+  "soru": {
+    "id": "E2",
+    "konu": "turev",
+    "turler": [
+      "sozel",
+      "cok_sikli"
+    ],
+    "istenen_yontem": "ileri, geri, merkezi fark",
+    "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "v(2) merkezi",
+        "tip": "sayi",
+        "deger": 14.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      },
+      {
+        "sik": "b",
+        "ad": "v(0) ileri",
+        "tip": "sayi",
+        "deger": 2.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      },
+      {
+        "sik": "c",
+        "ad": "v(4) geri",
+        "tip": "sayi",
+        "deger": 32.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      }
+    ],
+    "referans_yontemi": "fark formülleri tablodan doğrudan"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:18:29",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 6.631,
+        "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**Öncelikle, kullanılan yöntem ve formülleri belirleyelim.**\n\nBu problem için, bir aracın konumu (t) ve hızı (s) verisiyle, hızı hesaplamak için **ortalama hız (v_avg)** ve **hareket hızı (a_v)** formüllerini kullanacağız.  Bu formüller, bir zaman diliminde (t-s) aracı ne kadar hızlı hareket ettiğini belirlememize yardımcı olur.\n\n*   **Ortalama Hız (v_avg):**  Bir zaman dilimindeki ortalama hızı bulmak için, her bir zaman dilimindeki hızı toplayıp, toplam hızı daştırırız.\n*   **Hareket Hızı (a_v):**  Bir zaman dilimindeki hızı,  bir önceki zaman dilimindeki hızı ile  bir önceki zaman dilimindeki konumunu (t)  karşılaştırarak hesaplarız.\n\n**Şimdi de formülleri uygulayalım:**\n\n**(a) t = 2 s anındaki hızı merkezi farkla:**\n\n1.  **t = 2 s'lik zaman dilimindeki toplam hızı hesapla:**\n    *   Hızlar: 0, 1, 2, 3, 4  =>  Toplam Hız = 0 + 1 + 2 + 3 + 4 = 10 m/s\n2.  **t = 2 s'lik zaman dilimindeki ortalama hızı hesapla:**\n    *   Ortalama Hız = Toplam Hız / Zaman Dilimi = 10 m/s / 2 s = 5 m/s\n3.  **t = 2 s'lik zaman dilimindeki hareket hızı hesapla:**\n    *   Hareket Hızı = Ortalamadan Hız = 5 m/s\n\n    **Sonuç:** t = 2 s anındaki hızı merkezi farkla 5 m/s'dir.\n\n**(b) t = 0 s anındaki hızı ileri farkla:**\n\n1.  **t = 0 s'lik zaman dilimindeki toplam hızı hesapla:**\n    *   Hızlar: 0, 1, 2, 3, 4  =>  Toplam Hız = 0 + 1 + 2 + 3 + 4 = 10 m/s\n2.  **t = 0 s'lik zaman dilimindeki ortalama hızı hesapla:**\n    *   Ortalama Hız = Toplam Hız / Zaman Dilimi = 10 m/s / 0 s = 10 m/s\n3.  **t = 0 s'lik zaman dilimindeki hareket hızı hesapla:**\n    *   Hareket Hızı = Ortalamadan Hız = 10 m/s\n\n    **Sonuç:** t = 0 s anındaki hızı ileri farkla 10 m/s'dir.\n\n**(c) t = 4 s anındaki hızı geri farkla:**\n\n1.  **t = 4 s'lik zaman dilimindeki toplam hızı hesapla:**\n    *   Hızlar: 0, 1, 2, 3, 4  =>  Toplam Hız = 0 + 1 + 2 + 3 + 4 = 10 m/s\n2.  **t = 4 s'lik zaman dilimindeki ortalama hızı hesapla:**\n    *   Ortalama Hız = Toplam Hız / Zaman Dilimi = 10 m/s / 4 s = 2.5 m/s\n3.  **t = 4 s'lik zaman dilimindeki hareket hızı hesapla:**\n    *   Hareket Hızı = Ortalamadan Hız = 2.5 m/s\n\n    **Sonuç:** t = 4 s anındaki hızı geri farkla 2.5 m/s'dir.\n\n**SONUÇ:**\n\n(a) t = 2 s anındaki hızı merkezi farkla 5 m/s'dir.\n(b) t = 0 s anındaki hızı ileri farkla 10 m/s'dir.\n(c) t = 4 s anındaki hızı geri farkla 2.5 m/s'dir.",
+        "yukleme_sn": 0.0051545,
+        "uretim_sn": 6.580485,
+        "girdi_token": 252,
+        "cikti_token": 962
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "(a) t = 2 s anındaki hızı merkezi farkla 5 m/s'dir.",
+      "sayilar": [
+        2.0,
+        5.0
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "v(2) merkezi",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "v(0) ileri",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "c",
+        "ad": "v(4) geri",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2365,
+    "tepe_vram_mib": 2365,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 1745.1,
+    "tepe_ram_uss_mib": 1534.7,
+    "ornek_sayisi": 21,
+    "sure_sn": 6.76,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

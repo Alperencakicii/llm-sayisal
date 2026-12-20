@@ -1,0 +1,166 @@
+{
+  "soru": {
+    "id": "H10",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "jacobi",
+    "soru": "Katsayı matrisi A = [[5, −1, 1], [2, 8, −1], [−1, 1, 4]] ve sağ taraf vektörü b = [10, 11, 3] olan Ax = b sistemini, x(0) = (0, 0, 0) alarak Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3)",
+        "tip": "vektor",
+        "deger": [
+          2.0,
+          1.0,
+          1.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; A·x = b kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T17:22:12",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "Katsayı matrisi A = [[5, −1, 1], [2, 8, −1], [−1, 1, 4]] ve sağ taraf vektörü b = [10, 11, 3] olan Ax = b sistemini, x(0) = (0, 0, 0) alarak Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "dogrusal_sistem",
+          "ozet": "Katsayı matrisi A = [[5, −1, 1], [2, 8, −1], [−1, 1, 4]] ve sağ taraf vektörü b = [10, 11, 3] olan Ax = b sistemini, x(0) = (0, 0, 0) alarak Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+          "verilenler": [
+            {
+              "ad": "A",
+              "deger": "[[5, −1, 1], [2, 8, −1], [−1, 1, 4]]",
+              "birim": ""
+            },
+            {
+              "ad": "b",
+              "deger": "[10, 11, 3]",
+              "birim": ""
+            }
+          ],
+          "istenen": "x(10^-5) değerini bulun."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "ham_cevap": "{\n  \"soru_turu\": \"dogrusal_sistem\",\n  \"ozet\": \"Katsayı matrisi A = [[5, −1, 1], [2, 8, −1], [−1, 1, 4]] ve sağ taraf vektörü b = [10, 11, 3] olan Ax = b sistemini, x(0) = (0, 0, 0) alarak Jacobi yöntemiyle 10^-5 toleransla çözünüz.\",\n  \"verilenler\": [\n    {\"ad\": \"A\", \"deger\": \"[[5, −1, 1], [2, 8, −1], [−1, 1, 4]]\", \"birim\": \"\"},\n    {\"ad\": \"b\", \"deger\": \"[10, 11, 3]\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"x(10^-5) değerini bulun.\"\n}",
+        "yukleme_sn": 0.0056497,
+        "uretim_sn": 1.816343,
+        "girdi_token": 464,
+        "cikti_token": 217,
+        "sure_sn": 2.071
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem",
+        "cevap": {
+          "yontem": "jacobi",
+          "A": [
+            [
+              5,
+              -1,
+              1
+            ],
+            [
+              2,
+              8,
+              -1
+            ],
+            [
+              -1,
+              1,
+              4
+            ]
+          ],
+          "b": [
+            10,
+            11,
+            3
+          ],
+          "baslangic": [
+            0,
+            0,
+            0
+          ],
+          "omega": 0,
+          "tolerans": 1e-05,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "ham_cevap": "{\n  \"yontem\": \"jacobi\",\n  \"A\": [\n    [5, -1, 1],\n    [2, 8, -1],\n    [-1, 1, 4]\n  ],\n  \"b\": [10, 11, 3],\n  \"baslangic\": [0, 0, 0],\n  \"omega\": 0,\n  \"tolerans\": 1e-5,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0061769,
+        "uretim_sn": 0.875218,
+        "girdi_token": 310,
+        "cikti_token": 109,
+        "sure_sn": 1.002
+      }
+    ],
+    "konu_model": "dogrusal_sistem",
+    "konu": "dogrusal_sistem",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Çözüm:</b> x1 ≈ 1.99999842,  x2 ≈ 1.000001654,  x3 ≈ 0.9999995816"
+      ]
+    },
+    "_sinif_turu": "dogrusal_sistem"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözüm: x1 ≈ 1.99999842,  x2 ≈ 1.000001654,  x3 ≈ 0.9999995816 Kaynak kontrolü bütün katsayılar soruda geçiyor Köşegen baskınlık sağlanıyor Spektral yarıçap ρ(T) 0.3653 Durma nedeni: 13. iterasyonda ||x_(k) - x_(k-1)||∞ = 6.329e-06 < tol = 1e-05. Artık ||Ax − b||∞ = 1.05e-05 Bağımsız kontrol (doğrudan çözüm): [2.0, 1.0, 1.0];  en büyük fark 1.65e-06",
+      "sayilar": [
+        1.99999842,
+        1.000001654,
+        0.9999995816
+      ]
+    },
+    "-": {
+      "metin": "Çözüm: x1 ≈ 1.99999842,  x2 ≈ 1.000001654,  x3 ≈ 0.9999995816 Kaynak kontrolü bütün katsayılar soruda geçiyor Köşegen baskınlık sağlanıyor Spektral yarıçap ρ(T) 0.3653 Durma nedeni: 13. iterasyonda ||x_(k) - x_(k-1)||∞ = 6.329e-06 < tol = 1e-05. Artık ||Ax − b||∞ = 1.05e-05 Bağımsız kontrol (doğrudan çözüm): [2.0, 1.0, 1.0];  en büyük fark 1.65e-06",
+      "sayilar": [
+        1.99999842,
+        1.000001654,
+        0.9999995816
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3)",
+        "tip": "vektor",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1341,
+    "tepe_vram_mib": 3074,
+    "eklenen_vram_mib": 1733,
+    "tepe_ram_rss_mib": 1066.6,
+    "tepe_ram_uss_mib": 864.7,
+    "ornek_sayisi": 18,
+    "sure_sn": 5.63,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

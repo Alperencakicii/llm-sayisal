@@ -1,0 +1,97 @@
+{
+  "zaman": "2026-12-20T19:35:37",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "turev",
+        "ozet": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle hesaplayınız.",
+        "verilenler": [],
+        "istenen": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini hesaplayınız."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"soru_turu\": \"turev\", \"ozet\": \"f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle hesaplayınız.\", \"verilenler\": [], \"istenen\": \"f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini hesaplayınız.\"}",
+      "yukleme_sn": 0.0056635,
+      "uretim_sn": 1.053848999,
+      "girdi_token": 418,
+      "cikti_token": 85,
+      "sure_sn": 1.325
+    },
+    {
+      "asama": "konu_formu:turev:a",
+      "alt_soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "e^x",
+        "nokta": 0,
+        "h_degerleri": [
+          0.1
+        ],
+        "fark_turu": "merkezi",
+        "mertebe": 2
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"fonksiyon\": \"e^x\", \"nokta\": 0, \"h_degerleri\": [0.1], \"fark_turu\": \"merkezi\", \"mertebe\": 2}",
+      "yukleme_sn": 0.0058959,
+      "uretim_sn": 0.584781,
+      "girdi_token": 207,
+      "cikti_token": 48,
+      "sure_sn": 0.689
+    },
+    {
+      "asama": "konu_formu:turev:b",
+      "alt_soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,01 için hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "e^x",
+        "nokta": 0,
+        "h_degerleri": [
+          0.01
+        ],
+        "fark_turu": "merkezi",
+        "mertebe": 2
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"fonksiyon\": \"e^x\", \"nokta\": 0, \"h_degerleri\": [0.01], \"fark_turu\": \"merkezi\", \"mertebe\": 2}",
+      "yukleme_sn": 0.0054393,
+      "uretim_sn": 0.586841,
+      "girdi_token": 208,
+      "cikti_token": 48,
+      "sure_sn": 0.666
+    }
+  ],
+  "konu_model": "turev",
+  "konu": "turev",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "hesap",
+      "metin": "h = 0,1 ve"
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "h = 0,01 için hesaplayınız."
+    },
+    {
+      "etiket": "c",
+      "tur": "analiz",
+      "metin": "Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız."
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>h = 0.1:</b> 1.000833611",
+      "<b>h = 0.01:</b> 1.000008333",
+      "<b>Mutlak hatalar:</b> h = 0.1: 0.0008336,  h = 0.01: 8.333e-06;  h 0.1 → 0.01: hata yaklaşık 100 kat azalır"
+    ]
+  }
+}

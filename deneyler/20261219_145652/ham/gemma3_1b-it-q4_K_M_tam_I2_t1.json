@@ -1,0 +1,136 @@
+{
+  "soru": {
+    "id": "I2",
+    "konu": "integral",
+    "turler": [
+      "sozel",
+      "cok_sikli"
+    ],
+    "istenen_yontem": "trapez_bilesik",
+    "soru": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t^2 + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. (a) Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız. (b) Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yol (trapez, n=8)",
+        "tip": "sayi",
+        "deger": 80.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "metre"
+      },
+      {
+        "sik": "b",
+        "ad": "mutlak hata",
+        "tip": "sayi",
+        "deger": 0.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "gerçek yol 80 m"
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile; gerçek değer analitik (t³ + t²)"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:19:04",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t^2 + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. (a) Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız. (b) Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "dogrusal_sistem",
+          "ozet": "Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle hesaplayıp, gerçeği analitik olarak bulup mutlak hatasını hesaplayalım.",
+          "verilenler": [],
+          "istenen": "Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.087,
+        "ham_cevap": "{\n\"soru_turu\": \"dogrusal_sistem\",\n\"ozet\": \"Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle hesaplayıp, gerçeği analitik olarak bulup mutlak hatasını hesaplayalım.\",\n\"verilenler\": [],\n\"istenen\": \"Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız.\"\n}",
+        "yukleme_sn": 0.005221,
+        "uretim_sn": 0.941988,
+        "girdi_token": 431,
+        "cikti_token": 106
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem",
+        "cevap": {
+          "yontem": "belirtilmemis",
+          "A": [
+            [
+              3,
+              2
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "b": [
+            0,
+            0
+          ],
+          "baslangic": [
+            0,
+            0
+          ],
+          "omega": 0,
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.267,
+        "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"A\": [\n    [3, 2],\n    [6, 4]\n  ],\n  \"b\": [\n    0,\n    0\n  ],\n  \"baslangic\": [\n    0,\n    0\n  ],\n  \"omega\": 0,\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0051645,
+        "uretim_sn": 1.129953,
+        "girdi_token": 287,
+        "cikti_token": 110
+      }
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> model soruda olmayan katsayılar üretti ([6])."
+      ]
+    },
+    "_sinif_turu": "dogrusal_sistem"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yol (trapez, n=8)",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "mutlak hata",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2367,
+    "tepe_vram_mib": 2367,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 1811.1,
+    "tepe_ram_uss_mib": 1600.5,
+    "ornek_sayisi": 9,
+    "sure_sn": 2.75,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

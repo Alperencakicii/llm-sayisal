@@ -1,0 +1,116 @@
+{
+  "soru": {
+    "id": "K4",
+    "konu": "kok_bulma",
+    "turler": [
+      "cok_sikli"
+    ],
+    "istenen_yontem": "secant, regula_falsi, muller",
+    "soru": "x^2 - 2 = 0 denkleminin pozitif kökünü (a) x0 = 1, x1 = 2 başlangıç değerleriyle Secant, (b) [1, 2] aralığında Regula Falsi, (c) x0 = 0, x1 = 1, x2 = 2 değerleriyle Müller yöntemiyle 10^-6 toleransla bulunuz. Yöntemleri iterasyon sayısı bakımından karşılaştırınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "kök (Secant)",
+        "tip": "sayi",
+        "deger": 1.4142135623730951,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "kök (Regula Falsi)",
+        "tip": "sayi",
+        "deger": 1.4142135623730951,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      },
+      {
+        "sik": "c",
+        "ad": "kök (Müller)",
+        "tip": "sayi",
+        "deger": 1.4142135623730951,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik √2"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:14:42",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "x^2 - 2 = 0 denkleminin pozitif kökünü (a) x0 = 1, x1 = 2 başlangıç değerleriyle Secant, (b) [1, 2] aralığında Regula Falsi, (c) x0 = 0, x1 = 1, x2 = 2 değerleriyle Müller yöntemiyle 10^-6 toleransla bulunuz. Yöntemleri iterasyon sayısı bakımından karşılaştırınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 6.049,
+        "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**1. Problem Tanımı**\n\nx² - 2 = 0 denkleminin pozitif kökünü bulmak isteniyoruz. Bu denklemi çözmek için, iki sayı bulmamız gerekiyor ki, bu sayılar x'in değerlerini verirler. Bu sayıları bulmak için, denklemi şu şekilde yazabiliriz:\n\nx² = 2\n\nBu ifadeyi çözmek için, her iki tarafı 2 ile çarparız:\n\nx² = 4\nx = ±√4\nx = ±2\n\nBu nedenle, x = 2 ve x = -2, denklemin pozitif kökleri.\n\n**2. Yöntem Seçimi ve Karşılaştırması**\n\nBu soruyu çözmek için birkaç farklı yöntem kullanabiliriz.  İşte bu yöntemlerin ve bunların avantaj/dezavantajları:\n\n*   **Secant Yöntemi:**  Bu yöntem, bir polinomun köklerini bulmak için kullanılan bir yöntemdir.  Bu durumda, polinomumuz x² - 2'dir.  Secant yöntemini kullanmak için, polinomun köklerini bulmak için bir iterasyon yapmamız gerekir.\n*   **Regula Falsi Yöntemi:** Bu yöntem, bir polinomun köklerini bulmak için kullanılan bir yöntemdir.  Bu durumda, polinomumuz x² - 2'dir. Regula Falsi yöntemini kullanmak için, bir iterasyon yapmamız gerekir.\n*   **Müller Yöntemi:** Bu yöntem, bir polinomun köklerini bulmak için kullanılan bir yöntemdir.  Bu durumda, polinomumuz x² - 2'dir. Müller yöntemi, iterasyon sayısını kontrol ederek kökleri bulmaya çalışır.\n\n**3. Çözüm Adımları (Müller Yöntemi ile)**\n\nMüller Yöntemi, iterasyon sayısını kontrol ederek kökleri bulmaya yarayan bir yöntemdir.  Bu yöntemde, aşağıdaki adımlar izlenir:\n\n1.  **Polinomu Taylor Serisi ile Çözme:**  Polinomu Taylor serisi ile çözerek, kökleri bulmaya çalışırız.\n    x² - 2 = 0  =>  x² = 2\n    x = ±√2\n2.  **Kökleri Belirleme:**  Taylor serisi ile elde ettiğimiz kökleri (√2 ve -√2) belirleriz.\n3.  **Tolerans Belirleme:**  İstenen tolerans (10⁻⁶) değerini belirleriz.\n4.  **Iterasyon Sayısını Kontrol Etme:**  Müller Yöntemi'nde, iterasyon sayısını kontrol ederek, köklerimizin toleransla içinde kalıp kalmadığını kontrol ederiz.\n5.  **Kökleri Bulma:**  Toleransın altında kalan kökleri buluruz.\n\n**4. Çözüm (Müller Yöntemi ile)**\n\n*   **Polinomu Taylor Serisi ile Çözme:**\n    x² - 2 = 0  =>  x² = 2\n    x = ±√2\n*   **Kökleri Belirleme:**  x = √2 ve x = -√2\n*   **Tolerans Belirleme:**  Tolerans = 10⁻⁶\n*   **Iterasyon Sayısını Kontrol Etme:**  Müller Yöntemi'nde iterasyon sayısını kontrol ederiz.\n*   **Kökleri Bulma:**  √2 ≈ 1.414 ve -√2 ≈ -1.414\n\n**5. Sonuç**\n\nx0 = 1, x1 = 2, x2 = 2, x = ±2, Tolerans = 10⁻⁶\n\n**6. Sonuç:**\n\nSONUÇ: x = 2, x = -2",
+        "yukleme_sn": 0.0083173,
+        "uretim_sn": 5.959523,
+        "girdi_token": 245,
+        "cikti_token": 855
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "SONUÇ: x = 2, x = -2",
+      "sayilar": [
+        2.0,
+        -2.0
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "kök (Secant)",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "b",
+        "ad": "kök (Regula Falsi)",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "c",
+        "ad": "kök (Müller)",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2348,
+    "tepe_vram_mib": 2413,
+    "eklenen_vram_mib": 65,
+    "tepe_ram_rss_mib": 1296.2,
+    "tepe_ram_uss_mib": 1085.9,
+    "ornek_sayisi": 19,
+    "sure_sn": 6.46,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "soru": {
+    "id": "I3",
+    "konu": "integral",
+    "turler": [
+      "cok_sikli",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "trapez_basit, trapez_bilesik",
+    "soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için (a) basit trapez, (b) n = 4 ile bileşik trapez, (c) n = 8 ile bileşik trapez sonuçlarını hesaplayınız. (d) Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "basit trapez",
+        "tip": "sayi",
+        "deger": 0.0,
+        "mutlak_tol": 5e-05,
+        "aciklama": "sin(0) = sin(π) = 0 → sonuç 0"
+      },
+      {
+        "sik": "b",
+        "ad": "n = 4",
+        "tip": "sayi",
+        "deger": 1.8961188979370398,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "c",
+        "ad": "n = 8",
+        "tip": "sayi",
+        "deger": 1.9742316019455508,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "d",
+        "ad": "yorum",
+        "tip": "karar",
+        "deger": "hata yaklaşık 4 kat azalır",
+        "anahtar_noktalar": [
+          "uç noktalarda fonksiyon 0",
+          "hata O(h²)",
+          "yaklaşık 4 kat"
+        ],
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile; hata oranı (2−I4)/(2−I8) ile kontrol"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:19:19",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için (a) basit trapez, (b) n = 4 ile bileşik trapez, (c) n = 8 ile bileşik trapez sonuçlarını hesaplayınız. (d) Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "integral",
+          "ozet": "sin(x) fonksiyonunun [0, π] aralığındaki integrali hesaplanır.",
+          "verilenler": [],
+          "istenen": "basit trapez sonuçlarını hesaplayınız."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.736,
+        "ham_cevap": "{\n\"soru_turu\": \"integral\",\n\"ozet\": \"sin(x) fonksiyonunun [0, π] aralığındaki integrali hesaplanır.\",\n\"verilenler\": [],\"istenen\": \"basit trapez sonuçlarını hesaplayınız.\"\n}",
+        "yukleme_sn": 0.0058421,
+        "uretim_sn": 0.632364,
+        "girdi_token": 432,
+        "cikti_token": 64
+      }
+    ],
+    "hata": "LLM HATASI: Expecting value: line 6 column 728 (char 819)",
+    "_sinif_turu": "integral"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 4,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "basit trapez",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "b",
+        "ad": "n = 4",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "c",
+        "ad": "n = 8",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "d",
+        "ad": "yorum",
+        "tip": "karar",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2367,
+    "tepe_vram_mib": 2367,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 1873.7,
+    "tepe_ram_uss_mib": 1661.2,
+    "ornek_sayisi": 23,
+    "sure_sn": 7.42,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

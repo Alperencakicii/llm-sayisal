@@ -1,0 +1,63 @@
+{
+  "zaman": "2026-12-20T13:33:55",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "Bir şirketin kârı K(q) = −q^3 + 6q^2 + 15q − 40 (bin TL) bağıntısıyla veriliyor; q üretim miktarıdır (bin adet). Kârın sıfır olduğu başa baş üretim miktarını, 1 ile 3 bin adet arasında ikiye bölme yöntemiyle 0,001 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kavram_aciklama",
+        "ozet": "Kârın sıfır olduğu başa baş üretim miktarını bulmak için ikiye bölme yöntemiyle 0,001 toleransla tìmujemy.",
+        "verilenler": [],
+        "istenen": "Kârın sıfır olduğu başa baş üretim miktarı."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.242,
+      "ham_cevap": "{\"soru_turu\": \"kavram_aciklama\", \"ozet\": \"Kârın sıfır olduğu başa baş üretim miktarını bulmak için ikiye bölme yöntemiyle 0,001 toleransla tìmujemy.\", \"verilenler\": [], \"istenen\": \"Kârın sıfır olduğu başa baş üretim miktarı.\"}",
+      "yukleme_sn": 0.0054858,
+      "uretim_sn": 0.973718,
+      "girdi_token": 423,
+      "cikti_token": 80
+    },
+    {
+      "asama": "konu_formu:kok_bulma",
+      "cevap": {
+        "yontem": "bisection",
+        "fonksiyon": "K(q) = -q^3 + 6q^2 + 15q - 40",
+        "aralik": [
+          1,
+          3
+        ],
+        "baslangic_degerleri": [
+          2,
+          2.5
+        ],
+        "tolerans": 0.001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.222,
+      "ham_cevap": "{\"yontem\": \"bisection\", \"fonksiyon\": \"K(q) = -q^3 + 6q^2 + 15q - 40\", \"aralik\": [1, 3], \"baslangic_degerleri\": [2, 2.5], \"tolerans\": 0.001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0051108,
+      "uretim_sn": 1.077822,
+      "girdi_token": 275,
+      "cikti_token": 82
+    }
+  ],
+  "konu_model": "kavram_aciklama",
+  "konu": "kok_bulma",
+  "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Kök bulma' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'kok_bulma' olarak düzeltti.",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Kök:</b> q ≈ 1.77734375"
+    ]
+  }
+}

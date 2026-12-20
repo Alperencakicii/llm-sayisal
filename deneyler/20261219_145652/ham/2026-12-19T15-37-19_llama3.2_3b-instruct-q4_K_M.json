@@ -1,0 +1,67 @@
+{
+  "zaman": "2026-12-19T15:37:19",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için (a) basit trapez, (b) n = 4 ile bileşik trapez, (c) n = 8 ile bileşik trapez sonuçlarını hesaplayınız. (d) Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "integral",
+        "ozet": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali",
+        "verilenler": [
+          {
+            "ad": "n",
+            "deger": "4",
+            "birim": ""
+          },
+          {
+            "ad": "n",
+            "deger": "8",
+            "birim": ""
+          }
+        ],
+        "istenen": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali hesaplayınız."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.563,
+      "ham_cevap": "{\"soru_turu\": \"integral\", \"ozet\": \"f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali\", \"verilenler\": [{\"ad\": \"n\", \"deger\": \"4\", \"birim\": \"\"}, {\"ad\": \"n\", \"deger\": \"8\", \"birim\": \"\"}], \"istenen\": \"f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali hesaplayınız.\"}",
+      "yukleme_sn": 0.0063437,
+      "uretim_sn": 1.456114,
+      "girdi_token": 443,
+      "cikti_token": 112
+    },
+    {
+      "asama": "konu_formu:integral",
+      "cevap": {
+        "yontem": "belirtilmemis",
+        "fonksiyon": "sin(x)",
+        "alt_sinir": 0,
+        "ust_sinir": 3.14159,
+        "n_degerleri": [
+          4,
+          8
+        ]
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 0.792,
+      "ham_cevap": "{\"yontem\": \"belirtilmemis\", \"fonksiyon\": \"sin(x)\", \"alt_sinir\": 0, \"ust_sinir\": 3.14159, \"n_degerleri\": [4, 8]}",
+      "yukleme_sn": 0.0065076,
+      "uretim_sn": 0.692168,
+      "girdi_token": 289,
+      "cikti_token": 52
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> integral sınırları veya n değerleri soruda geçmiyor ([3.14159])."
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "zaman": "2026-12-20T12:33:32",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kavram_aciklama",
+        "ozet": "Merkezi fark formülü ile f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevi hesaplanır.",
+        "verilenler": [],
+        "istenen": "Merkezi fark formülü ile f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevi'ni h = 0.1 ve h = 0.01 için hesaplayınız."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.304,
+      "ham_cevap": "{\n  \"soru_turu\": \"kavram_aciklama\",\n  \"ozet\": \"Merkezi fark formülü ile f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevi hesaplanır.\",\n  \"verilenler\": [],\n  \"istenen\": \"Merkezi fark formülü ile f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevi'ni h = 0.1 ve h = 0.01 için hesaplayınız.\"\n}",
+      "yukleme_sn": 0.0055547,
+      "uretim_sn": 0.991637,
+      "girdi_token": 414,
+      "cikti_token": 123
+    },
+    {
+      "asama": "konu_formu:turev:a",
+      "alt_soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "e^x",
+        "nokta": 0,
+        "h_degerleri": [],
+        "fark_turu": "merkezi",
+        "mertebe": 2
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 0.686,
+      "ham_cevap": "{\n  \"fonksiyon\": \"e^x\",\n  \"nokta\": 0,\n  \"h_degerleri\": [],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 2\n}",
+      "yukleme_sn": 0.0055205,
+      "uretim_sn": 0.569684,
+      "girdi_token": 197,
+      "cikti_token": 58
+    },
+    {
+      "asama": "konu_formu:turev:b",
+      "alt_soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,01 için hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "e^x",
+        "nokta": 0,
+        "h_degerleri": [],
+        "fark_turu": "merkezi",
+        "mertebe": 2
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 0.596,
+      "ham_cevap": "{\n  \"fonksiyon\": \"e^x\",\n  \"nokta\": 0,\n  \"h_degerleri\": [],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 2\n}",
+      "yukleme_sn": 0.0056674,
+      "uretim_sn": 0.501877,
+      "girdi_token": 199,
+      "cikti_token": 57
+    }
+  ],
+  "konu_model": "kavram_aciklama",
+  "konu": "turev",
+  "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Sayısal türev' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'turev' olarak düzeltti.",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "hesap",
+      "metin": "h = 0,1 ve"
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "h = 0,01 için hesaplayınız."
+    },
+    {
+      "etiket": "c",
+      "tur": "analiz",
+      "metin": "Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız."
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> adım büyüklüğü h soruda verilmemiş.",
+      "<b>Çözülemedi:</b> adım büyüklüğü h soruda verilmemiş.",
+      "<b>Çözülemedi:</b> karşılaştırma için gerçek değer ya da önceki şıkların sayısal sonuçları bulunamadı."
+    ]
+  }
+}

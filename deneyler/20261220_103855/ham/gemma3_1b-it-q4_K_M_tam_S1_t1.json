@@ -1,0 +1,122 @@
+{
+  "soru": {
+    "id": "S1",
+    "konu": "sabit_nokta",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 alarak 10^-4 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "sabit nokta x*",
+        "tip": "sayi",
+        "deger": 0.7390851332151607,
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "x − cos x = 0 için sıkı bisection; çapraz kontrol cos(x*) = x*"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T10:45:13",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 alarak 10^-4 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "dogrusal_sistem",
+          "ozet": "Denklemi sabit nokta iterasyonu ile x0 = 1 alarak 10^-4 toleransla çözüyoruz.",
+          "verilenler": [],
+          "istenen": "x'in değeri."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.929,
+        "ham_cevap": "{\n\"soru_turu\": \"dogrusal_sistem\",\n\"ozet\": \"Denklemi sabit nokta iterasyonu ile x0 = 1 alarak 10^-4 toleransla çözüyoruz.\",\n\"verilenler\": [],\n\"istenen\": \"x'in değeri.\"\n}",
+        "yukleme_sn": 0.0073334,
+        "uretim_sn": 0.605976,
+        "girdi_token": 367,
+        "cikti_token": 72
+      },
+      {
+        "asama": "konu_formu:sabit_nokta",
+        "cevap": {
+          "denklemler": [
+            "x = cos(x) = 1",
+            "x0 = 1"
+          ],
+          "baslangic": [
+            1
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.589,
+        "ham_cevap": "{\"denklemler\": [\n    \"x = cos(x) = 1\",\n    \"x0 = 1\"\n], \"baslangic\": [\n    1\n], \"tolerans\": 0.0001, \"max_iter\": 100\n}",
+        "yukleme_sn": 0.004858,
+        "uretim_sn": 0.489952,
+        "girdi_token": 193,
+        "cikti_token": 65
+      }
+    ],
+    "konu_model": "dogrusal_sistem",
+    "konu": "sabit_nokta",
+    "konu_duzeltme": "Dil modeli soruyu 'dogrusal_sistem' olarak sınıflandırdı; soruda yalnızca 'Sabit nokta iterasyonu' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'sabit_nokta' olarak düzeltti.",
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> iterasyon fonksiyonu çözümlenemedi (Sabit nokta için 'x = g(x)' biçiminde tek bir eşitlik gerekli: 'x = cos(x) = 1')."
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözülemedi: iterasyon fonksiyonu çözümlenemedi (Sabit nokta için 'x = g(x)' biçiminde tek bir eşitlik gerekli: 'x = cos(x) = 1'). Form düzeltme (kod) iterasyon fonksiyonu olmayan satırlar atıldı: ['x0 = 1']",
+      "sayilar": []
+    },
+    "-": {
+      "metin": "Çözülemedi: iterasyon fonksiyonu çözümlenemedi (Sabit nokta için 'x = g(x)' biçiminde tek bir eşitlik gerekli: 'x = cos(x) = 1'). Form düzeltme (kod) iterasyon fonksiyonu olmayan satırlar atıldı: ['x0 = 1']",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "sabit nokta x*",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1211,
+    "tepe_vram_mib": 2159,
+    "eklenen_vram_mib": 948,
+    "tepe_ram_rss_mib": 1065.1,
+    "tepe_ram_uss_mib": 864.7,
+    "ornek_sayisi": 14,
+    "sure_sn": 4.28,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

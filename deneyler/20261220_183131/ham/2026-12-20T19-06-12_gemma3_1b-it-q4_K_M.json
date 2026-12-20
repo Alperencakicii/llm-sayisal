@@ -1,0 +1,100 @@
+{
+  "zaman": "2026-12-20T19:06:12",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "Bu problem, x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla arananı ve bu iterasyonun sonuçlarını analiz etmektedir.",
+        "verilenler": [],
+        "istenen": "x = 2 kökü sabit nokta iterasyonuyla arananı bulunuz."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n\"soru_turu\": \"sabit_nokta\",\n\"ozet\": \"Bu problem, x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla arananı ve bu iterasyonun sonuçlarını analiz etmektedir.\",\n\"verilenler\": [],\n\"istenen\": \"x = 2 kökü sabit nokta iterasyonuyla arananı bulunuz.\"\n}",
+      "yukleme_sn": 0.0055127,
+      "uretim_sn": 0.908417,
+      "girdi_token": 444,
+      "cikti_token": 97,
+      "sure_sn": 1.231
+    },
+    {
+      "asama": "konu_formu:sabit_nokta:a",
+      "alt_soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. 10^-5 toleransla",
+      "cevap": {
+        "denklemler": [
+          "x^2 - x - 2 = 0"
+        ],
+        "baslangic": [
+          1,
+          2
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"denklemler\": [\n    \"x^2 - x - 2 = 0\"\n  ],\n  \"baslangic\": [\n    1,\n    2\n  ],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0051183,
+      "uretim_sn": 0.635416,
+      "girdi_token": 238,
+      "cikti_token": 73,
+      "sure_sn": 0.754
+    },
+    {
+      "asama": "konu_formu:sabit_nokta:b",
+      "alt_soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+      "cevap": {
+        "denklemler": [
+          "x^2 - x - 2 = 0",
+          "x = 2"
+        ],
+        "baslangic": [
+          1,
+          0
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"denklemler\": [\n    \"x^2 - x - 2 = 0\",\n    \"x = 2\"\n  ],\n  \"baslangic\": [\n    1,\n    0\n  ],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0051377,
+      "uretim_sn": 0.633032,
+      "girdi_token": 223,
+      "cikti_token": 81,
+      "sure_sn": 0.74
+    }
+  ],
+  "konu_model": "sabit_nokta",
+  "konu": "sabit_nokta",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "karar",
+      "metin": "x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz."
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz."
+    }
+  ],
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-05 (soru metninden)",
+    "tolerans 0.0001 → 1e-05 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Karar: Hayır, yakınsamaz.</b> Gerekçe: 6. iterasyonda |x| = 1.84e+19: iterasyon ıraksıyor. Uyarı: Başlangıçta |g'(x0)| = 5 ≥ 1: bu düzenleme yakınsamayabilir (yakınsama için kök çevresinde |g'(x)| < 1 gerekir). Uyarı: Ardışık adımlar büyüyor: bu düzenleme ıraksıyor; |g'(x)| < 1 olan başka bir x = g(x) düzenlemesi deneyin.",
+      "<b>x* ≈ 2.000001833</b>"
+    ]
+  }
+}

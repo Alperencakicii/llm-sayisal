@@ -1,0 +1,213 @@
+{
+  "soru": {
+    "id": "K3",
+    "konu": "kok_bulma",
+    "turler": [
+      "hata_teshisi",
+      "coklu"
+    ],
+    "istenen_yontem": "newton_raphson",
+    "soru": "f(x) = x^3 - 3x + 1 denklemi için (a) x0 = 1 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Gerekçesini açıklayınız. (b) x0 = 0 başlangıç değeriyle Newton-Raphson yöntemini 10^-6 toleransla uygulayarak kökü bulunuz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "uygulanabilirlik",
+        "tip": "karar",
+        "deger": "uygulanamaz",
+        "anahtar_noktalar": [
+          "f'(1) = 0",
+          "teğet yatay",
+          "sıfıra bölme"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "kök",
+        "tip": "sayi",
+        "deger": 0.3472963553338606,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "f'(x) analitik; kök sıkı bisection, çapraz kontrol numpy.roots"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T12:34:21",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "f(x) = x^3 - 3x + 1 denklemi için (a) x0 = 1 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Gerekçesini açıklayınız. (b) x0 = 0 başlangıç değeriyle Newton-Raphson yöntemini 10^-6 toleransla uygulayarak kökü bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kok_bulma",
+          "ozet": "f(x) = x^3 - 3x + 1 denklemi için Newton-Raphson yöntemi uygulanabilir mi?",
+          "verilenler": [],
+          "istenen": "Denklemin kökü nedir?"
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.279,
+        "ham_cevap": "{\"soru_turu\": \"kok_bulma\", \"ozet\": \"f(x) = x^3 - 3x + 1 denklemi için Newton-Raphson yöntemi uygulanabilir mi?\", \"verilenler\": [], \"istenen\": \"Denklemin kökü nedir?\"}",
+        "yukleme_sn": 0.0052755,
+        "uretim_sn": 0.968991,
+        "girdi_token": 429,
+        "cikti_token": 68
+      },
+      {
+        "asama": "konu_formu:kok_bulma",
+        "cevap": {
+          "yontem": "newton_raphson",
+          "fonksiyon": "x^3 - 3x + 1",
+          "aralik": [
+            0,
+            1
+          ],
+          "baslangic_degerleri": [
+            1
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.091,
+        "ham_cevap": "{\"yontem\": \"newton_raphson\", \"fonksiyon\": \"x^3 - 3x + 1\", \"aralik\": [0, 1], \"baslangic_degerleri\": [1], \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0055249,
+        "uretim_sn": 0.947958,
+        "girdi_token": 281,
+        "cikti_token": 70
+      },
+      {
+        "asama": "konu_formu:kok_bulma:a",
+        "alt_soru": "f(x) = x^3 - 3x + 1 denklemi için x0 = 1 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Gerekçesini açıklayınız. 10^-6 toleransla",
+        "cevap": {
+          "yontem": "newton_raphson",
+          "fonksiyon": "x^3 - 3x + 1",
+          "aralik": [
+            0,
+            10
+          ],
+          "baslangic_degerleri": [
+            1
+          ],
+          "tolerans": 1e-06,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.006,
+        "ham_cevap": "{\"yontem\": \"newton_raphson\", \"fonksiyon\": \"x^3 - 3x + 1\", \"aralik\": [0, 10], \"baslangic_degerleri\": [1], \"tolerans\": 0.000001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0051868,
+        "uretim_sn": 0.932379,
+        "girdi_token": 246,
+        "cikti_token": 70
+      },
+      {
+        "asama": "konu_formu:kok_bulma:b",
+        "alt_soru": "f(x) = x^3 - 3x + 1 denklemi için x0 = 0 başlangıç değeriyle Newton-Raphson yöntemini 10^-6 toleransla uygulayarak kökü bulunuz.",
+        "cevap": {
+          "yontem": "newton_raphson",
+          "fonksiyon": "x^3 - 3x + 1",
+          "aralik": [
+            0,
+            10
+          ],
+          "baslangic_degerleri": [
+            0
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 0.975,
+        "ham_cevap": "{\"yontem\": \"newton_raphson\", \"fonksiyon\": \"x^3 - 3x + 1\", \"aralik\": [0, 10], \"baslangic_degerleri\": [0], \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0056173,
+        "uretim_sn": 0.913852,
+        "girdi_token": 244,
+        "cikti_token": 70
+      }
+    ],
+    "konu_model": "kok_bulma",
+    "konu": "kok_bulma",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "karar",
+        "metin": "x0 = 1 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Gerekçesini açıklayınız."
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "x0 = 0 başlangıç değeriyle Newton-Raphson yöntemini 10^-6 toleransla uygulayarak kökü bulunuz."
+      }
+    ],
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 1e-06 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Karar: Hayır, uygulanamaz.</b> Gerekçe: 1. iterasyonda f'(x) = 0 ≈ 0: teğet yatay, x eksenini kesmiyor (sıfıra bölme). Uyarı: Türevin sıfır olduğu bir noktaya gelindi; farklı bir başlangıç değeri deneyin.",
+        "<b>Kök:</b> x ≈ 0.3472963532"
+      ]
+    },
+    "_sinif_turu": "kok_bulma"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Karar: Hayır, uygulanamaz. Gerekçe: 1. iterasyonda f'(x) = 0 ≈ 0: teğet yatay, x eksenini kesmiyor (sıfıra bölme). Uyarı: Türevin sıfır olduğu bir noktaya gelindi; farklı bir başlangıç değeri deneyin. Bu şık bir karar sorusu: yöntem soruda verilen değerlerle çalıştırıldı ve karar yöntemin kendi kontrollerinden (durma nedeni, ön koşullar) kod tarafından çıkarıldı. İfade çözümleme 'x^3 - 3x + 1' → x**3 - 3*x + 1 Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor Türev (sembolik) f'(x) = 3*x**2 - 3 Durma nedeni: 1. iterasyonda f'(x) = 0 ≈ 0: teğet yatay, x eksenini kesmiyor (sıfıra bölme). Uyarı: Türevin sıfır olduğu bir noktaya gelindi; farklı bir başlangıç değeri deneyin.",
+      "sayilar": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "b": {
+      "metin": "Kök: x ≈ 0.3472963532 Yöntemlerin karşılaştırması: (a) newton_raphson: 0 iterasyon, 2 fonksiyon değerlendirmesi;  (b) newton_raphson: 3 iterasyon, 7 fonksiyon değerlendirmesi. İfade çözümleme 'x^3 - 3x + 1' → x**3 - 3*x + 1 Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor Türev (sembolik) f'(x) = 3*x**2 - 3 Durma nedeni: 3. iterasyonda |f(x)| = 5.725e-09 < tol = 1e-06. Artık: |f(0.34729635)| = 5.72e-09;  3 iterasyon, 7 fonksiyon değerlendirmesi.",
+      "sayilar": [
+        0.3472963532
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 2,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "uygulanabilirlik",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "dogru"
+      },
+      {
+        "sik": "b",
+        "ad": "kök",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1138,
+    "tepe_vram_mib": 3730,
+    "eklenen_vram_mib": 2592,
+    "tepe_ram_rss_mib": 1122.9,
+    "tepe_ram_uss_mib": 917.9,
+    "ornek_sayisi": 23,
+    "sure_sn": 7.29,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

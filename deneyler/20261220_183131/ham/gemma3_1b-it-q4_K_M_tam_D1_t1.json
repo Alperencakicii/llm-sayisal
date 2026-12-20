@@ -1,0 +1,170 @@
+{
+  "soru": {
+    "id": "D1",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "jacobi",
+    "soru": "10x1 - x2 + 2x3 = 6, -x1 + 11x2 - x3 + 3x4 = 25, 2x1 - x2 + 10x3 - x4 = -11, 3x2 - x3 + 8x4 = 15 sistemini Jacobi yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3, x4)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          2.0,
+          -1.0,
+          1.0
+        ],
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve (doğrudan çözüm); A·x = b kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T19:06:37",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "10x1 - x2 + 2x3 = 6, -x1 + 11x2 - x3 + 3x4 = 25, 2x1 - x2 + 10x3 - x4 = -11, 3x2 - x3 + 8x4 = 15 sistemini Jacobi yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "Sistemdeki değişkenleri çözerek, verilen denklemleri karşılaştırarak bir çözüm bulacağız.",
+          "verilenler": [],
+          "istenen": "x1, x2, x3, x4'ün değerlerini bulunuz."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"Sistemdeki değişkenleri çözerek, verilen denklemleri karşılaştırarak bir çözüm bulacağız.\",\n  \"verilenler\": [],\n  \"istenen\": \"x1, x2, x3, x4'ün değerlerini bulunuz.\"\n}",
+        "yukleme_sn": 0.0054098,
+        "uretim_sn": 0.668601,
+        "girdi_token": 436,
+        "cikti_token": 80,
+        "sure_sn": 1.001
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem",
+        "cevap": {
+          "yontem": "belirtilmemis",
+          "A": [
+            [
+              -1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "b": [
+            -1,
+            1,
+            0,
+            0
+          ],
+          "baslangic": [
+            6,
+            0,
+            0,
+            0
+          ],
+          "omega": 0.0001,
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"A\": [\n    [-1, 0, 0, 0],\n    [0, 1, 0, 0],\n    [0, 0, 1, 0],\n    [0, 0, 0, 1]\n  ],\n  \"b\": [-1, 1, 0, 0],\n  \"baslangic\": [\n    6, 0, 0, 0\n  ],\n  \"omega\": 0.0001,\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0050786,
+        "uretim_sn": 1.267255,
+        "girdi_token": 292,
+        "cikti_token": 162,
+        "sure_sn": 1.377
+      }
+    ],
+    "konu_model": "sabit_nokta",
+    "konu": "dogrusal_sistem",
+    "konu_duzeltme": "Dil modeli soruyu 'sabit_nokta' olarak sınıflandırdı; soruda yalnızca 'Doğrusal sistem' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'dogrusal_sistem' olarak düzeltti.",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Çözüm:</b> x1 ≈ 0.9999897277,  x2 ≈ 2.000015816,  x3 ≈ -1.000012565,  x4 ≈ 1.000019244"
+      ]
+    },
+    "_sinif_turu": "dogrusal_sistem"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözüm: x1 ≈ 0.9999897277,  x2 ≈ 2.000015816,  x3 ≈ -1.000012565,  x4 ≈ 1.000019244 Metinden okundu (kod) modelin A/b'si sorudakinden farklı → A = [[10.0, -1.0, 2.0, 0.0], [-1.0, 11.0, -1.0, 3.0], [2.0, -1.0, 10.0, -1.0], [0.0, 3.0, -1.0, 8.0]], b = [6.0, 25.0, -11.0, 15.0] (x1, x2, x3, x4) Metinden okundu (kod) başlangıç: model [6, 0, 0, 0] → soruda [0.0, 0.0, 0.0, 0.0] Kaynak kontrolü bütün katsayılar soruda geçiyor Metinden okundu (kod) yöntem: soruda yazan jacobi Köşegen baskınlık sağlanıyor Spektral yarıçap ρ(T) 0.42644 Durma nedeni: 13. iterasyonda ||x_(k) - x_(k-1)||∞ = 5.958e-05 < tol = 0.0001. Artık ||Ax − b||∞ = 0.000255 Bağımsız kontrol (doğrudan çözüm): [1.0, 2.0, -1.0, 1.0];  en büyük fark 1.92e-05",
+      "sayilar": [
+        0.9999897277,
+        2.000015816,
+        -1.000012565,
+        1.000019244
+      ]
+    },
+    "-": {
+      "metin": "Çözüm: x1 ≈ 0.9999897277,  x2 ≈ 2.000015816,  x3 ≈ -1.000012565,  x4 ≈ 1.000019244 Metinden okundu (kod) modelin A/b'si sorudakinden farklı → A = [[10.0, -1.0, 2.0, 0.0], [-1.0, 11.0, -1.0, 3.0], [2.0, -1.0, 10.0, -1.0], [0.0, 3.0, -1.0, 8.0]], b = [6.0, 25.0, -11.0, 15.0] (x1, x2, x3, x4) Metinden okundu (kod) başlangıç: model [6, 0, 0, 0] → soruda [0.0, 0.0, 0.0, 0.0] Kaynak kontrolü bütün katsayılar soruda geçiyor Metinden okundu (kod) yöntem: soruda yazan jacobi Köşegen baskınlık sağlanıyor Spektral yarıçap ρ(T) 0.42644 Durma nedeni: 13. iterasyonda ||x_(k) - x_(k-1)||∞ = 5.958e-05 < tol = 0.0001. Artık ||Ax − b||∞ = 0.000255 Bağımsız kontrol (doğrudan çözüm): [1.0, 2.0, -1.0, 1.0];  en büyük fark 1.92e-05",
+      "sayilar": [
+        0.9999897277,
+        2.000015816,
+        -1.000012565,
+        1.000019244
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3, x4)",
+        "tip": "vektor",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1483,
+    "tepe_vram_mib": 2430,
+    "eklenen_vram_mib": 947,
+    "tepe_ram_rss_mib": 1046.1,
+    "tepe_ram_uss_mib": 850.2,
+    "ornek_sayisi": 15,
+    "sure_sn": 4.69,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

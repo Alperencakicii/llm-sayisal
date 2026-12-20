@@ -1,0 +1,63 @@
+{
+  "zaman": "2026-12-20T13:32:05",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "x − 2·sin(x) = 0 denkleminin pozitif kökünü g(x) = 2·sin(x) iterasyon fonksiyonunu kullanarak x₀ = 2 başlangıcından sabit nokta yöntemiyle 10^-5 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kok_bulma",
+        "ozet": "Denklemin pozitif kökünü bulmak.",
+        "verilenler": [],
+        "istenen": "g(x) = 2·sin(x) iterasyon fonksiyonunu kullanarak x₀ = 2 başlangıcından sabit nokta yöntemiyle 10^-5 toleransla bulunuz."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.144,
+      "ham_cevap": "{\n  \"soru_turu\": \"kok_bulma\",\n  \"ozet\": \"Denklemin pozitif kökünü bulmak.\",\n  \"verilenler\": [],\n  \"istenen\": \"g(x) = 2·sin(x) iterasyon fonksiyonunu kullanarak x₀ = 2 başlangıcından sabit nokta yöntemiyle 10^-5 toleransla bulunuz.\"\n}",
+      "yukleme_sn": 0.0058049,
+      "uretim_sn": 0.806623,
+      "girdi_token": 396,
+      "cikti_token": 95
+    },
+    {
+      "asama": "konu_formu:sabit_nokta",
+      "cevap": {
+        "denklemler": [
+          "x − 2·sin(x) = 0",
+          "g(x) = 2·sin(x)"
+        ],
+        "baslangic": [
+          2
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 0.759,
+      "ham_cevap": "{\n  \"denklemler\": [\n    \"x − 2·sin(x) = 0\",\n    \"g(x) = 2·sin(x)\"\n  ],\n  \"baslangic\": [\n    2\n  ],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0050941,
+      "uretim_sn": 0.643788,
+      "girdi_token": 222,
+      "cikti_token": 85
+    }
+  ],
+  "konu_model": "kok_bulma",
+  "konu": "sabit_nokta",
+  "konu_duzeltme": "Dil modeli soruyu 'kok_bulma' olarak sınıflandırdı; soruda yalnızca 'Sabit nokta iterasyonu' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'sabit_nokta' olarak düzeltti.",
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-05 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> x = g(x) biçiminde bir iterasyon fonksiyonu bulunamadı."
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "soru": {
+    "id": "H1",
+    "konu": "integral",
+    "turler": [
+      "sozel"
+    ],
+    "istenen_yontem": "trapez_bilesik",
+    "soru": "Doğrusal hareket eden bir aracın hızı v(t) = 3t^2 − 2t + 1 m/s olarak veriliyor. Aracın t = 0 ile t = 4 saniye arasında aldığı yolu, 8 alt aralıklı bileşik trapez kuralıyla yaklaşık olarak bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "yol (trapez, n=8)",
+        "tip": "sayi",
+        "deger": 52.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "metre; gerçek değer 52"
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile; çapraz kontrol: analitik integral ve trapez hata formülü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T16:43:23",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "Doğrusal hareket eden bir aracın hızı v(t) = 3t^2 − 2t + 1 m/s olarak veriliyor. Aracın t = 0 ile t = 4 saniye arasında aldığı yolu, 8 alt aralıklı bileşik trapez kuralıyla yaklaşık olarak bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "dogrusal_sistem",
+          "ozet": "Aracın 0-4 saniye arasında aldığı yolun uzunluğu aproximasyonla bulunulum.",
+          "verilenler": [
+            {
+              "ad": "t",
+              "deger": "4",
+              "birim": "saniye"
+            },
+            {
+              "ad": "t",
+              "deger": "0",
+              "birim": "saniye"
+            },
+            {
+              "ad": "v",
+              "deger": "3",
+              "birim": "m/s"
+            }
+          ],
+          "istenen": "Aracın 0-4 saniye arasında aldığı yolun uzunluğunu aproximasyonla bulunulum."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "ham_cevap": "{\"soru_turu\": \"dogrusal_sistem\", \"ozet\": \"Aracın 0-4 saniye arasında aldığı yolun uzunluğu aproximasyonla bulunulum.\", \"verilenler\": [{\"ad\": \"t\", \"deger\": \"4\", \"birim\": \"saniye\"}, {\"ad\": \"t\", \"deger\": \"0\", \"birim\": \"saniye\"}, {\"ad\": \"v\", \"deger\": \"3\", \"birim\": \"m/s\"}], \"istenen\": \"Aracın 0-4 saniye arasında aldığı yolun uzunluğunu aproximasyonla bulunulum.\"}",
+        "yukleme_sn": 0.0056592,
+        "uretim_sn": 1.675846,
+        "girdi_token": 408,
+        "cikti_token": 141,
+        "sure_sn": 1.945
+      },
+      {
+        "asama": "konu_formu:integral",
+        "cevap": {
+          "yontem": "belirtilmemis",
+          "fonksiyon": "v(t) = 3t^2 - 2t + 1",
+          "alt_sinir": 0,
+          "ust_sinir": 4,
+          "n_degerleri": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "ham_cevap": "{\"yontem\": \"belirtilmemis\", \"fonksiyon\": \"v(t) = 3t^2 - 2t + 1\", \"alt_sinir\": 0, \"ust_sinir\": 4, \"n_degerleri\": [0, 1, 2, 3, 4, 5, 6, 7]}",
+        "yukleme_sn": 0.0055748,
+        "uretim_sn": 1.057987,
+        "girdi_token": 254,
+        "cikti_token": 82,
+        "sure_sn": 1.199
+      }
+    ],
+    "konu_model": "dogrusal_sistem",
+    "konu": "integral",
+    "konu_duzeltme": "Dil modeli soruyu 'dogrusal_sistem' olarak sınıflandırdı; soruda yalnızca 'Sayısal integral' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'integral' olarak düzeltti.",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>n = 8:</b> 52.5"
+      ]
+    },
+    "_sinif_turu": "integral"
+  },
+  "cevap": {
+    "a": {
+      "metin": "n = 8: 52.5 İfade çözümleme 'v(t) = 3t^2 - 2t + 1' → 3*t**2 - 2*t + 1 Metinden okundu (kod) yöntem: soruda yazan trapez_bilesik Metinden okundu (kod) n: model [1, 2, 3, 4, 5, 6, 7] → soruda yazan [8] Kaynak kontrolü sınırlar [0, 4], n = [8] Bağımsız kontrol (sembolik integral): 52;  en büyük n için gerçek hata 0.5.",
+      "sayilar": [
+        8.0,
+        52.5
+      ]
+    },
+    "-": {
+      "metin": "n = 8: 52.5 İfade çözümleme 'v(t) = 3t^2 - 2t + 1' → 3*t**2 - 2*t + 1 Metinden okundu (kod) yöntem: soruda yazan trapez_bilesik Metinden okundu (kod) n: model [1, 2, 3, 4, 5, 6, 7] → soruda yazan [8] Kaynak kontrolü sınırlar [0, 4], n = [8] Bağımsız kontrol (sembolik integral): 52;  en büyük n için gerçek hata 0.5.",
+      "sayilar": [
+        8.0,
+        52.5
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "yol (trapez, n=8)",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1300,
+    "tepe_vram_mib": 3830,
+    "eklenen_vram_mib": 2530,
+    "tepe_ram_rss_mib": 1093.4,
+    "tepe_ram_uss_mib": 890.2,
+    "ornek_sayisi": 19,
+    "sure_sn": 5.93,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

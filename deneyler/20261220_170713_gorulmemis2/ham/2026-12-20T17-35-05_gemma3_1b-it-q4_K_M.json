@@ -1,0 +1,61 @@
+{
+  "zaman": "2026-12-20T17:35:05",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "u = (u^2 + v^2 + 8)/10 ve v = (u·v^2 + u + 8)/10 doğrusal olmayan sistemini (u, v) = (0, 0) başlangıcıyla sabit nokta iterasyonu kullanarak 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kavram_aciklama",
+        "ozet": "Bu problem, doğrusal olmayan bir sistemin sabit nokta iterasyonu ile çözümü bulmayı amaçlamaktadır.",
+        "verilenler": [],
+        "istenen": "u ve v'nin çözümlerini 10^-5 toleransla bulun."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"soru_turu\": \"kavram_aciklama\",\n  \"ozet\": \"Bu problem, doğrusal olmayan bir sistemin sabit nokta iterasyonu ile çözümü bulmayı amaçlamaktadır.\",\n  \"verilenler\": [],\n  \"istenen\": \"u ve v'nin çözümlerini 10^-5 toleransla bulun.\"\n}",
+      "yukleme_sn": 0.0049259,
+      "uretim_sn": 0.736966,
+      "girdi_token": 404,
+      "cikti_token": 85,
+      "sure_sn": 1.057
+    },
+    {
+      "asama": "konu_formu:sabit_nokta",
+      "cevap": {
+        "denklemler": [
+          "u = (u^2 + v^2 + 8) / 10",
+          "v = (u·v^2 + u + 8) / 10"
+        ],
+        "baslangic": [],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\"denklemler\": [\n    \"u = (u^2 + v^2 + 8) / 10\",\n    \"v = (u·v^2 + u + 8) / 10\"\n],\n\"baslangic\": [],\n\"tolerans\": 0.0001,\n\"max_iter\": 100\n}",
+      "yukleme_sn": 0.0052264,
+      "uretim_sn": 0.640815,
+      "girdi_token": 230,
+      "cikti_token": 86,
+      "sure_sn": 0.735
+    }
+  ],
+  "konu_model": "kavram_aciklama",
+  "konu": "sabit_nokta",
+  "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Sabit nokta iterasyonu' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'sabit_nokta' olarak düzeltti.",
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-05 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> başlangıç değeri sayısı denklem sayısına eşit değil."
+    ]
+  }
+}

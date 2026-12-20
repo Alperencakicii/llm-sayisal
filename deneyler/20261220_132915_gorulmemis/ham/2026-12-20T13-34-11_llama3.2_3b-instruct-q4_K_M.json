@@ -1,0 +1,14 @@
+{
+  "zaman": "2026-12-20T13:34:11",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "x − 2·sin(x) = 0 denkleminin pozitif kökünü g(x) = 2·sin(x) iterasyon fonksiyonunu kullanarak x₀ = 2 başlangıcından sabit nokta yöntemiyle 10^-5 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [],
+  "hata": "LLM HATASI: Unterminated string starting at: line 1 column 283 (char 282)"
+}

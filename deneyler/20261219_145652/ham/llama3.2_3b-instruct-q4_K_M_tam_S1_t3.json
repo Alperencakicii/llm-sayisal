@@ -1,0 +1,119 @@
+{
+  "soru": {
+    "id": "S1",
+    "konu": "sabit_nokta",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 alarak 10^-4 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "sabit nokta x*",
+        "tip": "sayi",
+        "deger": 0.7390851332151607,
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "x − cos x = 0 için sıkı bisection; çapraz kontrol cos(x*) = x*"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:38:06",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 alarak 10^-4 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 ile 10^-4 toleransla çözme",
+          "verilenler": [
+            {
+              "ad": "x0",
+              "deger": "1",
+              "birim": ""
+            },
+            {
+              "ad": "tolerans",
+              "deger": "10^-4",
+              "birim": ""
+            }
+          ],
+          "istenen": "x degeri 10^-4 toleransla yakınsan mı?"
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.649,
+        "ham_cevap": "{\"soru_turu\": \"sabit_nokta\", \"ozet\": \"x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 ile 10^-4 toleransla çözme\", \"verilenler\": [{\"ad\": \"x0\", \"deger\": \"1\", \"birim\": \"\"}, {\"ad\": \"tolerans\", \"deger\": \"10^-4\", \"birim\": \"\"}], \"istenen\": \"x degeri 10^-4 toleransla yakınsan mı?\"}",
+        "yukleme_sn": 0.0066721,
+        "uretim_sn": 1.501231,
+        "girdi_token": 368,
+        "cikti_token": 121
+      },
+      {
+        "asama": "konu_formu:sabit_nokta",
+        "cevap": {
+          "denklemler": [
+            "x = cos(x)",
+            "x0 = 1"
+          ],
+          "baslangic": [
+            -0.5403023058681398
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 0.749,
+        "ham_cevap": "{\"denklemler\": [\"x = cos(x)\", \"x0 = 1\"], \"baslangic\": [-0.5403023058681398], \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0057528,
+        "uretim_sn": 0.633178,
+        "girdi_token": 198,
+        "cikti_token": 54
+      }
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> başlangıç değerleri soruda yok ([-0.5403023058681398])."
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "sabit nokta x*",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 4043,
+    "tepe_vram_mib": 4043,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 7069.2,
+    "tepe_ram_uss_mib": 6869.0,
+    "ornek_sayisi": 8,
+    "sure_sn": 2.84,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

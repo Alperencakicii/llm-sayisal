@@ -1,0 +1,213 @@
+{
+  "soru": {
+    "id": "D3",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "hata_teshisi",
+      "coklu"
+    ],
+    "istenen_yontem": "jacobi",
+    "soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. (a) Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. (b) Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "deger": "yakinsamaz",
+        "anahtar_noktalar": [
+          "köşegen baskın değil",
+          "spektral yarıçap > 1",
+          "ıraksar"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          1.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": "sıra değiştirince köşegen baskın"
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; spektral yarıçap numpy.linalg.eigvals ile"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T23:51:49",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. (a) Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. (b) Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "Jacobi yöntemi ile sistemin çözümü.",
+          "verilenler": [
+            {
+              "ad": "x",
+              "deger": ": 3",
+              "birim": ""
+            }
+          ],
+          "istenen": "Jacobi yöntemiyle sistemin çözümü."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.534,
+        "ham_cevap": "{\n\"soru_turu\": \"sabit_nokta\",\n\"ozet\": \"Jacobi yöntemi ile sistemin çözümü.\",\n\"verilenler\": [{ \"ad\": \"x\", \"deger\": \": 3\", \"birim\": \"\" }],\n\"istenen\": \"Jacobi yöntemiyle sistemin çözümü.\"\n}",
+        "yukleme_sn": 0.0055652,
+        "uretim_sn": 1.128973,
+        "girdi_token": 424,
+        "cikti_token": 78
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem:a",
+        "alt_soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. 10^-5 toleransla",
+        "cevap": {
+          "yontem": "belirtilmemis",
+          "A": [
+            [
+              3
+            ],
+            [
+              1
+            ]
+          ],
+          "b": [
+            3,
+            1
+          ],
+          "baslangic": [
+            2,
+            0
+          ],
+          "omega": 0,
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.474,
+        "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"A\": [\n    [3],\n    [1]\n  ],\n  \"b\": [\n    3,\n    1\n  ],\n  \"baslangic\": [\n    2,\n    0\n  ],\n  \"omega\": 0,\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0056617,
+        "uretim_sn": 1.358706,
+        "girdi_token": 254,
+        "cikti_token": 104
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem:b",
+        "alt_soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+        "cevap": {
+          "yontem": "belirtilmemis",
+          "A": [
+            [
+              3
+            ],
+            [
+              1
+            ]
+          ],
+          "b": [
+            3,
+            1
+          ],
+          "baslangic": [
+            0,
+            0
+          ],
+          "omega": 0,
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.505,
+        "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"A\": [\n    [3],\n    [1]\n  ],\n  \"b\": [\n    3,\n    1\n  ],\n  \"baslangic\": [\n    0,\n    0\n  ],\n  \"omega\": 0,\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0059224,
+        "uretim_sn": 1.379121,
+        "girdi_token": 245,
+        "cikti_token": 104
+      }
+    ],
+    "konu_model": "sabit_nokta",
+    "konu": "dogrusal_sistem",
+    "konu_duzeltme": "Dil modeli soruyu 'sabit_nokta' olarak sınıflandırdı; soruda yalnızca 'Doğrusal sistem' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'dogrusal_sistem' olarak düzeltti.",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "karar",
+        "metin": "Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz."
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz."
+      }
+    ],
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 1e-05 (soru metninden)",
+      "tolerans 0.0001 → 1e-05 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> A kare değil veya b'nin boyutu uyumsuz (A: [1, 1], b: 2).",
+        "<b>Çözülemedi:</b> A kare değil veya b'nin boyutu uyumsuz (A: [1, 1], b: 2)."
+      ]
+    },
+    "_sinif_turu": "dogrusal_sistem"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözülemedi: A kare değil veya b'nin boyutu uyumsuz (A: [1, 1], b: 2). Karar verilemedi: yöntem soruda verilen değerlerle çalıştırılamadı.",
+      "sayilar": []
+    },
+    "b": {
+      "metin": "Çözülemedi: A kare değil veya b'nin boyutu uyumsuz (A: [1, 1], b: 2). ",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1481,
+    "tepe_vram_mib": 2393,
+    "eklenen_vram_mib": 912,
+    "tepe_ram_rss_mib": 1054.8,
+    "tepe_ram_uss_mib": 852.4,
+    "ornek_sayisi": 22,
+    "sure_sn": 7.09,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

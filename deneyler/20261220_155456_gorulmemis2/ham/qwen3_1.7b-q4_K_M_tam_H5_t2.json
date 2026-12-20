@@ -1,0 +1,145 @@
+{
+  "soru": {
+    "id": "H5",
+    "konu": "kok_bulma",
+    "turler": [
+      "sozel"
+    ],
+    "istenen_yontem": "regula_falsi",
+    "soru": "Yukarı doğru atılan bir topun yerden yüksekliği h(t) = 20t − 4,9t^2 + 2 metredir. Topun yere çarptığı anı, 4 ile 5 saniye arasında regula falsi (yanlış konum) yöntemiyle 10^-4 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "çarpma anı t",
+        "tip": "sayi",
+        "deger": 4.179295819988528,
+        "mutlak_tol": 0.0001,
+        "aciklama": "saniye"
+      }
+    ],
+    "referans_yontemi": "ikinci derece denklem formülü (analitik)"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T16:08:02",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "Yukarı doğru atılan bir topun yerden yüksekliği h(t) = 20t − 4,9t^2 + 2 metredir. Topun yere çarptığı anı, 4 ile 5 saniye arasında regula falsi (yanlış konum) yöntemiyle 10^-4 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "integral",
+          "ozet": "Topun yere çarptığı anı, 4 ile 5 saniye arasında regula falsi yöntemiyle 10^-4 toleransla bulunuz.",
+          "verilenler": [
+            {
+              "ad": "h",
+              "deger": "20t − 4,9t^2 + 2",
+              "birim": "metre"
+            },
+            {
+              "ad": "t",
+              "deger": "4",
+              "birim": "saniye"
+            },
+            {
+              "ad": "t",
+              "deger": "5",
+              "birim": "saniye"
+            }
+          ],
+          "istenen": "Topun yere çarptığı an"
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "ham_cevap": "{\n  \"soru_turu\": \"integral\",\n  \"ozet\": \"Topun yere çarptığı anı, 4 ile 5 saniye arasında regula falsi yöntemiyle 10^-4 toleransla bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"h\", \"deger\": \"20t − 4,9t^2 + 2\", \"birim\": \"metre\"},\n    {\"ad\": \"t\", \"deger\": \"4\", \"birim\": \"saniye\"},\n    {\"ad\": \"t\", \"deger\": \"5\", \"birim\": \"saniye\"}\n  ],\n  \"istenen\": \"Topun yere çarptığı an\"\n}",
+        "yukleme_sn": 0.0060575,
+        "uretim_sn": 1.363211,
+        "girdi_token": 450,
+        "cikti_token": 163,
+        "sure_sn": 1.623
+      },
+      {
+        "asama": "konu_formu:kok_bulma",
+        "cevap": {
+          "yontem": "regula_falsi",
+          "fonksiyon": "h(t) = 20t - 4.9t² + 2",
+          "aralik": [
+            4,
+            5
+          ],
+          "baslangic_degerleri": [
+            4,
+            5
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "ham_cevap": "{\n  \"yontem\": \"regula_falsi\",\n  \"fonksiyon\": \"h(t) = 20t - 4.9t² + 2\",\n  \"aralik\": [4, 5],\n  \"baslangic_degerleri\": [4, 5],\n  \"tolerans\": 1e-4,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0054287,
+        "uretim_sn": 0.715901,
+        "girdi_token": 291,
+        "cikti_token": 92,
+        "sure_sn": 0.816
+      }
+    ],
+    "konu_model": "integral",
+    "konu": "kok_bulma",
+    "konu_duzeltme": "Dil modeli soruyu 'integral' olarak sınıflandırdı; soruda yalnızca 'Kök bulma' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'kok_bulma' olarak düzeltti.",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Kök:</b> t ≈ 4.179292561"
+      ]
+    },
+    "_sinif_turu": "kok_bulma"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Kök: t ≈ 4.179292561 İfade çözümleme 'h(t) = 20t - 4.9t² + 2' → -4.9*t**2 + 20*t + 2 Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor f(a)·f(b) < 0  [4, 5] 3.6 · -20.5 Durma nedeni: 6. iterasyonda |f(c)| = 6.830e-05 < tol = 0.0001. Artık: |f(4.1792926)| = 6.83e-05;  6 iterasyon, 8 fonksiyon değerlendirmesi. Uyarı: Takılma: 'b' ucu art arda 5 iterasyon boyunca değişmedi. Yöntem köke tek taraftan yaklaşıyor; aralık daralmıyor ve yakınsama yavaşlayabilir.",
+      "sayilar": [
+        4.179292561
+      ]
+    },
+    "-": {
+      "metin": "Kök: t ≈ 4.179292561 İfade çözümleme 'h(t) = 20t - 4.9t² + 2' → -4.9*t**2 + 20*t + 2 Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor f(a)·f(b) < 0  [4, 5] 3.6 · -20.5 Durma nedeni: 6. iterasyonda |f(c)| = 6.830e-05 < tol = 0.0001. Artık: |f(4.1792926)| = 6.83e-05;  6 iterasyon, 8 fonksiyon değerlendirmesi. Uyarı: Takılma: 'b' ucu art arda 5 iterasyon boyunca değişmedi. Yöntem köke tek taraftan yaklaşıyor; aralık daralmıyor ve yakınsama yavaşlayabilir.",
+      "sayilar": [
+        4.179292561
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "çarpma anı t",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1324,
+    "tepe_vram_mib": 3057,
+    "eklenen_vram_mib": 1733,
+    "tepe_ram_rss_mib": 1098.1,
+    "tepe_ram_uss_mib": 896.9,
+    "ornek_sayisi": 16,
+    "sure_sn": 4.94,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

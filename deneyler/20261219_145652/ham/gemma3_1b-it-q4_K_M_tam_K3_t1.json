@@ -1,0 +1,127 @@
+{
+  "soru": {
+    "id": "K3",
+    "konu": "kok_bulma",
+    "turler": [
+      "hata_teshisi",
+      "cok_sikli"
+    ],
+    "istenen_yontem": "newton_raphson",
+    "soru": "f(x) = x^3 - 3x + 1 denklemi için (a) x0 = 1 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Gerekçesini açıklayınız. (b) x0 = 0 başlangıç değeriyle Newton-Raphson yöntemini 10^-6 toleransla uygulayarak kökü bulunuz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "uygulanabilirlik",
+        "tip": "karar",
+        "deger": "uygulanamaz",
+        "anahtar_noktalar": [
+          "f'(1) = 0",
+          "teğet yatay",
+          "sıfıra bölme"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "kök",
+        "tip": "sayi",
+        "deger": 0.3472963553338606,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "f'(x) analitik; kök sıkı bisection, çapraz kontrol numpy.roots"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:19:49",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "f(x) = x^3 - 3x + 1 denklemi için (a) x0 = 1 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Gerekçesini açıklayınız. (b) x0 = 0 başlangıç değeriyle Newton-Raphson yöntemini 10^-6 toleransla uygulayarak kökü bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "Newton-Raphson yöntemi ile denklemin kökünü bulmak için kullanılabilir.",
+          "verilenler": [],
+          "istenen": "Newton-Raphson yöntemini x0 = 1 ile uygulama ve 10^-6 toleransla kökü bulma."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.884,
+        "ham_cevap": "{\n\"soru_turu\": \"sabit_nokta\",\n\"ozet\": \"Newton-Raphson yöntemi ile denklemin kökünü bulmak için kullanılabilir.\",\n\"verilenler\": [],\n\"istenen\": \"Newton-Raphson yöntemini x0 = 1 ile uygulama ve 10^-6 toleransla kökü bulma.\"\n}",
+        "yukleme_sn": 0.0055989,
+        "uretim_sn": 0.772426,
+        "girdi_token": 420,
+        "cikti_token": 87
+      },
+      {
+        "asama": "konu_formu:sabit_nokta",
+        "cevap": {
+          "denklemler": [
+            "f(x) = x^3 - 3x + 1"
+          ],
+          "baslangic": [
+            1
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.741,
+        "ham_cevap": "{\n  \"denklemler\": [\n    \"f(x) = x^3 - 3x + 1\"\n  ],\n  \"baslangic\": [\n    1\n  ],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0050251,
+        "uretim_sn": 0.611512,
+        "girdi_token": 246,
+        "cikti_token": 73
+      }
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> 6. iterasyonda |x| = 3.12e+34: iterasyon ıraksıyor."
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "uygulanabilirlik",
+        "tip": "karar",
+        "durum": "yanlis",
+        "elle_kontrol": true
+      },
+      {
+        "sik": "b",
+        "ad": "kök",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2367,
+    "tepe_vram_mib": 2367,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 1909.8,
+    "tepe_ram_uss_mib": 1701.6,
+    "ornek_sayisi": 6,
+    "sure_sn": 1.76,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

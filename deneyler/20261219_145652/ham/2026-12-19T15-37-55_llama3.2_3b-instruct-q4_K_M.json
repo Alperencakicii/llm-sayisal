@@ -1,0 +1,60 @@
+{
+  "zaman": "2026-12-19T15:37:55",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "x^2 - 2 = 0 denkleminin pozitif kökünü (a) x0 = 1, x1 = 2 başlangıç değerleriyle Secant, (b) [1, 2] aralığında Regula Falsi, (c) x0 = 0, x1 = 1, x2 = 2 değerleriyle Müller yöntemiyle 10^-6 toleransla bulunuz. Yöntemleri iterasyon sayısı bakımından karşılaştırınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kok_bulma",
+        "ozet": "x^2 - 2 = 0 denkleminin pozitif kökünü bulmak",
+        "verilenler": [],
+        "istenen": "Denkleminin pozitif kökünü bulan iki farklı yöntemle 10^-6 toleransla bulan iterasyon sayısını karşılaştırın."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.17,
+      "ham_cevap": "{\"soru_turu\": \"kok_bulma\", \"ozet\": \"x^2 - 2 = 0 denkleminin pozitif kökünü bulmak\", \"verilenler\": [], \"istenen\": \"Denkleminin pozitif kökünü bulan iki farklı yöntemle 10^-6 toleransla bulan iterasyon sayısını karşılaştırın.\"}",
+      "yukleme_sn": 0.0061409,
+      "uretim_sn": 1.025417999,
+      "girdi_token": 446,
+      "cikti_token": 83
+    },
+    {
+      "asama": "konu_formu:kok_bulma",
+      "cevap": {
+        "yontem": "secant",
+        "fonksiyon": "x^2 - 2 = 0",
+        "aralik": [
+          1,
+          2
+        ],
+        "baslangic_degerleri": [
+          1,
+          2
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.01,
+      "ham_cevap": "{\"yontem\": \"secant\", \"fonksiyon\": \"x^2 - 2 = 0\", \"aralik\": [1, 2], \"baslangic_degerleri\": [1, 2], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0068124,
+      "uretim_sn": 0.918869,
+      "girdi_token": 298,
+      "cikti_token": 69
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Kök:</b> x ≈ 1.414211438"
+    ]
+  }
+}

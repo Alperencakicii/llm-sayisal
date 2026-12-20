@@ -1,0 +1,34 @@
+{
+  "zaman": "2026-12-20T19:22:04",
+  "kosul": "yalin",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "Bir fabrika üç ürün üretmektedir; x, y ve z bu ürünlerin günlük üretim miktarlarıdır (ton). Kesim tezgâhı için 5x + y + z = 10 saat, montaj hattı için x + 4y + z = 12 saat, paketleme için x + y + 6z = 21 saat tam olarak kullanılmaktadır. Günlük üretim miktarlarını Gauss-Seidel yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla bulunuz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 12.705,
+      "ham_cevap": "Bu problemi çözmek için, Gauss-Seidel yöntemi kullanacağız. Bu yöntemde, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanırız.\n\n**Formül:**\n\nx_{n+1} = (10 - 5x_n - y_n - z_n) / 5\ny_{n+1} = (12 - x_n - 4y_n - z_n) / 4\nz_{n+1} = (21 - x_n - y_n - 6z_n) / 6\n\n**Sıfır Başlangıç Vektörü:**\n\nx_0 = 0\ny_0 = 0\nz_0 = 0\n\n**Tolerans:**\n\ntol = 10^-4\n\n**Iterasyonlar:**\n\n1. x_1 = (10 - 5x_0 - y_0 - z_0) / 5 = (10 - 0 - 0 - 0) / 5 = 2\n2. y_1 = (12 - x_0 - 4y_0 - z_0) / 4 = (12 - 0 - 0 - 0) / 4 = 3\n3. z_1 = (21 - x_0 - y_0 - 6z_0) / 6 = (21 - 0 - 0 - 0) / 6 = 3.5\n4. x_2 = (10 - 5x_1 - y_1 - z_1) / 5 = (10 - 10 - 3 - 3.5) / 5 = -0.2\n5. y_2 = (12 - x_1 - 4y_1 - z_1) / 4 = (12 - 10 - 12 - 3.5) / 4 = -2.75\n6. z_2 = (21 - x_1 - y_1 - 6z_1) / 6 = (21 - 10 - 3 - 21) / 6 = -1.17\n7. x_3 = (10 - 5x_2 - y_2 - z_2) / 5 = (10 - (-0.2) - (-2.75) - (-1.17)) / 5 = 2.43\n8. y_3 = (12 - x_2 - 4y_2 - z_2) / 4 = (12 - (-0.2) - (-11.00) - (-1.17)) / 4 = 3.43\n9. z_3 = (21 - x_2 - y_2 - 6z_2) / 6 = (21 - (-0.2) - (-11.00) - (-6.93)) / 6 = 3.83\n10. x_4 = (10 - 5x_3 - y_3 - z_3) / 5 = (10 - 12.15 - 3.43 - 3.83) / 5 = -0.08\n11. y_4 = (12 - x_3 - 4y_3 - z_3) / 4 = (12 - 2.43 - 14.12 - 3.83) / 4 = -2.73\n12. z_4 = (21 - x_3 - y_3 - 6z_3) / 6 = (21 - 2.43 - 3.43 - 22.98) / 6 = -1.17\n13. x_5 = (10 - 5x_4 - y_4 - z_4) / 5 = (10 - (-0.08) - (-2.73) - (-1.17)) / 5 = 2.43\n14. y_5 = (12 - x_4 - 4y_4 - z_4) / 4 = (12 - (-0.08) - (-11.00) - (-1.17)) / 4 = 3.43\n15. z_5 = (21 - x_4 - y_4 - 6z_4) / 6 = (21 - (-0.08) - (-2.73) - (-6.93)) / 6 = 3.83\n\nBu iterasyonlar, değişkenlerin değerlerini yakalamamış, toleransın daha yüksek olduğu için daha fazla iterasyon yapabiliriz.\n\n**Son Cevap:**\n\nx ≈ 2.43; y ≈ 3.43; z ≈ 3.83",
+      "yukleme_sn": 0.0054354,
+      "uretim_sn": 12.482057,
+      "girdi_token": 272,
+      "cikti_token": 1040
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "",
+    "sayilar": [],
+    "sonuc_satiri_var": false,
+    "yarim_kaldi": false
+  }
+}

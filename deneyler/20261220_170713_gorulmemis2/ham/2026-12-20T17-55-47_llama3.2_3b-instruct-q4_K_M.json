@@ -1,0 +1,105 @@
+{
+  "zaman": "2026-12-20T17:55:47",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "e^x fonksiyonunun [0, 1] aralığındaki integralini (a) basit trapez kuralıyla, (b) dört alt aralıklı bileşik trapez kuralıyla yaklaşık olarak hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "integral",
+        "ozet": "E^x fonksiyonunun [0, 1] aralığındaki integralini hesaplamak",
+        "verilenler": [
+          {
+            "ad": "x",
+            "deger": "0",
+            "birim": ""
+          },
+          {
+            "ad": "x",
+            "deger": "1",
+            "birim": ""
+          }
+        ],
+        "istenen": "E^x fonksiyonunun [0, 1] aralığındaki integralini hesaplayınız."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"soru_turu\": \"integral\", \"ozet\": \"E^x fonksiyonunun [0, 1] aralığındaki integralini hesaplamak\", \"verilenler\": [{\"ad\": \"x\", \"deger\": \"0\", \"birim\": \"\"}, {\"ad\": \"x\", \"deger\": \"1\", \"birim\": \"\"}], \"istenen\": \"E^x fonksiyonunun [0, 1] aralığındaki integralini hesaplayınız.\"}",
+      "yukleme_sn": 0.0056871,
+      "uretim_sn": 1.342444,
+      "girdi_token": 387,
+      "cikti_token": 108,
+      "sure_sn": 1.609
+    },
+    {
+      "asama": "konu_formu:integral:a",
+      "alt_soru": "e^x fonksiyonunun [0, 1] aralığındaki integralini basit trapez kuralıyla hesaplayınız.",
+      "cevap": {
+        "yontem": "trapez_basit",
+        "fonksiyon": "e^x",
+        "alt_sinir": 0,
+        "ust_sinir": 1,
+        "n_degerleri": [
+          100
+        ]
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"yontem\": \"trapez_basit\", \"fonksiyon\": \"e^x\", \"alt_sinir\": 0, \"ust_sinir\": 1, \"n_degerleri\": [100]}",
+      "yukleme_sn": 0.0051161,
+      "uretim_sn": 0.58425,
+      "girdi_token": 211,
+      "cikti_token": 48,
+      "sure_sn": 0.706
+    },
+    {
+      "asama": "konu_formu:integral:b",
+      "alt_soru": "e^x fonksiyonunun [0, 1] aralığındaki integralini dört alt aralıklı bileşik trapez kuralıyla yaklaşık olarak hesaplayınız.",
+      "cevap": {
+        "yontem": "trapez_bilesik",
+        "fonksiyon": "e^x",
+        "alt_sinir": 0,
+        "ust_sinir": 1,
+        "n_degerleri": [
+          4,
+          8,
+          12,
+          16
+        ]
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"yontem\": \"trapez_bilesik\", \"fonksiyon\": \"e^x\", \"alt_sinir\": 0, \"ust_sinir\": 1, \"n_degerleri\": [4, 8, 12, 16]}",
+      "yukleme_sn": 0.0056374,
+      "uretim_sn": 0.692613,
+      "girdi_token": 220,
+      "cikti_token": 57,
+      "sure_sn": 0.784
+    }
+  ],
+  "konu_model": "integral",
+  "konu": "integral",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "hesap",
+      "metin": "basit trapez kuralıyla,"
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "dört alt aralıklı bileşik trapez kuralıyla yaklaşık olarak hesaplayınız."
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>n = 1:</b> 1.859140914",
+      "<b>Çözülemedi:</b> integral sınırları veya n değerleri soruda geçmiyor ([4, 8, 12, 16])."
+    ]
+  }
+}

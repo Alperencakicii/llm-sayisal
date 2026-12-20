@@ -1,0 +1,116 @@
+{
+  "soru": {
+    "id": "K4",
+    "konu": "kok_bulma",
+    "turler": [
+      "cok_sikli"
+    ],
+    "istenen_yontem": "secant, regula_falsi, muller",
+    "soru": "x^2 - 2 = 0 denkleminin pozitif kökünü (a) x0 = 1, x1 = 2 başlangıç değerleriyle Secant, (b) [1, 2] aralığında Regula Falsi, (c) x0 = 0, x1 = 1, x2 = 2 değerleriyle Müller yöntemiyle 10^-6 toleransla bulunuz. Yöntemleri iterasyon sayısı bakımından karşılaştırınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "kök (Secant)",
+        "tip": "sayi",
+        "deger": 1.4142135623730951,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "kök (Regula Falsi)",
+        "tip": "sayi",
+        "deger": 1.4142135623730951,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      },
+      {
+        "sik": "c",
+        "ad": "kök (Müller)",
+        "tip": "sayi",
+        "deger": 1.4142135623730951,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik √2"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:14:55",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "x^2 - 2 = 0 denkleminin pozitif kökünü (a) x0 = 1, x1 = 2 başlangıç değerleriyle Secant, (b) [1, 2] aralığında Regula Falsi, (c) x0 = 0, x1 = 1, x2 = 2 değerleriyle Müller yöntemiyle 10^-6 toleransla bulunuz. Yöntemleri iterasyon sayısı bakımından karşılaştırınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 6.095,
+        "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**1. Problem Tanımı**\n\nx² - 2 = 0 denkleminin pozitif kökünü bulmak isteniyoruz. Bu denklemi çözmek için, iki sayı bulmamız gerekiyor ki, bu sayılar x'in değerlerini verirler. Bu sayıları bulmak için, denklemi şu şekilde yazabiliriz:\n\nx² = 2\n\nBu ifadeyi çözmek için, her iki tarafı 2 ile çarparız:\n\nx² = 2 * x\nx² - 2x = 0\nx(x - 2) = 0\n\nBu durumda, x = 0 veya x = 2'dir.\n\n**2. Yöntem Seçimi ve Karşılaştırması**\n\nBu problemi çözmek için birkaç farklı yöntem kullanabiliriz.  İşte kullanacağım yöntemler ve bunların karşılaştırılması:\n\n*   **Secant Yöntemi:** Basit ve doğrudan bir yöntemdir.  Çözüm arayışını kolaylaştırır.\n*   **Regula Falsi Yöntemi:**  Daha karmaşık bir yöntemdir, ancak daha hassas sonuçlar verebilir.  Özellikle, bir çözüm arayışında daha fazla iterasyon yapmamızı sağlar.\n*   **Müller Yöntemi:**  Daha karmaşık bir yöntemdir, ancak daha hassas sonuçlar verebilir.  Bu yöntemde, bir fonksiyonun (x² - 2)  birim kökünü bulmak için kullanılır.\n\n**3. Yöntemlerin Detaylı Açıklaması ve Karşılaştırılması**\n\n*   **Secant Yöntemi:**\n    *   Denklemi çözmek için, x² = 2'yi her iki tarafın da 2'ye bölerek yazabiliriz: x = 0 veya x = 2.  Bu, çözümümüzü verir.\n    *   **Iterasyon Sayısı:**  Bu yöntem, genellikle çok az iterasyon gerektirir.  Çözüm arayışını hızlandırmak için, bir iterasyonun sonunda çözümü kontrol edebiliriz.\n    *   **Avantajları:** Basit ve hızlı.\n    *   **Dezavantajları:**  Çözüm arayışının doğruluğu, çözüme yakın iterasyonlarda daha yüksek olabilir.\n\n*   **Regula Falsi Yöntemi:**\n    *   Bu yöntem, bir fonksiyonun birim kökünü bulmak için kullanılır.  Bu durumda, x² - 2x = 0 fonksiyonunun birim kökünü bulmak için kullanılır.\n    *   **Iterasyon Sayısı:**  Regula Falsi yöntemi, daha fazla iterasyon gerektirebilir.  Bu, çözüme yakın iterasyonlarda daha yüksek bir hata payı oluşturabilir.\n    *   **Avantajları:**  Daha hassas sonuçlar verebilir.\n    *   **Dezavantajları:**  Secant yönteme göre daha fazla iterasyon gerektirebilir.\n\n*   **Müller Yöntemi:**\n    *   Bu yöntem, bir fonksiyonun birim kökünü bulmak için kullanılır.  Bu durumda, x² - 2'nin birim kökünü bulmak için kullanılır.\n    *   **Iterasyon Sayısı:**  Müller yöntemi, daha fazla iterasyon gerektirebilir.\n    *   **Avantajları:**  Daha hassas sonuçlar verebilir.\n    *   **Dezavantajları:**  Meksik ve Latin Amerika'da yaygın olarak kullanılmaz.\n\n**4. Karşılaştırma ve Sonuç**\n\nBu soruda, **Secant Yöntemi** en hızlı ve en basit çözümü sağlar.  Regula Falsi Yöntemi, daha hassas sonuçlar verebilirken, Müller Yöntemi de oldukça hızlıdır.  Müller Yöntemi, daha fazla iterasyon gerektirebilir.\n\n**5. Sonuç**\n\nSONUÇ: 0, 2",
+        "yukleme_sn": 0.0049484,
+        "uretim_sn": 6.024834,
+        "girdi_token": 245,
+        "cikti_token": 876
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "0, 2",
+      "sayilar": [
+        0.0,
+        2.0
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "kök (Secant)",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "b",
+        "ad": "kök (Regula Falsi)",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "c",
+        "ad": "kök (Müller)",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2413,
+    "tepe_vram_mib": 2413,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 1343.8,
+    "tepe_ram_uss_mib": 1133.5,
+    "ornek_sayisi": 19,
+    "sure_sn": 6.2,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

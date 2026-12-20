@@ -1,0 +1,34 @@
+{
+  "zaman": "2026-12-20T16:34:23",
+  "kosul": "yalin",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "u = (u^2 + v^2 + 8)/10 ve v = (u·v^2 + u + 8)/10 doğrusal olmayan sistemini (u, v) = (0, 0) başlangıcıyla sabit nokta iterasyonu kullanarak 10^-5 toleransla çözünüz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 25.931,
+      "ham_cevap": "Bu soruyu çözmek için, ilk olarak sistemdeki değişkenleri ve tolerans değerini tanımlayalım.\n\nu = (u^2 + v^2 + 8)/10\nv = (u·v^2 + u + 8)/10\n\ntolerans = 10^-5\n\nBu sistemdeki değişkenleri ve tolerans değerini tanımladıktan sonra, sabit nokta iterasyonunu uygulayabiliriz.\n\nIterasyon 1:\nu = (u^2 + v^2 + 8)/10\nv = (u·v^2 + u + 8)/10\n\nu = 0, v = 0\nu = (0^2 + 0^2 + 8)/10 = 0,8\nv = (0·0^2 + 0 + 8)/10 = 0,8\n\nIterasyon 2:\nu = (u^2 + v^2 + 8)/10\nv = (u·v^2 + u + 8)/10\n\nu = 0,8, v = 0,8\nu = (0,8^2 + 0,8^2 + 8)/10 = 0,8192\nv = (0,8·0,8^2 + 0,8 + 8)/10 = 0,8192\n\nIterasyon 3:\nu = (u^2 + v^2 + 8)/10\nv = (u·v^2 + u + 8)/10\n\nu = 0,8192, v = 0,8192\nu = (0,8192^2 + 0,8192^2 + 8)/10 = 0,819808\nv = (0,8192·0,8192^2 + 0,8192 + 8)/10 = 0,819808\n\nIterasyon 4:\nu = (u^2 + v^2 + 8)/10\nv = (u·v^2 + u + 8)/10\n\nu = 0,819808, v = 0,819808\nu = (0,819808^2 + 0,819808^2 + 8)/10 = 0,8198081024\nv = (0,819808·0,819808^2 + 0,819808 + 8)/10 = 0,8198081024\n\nIterasyon 5:\nu = (u^2 + v^2 + 8)/10\nv = (u·v^2 + u + 8)/10\n\nu = 0,8198081024, v = 0,8198081024\nu = (0,8198081024^2 + 0,8198081024^2 + 8)/10 = 0,8198081024\nv = (0,8198081024·0,8198081024 + 0,8198081024 + 8)/10 = 0,8198081024\n\nIterasyon 6:\nu = (u^2 + v^2 + 8)/10\nv = (u·v^2 + u + 8)/10\n\nu = 0,8198081024, v = 0,8198081024\nu = (0,8198081024^2 + 0,8198081024^2 + 8)/10 = 0,8198081024\nv = (0,8198081024·0,8198081024 + 0,8198081024 + 8)/10 = 0,8198081024\n\nIterasyon 7:\nu = (u^2 + v^2 + 8)/10\nv = (u·v^2 + u + 8)/10\n\nu = 0,8198081024, v = 0,8198081024\nu = (0,8198081024^2 + 0,8198081024^2 + 8)/10 = 0,8198081024\nv = (0,8198081024·0,8198081024 + 0,8198081024 + 8)/10 = 0,8198081024\n\nIterasyon 8:\nu = (u^2 + v^2 + 8)/10\nv = (u·v^2 + u + 8)/10\n\nu = 0,8198081024, v = 0,8198081024\nu = (0,8198081024^2 + 0,8198081024^2 + 8)/10 = 0,8198081024\nv = (0,8198081024·0,8198081024 + 0,8198081024 + 8)/10 = 0,8198081024\n\nIterasyon 9:\nu = (u^2 + v^2 + 8)/10\nv = (u·v^2 + u + 8)/10\n\nu = 0,8198081024, v = 0,8198081024\nu = (0,8198081024^2 + 0,8198081024^2 + 8)/10 = 0,8198081024\nv = (0,8198081024·0,8198081024 + 0,8198081024 + 8)/10 = 0,8198081024\n\nIterasyon 10:\nu = (u^2 + v^2 + 8)/10\nv = (u·v^2 + u + 8)/10\n\nu = 0,8198081024, v = 0,8198081024\nu = (0,8198081024^2 + 0,8198081024^2 + 8)/10 = 0,8198081024\nv = (0,8198081024·0,8198081024 + 0,8198081024 + 8)/10 = 0,8198081024\n\nIterasyon 11:\nu = (u^2 + v^2 + 8)/10\nv = (u·v^2 + u + 8)/10\n\nu = 0,8198081024, v = 0,8198081024\nu = (0,8198081024^2 + 0,8198081024^2 + 8)/10 = 0,8198081024\nv = (0,8198081024·0,8198081024 + 0,8198081024 + 8)/10 = 0,8198081024\n\nIterasyon 12:\nu = (u^2 + v^2 + 8)/10\nv = (u·v^2 + u + 8)/10\n\nu = 0,8198081024, v = 0,8198081024\nu = (0,8198081024^2 + 0,8198081024^2 + 8)/10 = 0,8198081024\nv = (0,8198081024·0,8198081024 + 0,8198081024 + 8)/10 = 0,8198081024\n\nIterasyon 13:\nu = (u^2 + v^2 + 8)/10\nv = (u·v^2 + u + 8)/10\n\nu = 0,8198081024, v = 0,8198081024\nu = (0,8198081024^2 + 0,8198081024^2 + 8)/10 = 0,8198081024\nv = (0,8198081024·0,8198081024 + 0,8198081024 + 8)/10 = 0,8198081024\n\nIterasyon 14:\nu = (u^2 + v^2 + 8)/10\nv = (u·v^2 + u + 8)/10\n\nu = 0,8198081024, v = 0,8198081024\nu = (0,8198081024^2 + 0,8198081024^2 + 8)/10 = 0,8198081024\nv = (0,8198081024·0,8198081024 + 0,8198081024 + 8)/10 = 0,8198081024\n\nIterasyon 15:\nu = (u^2 + v^2 + 8)/10\nv = (u·v^2 + u + 8)/10\n\nu = 0,8198081024, v = 0,8198081024\nu = (0,8198081024^2 + 0,8198081024^2 + 8)/10 = 0,8198081024\nv = (0,8198081024·0,8198081024 + 0,8198081024 + 8)/10 = 0,8198081024\n\nIterasyon 16:\nu = (u^2 + v^2 + 8)/10\nv = (u·v^2 + u + 8)/10\n\nu = 0,8198081024, v = 0,8198081024\nu = (0,8198081024^2 + 0,8198081024^2 + 8)/10 = 0",
+      "yukleme_sn": 0.0068486,
+      "uretim_sn": 25.739513,
+      "girdi_token": 222,
+      "cikti_token": 2048
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "",
+    "sayilar": [],
+    "sonuc_satiri_var": false,
+    "yarim_kaldi": true
+  }
+}

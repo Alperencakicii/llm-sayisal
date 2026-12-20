@@ -1,0 +1,38 @@
+{
+  "zaman": "2026-12-20T19:28:25",
+  "kosul": "yalin",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 6.129,
+      "ham_cevap": "Soru: Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.\n\nYöntem: Hız ve hızı farkı hesaplamak için, ilk ve son noktalardaki hızları ve aralıkları hesaplayacağız.\n\n1. Hız ve hızı farkı hesaplamak için, ilk ve son noktalardaki hızları ve aralıkları hesaplayacağız.\n\n2. (a) t = 2 s anındaki hızı merkezi farkla:\n- t = 0 s: x = 0 m\n- t = 2 s: x = 2,5 m\n- t = 4 s: x = 64 m\n- Hız merkezi farkı: (x(2) - x(0)) / 2 = (2,5 - 0) / 2 = 1,25 m/s\n\n3. (b) t = 0 s anındaki hızı ileri farkla:\n- t = 0 s: x = 0 m\n- t = 1 s: x = 2,5 m\n- Hız forwards: (x(1) - x(0)) / 1 = (2,5 - 0) / 1 = 2,5 m/s\n\n4. (c) t = 4 s anındaki hızı geri farkla:\n- t = 4 s: x = 64 m\n- t = 2 s: x = 2,5 m\n- Hız backwards: (x(4) - x(2)) / 2 = (64 - 2,5) / 2 = 30,75 m/s\n\nSONUÇ: (a) 1,25 m/s; (b) 2,5 m/s; (c) 30,75 m/s",
+      "yukleme_sn": 0.0061338,
+      "uretim_sn": 5.910878,
+      "girdi_token": 261,
+      "cikti_token": 478
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "(a) 1,25 m/s; (b) 2,5 m/s; (c) 30,75 m/s",
+    "sayilar": [
+      1.25,
+      2.5,
+      30.75
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

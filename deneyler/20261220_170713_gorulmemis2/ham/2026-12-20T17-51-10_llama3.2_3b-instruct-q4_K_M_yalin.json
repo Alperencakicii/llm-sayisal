@@ -1,0 +1,34 @@
+{
+  "zaman": "2026-12-20T17:51:10",
+  "kosul": "yalin",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "f(x) = √x fonksiyonunun x = 4 noktasındaki birinci türevini, adım büyüklüğü h = 0,1 olan geri fark formülüyle yaklaşık olarak bulunuz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 25.595,
+      "ham_cevap": "Bu soruyu çözmek için, ilk olarak f(x) = √x fonksiyonunun birinci türevini buluyoruz:\n\nf'(x) = (1/2)x^(-1/2)\n\nBu türevi, x = 4 noktasındaki birinci türevini bulmak için geri fark formülüyle aproximasyon yapmak için kullanacağız.\n\nGeri fark formülü, bir fonksiyonun x değişiminde değişimini aproximasyon yapmak için aşağıdaki formülleri kullanır:\n\nf'(x) ≈ (f(x+h) - f(x-h)) / (2h)\n\nBu formülde, h değişim büyüklüğü ve f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak gerekir.\n\nBu soruda, h = 0,1 olarak verilmiştir. Bu nedenle, h değişim büyüklüğüne ekleyip çıkarmak için:\n\nf(x+h) = √(x+h)\nf(x-h) = √(x-h)\n\nBu değişimleri, h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √(x+h) = √x * √(1 + h/x)\nf(x-h) = √(x-h) = √x * √(1 - h/x)\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x * √(1 + h/x) = √x * (1 + h/x)\nf(x-h) = √x * √(1 - h/x) = √x * (1 - h/x)\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x * (1 + h/x) = √x + √x * h/x\nf(x-h) = √x * (1 - h/x) = √x - √x * h/x\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x + √x * h/x\nf(x-h) = √x - √x * h/x\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x + √x * h/x\nf(x-h) = √x - √x * h/x\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x + √x * h/x\nf(x-h) = √x - √x * h/x\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x + √x * h/x\nf(x-h) = √x - √x * h/x\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x + √x * h/x\nf(x-h) = √x - √x * h/x\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x + √x * h/x\nf(x-h) = √x - √x * h/x\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x + √x * h/x\nf(x-h) = √x - √x * h/x\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x + √x * h/x\nf(x-h) = √x - √x * h/x\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x + √x * h/x\nf(x-h) = √x - √x * h/x\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x + √x * h/x\nf(x-h) = √x - √x * h/x\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x + √x * h/x\nf(x-h) = √x - √x * h/x\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x + √x * h/x\nf(x-h) = √x - √x * h/x\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x + √x * h/x\nf(x-h) = √x - √x * h/x\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x + √x * h/x\nf(x-h) = √x - √x * h/x\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x + √x * h/x\nf(x-h) = √x - √x * h/x\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x + √x * h/x\nf(x-h) = √x - √x * h/x\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x + √x * h/x\nf(x-h) = √x - √x * h/x\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x + √x * h/x\nf(x-h) = √x - √x * h/x\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h) = √x + √x * h/x\nf(x-h) = √x - √x * h/x\n\nBu formüller, f(x+h) ve f(x-h) değişimlerini bulmak için fonksiyonu h değişim büyüklüğüne ekleyip çıkarmak için aşağıdaki formülleri kullanır:\n\nf(x+h)",
+      "yukleme_sn": 0.0052978,
+      "uretim_sn": 25.390862,
+      "girdi_token": 197,
+      "cikti_token": 2048
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "",
+    "sayilar": [],
+    "sonuc_satiri_var": false,
+    "yarim_kaldi": true
+  }
+}

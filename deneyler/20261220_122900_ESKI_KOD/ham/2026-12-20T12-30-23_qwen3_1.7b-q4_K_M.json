@@ -1,0 +1,113 @@
+{
+  "zaman": "2026-12-20T12:30:23",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "10x1 - x2 + 2x3 = 6, -x1 + 11x2 - x3 + 3x4 = 25, 2x1 - x2 + 10x3 - x4 = -11, 3x2 - x3 + 8x4 = 15 sistemini Jacobi yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "dogrusal_sistem",
+        "ozet": "10x1 - x2 + 2x3 = 6, -x1 + 11x2 - x3 + 3x4 = 25, 2x1 - x2 + 10x3 - x4 = -11, 3x2 - x3 + 8x4 = 15 sistemini Jacobi yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla çözünüz.",
+        "verilenler": [
+          {
+            "ad": "x1",
+            "deger": "0",
+            "birim": ""
+          },
+          {
+            "ad": "x2",
+            "deger": "0",
+            "birim": ""
+          },
+          {
+            "ad": "x3",
+            "deger": "0",
+            "birim": ""
+          },
+          {
+            "ad": "x4",
+            "deger": "0",
+            "birim": ""
+          }
+        ],
+        "istenen": "Sistemdeki değişkenleri, Jacobi yöntemiyle, başlangıç vektörü [0, 0, 0, 0] ve tolerans 10^-4 ile çözün."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 2.484,
+      "ham_cevap": "{\n  \"soru_turu\": \"dogrusal_sistem\",\n  \"ozet\": \"10x1 - x2 + 2x3 = 6, -x1 + 11x2 - x3 + 3x4 = 25, 2x1 - x2 + 10x3 - x4 = -11, 3x2 - x3 + 8x4 = 15 sistemini Jacobi yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla çözünüz.\",\n  \"verilenler\": [\n    {\"ad\": \"x1\", \"deger\": \"0\", \"birim\": \"\"},\n    {\"ad\": \"x2\", \"deger\": \"0\", \"birim\": \"\"},\n    {\"ad\": \"x3\", \"deger\": \"0\", \"birim\": \"\"},\n    {\"ad\": \"x4\", \"deger\": \"0\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"Sistemdeki değişkenleri, Jacobi yöntemiyle, başlangıç vektörü [0, 0, 0, 0] ve tolerans 10^-4 ile çözün.\"\n}",
+      "yukleme_sn": 0.005346,
+      "uretim_sn": 2.21879,
+      "girdi_token": 475,
+      "cikti_token": 269
+    },
+    {
+      "asama": "konu_formu:dogrusal_sistem",
+      "cevap": {
+        "yontem": "jacobi",
+        "A": [
+          [
+            10,
+            -1,
+            2,
+            0
+          ],
+          [
+            -1,
+            11,
+            -1,
+            3
+          ],
+          [
+            2,
+            -1,
+            10,
+            -1
+          ],
+          [
+            0,
+            3,
+            -1,
+            8
+          ]
+        ],
+        "b": [
+          6,
+          25,
+          -11,
+          15
+        ],
+        "baslangic": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "omega": 0,
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 1.235,
+      "ham_cevap": "{\n  \"yontem\": \"jacobi\",\n  \"A\": [\n    [10, -1, 2, 0],\n    [-1, 11, -1, 3],\n    [2, -1, 10, -1],\n    [0, 3, -1, 8]\n  ],\n  \"b\": [6, 25, -11, 15],\n  \"baslangic\": [0, 0, 0, 0],\n  \"omega\": 0,\n  \"tolerans\": 1e-4,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0053813,
+      "uretim_sn": 1.129187,
+      "girdi_token": 321,
+      "cikti_token": 141
+    }
+  ],
+  "konu_model": "dogrusal_sistem",
+  "konu": "dogrusal_sistem",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Çözüm:</b> x1 ≈ 0.9999897277,  x2 ≈ 2.000015816,  x3 ≈ -1.000012565,  x4 ≈ 1.000019244"
+    ]
+  }
+}

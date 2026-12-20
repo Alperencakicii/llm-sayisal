@@ -1,0 +1,136 @@
+{
+  "soru": {
+    "id": "E1",
+    "konu": "turev",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "merkezi fark",
+    "soru": "f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevini merkezi fark formülüyle h = 0,1 alarak hesaplayınız ve gerçek değerle karşılaştırınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "f'(1) ≈",
+        "tip": "sayi",
+        "deger": 0.53940225216976,
+        "mutlak_tol": 5e-05,
+        "aciklama": "gerçek cos(1) = 0.5403023"
+      }
+    ],
+    "referans_yontemi": "merkezi fark formülü doğrudan; gerçek değer analitik cos(1)"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T23:49:21",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevini merkezi fark formülüyle h = 0,1 alarak hesaplayınız ve gerçek değerle karşılaştırınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "turev",
+          "ozet": "f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevini merkezi fark formülüyle h = 0,1 alarak hesaplayınız ve gerçek değerle karşılaştırınız.",
+          "verilenler": [
+            {
+              "ad": "x",
+              "deger": "1",
+              "birim": ""
+            },
+            {
+              "ad": "h",
+              "deger": "0.1",
+              "birim": ""
+            }
+          ],
+          "istenen": "f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevini merkezi fark formülüyle h = 0,1 alarak hesaplayınız ve gerçek değerle karşılaştırınız."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 2.46,
+        "ham_cevap": "{\n  \"soru_turu\": \"turev\",\n  \"ozet\": \"f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevini merkezi fark formülüyle h = 0,1 alarak hesaplayınız ve gerçek değerle karşılaştırınız.\",\n  \"verilenler\": [\n    {\"ad\": \"x\", \"deger\": \"1\", \"birim\": \"\"},\n    {\"ad\": \"h\", \"deger\": \"0.1\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevini merkezi fark formülüyle h = 0,1 alarak hesaplayınız ve gerçek değerle karşılaştırınız.\"\n}",
+        "yukleme_sn": 0.0060053,
+        "uretim_sn": 2.15783,
+        "girdi_token": 420,
+        "cikti_token": 177
+      },
+      {
+        "asama": "konu_formu:turev",
+        "cevap": {
+          "fonksiyon": "sin(x)",
+          "nokta": 1,
+          "h_degerleri": [
+            0.1
+          ],
+          "fark_turu": "merkezi",
+          "mertebe": 1
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.746,
+        "ham_cevap": "{\n  \"fonksiyon\": \"sin(x)\",\n  \"nokta\": 1,\n  \"h_degerleri\": [0.1],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 1\n}",
+        "yukleme_sn": 0.0054478,
+        "uretim_sn": 0.62338,
+        "girdi_token": 234,
+        "cikti_token": 56
+      }
+    ],
+    "konu_model": "turev",
+    "konu": "turev",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>h = 0.1:</b> 0.5394022522"
+      ]
+    },
+    "_sinif_turu": "turev"
+  },
+  "cevap": {
+    "a": {
+      "metin": "h = 0.1: 0.5394022522 İfade çözümleme 'sin(x)' → sin(x) Formül f'(x) ≈ [-f(x-h) + f(x+h)] / 2h Bağımsız kontrol (sembolik türev): 0.5403023059;  h = 0.1 için gerçek hata 0.0009. h küçüldükçe kesme hatası azalır; ancak çok küçük h'de yuvarlama hatası (≈ ε/h) büyür.",
+      "sayilar": [
+        0.1,
+        0.5394022522
+      ]
+    },
+    "-": {
+      "metin": "h = 0.1: 0.5394022522 İfade çözümleme 'sin(x)' → sin(x) Formül f'(x) ≈ [-f(x-h) + f(x+h)] / 2h Bağımsız kontrol (sembolik türev): 0.5403023059;  h = 0.1 için gerçek hata 0.0009. h küçüldükçe kesme hatası azalır; ancak çok küçük h'de yuvarlama hatası (≈ ε/h) büyür.",
+      "sayilar": [
+        0.1,
+        0.5394022522
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "f'(1) ≈",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1412,
+    "tepe_vram_mib": 3257,
+    "eklenen_vram_mib": 1845,
+    "tepe_ram_rss_mib": 1030.6,
+    "tepe_ram_uss_mib": 828.2,
+    "ornek_sayisi": 18,
+    "sure_sn": 5.66,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

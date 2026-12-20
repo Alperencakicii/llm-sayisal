@@ -1,0 +1,72 @@
+{
+  "zaman": "2026-12-19T22:35:12",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "turev",
+        "ozet": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 ve h = 0,01 için hesaplayınız ve hataları karşılaştırın.",
+        "verilenler": [
+          {
+            "ad": "f(x)",
+            "deger": "e^x",
+            "birim": ""
+          },
+          {
+            "ad": "h",
+            "deger": "0,1",
+            "birim": ""
+          },
+          {
+            "ad": "h",
+            "deger": "0,01",
+            "birim": ""
+          }
+        ],
+        "istenen": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 ve h = 0,01 için hesaplayınız ve hataları karşılaştırın."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 2.016,
+      "ham_cevap": "{\n  \"soru_turu\": \"turev\",\n  \"ozet\": \"f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 ve h = 0,01 için hesaplayınız ve hataları karşılaştırın.\",\n  \"verilenler\": [\n    {\"ad\": \"f(x)\", \"deger\": \"e^x\", \"birim\": \"\"},\n    {\"ad\": \"h\", \"deger\": \"0,1\", \"birim\": \"\"},\n    {\"ad\": \"h\", \"deger\": \"0,01\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 ve h = 0,01 için hesaplayınız ve hataları karşılaştırın.\"\n}",
+      "yukleme_sn": 0.0065238,
+      "uretim_sn": 1.945039,
+      "girdi_token": 460,
+      "cikti_token": 216
+    },
+    {
+      "asama": "konu_formu:turev",
+      "cevap": {
+        "fonksiyon": "e^x",
+        "nokta": 0,
+        "h_degerleri": [
+          0.1,
+          0.01
+        ],
+        "fark_turu": "merkezi",
+        "mertebe": 2
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.622,
+      "ham_cevap": "{\n  \"fonksiyon\": \"e^x\",\n  \"nokta\": 0,\n  \"h_degerleri\": [0.1, 0.01],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 2\n}",
+      "yukleme_sn": 0.0056911,
+      "uretim_sn": 0.529846,
+      "girdi_token": 274,
+      "cikti_token": 63
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>h = 0.1:</b> 1.000833611,  <b>h = 0.01:</b> 1.000008333"
+    ]
+  }
+}

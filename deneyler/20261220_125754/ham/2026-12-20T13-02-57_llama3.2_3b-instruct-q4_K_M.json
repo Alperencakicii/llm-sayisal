@@ -1,0 +1,67 @@
+{
+  "zaman": "2026-12-20T13:02:57",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kok_bulma",
+        "ozet": "x^3 - 2x - 5 = 0 denkleminin kökünü bulmak",
+        "verilenler": [
+          {
+            "ad": "x",
+            "deger": "2",
+            "birim": ""
+          }
+        ],
+        "istenen": "x^3 - 2x - 5 = 0 denkleminin kökünü bulan x degeri."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.697,
+      "ham_cevap": "{\"soru_turu\": \"kok_bulma\", \"ozet\": \"x^3 - 2x - 5 = 0 denkleminin kökünü bulmak\", \"verilenler\": [{\"ad\": \"x\", \"deger\": \"2\", \"birim\": \"\"}], \"istenen\": \"x^3 - 2x - 5 = 0 denkleminin kökünü bulan x degeri.\"}",
+      "yukleme_sn": 0.0056043,
+      "uretim_sn": 1.425032,
+      "girdi_token": 381,
+      "cikti_token": 97
+    },
+    {
+      "asama": "konu_formu:kok_bulma",
+      "cevap": {
+        "yontem": "newton_raphson",
+        "fonksiyon": "x^3 - 2x - 5",
+        "aralik": [
+          0,
+          10
+        ],
+        "baslangic_degerleri": [
+          2
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.108,
+      "ham_cevap": "{\"yontem\": \"newton_raphson\", \"fonksiyon\": \"x^3 - 2x - 5\", \"aralik\": [0, 10], \"baslangic_degerleri\": [2], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.005345,
+      "uretim_sn": 0.986133,
+      "girdi_token": 233,
+      "cikti_token": 69
+    }
+  ],
+  "konu_model": "kok_bulma",
+  "konu": "kok_bulma",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Kök:</b> x ≈ 2.094551482"
+    ]
+  }
+}

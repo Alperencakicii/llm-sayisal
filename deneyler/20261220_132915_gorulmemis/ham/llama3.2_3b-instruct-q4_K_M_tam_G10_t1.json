@@ -1,0 +1,174 @@
+{
+  "soru": {
+    "id": "G10",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "gauss_seidel",
+    "soru": "Aşağıdaki sistemi Gauss-Seidel yöntemiyle, başlangıç vektörünü (0, 0, 0) alarak 10^-5 toleransla çözünüz: 8a + b − c = 8;  a − 7b + 2c = −4;  2a + b + 9c = 12.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(a, b, c)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; A·x = b kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:34:39",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "Aşağıdaki sistemi Gauss-Seidel yöntemiyle, başlangıç vektörünü (0, 0, 0) alarak 10^-5 toleransla çözünüz: 8a + b − c = 8;  a − 7b + 2c = −4;  2a + b + 9c = 12.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "dogrusal_sistem",
+          "ozet": "Gauss-Seidel yöntemiyle sistem 8a + b - c = 8, a - 7b + 2c = -4, 2a + b + 9c = 12'nı çözme",
+          "verilenler": [
+            {
+              "ad": "a",
+              "deger": "0",
+              "birim": ""
+            },
+            {
+              "ad": "b",
+              "deger": "0",
+              "birim": ""
+            },
+            {
+              "ad": "c",
+              "deger": "0",
+              "birim": ""
+            }
+          ],
+          "istenen": "Sistem 10^-5 toleransla çözülürken, x1, x2, x3 degerleri ne olur?"
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 2.261,
+        "ham_cevap": "{\"soru_turu\": \"dogrusal_sistem\", \"ozet\": \"Gauss-Seidel yöntemiyle sistem 8a + b - c = 8, a - 7b + 2c = -4, 2a + b + 9c = 12'nı çözme\", \"verilenler\": [{\"ad\": \"a\", \"deger\": \"0\", \"birim\": \"\"}, {\"ad\": \"b\", \"deger\": \"0\", \"birim\": \"\"}, {\"ad\": \"c\", \"deger\": \"0\", \"birim\": \"\"}], \"istenen\": \"Sistem 10^-5 toleransla çözülürken, x1, x2, x3 degerleri ne olur?\"}",
+        "yukleme_sn": 0.0056571,
+        "uretim_sn": 1.996838,
+        "girdi_token": 416,
+        "cikti_token": 165
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem",
+        "cevap": {
+          "yontem": "gauss_seidel",
+          "A": [
+            [
+              8,
+              -1,
+              -1
+            ],
+            [
+              1,
+              -7,
+              2
+            ],
+            [
+              2,
+              1,
+              9
+            ]
+          ],
+          "b": [
+            8,
+            -4,
+            12
+          ],
+          "baslangic": [
+            0,
+            0,
+            0
+          ],
+          "omega": 0,
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.355,
+        "ham_cevap": "{\"yontem\": \"gauss_seidel\", \"A\": [[8, -1, -1], [1, -7, 2], [2, 1, 9]], \"b\": [8, -4, 12], \"baslangic\": [0, 0, 0], \"omega\": 0, \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0058141,
+        "uretim_sn": 1.204031,
+        "girdi_token": 275,
+        "cikti_token": 93
+      }
+    ],
+    "konu_model": "dogrusal_sistem",
+    "konu": "dogrusal_sistem",
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 1e-05 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Çözüm:</b> a ≈ 1.000000187,  b ≈ 1.000000146,  c ≈ 0.9999999422"
+      ]
+    },
+    "_sinif_turu": "dogrusal_sistem"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözüm: a ≈ 1.000000187,  b ≈ 1.000000146,  c ≈ 0.9999999422 Metinden okundu (kod) modelin A/b'si sorudakinden farklı → A = [[8.0, 1.0, -1.0], [1.0, -7.0, 2.0], [2.0, 1.0, 9.0]], b = [8.0, -4.0, 12.0] (a, b, c) Kaynak kontrolü bütün katsayılar soruda geçiyor Köşegen baskınlık sağlanıyor Spektral yarıçap ρ(T) 0.13721 Durma nedeni: 8. iterasyonda ||x_(k) - x_(k-1)||∞ = 1.537e-06 < tol = 1e-05. Artık ||Ax − b||∞ = 1.7e-06 Bağımsız kontrol (doğrudan çözüm): [1.0, 1.0, 1.0];  en büyük fark 1.87e-07",
+      "sayilar": [
+        1.000000187,
+        1.000000146,
+        0.9999999422
+      ]
+    },
+    "-": {
+      "metin": "Çözüm: a ≈ 1.000000187,  b ≈ 1.000000146,  c ≈ 0.9999999422 Metinden okundu (kod) modelin A/b'si sorudakinden farklı → A = [[8.0, 1.0, -1.0], [1.0, -7.0, 2.0], [2.0, 1.0, 9.0]], b = [8.0, -4.0, 12.0] (a, b, c) Kaynak kontrolü bütün katsayılar soruda geçiyor Köşegen baskınlık sağlanıyor Spektral yarıçap ρ(T) 0.13721 Durma nedeni: 8. iterasyonda ||x_(k) - x_(k-1)||∞ = 1.537e-06 < tol = 1e-05. Artık ||Ax − b||∞ = 1.7e-06 Bağımsız kontrol (doğrudan çözüm): [1.0, 1.0, 1.0];  en büyük fark 1.87e-07",
+      "sayilar": [
+        1.000000187,
+        1.000000146,
+        0.9999999422
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(a, b, c)",
+        "tip": "vektor",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1460,
+    "tepe_vram_mib": 3991,
+    "eklenen_vram_mib": 2531,
+    "tepe_ram_rss_mib": 1131.5,
+    "tepe_ram_uss_mib": 924.8,
+    "ornek_sayisi": 21,
+    "sure_sn": 6.61,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

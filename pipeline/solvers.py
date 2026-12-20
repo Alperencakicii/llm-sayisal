@@ -16,6 +16,8 @@ from numerics.roots import (bisection, isaret_degisimi_tara, muller, newton_raph
 from numerics.veri_adimlari import muller_adimi, regula_falsi_adimi, secant_adimi
 from pdfgen.sheet import Kontrol, Sik, sayi
 
+from . import metin_okuma as mo
+
 TARAMA_BOLGESI = (-10.0, 10.0, 0.1)
 VARSAYILAN_TOL, VARSAYILAN_MAX_ITER = 1e-4, 100
 
@@ -25,8 +27,12 @@ def sorudaki_sayilar(soru: str) -> set:
     """Soru metnindeki sayılar (Türkçe ondalık virgül ve '10^-4', '1e-4' yazımları dahil, işaretsiz)."""
     metin = re.sub(r"(?<=\d),(?=\d)", ".", soru)
     sayilar = {abs(float(s)) for s in re.findall(r"\d+(?:\.\d+)?(?:[eE][-+]?\d+)?", metin)}
+    sayilar |= {float(v) for v in mo.yaziyla_sayilar(soru)}                 # 'dört alt aralık' → 4
     for us in re.findall(r"10\s*\^\s*\(?\s*([-+]?\d+)", metin):          # 10^-4 -> 0.0001
         sayilar.add(10.0 ** int(us))
+    if re.search(r"π|\bpi\b", metin, re.I):                            # [0, π], π/2, 2π ...
+        import math
+        sayilar |= {math.pi * k for k in (1, 2, 3, 4)} | {math.pi / k for k in (2, 3, 4, 6)}
     return sayilar
 
 
@@ -42,6 +48,72 @@ def uydurulanlar(degerler, soru: str, serbest=(0.0, 1.0)) -> list:
 
 def acik_ifade_var_mi(soru: str) -> bool:
     return bool(re.search(r"=|\^|\*\*|\b[a-zA-Z]\s*\(\s*[a-zA-Z]\s*\)", soru))
+
+
+def _ham_sayilar(soru: str) -> set:
+    """Soruda rakamla yazılmış sayılar (π katları eklenmeden)."""
+    metin = re.sub(r"(?<=\d),(?=\d)", ".", soru)
+    return {float(s) for s in re.findall(r"\d+(?:\.\d+)?", metin)}
+
+
+def _tanim_bicimi(metin: str) -> bool:
+    """'V = (4/3)·π·r^3' gibi: solda bir AD var, o ad sağda geçmiyor (denklem değil, tanım)."""
+    if str(metin).count("=") != 1:
+        return False
+    sol, sag = (s.strip() for s in str(metin).split("="))
+    m = re.fullmatch(r"([A-Za-z]\w*)\s*(\(\s*[A-Za-z]\s*\))?", sol)
+    return bool(m) and not re.search(rf"\b{re.escape(m.group(1))}\b", sag)
+
+
+def _metin_fonksiyonu(model_f, soru, kontroller, kok=False):
+    """Soruda açıkça yazılı fonksiyon/denklem varsa ve modelinki ondan FARKLIYSA sorudaki kullanılır (sessiz yanlışa
+    karşı: model 'e^(-x) = x' yerine 'e(-x)', 'x·ln(x)' yerine 'ln(x)' yazınca sistem yanlış problemi doğru
+    çözüp 'çözüldü' diyordu). Kökte sabit çarpan farkı (f ile −f) aynı denklem sayılır."""
+    metin = (mo.denklem_oku(soru) if kok else None)
+    if metin is None:
+        tanim = mo.fonksiyon_tanimi(soru)
+        metin = tanim[1] if tanim else None
+    if metin is None:
+        return model_f
+    try:
+        e_metin = ifadeyi_coz(metin)
+        v_metin = degiskenleri_bul(e_metin)
+    except (ValueError, TypeError):
+        return model_f
+    try:
+        e_model = ifadeyi_coz(model_f)
+        v_model = degiskenleri_bul(e_model)
+        if len(v_model) == 1 and len(v_metin) == 1 and v_model != v_metin:
+            e_model = e_model.subs(sp.Symbol(v_model[0]), sp.Symbol(v_metin[0]))
+        if sp.simplify(e_model - e_metin) == 0:
+            return model_f
+        if kok and e_model != 0 and not sp.simplify(e_metin / e_model).free_symbols:
+            return model_f
+    except (ValueError, TypeError, ZeroDivisionError, AttributeError):
+        pass
+    kontroller.append(Kontrol("Metinden okundu (kod)", f"fonksiyon: model {model_f!r} → soruda yazan {metin!r}", "uyari"))
+    return metin
+
+
+def _metin_yontemi(model_y, soru, tur, kontroller):
+    """Soruda tek bir yöntem adı açıkça yazılıysa o kullanılır (D4 pilotu: 'SOR yöntemiyle' yazarken model
+    'belirtilmemis' dedi, kod Gauss-Seidel seçti)."""
+    y = mo.yontem_oku(soru, tur)
+    if y and y != model_y:
+        if model_y and model_y != "belirtilmemis":
+            kontroller.append(Kontrol("Metinden okundu (kod)", f"yöntem: model {model_y} → soruda yazan {y}", "uyari"))
+        else:
+            kontroller.append(Kontrol("Metinden okundu (kod)", f"yöntem: soruda yazan {y}", "uygun"))
+        return y
+    return model_y or "belirtilmemis"
+
+
+def _pi_ile(v, soru, kontroller):
+    """Model π'yi 3.14159 diye yazmışsa (soruda π varken) tam değere çeker ve not düşer."""
+    yeni = mo.pi_yasla(v, soru)
+    if yeni is not v and yeni != v:
+        kontroller.append(Kontrol("Metinden okundu (kod)", f"{v} → π katı {sayi(yeni, 10)}", "uyari"))
+    return yeni
 
 
 def basarisiz(etiket, gorev, neden, kontroller=None, yorum=None) -> Sik:
@@ -78,13 +150,14 @@ def _tek_degiskenli(metin, kontroller):
 def kok_bulma(p: dict, soru: str, etiket="A") -> Sik:
     gorev = "Kök bulma"
     kontroller = []
-    ifade, x, hata = _tek_degiskenli(p.get("fonksiyon", ""), kontroller)
+    fonksiyon = _metin_fonksiyonu(p.get("fonksiyon", ""), soru, kontroller, kok=True)
+    ifade, x, hata = _tek_degiskenli(fonksiyon, kontroller)
     if hata:
         return basarisiz(etiket, gorev, hata, kontroller)
     f = fonksiyona_cevir(ifade, x)
     tol, max_iter = _tol(p), _max_iter(p)
-    aralik = [float(v) for v in (p.get("aralik") or [])]
-    bas = [float(v) for v in (p.get("baslangic_degerleri") or [])]
+    aralik = [_pi_ile(float(v), soru, kontroller) for v in (p.get("aralik") or [])]
+    bas = [_pi_ile(float(v), soru, kontroller) for v in (p.get("baslangic_degerleri") or [])]
 
     uydurma = uydurulanlar(aralik + bas, soru, serbest=())      # aralık/başlangıçta 0 ve 1 de soruda yazmalı
     notlar = []
@@ -94,17 +167,37 @@ def kok_bulma(p: dict, soru: str, etiket="A") -> Sik:
             return basarisiz(etiket, gorev, f"model soruda olmayan değerler üretti ({uydurma}) ve soruda açık bir "
                              "denklem yok; problem güvenilir biçimde kurulamadı.", kontroller)
         kontroller.append(Kontrol("Kaynak kontrolü", f"{uydurma} soruda yok → yok sayıldı", "uyari"))
-        aralik, bas = [], []
+        # yalnızca uydurulan kısım atılır (K2 pilotu: uydurma başlangıç yüzünden sorudaki [1, 2] de siliniyordu)
+        aralik = aralik if not uydurulanlar(aralik, soru, serbest=()) else []
+        bas = bas if not uydurulanlar(bas, soru, serbest=()) else []
     else:
         kontroller.append(Kontrol("Kaynak kontrolü", "aralık ve başlangıç değerleri soruda geçiyor", "uygun"))
 
-    yontem = p.get("yontem", "belirtilmemis")
+    yontem = _metin_yontemi(p.get("yontem"), soru, "kok_bulma", kontroller)
     if yontem == "belirtilmemis":
         yontem = ("bisection" if len(aralik) == 2 or not bas else
                   {1: "newton_raphson", 2: "secant"}.get(len(bas), "muller"))
         notlar.append(f"Soruda yöntem belirtilmediği için kurala göre <b>{yontem}</b> seçildi "
                       "(aralık varsa ya da hiçbir başlangıç verilmemişse Bisection; tek başlangıç değeri "
                       "varsa Newton-Raphson; iki değer varsa Secant; üç değer varsa Müller).")
+
+    # Hedef değer (K2 pilotu): model "V = (4/3)·π·r^3" gibi yalnızca TANIMI verdi, "V = 10" hedefini denkleme
+    # koymadı. Aralıkta işaret değişimi yoksa, sorudaki sayılardan f − c'nin aralıkta işaret değiştirdiği TEK bir
+    # c aranır; bulunursa denklem f − c = 0 olarak kurulur ve sarı notla gösterilir.
+    if len(aralik) == 2 and _tanim_bicimi(fonksiyon):
+        a0, b0 = min(aralik), max(aralik)
+        try:
+            fa0, fb0 = f(a0), f(b0)
+        except (ValueError, ZeroDivisionError, OverflowError):
+            fa0 = fb0 = None
+        if fa0 is not None and fa0 * fb0 > 0:
+            adaylar_c = sorted({c for c in _ham_sayilar(soru) if (fa0 - c) * (fb0 - c) < 0})
+            if len(adaylar_c) == 1:
+                c = adaylar_c[0]
+                ifade = ifade - c
+                f = fonksiyona_cevir(ifade, x)
+                kontroller.append(Kontrol("Hedef değer (kod)", f"model yalnızca tanımı verdi; soruda yazan {sayi(c)} "
+                                          f"hedef alındı → f({x}) = {ifade}", "uyari"))
 
     # Aralık ve başlangıç yoksa: kod tarar
     adaylar = []
@@ -172,23 +265,47 @@ def kok_bulma(p: dict, soru: str, etiket="A") -> Sik:
     return Sik(etiket, gorev, yontem=f"Yöntem: <b>{yontem}</b>, tolerans {tol:g}, en fazla {max_iter} iterasyon.",
                kontroller=kontroller, formuller=[f"f({x}) = {ifade} = 0"], cozum_metni=notlar, tablolar=tablolar,
                dogrulama=dogrulama, sonuc="<b>Kök" + ("ler" if len(kokler) > 1 else "") + ":</b> "
-               + ",  ".join(f"{x} ≈ {sayi(k, 10)}" for k in kokler), basarili=tumu_basarili or bool(kokler))
+               + ",  ".join(f"{x} ≈ {sayi(k, 10)}" for k in kokler), basarili=tumu_basarili or bool(kokler),
+               degerler=[("kök", None, k) for k in kokler])
 
 
 # ------------------------------------------------------------------ integral
 def integral(p: dict, soru: str, etiket="A") -> Sik:
     gorev = "Sayısal integral (trapez)"
     kontroller = []
-    ifade, x, hata = _tek_degiskenli(p.get("fonksiyon", ""), kontroller)
+    ifade, x, hata = _tek_degiskenli(_metin_fonksiyonu(p.get("fonksiyon", ""), soru, kontroller), kontroller)
     if hata:
         return basarisiz(etiket, gorev, hata, kontroller)
     f = fonksiyona_cevir(ifade, x)
     a, b = p.get("alt_sinir"), p.get("ust_sinir")
-    yontem = p.get("yontem", "belirtilmemis")
+    metin_ab = mo.sinirlar_oku(soru)               # '[0, 1] aralığında', 't = 0 ile t = 4 arasında', "1'den 2'ye kadar"
+    if metin_ab and (a is None or b is None or abs(float(a) - metin_ab[0]) > 1e-9 or abs(float(b) - metin_ab[1]) > 1e-9):
+        # model sınırı yanlış aktarabiliyor (set 2, Gemma H1: üst sınır 4 yerine 1; '1' soruda başka yerde geçtiği için
+        # kaynak kontrolü yakalayamadı)
+        kontroller.append(Kontrol("Metinden okundu (kod)", f"sınırlar: model [{a}, {b}] → soruda yazan "
+                                  f"[{sayi(metin_ab[0])}, {sayi(metin_ab[1])}]", "uyari"))
+        a, b = metin_ab
+    yontem = _metin_yontemi(p.get("yontem"), soru, "integral", kontroller)
     n_listesi = [int(n) for n in (p.get("n_degerleri") or []) if int(n) > 0]
+    metin_n = mo.n_degerleri(soru)                 # soruda açıkça yazan 'n = 8' model formundan önce gelir
+    metin_h = mo.h_degerleri(soru)
+    turetilen_n = []                               # h'den hesaplanan n: soruda yazmaz ama soruda yazan h'den gelir
+    if not metin_n and metin_h and a is not None and b is not None:     # 'h = 0,25 adım uzunluğu' → n = (b − a)/h
+        n_h = [round((float(b) - float(a)) / h) for h in metin_h]
+        if all(n > 0 and abs(n * h - (float(b) - float(a))) < 1e-9 for n, h in zip(n_h, metin_h)):
+            kontroller.append(Kontrol("Metinden okundu (kod)", f"h = {metin_h} → n = (b − a)/h = {n_h}", "uyari"))
+            metin_n = turetilen_n = n_h
+    if yontem == "trapez_basit" and any(n > 1 for n in metin_n) and not re.search(r"basit", soru, re.I):
+        # soruda 'basit' yazmıyor ama n > 1 verilmiş: basit trapez olamaz (G3: ortak yöntem yalnızca son şıkta yazılıydı)
+        kontroller.append(Kontrol("Metinden okundu (kod)", f"soruda n = {metin_n} var, 'basit' yok → bileşik trapez", "uyari"))
+        yontem = "trapez_bilesik"
+    if yontem != "trapez_basit" and metin_n and sorted(set(n_listesi)) != sorted(metin_n):
+        kontroller.append(Kontrol("Metinden okundu (kod)", f"n: model {n_listesi} → soruda yazan {metin_n}", "uyari"))
+        n_listesi = metin_n
     if yontem == "trapez_basit":
         n_listesi = [1]
-    uydurma = uydurulanlar([a, b] + [n for n in n_listesi if n != 1], soru)
+    a, b = _pi_ile(a, soru, kontroller), _pi_ile(b, soru, kontroller)
+    uydurma = uydurulanlar([a, b] + [n for n in n_listesi if n != 1 and n not in turetilen_n], soru)
     if uydurma:
         kontroller.append(Kontrol("Kaynak kontrolü", f"{uydurma} soruda yok", "uygun_degil"))
         return basarisiz(etiket, gorev, f"integral sınırları veya n değerleri soruda geçmiyor ({uydurma}).", kontroller)
@@ -212,6 +329,7 @@ def integral(p: dict, soru: str, etiket="A") -> Sik:
         oranlar = [r["fark_orani"] for r in karsi if r["fark_orani"]]
         if oranlar:
             dogrulama.append(f"Ardışık fark oranı ≈ {sayi(oranlar[-1], 4)} (O(h²) için beklenen ≈ 4).")
+    tam = None
     try:   # bağımsız kontrol: sembolik integral (yalnızca KONTROL amaçlı)
         tam = float(sp.integrate(ifade, (sp.Symbol(x), a, b)))
         dogrulama.append(f"Bağımsız kontrol (sembolik integral): {sayi(tam, 10)};  en büyük n için gerçek hata "
@@ -225,20 +343,54 @@ def integral(p: dict, soru: str, etiket="A") -> Sik:
                formuller=[f"∫ {ifade} d{x},  [{sayi(a)}, {sayi(b)}]",
                           "h = (b − a)/n,   T_n = h · [ f(x₀)/2 + f(x₁) + … + f(xₙ₋₁) + f(xₙ)/2 ]"],
                tablolar=tablolar, dogrulama=dogrulama,
-               sonuc=",  ".join(f"<b>n = {n}:</b> {sayi(s.deger, 10)}" for n, s in zip(n_listesi, sonuclar)))
+               sonuc=",  ".join(f"<b>n = {n}:</b> {sayi(s.deger, 10)}" for n, s in zip(n_listesi, sonuclar)),
+               degerler=[("n", n, s.deger) for n, s in zip(n_listesi, sonuclar)], referans=tam)
 
 
 # ------------------------------------------------------------------ doğrusal sistem
+def _ayni_sistem(A, b, A2, b2) -> bool:
+    try:
+        return np.array(A, float).shape == np.array(A2, float).shape and len(b) == len(b2) and \
+            np.allclose(np.array(A, float), np.array(A2, float)) and np.allclose(np.array(b, float), np.array(b2, float))
+    except (ValueError, TypeError):
+        return False
+
+
+def _baslangic_vektoru(soru: str, n: int):
+    """'sıfır başlangıç' → [0]*n;  '(1, 1, 1) başlangıç vektörü' → [1, 1, 1]. Metinde yoksa None."""
+    if re.search(r"sıfır\s+başlangıç|başlangıç\s+vektörü\s+sıfır|sıfır\s+vektör", soru, re.I):
+        return [0.0] * n
+    m = re.search(r"\(\s*(" + mo.SAYI + r"(?:\s*[,;]\s*" + mo.SAYI + r")+)\s*\)\s*başlangıç", soru)
+    if m:
+        degerler = [mo.sayi(v) for v in re.split(r"\s*[;,]\s*(?=[-+−]?\d)", m.group(1))]
+        if len(degerler) == n:
+            return degerler
+    return None
+
+
 def dogrusal_sistem(p: dict, soru: str, etiket="A") -> Sik:
     gorev = "Doğrusal sistem (iteratif çözüm)"
     kontroller = []
     A, b = p.get("A") or [], p.get("b") or []
+    degisken_adlari = None
+    okunan = mo.dogrusal_sistem_oku(soru)      # soruda açık yazılmış denklemler: katsayıları kod okur
+    if okunan:
+        A_m, b_m, degisken_adlari = okunan
+        if not _ayni_sistem(A, b, A_m, b_m):
+            kontroller.append(Kontrol("Metinden okundu (kod)", f"modelin A/b'si sorudakinden farklı → A = {A_m}, "
+                                      f"b = {b_m} ({', '.join(degisken_adlari)})", "uyari"))
+        A, b = A_m, b_m
     if not A or not b:
         return basarisiz(etiket, gorev, "katsayı matrisi A veya sağ taraf b soruda bulunamadı.")
     n = len(A)
     if any(len(satir) != n for satir in A) or len(b) != n:
         return basarisiz(etiket, gorev, f"A kare değil veya b'nin boyutu uyumsuz (A: {[len(s) for s in A]}, b: {len(b)}).")
     x0 = p.get("baslangic") or []
+    metin_x0 = _baslangic_vektoru(soru, n)
+    if metin_x0 is not None and [float(v) for v in x0] != metin_x0:
+        if x0:
+            kontroller.append(Kontrol("Metinden okundu (kod)", f"başlangıç: model {x0} → soruda {metin_x0}", "uyari"))
+        x0 = metin_x0
     uydurma = uydurulanlar([v for s in A for v in s] + list(b) + list(x0), soru)
     if uydurma:
         kontroller.append(Kontrol("Kaynak kontrolü", f"{uydurma} soruda yok", "uygun_degil"))
@@ -248,7 +400,12 @@ def dogrusal_sistem(p: dict, soru: str, etiket="A") -> Sik:
     if len(x0) != n:
         x0 = [0.0] * n
         notlar.append("Başlangıç vektörü verilmediği için <b>varsayım:</b> x⁽⁰⁾ = 0.")
-    yontem, omega = p.get("yontem", "belirtilmemis"), p.get("omega") or 0
+    yontem, omega = _metin_yontemi(p.get("yontem"), soru, "dogrusal_sistem", kontroller), p.get("omega") or 0
+    metin_omega = {mo.sayi(v) for v in re.findall(r"(?:ω|omega)\s*=\s*(" + mo.SAYI + r")", soru, re.I)}
+    if len(metin_omega) == 1 and metin_omega != {omega}:     # 'ω = 1,1' soruda yazılı (Gemma ω = 1 vermişti)
+        kontroller.append(Kontrol("Metinden okundu (kod)", f"ω: model {omega} → soruda yazan {next(iter(metin_omega))}",
+                                  "uyari"))
+        omega = metin_omega.pop()
     if yontem == "belirtilmemis":
         yontem = "gauss_seidel"
         notlar.append("Yöntem belirtilmediği için Gauss-Seidel seçildi (yeni değerleri hemen kullandığından "
@@ -257,6 +414,18 @@ def dogrusal_sistem(p: dict, soru: str, etiket="A") -> Sik:
         return basarisiz(etiket, gorev, f"SOR için 0 < ω < 2 olmalı; soruda geçerli bir ω yok (ω = {omega}).",
                          kontroller)
     baskin, saglamayan = kosegen_baskin_mi(A)
+    if not baskin and re.search(r"(sıra|yer)\w*\s+değiştir|yeniden\s+sırala|köşegen\s+baskın\s+olacak", soru, re.I):
+        # Soru denklemlerin sırasının değiştirilmesine izin veriyor: köşegen baskın bir satır sırası aranır (kod)
+        import itertools
+        for sira in itertools.permutations(range(n)):
+            A2 = [A[i] for i in sira]
+            if kosegen_baskin_mi(A2)[0]:
+                A, b = A2, [b[i] for i in sira]
+                notlar.append("Soru denklemlerin sırasının değiştirilmesine izin veriyor. Kod köşegen baskın bir "
+                              f"sıra aradı: yeni sıra = denklem {[i + 1 for i in sira]}.")
+                kontroller.append(Kontrol("Satır sırası değiştirildi", f"denklem {[i + 1 for i in sira]}", "uygun"))
+                baskin, saglamayan = True, []
+                break
     kontroller.append(Kontrol("Köşegen baskınlık", "sağlanıyor" if baskin else f"satır {saglamayan} sağlamıyor",
                               "uygun" if baskin else "uyari"))
     tol, max_iter = _tol(p), _max_iter(p)
@@ -274,7 +443,7 @@ def dogrusal_sistem(p: dict, soru: str, etiket="A") -> Sik:
                              f"en büyük fark {sayi(float(np.max(np.abs(ref - np.array(s.deger)))), 3)}")
         except np.linalg.LinAlgError:
             dogrulama.append("Bağımsız kontrol: A tekil, doğrudan çözüm yok.")
-    adlar = [f"x{i + 1}" for i in range(n)]
+    adlar = degisken_adlari or [f"x{i + 1}" for i in range(n)]
     return Sik(etiket, gorev,
                yontem=f"Yöntem: <b>{yontem}</b>" + (f", ω = {omega}" if yontem == "sor" else "") +
                       f"; tolerans {tol:g} (||Δx||∞), en fazla {max_iter} iterasyon.",
@@ -286,13 +455,69 @@ def dogrusal_sistem(p: dict, soru: str, etiket="A") -> Sik:
 
 
 # ------------------------------------------------------------------ sabit nokta
+def _iterasyon_satirlari(satirlar) -> tuple:
+    """Geçerli 'ad = g(...)' satırları [(ad, sympy, metin)] ve atılan satırlar."""
+    gecerli, atilan, gorulen = [], [], set()
+    for d in satirlar:
+        d = str(d)
+        if d.count("=") != 1:
+            atilan.append(d)
+            continue
+        sol, sag = (s.strip() for s in d.split("="))
+        try:
+            g = ifadeyi_coz(sag)
+        except (ValueError, TypeError):
+            atilan.append(d)
+            continue
+        if not re.fullmatch(r"[A-Za-z]", sol) or sol in gorulen or not g.free_symbols:
+            atilan.append(d)
+            continue
+        gorulen.add(sol)
+        gecerli.append((sol, g, d))
+    return gecerli, atilan
+
+
+def _ayni_denklemler(gecerli, metin_denk) -> bool:
+    metin, _ = _iterasyon_satirlari(metin_denk)
+    if len(metin) != len(gecerli) or {a for a, _, _ in metin} != {a for a, _, _ in gecerli}:
+        return False
+    sozluk = {a: g for a, g, _ in gecerli}
+    try:
+        return all(sp.simplify(g - sozluk[a]) == 0 for a, g, _ in metin)
+    except (TypeError, ValueError):
+        return False
+
+
 def sabit_nokta_coz(p: dict, soru: str, etiket="A") -> Sik:
     gorev = "Sabit nokta iterasyonu"
     kontroller = []
-    denklemler = [d for d in (p.get("denklemler") or []) if d.strip()]
+    model_denk = [d for d in (p.get("denklemler") or []) if str(d).strip()]
     x0 = [float(v) for v in (p.get("baslangic") or [])]
+    # 1) Modelin satırları ayrıştırılır. 'x = g(x)' olmayanlar atılır: başlangıç değeri ("x0 = 1"), kök
+    #    ("x = 2.5", "x = 2 + 2"), özgün denklem ("x^2 - x - 2 = 0"), aynı değişken için ikinci satır.
+    gecerli, atilan = _iterasyon_satirlari(model_denk)
+    # 2) Soruda 'x = g(x)' düzenlemesi AÇIKÇA yazılıysa kod onu okur; model farklıysa metin kazanır.
+    metin_denk = mo.sabit_nokta_denklemleri(soru)
+    if not mo.sistem_tam_mi(metin_denk):      # eksik okuma (bir değişkenin denklemi yok) modelin formunu ezmez (G9)
+        metin_denk = []
+    if metin_denk and not _ayni_denklemler(gecerli, metin_denk):
+        kontroller.append(Kontrol("Metinden okundu (kod)", f"model: {model_denk} → soruda yazan: {metin_denk}", "uyari"))
+        denklemler = metin_denk
+    else:
+        denklemler = [d for _, _, d in gecerli]
+        if atilan and denklemler:
+            kontroller.append(Kontrol("Form düzeltme (kod)", f"iterasyon fonksiyonu olmayan satırlar atıldı: {atilan}",
+                                      "uyari"))
     if not denklemler:
-        return basarisiz(etiket, gorev, "x = g(x) biçiminde bir iterasyon fonksiyonu bulunamadı.")
+        return basarisiz(etiket, gorev, "x = g(x) biçiminde bir iterasyon fonksiyonu bulunamadı.", kontroller)
+    # 3) Başlangıç değerleri: soruda 'x0 = ...' / '(x0, y0) = (...)' yazıyorsa kod okur.
+    sol_adlar = [d.split("=", 1)[0].strip() for d in denklemler]
+    soz = mo.baslangic_sozlugu(soru)
+    metin_x0 = ([soz[a] for a in sol_adlar] if all(a in soz for a in sol_adlar) else
+                list(soz.values()) if len(soz) == len(sol_adlar) else [])
+    if metin_x0 and metin_x0 != x0:
+        kontroller.append(Kontrol("Metinden okundu (kod)", f"başlangıç: model {x0} → soruda {metin_x0}", "uyari"))
+        x0 = metin_x0
     uydurma = uydurulanlar(x0, soru, serbest=())
     if uydurma or len(x0) != len(denklemler):
         neden = f"başlangıç değerleri soruda yok ({uydurma})" if uydurma else "başlangıç değeri sayısı denklem sayısına eşit değil"
@@ -334,16 +559,90 @@ def sabit_nokta_coz(p: dict, soru: str, etiket="A") -> Sik:
 
 
 # ------------------------------------------------------------------ türev
+def _metin_mertebesi(model_m, soru, kontroller):
+    """'ikinci türev'/'ivme' → 2, 'birinci türev'/'hız' → 1 (E2 pilotu: 'hızı' için model mertebe 2 yazdı)."""
+    m = mo.mertebe_oku(soru)
+    if m and m != model_m:
+        if model_m:
+            kontroller.append(Kontrol("Metinden okundu (kod)", f"türev mertebesi: model {model_m} → soruda {m}", "uyari"))
+        return m
+    return model_m or 1
+
+
+def _tablo_turevi(p: dict, soru: str, etiket, tablo) -> Sik:
+    """Eşit aralıklı ölçüm tablosundan fark formülleriyle türev (E2 pilotu: model fonksiyon olarak 'x'
+    yazmıştı ve sistem anlamsız bir sonucu 'çözüldü' diye vermişti)."""
+    gorev = "Sayısal türev (ölçüm tablosundan)"
+    (ad_x, xs), (ad_y, ys) = tablo
+    kontroller = [Kontrol("Metinden okundu (kod)", f"{ad_x} = {xs};  {ad_y} = {ys}", "uygun")]
+    adimlar = {round(xs[i + 1] - xs[i], 12) for i in range(len(xs) - 1)}
+    if len(adimlar) != 1 or next(iter(adimlar)) <= 0:
+        return basarisiz(etiket, gorev, f"tablo eşit aralıklı değil ({ad_x} adımları: {sorted(adimlar)}).", kontroller)
+    h = next(iter(adimlar))
+    nokta = mo.tablo_noktasi(soru, ad_x)
+    if nokta is None and p.get("nokta") is not None and any(abs(p["nokta"] - v) < 1e-12 for v in xs):
+        nokta = p["nokta"]
+    if nokta is None or not any(abs(nokta - v) < 1e-12 for v in xs):
+        return basarisiz(etiket, gorev, f"türevi istenen {ad_x} değeri tabloda bulunamadı ({nokta}).", kontroller)
+    i = min(range(len(xs)), key=lambda k: abs(xs[k] - nokta))
+    mertebe = _metin_mertebesi(p.get("mertebe"), soru, kontroller)
+    tur, notlar = mo.fark_turu_oku(soru), []
+    if tur:
+        kontroller.append(Kontrol("Fark türü (metinden)", tur, "uygun"))
+    else:
+        tur = p.get("fark_turu") if p.get("fark_turu") in ("merkezi", "ileri", "geri") else \
+            ("ileri" if i == 0 else "geri" if i == len(xs) - 1 else "merkezi")
+        notlar.append(f"Fark türü soruda yazmadığı için <b>{tur}</b> fark kullanıldı (uç noktada merkezi fark kurulamaz).")
+    gerekli = {"merkezi": (i - 1, i + 1), "ileri": (i, i + mertebe), "geri": (i - mertebe, i)}[tur]
+    if min(gerekli) < 0 or max(gerekli) >= len(xs):
+        return basarisiz(etiket, gorev, f"{ad_x} = {sayi(nokta)} noktasında {tur} fark için tabloda komşu değer yok.",
+                         kontroller)
+    y = ys
+    if mertebe == 1:
+        formul, hesap = {   # yalnızca seçilen formül hesaplanır (uç noktada diğerleri tablo dışına taşar)
+            "merkezi": (f"{ad_y}'({ad_x}ᵢ) ≈ [{ad_y}ᵢ₊₁ − {ad_y}ᵢ₋₁] / (2h)", lambda: (y[i + 1] - y[i - 1]) / (2 * h)),
+            "ileri": (f"{ad_y}'({ad_x}ᵢ) ≈ [{ad_y}ᵢ₊₁ − {ad_y}ᵢ] / h", lambda: (y[i + 1] - y[i]) / h),
+            "geri": (f"{ad_y}'({ad_x}ᵢ) ≈ [{ad_y}ᵢ − {ad_y}ᵢ₋₁] / h", lambda: (y[i] - y[i - 1]) / h)}[tur]
+        deger = hesap()
+        hata_m = "O(h²)" if tur == "merkezi" else "O(h)"
+    elif mertebe == 2:
+        j = {"merkezi": i, "ileri": i + 1, "geri": i - 1}[tur]
+        if j - 1 < 0 or j + 1 >= len(ys):
+            return basarisiz(etiket, gorev, f"ikinci türev için {ad_x} = {sayi(nokta)} çevresinde yeterli tablo değeri yok.",
+                             kontroller)
+        formul = f"{ad_y}''({ad_x}ᵢ) ≈ [{ad_y}ⱼ₊₁ − 2{ad_y}ⱼ + {ad_y}ⱼ₋₁] / h²"
+        deger, hata_m = (y[j + 1] - 2 * y[j] + y[j - 1]) / h ** 2, ("O(h²)" if tur == "merkezi" else "O(h)")
+    else:
+        return basarisiz(etiket, gorev, f"tablodan {mertebe}. türev desteklenmiyor.", kontroller)
+    kullanilan = sorted({k for k in range(min(gerekli) - (1 if mertebe == 2 and tur == "merkezi" else 0),
+                                            max(gerekli) + 1) if 0 <= k < len(xs)})
+    return Sik(etiket, gorev, yontem=f"{tur.capitalize()} fark, {mertebe}. türev, h = {sayi(h)}; kesme hatası {hata_m}.",
+               kontroller=kontroller, cozum_metni=notlar, formuller=[formul],
+               tablolar=[("Kullanılan tablo değerleri", [{ad_x: xs[k], ad_y: ys[k]} for k in kullanilan])],
+               dogrulama=["Fonksiyon bilinmediği için gerçek değerle karşılaştırma yapılamaz; sonuç yalnızca tablo "
+                          "değerlerine dayanır. Kesme hatası " + hata_m + "."],
+               sonuc=f"<b>{ad_x} = {sayi(nokta)}:</b> {sayi(deger, 10)}",
+               degerler=[("h", h, deger)])
+
+
 def turev(p: dict, soru: str, etiket="A") -> Sik:
     gorev = "Sayısal türev"
     kontroller = []
-    ifade, x, hata = _tek_degiskenli(p.get("fonksiyon", ""), kontroller)
+    tablo = mo.tablo_oku(soru)
+    if tablo:                         # ölçüm tablosu verilmiş: fonksiyon yok, türev tablo değerlerinden alınır
+        return _tablo_turevi(p, soru, etiket, tablo)
+    ifade, x, hata = _tek_degiskenli(_metin_fonksiyonu(p.get("fonksiyon", ""), soru, kontroller), kontroller)
     if hata:
         return basarisiz(etiket, gorev, hata, kontroller)
     f = fonksiyona_cevir(ifade, x)
     nokta = p.get("nokta")
     h_listesi = [float(h) for h in (p.get("h_degerleri") or []) if h and h > 0]
-    mertebe = p.get("mertebe") or 1
+    metin_h = mo.h_degerleri(soru)         # soruda açıkça yazan 'h = 0,1' model formundan önce gelir
+    if metin_h and sorted(h_listesi) != sorted(metin_h):
+        kontroller.append(Kontrol("Metinden okundu (kod)", f"h: model {h_listesi} → soruda yazan {metin_h}", "uyari"))
+        h_listesi = metin_h
+    nokta = _pi_ile(nokta, soru, kontroller)
+    mertebe = _metin_mertebesi(p.get("mertebe"), soru, kontroller)
     uydurma = uydurulanlar([nokta] + h_listesi, soru, serbest=())
     if uydurma:
         kontroller.append(Kontrol("Kaynak kontrolü", f"{uydurma} soruda yok", "uygun_degil"))
@@ -373,7 +672,8 @@ def turev(p: dict, soru: str, etiket="A") -> Sik:
                dogrulama=[f"Bağımsız kontrol (sembolik türev): {sayi(ref, 10)};  h = {sayi(h_listesi[-1])} için gerçek "
                           f"hata {sayi(abs(sonuclar[-1].deger - ref), 3)}.",
                           "h küçüldükçe kesme hatası azalır; ancak çok küçük h'de yuvarlama hatası (≈ ε/h) büyür."],
-               sonuc=",  ".join(f"<b>h = {sayi(h)}:</b> {sayi(s.deger, 10)}" for h, s in zip(h_listesi, sonuclar)))
+               sonuc=",  ".join(f"<b>h = {sayi(h)}:</b> {sayi(s.deger, 10)}" for h, s in zip(h_listesi, sonuclar)),
+               degerler=[("h", h, s.deger) for h, s in zip(h_listesi, sonuclar)], referans=ref)
 
 
 # ------------------------------------------------------------------ formülsüz kök bulma (veri noktaları)

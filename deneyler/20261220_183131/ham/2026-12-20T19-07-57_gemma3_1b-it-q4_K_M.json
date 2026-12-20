@@ -1,0 +1,58 @@
+{
+  "zaman": "2026-12-20T19:07:57",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevini merkezi fark formülüyle h = 0,1 alarak hesaplayınız ve gerçek değerle karşılaştırınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kavram_aciklama",
+        "ozet": "Merkezi fark formülü ile f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevi hesaplanır.",
+        "verilenler": [],
+        "istenen": "Merkezi fark formülü ile f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevi değerini gerçek değerle karşılaştırınız."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"Merkezi fark formülü ile f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevi hesaplanır.\",\n\"verilenler\": [],\n\"istenen\": \"Merkezi fark formülü ile f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevi değerini gerçek değerle karşılaştırınız.\"\n}",
+      "yukleme_sn": 0.0051453,
+      "uretim_sn": 0.842722,
+      "girdi_token": 381,
+      "cikti_token": 109,
+      "sure_sn": 1.173
+    },
+    {
+      "asama": "konu_formu:turev",
+      "cevap": {
+        "fonksiyon": "sin(x)",
+        "nokta": 1,
+        "h_degerleri": [
+          0.1
+        ],
+        "fark_turu": "merkezi",
+        "mertebe": 1
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"fonksiyon\": \"sin(x)\",\n  \"nokta\": 1,\n  \"h_degerleri\": [0.1],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 1\n}",
+      "yukleme_sn": 0.0061551,
+      "uretim_sn": 0.515193,
+      "girdi_token": 207,
+      "cikti_token": 60,
+      "sure_sn": 0.631
+    }
+  ],
+  "konu_model": "kavram_aciklama",
+  "konu": "turev",
+  "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Sayısal türev' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'turev' olarak düzeltti.",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>h = 0.1:</b> 0.5394022522"
+    ]
+  }
+}

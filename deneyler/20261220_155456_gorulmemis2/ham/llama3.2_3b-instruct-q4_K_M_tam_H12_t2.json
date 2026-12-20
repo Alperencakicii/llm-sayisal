@@ -1,0 +1,174 @@
+{
+  "soru": {
+    "id": "H12",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "coklu",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "jacobi, sor",
+    "soru": "x + 4y = 9 ve 3x − y = 1 denklemlerinden oluşan sistem veriliyor. (a) Denklemler bu sırayla yazıldığında sıfır başlangıçlı Jacobi iterasyonu yakınsar mı? Nedenini açıklayınız. (b) Sistemi köşegen baskın olacak şekilde yeniden sıralayıp SOR yöntemiyle (ω = 1,1) sıfır başlangıçtan 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "deger": "yakinsamaz",
+        "anahtar_noktalar": [
+          "köşegen baskın değil",
+          "ρ > 1",
+          "ıraksar"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          2.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; spektral yarıçap; SOR adalet kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T16:47:29",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x + 4y = 9 ve 3x − y = 1 denklemlerinden oluşan sistem veriliyor. (a) Denklemler bu sırayla yazıldığında sıfır başlangıçlı Jacobi iterasyonu yakınsar mı? Nedenini açıklayınız. (b) Sistemi köşegen baskın olacak şekilde yeniden sıralayıp SOR yöntemiyle (ω = 1,1) sıfır başlangıçtan 10^-5 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "dogrusal_sistem",
+          "ozet": "x + 4y = 9 ve 3x - y = 1 denklemlerinden oluşan sistem",
+          "verilenler": [],
+          "istenen": "Sistemi SOR yöntemiyle çözme"
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "ham_cevap": "{ \"soru_turu\": \"dogrusal_sistem\", \"ozet\": \"x + 4y = 9 ve 3x - y = 1 denklemlerinden oluşan sistem\", \"verilenler\": [  ], \"istenen\": \"Sistemi SOR yöntemiyle çözme\" }",
+        "yukleme_sn": 0.0061681,
+        "uretim_sn": 0.971788,
+        "girdi_token": 452,
+        "cikti_token": 72,
+        "sure_sn": 1.28
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem:b",
+        "alt_soru": "x + 4y = 9 ve 3x − y = 1 denklemlerinden oluşan sistem veriliyor. Sistemi köşegen baskın olacak şekilde yeniden sıralayıp SOR yöntemiyle (ω = 1,1) sıfır başlangıçtan 10^-5 toleransla çözünüz.",
+        "cevap": {
+          "yontem": "sor",
+          "A": [
+            [
+              1,
+              4
+            ],
+            [
+              3,
+              -1
+            ]
+          ],
+          "b": [
+            9,
+            1
+          ],
+          "baslangic": [
+            0,
+            0
+          ],
+          "omega": 1.1,
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "ham_cevap": "{\"yontem\": \"sor\", \"A\": [[1, 4], [3, -1]], \"b\": [9, 1], \"baslangic\": [0, 0], \"omega\": 1.1, \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.006229,
+        "uretim_sn": 0.923943,
+        "girdi_token": 268,
+        "cikti_token": 71,
+        "sure_sn": 1.067
+      }
+    ],
+    "konu_model": "dogrusal_sistem",
+    "konu": "dogrusal_sistem",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "analiz",
+        "metin": "Denklemler bu sırayla yazıldığında sıfır başlangıçlı Jacobi iterasyonu yakınsar mı? Nedenini açıklayınız."
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "Sistemi köşegen baskın olacak şekilde yeniden sıralayıp SOR yöntemiyle (ω = 1,1) sıfır başlangıçtan 10^-5 toleransla çözünüz."
+      }
+    ],
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 1e-05 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> karşılaştırma için gerçek değer ya da önceki şıkların sayısal sonuçları bulunamadı.",
+        "<b>Çözülemedi:</b> 11. iterasyonda değerler çok büyüdü: yöntem ıraksıyor."
+      ]
+    },
+    "_sinif_turu": "dogrusal_sistem"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözülemedi: karşılaştırma için gerçek değer ya da önceki şıkların sayısal sonuçları bulunamadı. ",
+      "sayilar": []
+    },
+    "b": {
+      "metin": "Çözülemedi: 11. iterasyonda değerler çok büyüdü: yöntem ıraksıyor. Kaynak kontrolü bütün katsayılar soruda geçiyor Köşegen baskınlık satır [1, 2] sağlamıyor Spektral yarıçap ρ(T) 14.719 Durma nedeni: 11. iterasyonda değerler çok büyüdü: yöntem ıraksıyor. Uyarı: A kesin köşegen baskın değil (satır [1, 2]); yakınsama garanti değil. Uyarı: İterasyon matrisinin spektral yarıçapı ρ = 14.72 ≥ 1: yöntem yakınsamaz. Artık ||Ax − b||∞ = 6.07e+13 Bağımsız kontrol (doğrudan çözüm): [1.0, 2.0];  en büyük fark 1.41e+13",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1530,
+    "tepe_vram_mib": 4279,
+    "eklenen_vram_mib": 2749,
+    "tepe_ram_rss_mib": 1081.5,
+    "tepe_ram_uss_mib": 882.2,
+    "ornek_sayisi": 17,
+    "sure_sn": 5.34,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

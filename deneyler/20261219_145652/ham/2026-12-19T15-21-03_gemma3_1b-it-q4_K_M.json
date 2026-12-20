@@ -1,0 +1,83 @@
+{
+  "zaman": "2026-12-19T15:21:03",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "Hız hesaplamaları.",
+        "verilenler": [
+          {
+            "ad": "t (s)",
+            "deger": "0",
+            "birim": ""
+          },
+          {
+            "ad": "x (m)",
+            "deger": "2.5",
+            "birim": ""
+          },
+          {
+            "ad": "t (s)",
+            "deger": "12",
+            "birim": ""
+          },
+          {
+            "ad": "t (s)",
+            "deger": "31.5",
+            "birim": ""
+          },
+          {
+            "ad": "t (s)",
+            "deger": "64",
+            "birim": ""
+          }
+        ],
+        "istenen": "Hız hesaplamaları."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.829,
+      "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"Hız hesaplamaları.\",\n  \"verilenler\": [\n    {\n      \"ad\": \"t (s)\",\n      \"deger\": \"0\",\n      \"birim\": \"\"\n    },\n    {\n      \"ad\": \"x (m)\",\n      \"deger\": \"2.5\",\n      \"birim\": \"\"\n    },\n    {\n      \"ad\": \"t (s)\",\n      \"deger\": \"12\",\n      \"birim\": \"\"\n    },\n    {\n      \"ad\": \"t (s)\",\n      \"deger\": \"31.5\",\n      \"birim\": \"\"\n    },\n    {\n      \"ad\": \"t (s)\",\n      \"deger\": \"64\",\n      \"birim\": \"\"\n    }\n  ],\n  \"istenen\": \"Hız hesaplamaları.\"\n}",
+      "yukleme_sn": 0.0053144,
+      "uretim_sn": 1.742979,
+      "girdi_token": 448,
+      "cikti_token": 224
+    },
+    {
+      "asama": "konu_formu:sabit_nokta",
+      "cevap": {
+        "denklemler": [
+          "h = (t - t) / (t - x)",
+          "h = (t - t) / (t - 2)"
+        ],
+        "baslangic": [
+          0
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 0.839,
+      "ham_cevap": "{\n  \"denklemler\": [\n    \"h = (t - t) / (t - x)\",\n    \"h = (t - t) / (t - 2)\"\n  ],\n  \"baslangic\": [\n    0\n  ],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0055871,
+      "uretim_sn": 0.759429,
+      "girdi_token": 274,
+      "cikti_token": 87
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> başlangıç değeri sayısı denklem sayısına eşit değil."
+    ]
+  }
+}

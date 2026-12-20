@@ -1,0 +1,92 @@
+{
+  "zaman": "2026-12-20T17:35:24",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "Katsayı matrisi A = [[5, −1, 1], [2, 8, −1], [−1, 1, 4]] ve sağ taraf vektörü b = [10, 11, 3] olan Ax = b sistemini, x(0) = (0, 0, 0) alarak Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "Jacobi yöntemiyle Ax = b sistemini çözüyoruz.",
+        "verilenler": [
+          {
+            "ad": "A",
+            "deger": "5, −1, 1",
+            "birim": ""
+          },
+          {
+            "ad": "b",
+            "deger": "10, 11, 3",
+            "birim": ""
+          }
+        ],
+        "istenen": "Ax = b sistemini x(0) = (0, 0, 0) çözümü için Jacobi yöntemiyle 10^-5 toleransla."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"Jacobi yöntemiyle Ax = b sistemini çözüyoruz.\",\n  \"verilenler\": [\n    {\"ad\": \"A\", \"deger\": \"5, −1, 1\", \"birim\": \"\"},\n    {\"ad\": \"b\", \"deger\": \"10, 11, 3\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"Ax = b sistemini x(0) = (0, 0, 0) çözümü için Jacobi yöntemiyle 10^-5 toleransla.\"\n}",
+      "yukleme_sn": 0.0091811,
+      "uretim_sn": 1.307661,
+      "girdi_token": 426,
+      "cikti_token": 149,
+      "sure_sn": 1.624
+    },
+    {
+      "asama": "konu_formu:dogrusal_sistem",
+      "cevap": {
+        "yontem": "belirtilmemis",
+        "A": [
+          [
+            5,
+            -1,
+            1
+          ],
+          [
+            2,
+            8,
+            -1
+          ],
+          [
+            -1,
+            1,
+            4
+          ]
+        ],
+        "b": [
+          10,
+          11,
+          3
+        ],
+        "baslangic": [],
+        "omega": 0,
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"A\": [[5, -1, 1], [2, 8, -1], [-1, 1, 4]],\n  \"b\": [10, 11, 3],\n  \"baslangic\": [],\n  \"omega\": 0,\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0050713,
+      "uretim_sn": 1.097069,
+      "girdi_token": 282,
+      "cikti_token": 108,
+      "sure_sn": 1.211
+    }
+  ],
+  "konu_model": "sabit_nokta",
+  "konu": "dogrusal_sistem",
+  "konu_duzeltme": "Dil modeli soruyu 'sabit_nokta' olarak sınıflandırdı; soruda yalnızca 'Doğrusal sistem' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'dogrusal_sistem' olarak düzeltti.",
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-05 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Çözüm:</b> x1 ≈ 1.99999842,  x2 ≈ 1.000001654,  x3 ≈ 0.9999995816"
+    ]
+  }
+}

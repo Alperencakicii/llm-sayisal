@@ -1,0 +1,143 @@
+{
+  "soru": {
+    "id": "K1",
+    "konu": "kok_bulma",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "newton_raphson",
+    "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "deger": 2.094551481542327,
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "200 adımlık sıkı bisection; çapraz kontrol numpy.roots"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T18:46:55",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kok_bulma",
+          "ozet": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+          "verilenler": [
+            {
+              "ad": "x",
+              "deger": "x^3",
+              "birim": ""
+            },
+            {
+              "ad": "x",
+              "deger": "- 2x",
+              "birim": ""
+            },
+            {
+              "ad": "x",
+              "deger": "- 5",
+              "birim": ""
+            }
+          ],
+          "istenen": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "ham_cevap": "{\n  \"soru_turu\": \"kok_bulma\",\n  \"ozet\": \"x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"x\", \"deger\": \"x^3\", \"birim\": \"\"},\n    {\"ad\": \"x\", \"deger\": \"- 2x\", \"birim\": \"\"},\n    {\"ad\": \"x\", \"deger\": \"- 5\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.\"\n}",
+        "yukleme_sn": 0.0056503,
+        "uretim_sn": 1.601803,
+        "girdi_token": 416,
+        "cikti_token": 193,
+        "sure_sn": 1.846
+      },
+      {
+        "asama": "konu_formu:kok_bulma",
+        "cevap": {
+          "yontem": "newton_raphson",
+          "fonksiyon": "x^3 - 2x - 5",
+          "aralik": [
+            2,
+            3
+          ],
+          "baslangic_degerleri": [
+            2
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "ham_cevap": "{\n  \"yontem\": \"newton_raphson\",\n  \"fonksiyon\": \"x^3 - 2x - 5\",\n  \"aralik\": [2, 3],\n  \"baslangic_degerleri\": [2],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0063003,
+        "uretim_sn": 0.66134,
+        "girdi_token": 257,
+        "cikti_token": 83,
+        "sure_sn": 0.775
+      }
+    ],
+    "konu_model": "kok_bulma",
+    "konu": "kok_bulma",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Kök:</b> x ≈ 2.094551482"
+      ]
+    },
+    "_sinif_turu": "kok_bulma"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Kök: x ≈ 2.094551482 İfade çözümleme 'x^3 - 2x - 5' → x**3 - 2*x - 5 Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor Türev (sembolik) f'(x) = 3*x**2 - 2 Durma nedeni: 3. iterasyonda |f(x)| = 1.740e-09 < tol = 0.0001. Artık: |f(2.0945515)| = 1.74e-09;  3 iterasyon, 7 fonksiyon değerlendirmesi.",
+      "sayilar": [
+        2.094551482
+      ]
+    },
+    "-": {
+      "metin": "Kök: x ≈ 2.094551482 İfade çözümleme 'x^3 - 2x - 5' → x**3 - 2*x - 5 Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor Türev (sembolik) f'(x) = 3*x**2 - 2 Durma nedeni: 3. iterasyonda |f(x)| = 1.740e-09 < tol = 0.0001. Artık: |f(2.0945515)| = 1.74e-09;  3 iterasyon, 7 fonksiyon değerlendirmesi.",
+      "sayilar": [
+        2.094551482
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1455,
+    "tepe_vram_mib": 3185,
+    "eklenen_vram_mib": 1730,
+    "tepe_ram_rss_mib": 1057.8,
+    "tepe_ram_uss_mib": 856.5,
+    "ornek_sayisi": 17,
+    "sure_sn": 5.35,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

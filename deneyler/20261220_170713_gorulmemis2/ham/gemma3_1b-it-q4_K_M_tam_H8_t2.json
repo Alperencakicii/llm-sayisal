@@ -1,0 +1,191 @@
+{
+  "soru": {
+    "id": "H8",
+    "konu": "sabit_nokta",
+    "turler": [
+      "sozel",
+      "coklu",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "Bir reaksiyonda denge derişimi x (mol/L), x^2 + x − 3 = 0 denklemini sağlamaktadır. (a) Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı? (b) x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "deger": "yakinsamaz",
+        "anahtar_noktalar": [
+          "g'(x) = −2x",
+          "|g'(x*)| > 1",
+          "ıraksar"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "x*",
+        "tip": "sayi",
+        "deger": 1.3027756377319946,
+        "mutlak_tol": 1e-05,
+        "aciklama": "mol/L; (−1 + √13)/2"
+      }
+    ],
+    "referans_yontemi": "analitik: (−1 + √13)/2; türev koşulları"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T17:34:46",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "Bir reaksiyonda denge derişimi x (mol/L), x^2 + x − 3 = 0 denklemini sağlamaktadır. (a) Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı? (b) x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kavram_aciklama",
+          "ozet": "Denge derişimi denklemini çözerek x = 3 - x^2 formunda elde edilen x değeri, Newton yöntemini kullanarak yakınsar.",
+          "verilenler": [],
+          "istenen": "x = 3 - x^2'den başlayarak derişimi 10^-5 toleransla bulunuz."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"Denge derişimi denklemini çözerek x = 3 - x^2 formunda elde edilen x değeri, Newton yöntemini kullanarak yakınsar.\",\n\"verilenler\": [],\n\"istenen\": \"x = 3 - x^2'den başlayarak derişimi 10^-5 toleransla bulunuz.\"\n}",
+        "yukleme_sn": 0.00554,
+        "uretim_sn": 0.850369,
+        "girdi_token": 440,
+        "cikti_token": 99,
+        "sure_sn": 1.177
+      },
+      {
+        "asama": "konu_formu:sabit_nokta:a",
+        "alt_soru": "Bir reaksiyonda denge derişimi x (mol/L), x^2 + x − 3 = 0 denklemini sağlamaktadır. Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı? 10^-5 toleransla",
+        "cevap": {
+          "denklemler": [
+            "x = 3 - x^2"
+          ],
+          "baslangic": [
+            1
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n  \"denklemler\": [\n    \"x = 3 - x^2\"\n  ],\n  \"baslangic\": [\n    1\n  ],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.005561,
+        "uretim_sn": 0.541914,
+        "girdi_token": 234,
+        "cikti_token": 66,
+        "sure_sn": 0.634
+      },
+      {
+        "asama": "konu_formu:sabit_nokta:b",
+        "alt_soru": "Bir reaksiyonda denge derişimi x (mol/L), x^2 + x − 3 = 0 denklemini sağlamaktadır. x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz.",
+        "cevap": {
+          "denklemler": [
+            "x^2 + x - 3 = 0",
+            "x = √(3 - x)"
+          ],
+          "baslangic": [
+            1
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n  \"denklemler\": [\n    \"x^2 + x - 3 = 0\",\n    \"x = √(3 - x)\"\n  ],\n  \"baslangic\": [\n    1\n  ],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0052641,
+        "uretim_sn": 0.608946,
+        "girdi_token": 228,
+        "cikti_token": 79,
+        "sure_sn": 0.716
+      }
+    ],
+    "konu_model": "kavram_aciklama",
+    "konu": "sabit_nokta",
+    "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Sabit nokta iterasyonu' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'sabit_nokta' olarak düzeltti.",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "karar",
+        "metin": "Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı?"
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz."
+      }
+    ],
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 1e-05 (soru metninden)",
+      "tolerans 0.0001 → 1e-05 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Karar: Hayır, yakınsamaz.</b> Gerekçe: Azami iterasyon sayısına (100) ulaşıldı; tolerans sağlanamadı. Uyarı: Başlangıçta |g'(x0)| = 2 ≥ 1: bu düzenleme yakınsamayabilir (yakınsama için kök çevresinde |g'(x)| < 1 gerekir). |g'(x₀)| < 1: 2",
+        "<b>x* ≈ 1.30277679</b>"
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Karar: Hayır, yakınsamaz. Gerekçe: Azami iterasyon sayısına (100) ulaşıldı; tolerans sağlanamadı. Uyarı: Başlangıçta |g'(x0)| = 2 ≥ 1: bu düzenleme yakınsamayabilir (yakınsama için kök çevresinde |g'(x)| < 1 gerekir). |g'(x₀)| < 1: 2 Bu şık bir karar sorusu: yöntem soruda verilen değerlerle çalıştırıldı ve karar yöntemin kendi kontrollerinden (durma nedeni, ön koşullar) kod tarafından çıkarıldı. İterasyon fonksiyonu g(x) = 3 - x**2 |g'(x₀)| < 1 2 Durma nedeni: Azami iterasyon sayısına (100) ulaşıldı; tolerans sağlanamadı. Uyarı: Başlangıçta |g'(x0)| = 2 ≥ 1: bu düzenleme yakınsamayabilir (yakınsama için kök çevresinde |g'(x)| < 1 gerekir).",
+      "sayilar": [
+        100.0,
+        2.0,
+        1.0,
+        1.0,
+        1.0,
+        2.0
+      ]
+    },
+    "b": {
+      "metin": "x* ≈ 1.30277679 Yöntemlerin karşılaştırması: (a) Sabit nokta: 100 iterasyon, 100 fonksiyon değerlendirmesi;  (b) Sabit nokta: 13 iterasyon, 13 fonksiyon değerlendirmesi. Form düzeltme (kod) iterasyon fonksiyonu olmayan satırlar atıldı: ['x^2 + x - 3 = 0'] İterasyon fonksiyonu g(x) = sqrt(3 - x) |g'(x₀)| < 1 0.35355 Durma nedeni: 13. iterasyonda |x_(n+1) - x_n| = 4.155e-06 < tol = 1e-05.",
+      "sayilar": [
+        1.30277679
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 2,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "dogru"
+      },
+      {
+        "sik": "b",
+        "ad": "x*",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1630,
+    "tepe_vram_mib": 2577,
+    "eklenen_vram_mib": 947,
+    "tepe_ram_rss_mib": 1034.3,
+    "tepe_ram_uss_mib": 833.2,
+    "ornek_sayisi": 16,
+    "sure_sn": 4.98,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

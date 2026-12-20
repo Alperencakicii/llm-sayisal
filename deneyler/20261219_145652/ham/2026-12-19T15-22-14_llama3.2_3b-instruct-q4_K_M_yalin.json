@@ -1,0 +1,34 @@
+{
+  "zaman": "2026-12-19T15:22:14",
+  "kosul": "yalin",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t^2 + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. (a) Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız. (b) Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 25.558,
+      "ham_cevap": "Soru (a) için:\n\n- N = 8 alt aralık\n- Δt = 1 saniye\n- t = 0, 1, 2, 3, 4 saniye\n\nStep 1: Fazla azalan fonksiyon olan v(t) = 3t^2 + 2t (m/s) için, integral ile aralıkları bulmak için integral formülünü kullanacağız:\n\n∫[a, b] f(x) dx = lim(h → 0) h ∑[i=1, n] f(x_i) Δx\n\nStep 2: Fazla azalan fonksiyon olan v(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 3: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 4: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 5: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 6: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 7: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 8: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 9: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 10: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 11: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 12: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 13: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 14: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 15: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 16: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 17: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 18: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 19: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 20: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 21: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 22: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 23: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 24: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 25: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 26: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 27: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 28: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 29: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i) Δt\n\nStep 30: V(t) = 3t^2 + 2t (m/s) için, integral formülünü kullanacağız:\n\n∫[0, 4] v(t) dt = lim(h → 0) h ∑[i=1, n] v(t_i)",
+      "yukleme_sn": 0.0058286,
+      "uretim_sn": 25.500718,
+      "girdi_token": 257,
+      "cikti_token": 2048
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "",
+    "sayilar": [],
+    "sonuc_satiri_var": false,
+    "yarim_kaldi": true
+  }
+}

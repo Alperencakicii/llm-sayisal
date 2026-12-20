@@ -1,0 +1,88 @@
+{
+  "soru": {
+    "id": "E1",
+    "konu": "turev",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "merkezi fark",
+    "soru": "f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevini merkezi fark formülüyle h = 0,1 alarak hesaplayınız ve gerçek değerle karşılaştırınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "f'(1) ≈",
+        "tip": "sayi",
+        "deger": 0.53940225216976,
+        "mutlak_tol": 5e-05,
+        "aciklama": "gerçek cos(1) = 0.5403023"
+      }
+    ],
+    "referans_yontemi": "merkezi fark formülü doğrudan; gerçek değer analitik cos(1)"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:06:53",
+    "kosul": "yalin",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevini merkezi fark formülüyle h = 0,1 alarak hesaplayınız ve gerçek değerle karşılaştırınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": false,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 4.324,
+        "ham_cevap": "Verilen fonksiyon:  \n$$\nf(x) = \\sin(x)\n$$\n\nHesaplanacak nokta:  \n$$\nx = 1\n$$\n\nHata oranı (h):  \n$$\nh = 0.1\n$$\n\n---\n\n### **1. Yöntem: Merkezi Difăr Formülü**\n\nMerkezi fark formülü, bir fonksiyonun birinci türevini hesaplamak için kullanılır:\n\n$$\nf'(x) \\approx \\frac{f(x + h) - f(x - h)}{2h}\n$$\n\nBurada:\n- $ f(x) = \\sin(x) $\n- $ h = 0.1 $\n- $ x = 1 $\n\n---\n\n### **2. Ara Adımlar**\n\n#### **a) $ f(1 + 0.1) = f(1.1) $**\n$$\nf(1.1) = \\sin(1.1) \\approx 0.891207\n$$\n\n#### **b) $ f(1 - 0.1) = f(0.9) $**\n$$\nf(0.9) = \\sin(0.9) \\approx 0.783327\n$$\n\n#### **c) Hesaplanan türev**\n$$\nf'(1) \\approx \\frac{f(1.1) - f(0.9)}{2 \\cdot 0.1} = \\frac{0.891207 - 0.783327}{0.2} = \\frac{0.10788}{0.2} = 0.5394\n$$\n\n---\n\n### **3. Gerçek Değer**\n\n$$\nf'(1) = \\cos(1) \\approx 0.5403\n$$\n\n---\n\n### **4. Sonuç**\n\n$$\n\\text{SONUÇ: (a)} \\ 0.5394; \\ (b) \\ 0.5403\n$$\n\n---\n\n### **Yanıt:**\n\n$$\n\\boxed{\\text{SONUÇ: (a) } 0.5394; \\ (b) \\ 0.5403}\n$$",
+        "yukleme_sn": 0.0053179,
+        "uretim_sn": 4.275523,
+        "girdi_token": 215,
+        "cikti_token": 498
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "(a) 0.5394; (b) 0.5403",
+      "sayilar": [
+        0.5394,
+        0.5403
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "f'(1) ≈",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 3113,
+    "tepe_vram_mib": 3113,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 6633.9,
+    "tepe_ram_uss_mib": 6432.0,
+    "ornek_sayisi": 12,
+    "sure_sn": 4.85,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

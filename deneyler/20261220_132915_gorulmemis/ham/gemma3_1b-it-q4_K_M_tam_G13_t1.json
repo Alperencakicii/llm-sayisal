@@ -1,0 +1,124 @@
+{
+  "soru": {
+    "id": "G13",
+    "konu": "turev",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "ileri_fark",
+    "soru": "f(x) = x·ln(x) fonksiyonunun x = 2 noktasındaki türevini ileri fark formülüyle h = 0,05 alarak hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "f'(2) ileri fark",
+        "tip": "sayi",
+        "deger": 1.7055442967651713,
+        "mutlak_tol": 5e-05,
+        "aciklama": "gerçek değer ln2 + 1"
+      }
+    ],
+    "referans_yontemi": "ileri fark formülü doğrudan; gerçek türev ln x + 1"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:32:46",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "f(x) = x·ln(x) fonksiyonunun x = 2 noktasındaki türevini ileri fark formülüyle h = 0,05 alarak hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kavram_aciklama",
+          "ozet": "İleri fark formülü ile f(x) = x*ln(x) fonksiyonunun x = 2 noktasındaki türevini hesaplayacağız.",
+          "verilenler": [],
+          "istenen": "h = 0,05"
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.021,
+        "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"İleri fark formülü ile f(x) = x*ln(x) fonksiyonunun x = 2 noktasındaki türevini hesaplayacağız.\",\n\"verilenler\": [],\n\"istenen\": \"h = 0,05\"\n}",
+        "yukleme_sn": 0.0112039,
+        "uretim_sn": 0.691174,
+        "girdi_token": 376,
+        "cikti_token": 82
+      },
+      {
+        "asama": "konu_formu:turev",
+        "cevap": {
+          "fonksiyon": "ln(x)",
+          "nokta": 2,
+          "h_degerleri": [],
+          "fark_turu": "ileri",
+          "mertebe": 1
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.666,
+        "ham_cevap": "{\n  \"fonksiyon\": \"ln(x)\",\n  \"nokta\": 2,\n  \"h_degerleri\": [],\n  \"fark_turu\": \"ileri\",\n  \"mertebe\": 1\n}",
+        "yukleme_sn": 0.0054461,
+        "uretim_sn": 0.574473,
+        "girdi_token": 202,
+        "cikti_token": 57
+      }
+    ],
+    "konu_model": "kavram_aciklama",
+    "konu": "turev",
+    "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Sayısal türev' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'turev' olarak düzeltti.",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>h = 0.05:</b> 0.4938522518"
+      ]
+    },
+    "_sinif_turu": "turev"
+  },
+  "cevap": {
+    "a": {
+      "metin": "h = 0.05: 0.4938522518 İfade çözümleme 'ln(x)' → log(x) Metinden okundu (kod) h: model [] → soruda yazan [0.05] Formül f'(x) ≈ [-f(x) + f(x+h)] / h Bağımsız kontrol (sembolik türev): 0.5;  h = 0.05 için gerçek hata 0.00615. h küçüldükçe kesme hatası azalır; ancak çok küçük h'de yuvarlama hatası (≈ ε/h) büyür.",
+      "sayilar": [
+        0.05,
+        0.4938522518
+      ]
+    },
+    "-": {
+      "metin": "h = 0.05: 0.4938522518 İfade çözümleme 'ln(x)' → log(x) Metinden okundu (kod) h: model [] → soruda yazan [0.05] Formül f'(x) ≈ [-f(x) + f(x+h)] / h Bağımsız kontrol (sembolik türev): 0.5;  h = 0.05 için gerçek hata 0.00615. h küçüldükçe kesme hatası azalır; ancak çok küçük h'de yuvarlama hatası (≈ ε/h) büyür.",
+      "sayilar": [
+        0.05,
+        0.4938522518
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "f'(2) ileri fark",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1374,
+    "tepe_vram_mib": 2359,
+    "eklenen_vram_mib": 985,
+    "tepe_ram_rss_mib": 1076.7,
+    "tepe_ram_uss_mib": 882.7,
+    "ornek_sayisi": 13,
+    "sure_sn": 4.4,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

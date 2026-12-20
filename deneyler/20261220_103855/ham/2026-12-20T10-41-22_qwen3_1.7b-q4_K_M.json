@@ -1,0 +1,133 @@
+{
+  "zaman": "2026-12-20T10:41:22",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "f(x) = x^3 - 3x + 1 denklemi için (a) x0 = 1 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Gerekçesini açıklayınız. (b) x0 = 0 başlangıç değeriyle Newton-Raphson yöntemini 10^-6 toleransla uygulayarak kökü bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kok_bulma",
+        "ozet": "f(x) = x³ - 3x + 1 denklemi için Newton-Raphson yöntemi uygulanabilir mi? x0 = 1 ve x0 = 0 başlangıç değerleriyle uygulanarak kökü bulunuz.",
+        "verilenler": [
+          {
+            "ad": "x0",
+            "deger": "1",
+            "birim": ""
+          },
+          {
+            "ad": "x0",
+            "deger": "0",
+            "birim": ""
+          }
+        ],
+        "istenen": "Newton-Raphson yöntemi uygulanabilir mi? x0 = 1 ve x0 = 0 başlangıç değerleriyle kökü bulunuz."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 1.688,
+      "ham_cevap": "{\n  \"soru_turu\": \"kok_bulma\",\n  \"ozet\": \"f(x) = x³ - 3x + 1 denklemi için Newton-Raphson yöntemi uygulanabilir mi? x0 = 1 ve x0 = 0 başlangıç değerleriyle uygulanarak kökü bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"x0\", \"deger\": \"1\", \"birim\": \"\"},\n    {\"ad\": \"x0\", \"deger\": \"0\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"Newton-Raphson yöntemi uygulanabilir mi? x0 = 1 ve x0 = 0 başlangıç değerleriyle kökü bulunuz.\"\n}",
+      "yukleme_sn": 0.0054583,
+      "uretim_sn": 1.432861,
+      "girdi_token": 463,
+      "cikti_token": 169
+    },
+    {
+      "asama": "konu_formu:kok_bulma",
+      "cevap": {
+        "yontem": "newton_raphson",
+        "fonksiyon": "f(x) = x^3 - 3x + 1",
+        "aralik": [
+          1,
+          1
+        ],
+        "baslangic_degerleri": [
+          1
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.887,
+      "ham_cevap": "{\n  \"yontem\": \"newton_raphson\",\n  \"fonksiyon\": \"f(x) = x^3 - 3x + 1\",\n  \"aralik\": [1, 1],\n  \"baslangic_degerleri\": [1],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0050792,
+      "uretim_sn": 0.764204,
+      "girdi_token": 304,
+      "cikti_token": 86
+    },
+    {
+      "asama": "konu_formu:kok_bulma:a",
+      "alt_soru": "f(x) = x^3 - 3x + 1 denklemi için x0 = 1 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Gerekçesini açıklayınız. 10^-6 toleransla",
+      "cevap": {
+        "yontem": "newton_raphson",
+        "fonksiyon": "f(x) = x^3 - 3x + 1",
+        "aralik": [
+          1,
+          1
+        ],
+        "baslangic_degerleri": [
+          1
+        ],
+        "tolerans": 1e-06,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.73,
+      "ham_cevap": "{\n  \"yontem\": \"newton_raphson\",\n  \"fonksiyon\": \"f(x) = x^3 - 3x + 1\",\n  \"aralik\": [1, 1],\n  \"baslangic_degerleri\": [1],\n  \"tolerans\": 1e-6,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0055107,
+      "uretim_sn": 0.683972,
+      "girdi_token": 270,
+      "cikti_token": 85
+    },
+    {
+      "asama": "konu_formu:kok_bulma:b",
+      "alt_soru": "f(x) = x^3 - 3x + 1 denklemi için x0 = 0 başlangıç değeriyle Newton-Raphson yöntemini 10^-6 toleransla uygulayarak kökü bulunuz.",
+      "cevap": {
+        "yontem": "newton_raphson",
+        "fonksiyon": "f(x) = x^3 - 3x + 1",
+        "aralik": [
+          0,
+          1
+        ],
+        "baslangic_degerleri": [
+          0
+        ],
+        "tolerans": 1e-06,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.744,
+      "ham_cevap": "{\n  \"yontem\": \"newton_raphson\",\n  \"fonksiyon\": \"f(x) = x^3 - 3x + 1\",\n  \"aralik\": [0, 1],\n  \"baslangic_degerleri\": [0],\n  \"tolerans\": 1e-6,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0060277,
+      "uretim_sn": 0.700145,
+      "girdi_token": 265,
+      "cikti_token": 85
+    }
+  ],
+  "konu_model": "kok_bulma",
+  "konu": "kok_bulma",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "karar",
+      "metin": "x0 = 1 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Gerekçesini açıklayınız."
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "x0 = 0 başlangıç değeriyle Newton-Raphson yöntemini 10^-6 toleransla uygulayarak kökü bulunuz."
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Karar: Hayır, uygulanamaz.</b> Gerekçe: 1. iterasyonda f'(x) = 0 ≈ 0: teğet yatay, x eksenini kesmiyor (sıfıra bölme). Uyarı: Türevin sıfır olduğu bir noktaya gelindi; farklı bir başlangıç değeri deneyin.",
+      "<b>Kök:</b> x ≈ 0.3472963532"
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "zaman": "2026-12-19T15:10:13",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. (a) Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. (b) Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "dogrusal_sistem",
+        "ozet": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. (a) Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? (b) Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+        "verilenler": [
+          {
+            "ad": "x",
+            "deger": "0",
+            "birim": ""
+          },
+          {
+            "ad": "y",
+            "deger": "0",
+            "birim": ""
+          }
+        ],
+        "istenen": "Jacobi yöntemiyle sistemi 10^-5 toleransla çözünüz."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 1.792,
+      "ham_cevap": "{\n  \"soru_turu\": \"dogrusal_sistem\",\n  \"ozet\": \"x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. (a) Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? (b) Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.\",\n  \"verilenler\": [\n    {\"ad\": \"x\", \"deger\": \"0\", \"birim\": \"\"},\n    {\"ad\": \"y\", \"deger\": \"0\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"Jacobi yöntemiyle sistemi 10^-5 toleransla çözünüz.\"\n}",
+      "yukleme_sn": 0.0055282,
+      "uretim_sn": 1.694025,
+      "girdi_token": 475,
+      "cikti_token": 194
+    },
+    {
+      "asama": "konu_formu:dogrusal_sistem",
+      "cevap": {
+        "yontem": "jacobi",
+        "A": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "b": [
+          3,
+          4
+        ],
+        "baslangic": [
+          0,
+          0
+        ],
+        "omega": 0,
+        "tolerans": 1e-05,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.957,
+      "ham_cevap": "{\n  \"yontem\": \"jacobi\",\n  \"A\": [\n    [1, 2],\n    [3, 1]\n  ],\n  \"b\": [3, 4],\n  \"baslangic\": [0, 0],\n  \"omega\": 0,\n  \"tolerans\": 1e-5,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0053681,
+      "uretim_sn": 0.805827,
+      "girdi_token": 321,
+      "cikti_token": 85
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> 31. iterasyonda değerler çok büyüdü: yöntem ıraksıyor."
+    ]
+  }
+}

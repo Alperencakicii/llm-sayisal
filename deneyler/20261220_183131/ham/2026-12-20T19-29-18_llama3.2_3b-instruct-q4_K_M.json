@@ -1,0 +1,68 @@
+{
+  "zaman": "2026-12-20T19:29:18",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alarak hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "integral",
+        "ozet": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini hesaplamak",
+        "verilenler": [
+          {
+            "ad": "n",
+            "deger": "4",
+            "birim": ""
+          },
+          {
+            "ad": "aralik",
+            "deger": "[0, 1]",
+            "birim": ""
+          }
+        ],
+        "istenen": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini hesaplayınız."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"soru_turu\": \"integral\", \"ozet\": \"f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini hesaplamak\", \"verilenler\": [{\"ad\": \"n\", \"deger\": \"4\", \"birim\": \"\"}, {\"ad\": \"aralik\", \"deger\": \"[0, 1]\", \"birim\": \"\"}], \"istenen\": \"f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini hesaplayınız.\"}",
+      "yukleme_sn": 0.0467947,
+      "uretim_sn": 1.583642,
+      "girdi_token": 382,
+      "cikti_token": 129,
+      "sure_sn": 1.925
+    },
+    {
+      "asama": "konu_formu:integral",
+      "cevap": {
+        "yontem": "trapez_bilesik",
+        "fonksiyon": "e^(-x^2)",
+        "alt_sinir": 0,
+        "ust_sinir": 1,
+        "n_degerleri": [
+          4
+        ]
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"yontem\": \"trapez_bilesik\", \"fonksiyon\": \"e^(-x^2)\", \"alt_sinir\": 0, \"ust_sinir\": 1, \"n_degerleri\": [4]}",
+      "yukleme_sn": 0.0055938,
+      "uretim_sn": 0.638092,
+      "girdi_token": 228,
+      "cikti_token": 51,
+      "sure_sn": 0.774
+    }
+  ],
+  "konu_model": "integral",
+  "konu": "integral",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>n = 4:</b> 0.7429840978"
+    ]
+  }
+}

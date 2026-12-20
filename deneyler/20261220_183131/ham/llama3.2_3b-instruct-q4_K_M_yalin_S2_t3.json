@@ -1,0 +1,112 @@
+{
+  "soru": {
+    "id": "S2",
+    "konu": "sabit_nokta",
+    "turler": [
+      "hata_teshisi",
+      "coklu"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "deger": "yakinsamaz",
+        "anahtar_noktalar": [
+          "g'(x) = 2x",
+          "|g'(2)| = 4 > 1",
+          "ıraksar"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "sabit nokta",
+        "tip": "sayi",
+        "deger": 2.0,
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik kök x = 2; yakınsama |g'(x*)| ile"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T19:18:38",
+    "kosul": "yalin",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 25.363,
+        "ham_cevap": "Soru (a) için:\n\n- X = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsa, yakınsama koşuluyla gerekçelendirilmelidir.\n- X = x^2 - 2 formülünde, x0 = 2,5 değişkeni girildiğinde, x0^2 - 2 = 2,5^2 - 2 = 6,25 - 2 = 4,25 olarak hesaplanır.\n- X = x^2 - 2 formülünde, x0 = 4,25 değişkeni girildiğinde, x0^2 - 2 = 4,25^2 - 2 = 18,0625 - 2 = 16,0625 olarak hesaplanır.\n- X = x^2 - 2 formülünde, x0 = 4,25 değişkeni girildiğinde, x0^2 - 2 = 4,25^2 - 2 = 16,0625 - 2 = 14,0625 olarak hesaplanır.\n- X = x^2 - 2 formülünde, x0 = 4,25 değişkeni girildiğinde, x0^2 - 2 = 4,25^2 - 2 = 14,0625 - 2 = 12,0625 olarak hesaplanır.\n- X = x^2 - 2 formülünde, x0 = 4,25 değişkeni girildiğinde, x0^2 - 2 = 4,25^2 - 2 = 12,0625 - 2 = 10,0625 olarak hesaplanır.\n- X = x^2 - 2 formülünde, x0 = 4,25 değişkeni girildiğinde, x0^2 - 2 = 4,25^2 - 2 = 10,0625 - 2 = 8,0625 olarak hesaplanır.\n- X = x^2 - 2 formülünde, x0 = 4,25 değişkeni girildiğinde, x0^2 - 2 = 4,25^2 - 2 = 8,0625 - 2 = 6,0625 olarak hesaplanır.\n- X = x^2 - 2 formülünde, x0 = 4,25 değişkeni girildiğinde, x0^2 - 2 = 4,25^2 - 2 = 6,0625 - 2 = 4,0625 olarak hesaplanır.\n- X = x^2 - 2 formülünde, x0 = 4,25 değişkeni girildiğinde, x0^2 - 2 = 4,25^2 - 2 = 4,0625 - 2 = 2,0625 olarak hesaplanır.\n- X = x^2 - 2 formülünde, x0 = 4,25 değişkeni girildiğinde, x0^2 - 2 = 4,25^2 - 2 = 2,0625 - 2 = 0,0625 olarak hesaplanır.\n\nSoru (a) için, x0 = 2,5 değişkeni ile X = x^2 - 2 formülünde yakınsama koşulu sağlanmamıştır. Yakınsama koşulu sağlanmamıştır.\n\nSoru (b) için:\n\n- X = √(x + 2) formülünde, x0 = 2,5 değişkeni girildiğinde, x0 + 2 = 2,5 + 2 = 4,5 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde",
+        "yukleme_sn": 0.0057375,
+        "uretim_sn": 25.153202,
+        "girdi_token": 267,
+        "cikti_token": 2048
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "",
+      "sayilar": [],
+      "sonuc_satiri_var": false,
+      "yarim_kaldi": true
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "-": {
+      "metin": "Soru (a) için:\n\n- X = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsa, yakınsama koşuluyla gerekçelendirilmelidir.\n- X = x^2 - 2 formülünde, x0 = 2,5 değişkeni girildiğinde, x0^2 - 2 = 2,5^2 - 2 = 6,25 - 2 = 4,25 olarak hesaplanır.\n- X = x^2 - 2 formülünde, x0 = 4,25 değişkeni girildiğinde, x0^2 - 2 = 4,25^2 - 2 = 18,0625 - 2 = 16,0625 olarak hesaplanır.\n- X = x^2 - 2 formülünde, x0 = 4,25 değişkeni girildiğinde, x0^2 - 2 = 4,25^2 - 2 = 16,0625 - 2 = 14,0625 olarak hesaplanır.\n- X = x^2 - 2 formülünde, x0 = 4,25 değişkeni girildiğinde, x0^2 - 2 = 4,25^2 - 2 = 14,0625 - 2 = 12,0625 olarak hesaplanır.\n- X = x^2 - 2 formülünde, x0 = 4,25 değişkeni girildiğinde, x0^2 - 2 = 4,25^2 - 2 = 12,0625 - 2 = 10,0625 olarak hesaplanır.\n- X = x^2 - 2 formülünde, x0 = 4,25 değişkeni girildiğinde, x0^2 - 2 = 4,25^2 - 2 = 10,0625 - 2 = 8,0625 olarak hesaplanır.\n- X = x^2 - 2 formülünde, x0 = 4,25 değişkeni girildiğinde, x0^2 - 2 = 4,25^2 - 2 = 8,0625 - 2 = 6,0625 olarak hesaplanır.\n- X = x^2 - 2 formülünde, x0 = 4,25 değişkeni girildiğinde, x0^2 - 2 = 4,25^2 - 2 = 6,0625 - 2 = 4,0625 olarak hesaplanır.\n- X = x^2 - 2 formülünde, x0 = 4,25 değişkeni girildiğinde, x0^2 - 2 = 4,25^2 - 2 = 4,0625 - 2 = 2,0625 olarak hesaplanır.\n- X = x^2 - 2 formülünde, x0 = 4,25 değişkeni girildiğinde, x0^2 - 2 = 4,25^2 - 2 = 2,0625 - 2 = 0,0625 olarak hesaplanır.\n\nSoru (a) için, x0 = 2,5 değişkeni ile X = x^2 - 2 formülünde yakınsama koşulu sağlanmamıştır. Yakınsama koşulu sağlanmamıştır.\n\nSoru (b) için:\n\n- X = √(x + 2) formülünde, x0 = 2,5 değişkeni girildiğinde, x0 + 2 = 2,5 + 2 = 4,5 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde, x0 + 2 = 4,5 değişkeni girildiğinde, √(4,5) = 2,1213 olarak hesaplanır.\n- X = √(x + 2) formülünde",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "yok"
+      },
+      {
+        "sik": "b",
+        "ad": "sabit nokta",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1483,
+    "tepe_vram_mib": 4014,
+    "eklenen_vram_mib": 2531,
+    "tepe_ram_rss_mib": 1016.4,
+    "tepe_ram_uss_mib": 817.2,
+    "ornek_sayisi": 85,
+    "sure_sn": 27.93,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

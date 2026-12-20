@@ -1,0 +1,66 @@
+{
+  "zaman": "2026-12-20T19:06:25",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "Sistemi x = (x^2 + y^2 + 8)/10 ve y = (x·y^2 + x + 8)/10'a eşitlemek için sabit nokta iterasyonu gerçekleştirilir.",
+        "verilenler": [
+          {
+            "ad": "x",
+            "deger": "0",
+            "birim": ""
+          }
+        ],
+        "istenen": "x ve y'nin değerlerini bulmak."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n\"soru_turu\": \"sabit_nokta\",\n\"ozet\": \"Sistemi x = (x^2 + y^2 + 8)/10 ve y = (x·y^2 + x + 8)/10'a eşitlemek için sabit nokta iterasyonu gerçekleştirilir.\",\n\"verilenler\": [{\"ad\": \"x\", \"deger\": \"0\", \"birim\": \"\"}],\n\"istenen\": \"x ve y'nin değerlerini bulmak.\"}",
+      "yukleme_sn": 0.0051491,
+      "uretim_sn": 1.012767,
+      "girdi_token": 448,
+      "cikti_token": 116,
+      "sure_sn": 1.35
+    },
+    {
+      "asama": "konu_formu:sabit_nokta",
+      "cevap": {
+        "denklemler": [
+          "x^2 - 10x + y^2 + 8 = 0",
+          "x·y^2 + x - 10y + 8 = 0"
+        ],
+        "baslangic": [],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"denklemler\": [\n    \"x^2 - 10x + y^2 + 8 = 0\",\n    \"x·y^2 + x - 10y + 8 = 0\"\n  ],\n  \"baslangic\": [],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0062943,
+      "uretim_sn": 0.613337,
+      "girdi_token": 274,
+      "cikti_token": 92,
+      "sure_sn": 0.736
+    }
+  ],
+  "konu_model": "sabit_nokta",
+  "konu": "sabit_nokta",
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-05 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Çözüm:</b> x ≈ 0.9999972518,  y ≈ 0.9999972518"
+    ]
+  }
+}

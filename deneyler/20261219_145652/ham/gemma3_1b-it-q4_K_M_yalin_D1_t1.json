@@ -1,0 +1,90 @@
+{
+  "soru": {
+    "id": "D1",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "jacobi",
+    "soru": "10x1 - x2 + 2x3 = 6, -x1 + 11x2 - x3 + 3x4 = 25, 2x1 - x2 + 10x3 - x4 = -11, 3x2 - x3 + 8x4 = 15 sistemini Jacobi yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3, x4)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          2.0,
+          -1.0,
+          1.0
+        ],
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve (doğrudan çözüm); A·x = b kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:16:12",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "10x1 - x2 + 2x3 = 6, -x1 + 11x2 - x3 + 3x4 = 25, 2x1 - x2 + 10x3 - x4 = -11, 3x2 - x3 + 8x4 = 15 sistemini Jacobi yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla çözünüz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 14.164,
+        "ham_cevap": "Tamam, bu sistemin Jacobi yöntemini kullanarak çözümü bulalım.\n\n**1. Sistemdeki Vektörleri ve Matrisleri Oluşturma**\n\nÖncelikle, sistemdeki vektörleri ve matrisleri oluşturalım.\n\n*   **Vektörler:**\n    *   A = [1, -1, 2, 3]\n    *   B = [1, 11, -1, 3]\n    *   C = [2, -1, 10, -1]\n    *   D = [10, -11, 1, -1]\n    *   E = [3, 8, -1, 1]\n\n*   **Matrisler:**\n    *   X = [1  -1  2  3]\n    *   Y = [11  -1  1  3]\n    *   Z = [2 -1  10 -1]\n    *   W = [10 -11  1 -1]\n    *   V = [3  8 -1  1]\n\n**2. Jacobi Yöntemini Uygulama**\n\nJacobi yöntemi, bir sistemin çözümü için kullanılan bir yöntemdir. Bu yöntemde, sistemdeki vektörleri, bir matrisin (genellikle A)  veya bir vektörün (genellikle X)  bir alt kümesiyle ilişkilendiririz.  Bu alt küme, sistemin çözümü için bir \"sıfır başlangıç vektörü\" (starting vector) olarak kullanılır.  Bu sıfır başlangıç vektörü, sistemin çözümü için bir \"yol\" oluşturur.\n\n**3. Sıfır Başlangıç Vektörü ve 10^-4 Tolerans**\n\n*   **Sıfır Başlangıç Vektörü:**  Bu, sistemin çözümü için bir başlangıç noktasıdır.  Bu durumda, sıfır başlangıç vektörü, sistemin çözümü için bir başlangıç noktası olarak kullanılabilir.  Bu durumda, sıfır başlangıç vektörü, sistemin çözümü için bir başlangıç noktası olarak kullanılabilir.\n*   **Tolerans:**  Çözümün toleransı, çözümlerin yaklaşık değerlerinin kabul edilebilir bir aralıkta olmasını ifade eder.  Bu durumda, tolerans 10^-4'tür.\n\n**4. Iterasyonlar (Öncelik Sırasına Göre)**\n\nJacobi yöntemini iteratif olarak uygulayarak çözümü buluruz.  Bu, sistemin çözümü için bir \"yol\" oluşturur.\n\n*   **1. İterasyon:**\n    *   Matrisleri (X, Y, Z, W) ve vektörleri (A, B, C, D, E)  'ya göre bir \"yol\" oluştururuz.\n    *   Bu yolu,  'A'nın  'X'e  'Y'ye  'Z'ye  'W'ye  'V'ye  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U'ya  'V'ye'  'U",
+        "yukleme_sn": 0.0056311,
+        "uretim_sn": 14.069848,
+        "girdi_token": 240,
+        "cikti_token": 2048
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "",
+      "sayilar": [],
+      "sonuc_satiri_var": false,
+      "yarim_kaldi": true
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3, x4)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2364,
+    "tepe_vram_mib": 2364,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 1484.5,
+    "tepe_ram_uss_mib": 1274.1,
+    "ornek_sayisi": 44,
+    "sure_sn": 14.47,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

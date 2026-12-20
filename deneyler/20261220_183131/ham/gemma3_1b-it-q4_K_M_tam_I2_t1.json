@@ -1,0 +1,133 @@
+{
+  "soru": {
+    "id": "I2",
+    "konu": "integral",
+    "turler": [
+      "sozel",
+      "coklu"
+    ],
+    "istenen_yontem": "trapez_bilesik",
+    "soru": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t^2 + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. (a) Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız. (b) Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yol (trapez, n=8)",
+        "tip": "sayi",
+        "deger": 80.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "metre"
+      },
+      {
+        "sik": "b",
+        "ad": "mutlak hata",
+        "tip": "sayi",
+        "deger": 0.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "gerçek yol 80 m"
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile; gerçek değer analitik (t³ + t²)"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T19:02:07",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t^2 + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. (a) Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız. (b) Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "dogrusal_sistem",
+          "ozet": "Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle hesaplayıp, gerçeği analitik olarak ve trapez sonucunun mutlak hatasıyla bulalım.",
+          "verilenler": [],
+          "istenen": "Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n\"soru_turu\": \"dogrusal_sistem\",\n\"ozet\": \"Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle hesaplayıp, gerçeği analitik olarak ve trapez sonucunun mutlak hatasıyla bulalım.\",\n\"verilenler\": [],\n\"istenen\": \"Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız.\"\n}",
+        "yukleme_sn": 0.0056566,
+        "uretim_sn": 0.885716,
+        "girdi_token": 431,
+        "cikti_token": 108,
+        "sure_sn": 1.207
+      },
+      {
+        "asama": "konu_formu:integral:a",
+        "hata": "Expecting ',' delimiter: line 6 column 724 (char 817)"
+      }
+    ],
+    "konu_model": "dogrusal_sistem",
+    "konu": "integral",
+    "konu_duzeltme": "Dil modeli soruyu 'dogrusal_sistem' olarak sınıflandırdı; soruda yalnızca 'Sayısal integral' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'integral' olarak düzeltti.",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "hesap",
+        "metin": "Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız."
+      },
+      {
+        "etiket": "b",
+        "tur": "analiz",
+        "metin": "Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz."
+      }
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> dil modelinin cevabı okunamadı (Expecting ',' delimiter: line 6 column 724 (char 817)).",
+        "<b>Çözülemedi:</b> karşılaştırma için gerçek değer ya da önceki şıkların sayısal sonuçları bulunamadı."
+      ]
+    },
+    "_sinif_turu": "integral"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözülemedi: dil modelinin cevabı okunamadı (Expecting ',' delimiter: line 6 column 724 (char 817)). ",
+      "sayilar": []
+    },
+    "b": {
+      "metin": "Çözülemedi: karşılaştırma için gerçek değer ya da önceki şıkların sayısal sonuçları bulunamadı. ",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yol (trapez, n=8)",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "mutlak hata",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1494,
+    "tepe_vram_mib": 2440,
+    "eklenen_vram_mib": 946,
+    "tepe_ram_rss_mib": 1061.9,
+    "tepe_ram_uss_mib": 860.6,
+    "ornek_sayisi": 45,
+    "sure_sn": 14.69,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

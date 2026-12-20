@@ -1,0 +1,128 @@
+{
+  "soru": {
+    "id": "S2",
+    "konu": "sabit_nokta",
+    "turler": [
+      "hata_teshisi",
+      "cok_sikli"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "deger": "yakinsamaz",
+        "anahtar_noktalar": [
+          "g'(x) = 2x",
+          "|g'(2)| = 4 > 1",
+          "ıraksar"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "sabit nokta",
+        "tip": "sayi",
+        "deger": 2.0,
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik kök x = 2; yakınsama |g'(x*)| ile"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:20:09",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "Denklemin x = 2 kökü sabit nokta iterasyonuyla aranması ve bu iterasyonun yakınsamanın olup olmadığını kontrol edecektir.",
+          "verilenler": [],
+          "istenen": "x = 0 kökü bulunuz."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.916,
+        "ham_cevap": "{\n\"soru_turu\": \"sabit_nokta\",\n\"ozet\": \"Denklemin x = 2 kökü sabit nokta iterasyonuyla aranması ve bu iterasyonun yakınsamanın olup olmadığını kontrol edecektir.\",\n\"verilenler\": [],\n\"istenen\": \"x = 0 kökü bulunuz.\"\n}",
+        "yukleme_sn": 0.0056841,
+        "uretim_sn": 0.802576,
+        "girdi_token": 444,
+        "cikti_token": 80
+      },
+      {
+        "asama": "konu_formu:sabit_nokta",
+        "cevap": {
+          "denklemler": [
+            "x^2 - x - 2 = 0"
+          ],
+          "baslangic": [
+            1,
+            2
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.781,
+        "ham_cevap": "{\n  \"denklemler\": [\n    \"x^2 - x - 2 = 0\"\n  ],\n  \"baslangic\": [\n    1,\n    2\n  ],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0050388,
+        "uretim_sn": 0.657426,
+        "girdi_token": 270,
+        "cikti_token": 73
+      }
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> başlangıç değerleri soruda yok ([1.0])."
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "durum": "yanlis",
+        "elle_kontrol": true
+      },
+      {
+        "sik": "b",
+        "ad": "sabit nokta",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2367,
+    "tepe_vram_mib": 2367,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 1923.3,
+    "tepe_ram_uss_mib": 1707.8,
+    "ornek_sayisi": 7,
+    "sure_sn": 2.09,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

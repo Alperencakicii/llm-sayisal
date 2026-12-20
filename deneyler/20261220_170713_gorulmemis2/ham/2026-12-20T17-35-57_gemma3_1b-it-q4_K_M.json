@@ -1,0 +1,98 @@
+{
+  "zaman": "2026-12-20T17:35:57",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "x + 4y = 9 ve 3x − y = 1 denklemlerinden oluşan sistem veriliyor. (a) Denklemler bu sırayla yazıldığında sıfır başlangıçlı Jacobi iterasyonu yakınsar mı? Nedenini açıklayınız. (b) Sistemi köşegen baskın olacak şekilde yeniden sıralayıp SOR yöntemiyle (ω = 1,1) sıfır başlangıçtan 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kavram_aciklama",
+        "ozet": "Bu problem, iki denklemin bir sistemini çözerek x ve y değerlerini bulmayı içerir. Bu, sayısal yöntemler kullanılarak çözülebilir.",
+        "verilenler": [
+          {
+            "ad": "x + 4y = 9",
+            "deger": "،",
+            "birim": ""
+          },
+          {
+            "ad": "3x - y = 1",
+            "deger": "،",
+            "birim": ""
+          }
+        ],
+        "istenen": "x ve y değerlerini bulunuz."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"Bu problem, iki denklemin bir sistemini çözerek x ve y değerlerini bulmayı içerir. Bu, sayısal yöntemler kullanılarak çözülebilir.\",\n\"verilenler\": [\n    {\"ad\": \"x + 4y = 9\", \"deger\": \"،\", \"birim\": \"\"},\n    {\"ad\": \"3x - y = 1\", \"deger\": \"،\", \"birim\": \"\"}\n],\n\"istenen\": \"x ve y değerlerini bulunuz.\"\n}",
+      "yukleme_sn": 0.0065404,
+      "uretim_sn": 1.291231,
+      "girdi_token": 437,
+      "cikti_token": 139,
+      "sure_sn": 1.636
+    },
+    {
+      "asama": "konu_formu:dogrusal_sistem:b",
+      "alt_soru": "x + 4y = 9 ve 3x − y = 1 denklemlerinden oluşan sistem veriliyor. Sistemi köşegen baskın olacak şekilde yeniden sıralayıp SOR yöntemiyle (ω = 1,1) sıfır başlangıçtan 10^-5 toleransla çözünüz.",
+      "cevap": {
+        "yontem": "belirtilmemis",
+        "A": [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            -1
+          ]
+        ],
+        "b": [],
+        "baslangic": [
+          9,
+          1
+        ],
+        "omega": 1,
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"A\": [\n    [1, 4],\n    [3, -1]\n  ],\n  \"b\": [],\n  \"baslangic\": [\n    9,\n    1\n  ],\n  \"omega\": 1,\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0050389,
+      "uretim_sn": 0.94273,
+      "girdi_token": 257,
+      "cikti_token": 101,
+      "sure_sn": 1.061
+    }
+  ],
+  "konu_model": "kavram_aciklama",
+  "konu": "dogrusal_sistem",
+  "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Doğrusal sistem' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'dogrusal_sistem' olarak düzeltti.",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "analiz",
+      "metin": "Denklemler bu sırayla yazıldığında sıfır başlangıçlı Jacobi iterasyonu yakınsar mı? Nedenini açıklayınız."
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "Sistemi köşegen baskın olacak şekilde yeniden sıralayıp SOR yöntemiyle (ω = 1,1) sıfır başlangıçtan 10^-5 toleransla çözünüz."
+    }
+  ],
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-05 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> karşılaştırma için gerçek değer ya da önceki şıkların sayısal sonuçları bulunamadı.",
+      "<b>Çözülemedi:</b> 11. iterasyonda değerler çok büyüdü: yöntem ıraksıyor."
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "soru": {
+    "id": "K1",
+    "konu": "kok_bulma",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "newton_raphson",
+    "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "deger": 2.094551481542327,
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "200 adımlık sıkı bisection; çapraz kontrol numpy.roots"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:37:32",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kok_bulma",
+          "ozet": "x^3 - 2x - 5 = 0 denkleminin kökünü bulmak",
+          "verilenler": [
+            {
+              "ad": "x",
+              "deger": "2",
+              "birim": ""
+            }
+          ],
+          "istenen": "x^3 - 2x - 5 = 0 denkleminin kökünü bulan x degeri."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.323,
+        "ham_cevap": "{\"soru_turu\": \"kok_bulma\", \"ozet\": \"x^3 - 2x - 5 = 0 denkleminin kökünü bulmak\", \"verilenler\": [{\"ad\": \"x\", \"deger\": \"2\", \"birim\": \"\"}], \"istenen\": \"x^3 - 2x - 5 = 0 denkleminin kökünü bulan x degeri.\"}",
+        "yukleme_sn": 0.0065902,
+        "uretim_sn": 1.244021,
+        "girdi_token": 381,
+        "cikti_token": 97
+      },
+      {
+        "asama": "konu_formu:kok_bulma",
+        "cevap": {
+          "yontem": "newton_raphson",
+          "fonksiyon": "x^3 - 2x - 5",
+          "aralik": [
+            0,
+            10
+          ],
+          "baslangic_degerleri": [
+            2
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 0.978,
+        "ham_cevap": "{\"yontem\": \"newton_raphson\", \"fonksiyon\": \"x^3 - 2x - 5\", \"aralik\": [0, 10], \"baslangic_degerleri\": [2], \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.005707,
+        "uretim_sn": 0.905693,
+        "girdi_token": 233,
+        "cikti_token": 69
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Kök:</b> x ≈ 2.094552237"
+      ]
+    },
+    "_sinif_turu": "kok_bulma"
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 4043,
+    "tepe_vram_mib": 4043,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 7029.1,
+    "tepe_ram_uss_mib": 6829.0,
+    "ornek_sayisi": 7,
+    "sure_sn": 2.58,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

@@ -104,7 +104,7 @@ def sorular():
     v = lambda t: 3 * t * t + 2 * t
     r8, gercek = trapez(v, 0, 4, 8), 4 ** 3 + 4 ** 2      # ∫ (3t²+2t) dt = t³ + t²
     kontrol("I2", "analitik integral", abs(trapez(v, 0, 4, 100000) - gercek) < 1e-6, f"gerçek = {gercek}")
-    S.append({"id": "I2", "konu": "integral", "turler": ["sozel", "cok_sikli"], "istenen_yontem": "trapez_bilesik",
+    S.append({"id": "I2", "konu": "integral", "turler": ["sozel", "coklu"], "istenen_yontem": "trapez_bilesik",
               "soru": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t^2 + 2t (m/s) bağıntısıyla veriliyor; "
                       "t saniye cinsindendir. (a) Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle "
                       "n = 8 alt aralık kullanarak hesaplayınız. (b) Gerçek yolu analitik olarak bulup trapez "
@@ -117,7 +117,7 @@ def sorular():
     r1, r4, r8 = trapez(s, 0, math.pi, 1), trapez(s, 0, math.pi, 4), trapez(s, 0, math.pi, 8)
     kontrol("I3", "basit trapez sin(0)=sin(π)=0 olduğu için ~0", abs(r1) < 1e-12, f"{r1:.3e}")
     kontrol("I3", "hata oranı ≈ 4 (O(h²))", 3.9 < (2 - r4) / (2 - r8) < 4.1, f"{(2 - r4) / (2 - r8):.4f}")
-    S.append({"id": "I3", "konu": "integral", "turler": ["cok_sikli", "hata_teshisi"],
+    S.append({"id": "I3", "konu": "integral", "turler": ["coklu", "hata_teshisi"],
               "istenen_yontem": "trapez_basit, trapez_bilesik",
               "soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için (a) basit trapez, "
                       "(b) n = 4 ile bileşik trapez, (c) n = 8 ile bileşik trapez sonuçlarını hesaplayınız. "
@@ -158,7 +158,7 @@ def sorular():
         xn -= h(xn) / (3 * xn ** 2 - 3)
     kontrol("K3", "x0 = 0 Newton, [0,1]'deki köke gider", abs(kok - kokler[1]) < 1e-12 and abs(xn - kok) < 1e-12,
             f"kökler {[round(float(k), 6) for k in kokler]}")
-    S.append({"id": "K3", "konu": "kok_bulma", "turler": ["hata_teshisi", "cok_sikli"],
+    S.append({"id": "K3", "konu": "kok_bulma", "turler": ["hata_teshisi", "coklu"],
               "istenen_yontem": "newton_raphson",
               "soru": "f(x) = x^3 - 3x + 1 denklemi için (a) x0 = 1 başlangıç değeriyle Newton-Raphson yöntemi "
                       "uygulanabilir mi? Gerekçesini açıklayınız. (b) x0 = 0 başlangıç değeriyle Newton-Raphson "
@@ -170,7 +170,7 @@ def sorular():
 
     k2 = math.sqrt(2)
     kontrol("K4", "√2 kökü", abs(ince_bisection(lambda x: x * x - 2, 1, 2) - k2) < 1e-14, f"{k2:.12f}")
-    S.append({"id": "K4", "konu": "kok_bulma", "turler": ["cok_sikli"],
+    S.append({"id": "K4", "konu": "kok_bulma", "turler": ["coklu"],
               "istenen_yontem": "secant, regula_falsi, muller",
               "soru": "x^2 - 2 = 0 denkleminin pozitif kökünü (a) x0 = 1, x1 = 2 başlangıç değerleriyle Secant, "
                       "(b) [1, 2] aralığında Regula Falsi, (c) x0 = 0, x1 = 1, x2 = 2 değerleriyle Müller "
@@ -190,7 +190,7 @@ def sorular():
 
     kontrol("S2", "g1(x) = x² − 2 için |g1'(2)| = 4 > 1", abs(2 * 2) > 1, "ıraksar")
     kontrol("S2", "g2(x) = √(x+2) için |g2'(2)| = 1/4 < 1", abs(1 / (2 * math.sqrt(4))) < 1, "yakınsar")
-    S.append({"id": "S2", "konu": "sabit_nokta", "turler": ["hata_teshisi", "cok_sikli"],
+    S.append({"id": "S2", "konu": "sabit_nokta", "turler": ["hata_teshisi", "coklu"],
               "istenen_yontem": "sabit_nokta",
               "soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. "
                       "(a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? "
@@ -242,7 +242,7 @@ def sorular():
             f"ρ = {spektral_yaricap(A1, 'jacobi'):.4f}")
     kontrol("D3", "sıra değişince yakınsar (ρ < 1)", spektral_yaricap(A2, "jacobi") < 1,
             f"ρ = {spektral_yaricap(A2, 'jacobi'):.4f}")
-    S.append({"id": "D3", "konu": "dogrusal_sistem", "turler": ["hata_teshisi", "cok_sikli"],
+    S.append({"id": "D3", "konu": "dogrusal_sistem", "turler": ["hata_teshisi", "coklu"],
               "istenen_yontem": "jacobi",
               "soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. (a) Denklemler bu "
                       "sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. "
@@ -278,7 +278,7 @@ def sorular():
     xt = [2 * u ** 2 + 0.5 * u ** 3 for u in t]          # tablo: 0, 2.5, 12, 31.5, 64
     merkezi, ileri, geri = (xt[3] - xt[1]) / 2, xt[1] - xt[0], xt[4] - xt[3]
     kontrol("E2", "tablo değerleri", xt == [0, 2.5, 12.0, 31.5, 64.0], str(xt))
-    S.append({"id": "E2", "konu": "turev", "turler": ["sozel", "cok_sikli"], "istenen_yontem": "ileri, geri, merkezi fark",
+    S.append({"id": "E2", "konu": "turev", "turler": ["sozel", "coklu"], "istenen_yontem": "ileri, geri, merkezi fark",
               "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; "
                       "x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s "
                       "anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
@@ -291,13 +291,15 @@ def sorular():
     d2 = (math.exp(0.01) - 2 + math.exp(-0.01)) / 0.01 ** 2
     kontrol("E3", "hata oranı ≈ 100 (O(h²), h 10 kat küçüldü)", 95 < (d1 - 1) / (d2 - 1) < 105,
             f"{(d1 - 1) / (d2 - 1):.2f}")
-    S.append({"id": "E3", "konu": "turev", "turler": ["cok_sikli", "hata_teshisi"],
+    S.append({"id": "E3", "konu": "turev", "turler": ["coklu", "hata_teshisi"],
               "istenen_yontem": "merkezi fark (ikinci türev)",
               "soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle "
                       "(a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki "
                       "sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.",
               "beklenen": [sayi("a", "f''(0), h=0.1", d1, DORT_ONDALIK),
-                           sayi("b", "f''(0), h=0.01", d2, DORT_ONDALIK),
+                           # Gerçek değer 1 ile fark yalnızca 8,3e-6: 5e-5 toleransı "1" cevabını da doğru
+                           # sayardı (deneyde Gemma'nın "1.0"ı böyle doğru sayıldı). Bu yüzden 1e-6.
+                           sayi("b", "f''(0), h=0.01", d2, 1e-6),
                            karar("c", "yorum", "hata yaklaşık 100 kat azalır",
                                  ["kesme hatası O(h²)", "h 10 kat küçülünce hata ~100 kat azalır"])],
               "referans_yontemi": "ikinci türev merkezi fark formülü doğrudan; gerçek değer e^0 = 1"})
@@ -320,7 +322,7 @@ EK_KAVRAM = [
                                                "optimum h vardır"])]},
 ]
 
-TUR_ADLARI = {"dogrudan": "doğrudan matematiksel", "sozel": "sözel", "cok_sikli": "çok şıklı",
+TUR_ADLARI = {"dogrudan": "doğrudan matematiksel", "sozel": "sözel", "coklu": "çok şıklı",
               "hata_teshisi": "uygulanabilirlik / hata teşhisi", "kavram": "kavram"}
 
 

@@ -1,0 +1,72 @@
+{
+  "soru": {
+    "id": "I2",
+    "konu": "integral",
+    "turler": [
+      "sozel",
+      "coklu"
+    ],
+    "istenen_yontem": "trapez_bilesik",
+    "soru": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t^2 + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. (a) Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız. (b) Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yol (trapez, n=8)",
+        "tip": "sayi",
+        "deger": 80.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "metre"
+      },
+      {
+        "sik": "b",
+        "ad": "mutlak hata",
+        "tip": "sayi",
+        "deger": 0.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "gerçek yol 80 m"
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile; gerçek değer analitik (t³ + t²)"
+  },
+  "kayit": {
+    "hata": "KeyError: 'sure_sn'",
+    "iz": "Traceback (most recent call last):\n  File \"C:\\Projeler\\llm-sayisal\\experiments\\deney.py\", line 150, in calistir\n    kagit, mesaj, kayit = coz(soru[\"soru\"], model, log_klasoru=ham, rag=True)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projeler\\llm-sayisal\\pipeline\\solve.py\", line 39, in coz\n    return _coz(soru, model, kayit, rag)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projeler\\llm-sayisal\\pipeline\\solve.py\", line 232, in _coz\n    \"LLM süreleri\": \", \".join(f\"{a['asama']}: {a['sure_sn']} sn\" for a in kayit[\"asamalar\"]),\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projeler\\llm-sayisal\\pipeline\\solve.py\", line 232, in <genexpr>\n    \"LLM süreleri\": \", \".join(f\"{a['asama']}: {a['sure_sn']} sn\" for a in kayit[\"asamalar\"]),\n                                               ~^^^^^^^^^^^\nKeyError: 'sure_sn'\n",
+    "_sinif_turu": null
+  },
+  "cevap": {},
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yol (trapez, n=8)",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "b",
+        "ad": "mutlak hata",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1027,
+    "tepe_vram_mib": 1974,
+    "eklenen_vram_mib": 947,
+    "tepe_ram_rss_mib": 1090.7,
+    "tepe_ram_uss_mib": 893.6,
+    "ornek_sayisi": 29,
+    "sure_sn": 9.29,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

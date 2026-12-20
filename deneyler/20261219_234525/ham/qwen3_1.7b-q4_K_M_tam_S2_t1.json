@@ -1,0 +1,201 @@
+{
+  "soru": {
+    "id": "S2",
+    "konu": "sabit_nokta",
+    "turler": [
+      "hata_teshisi",
+      "coklu"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "deger": "yakinsamaz",
+        "anahtar_noktalar": [
+          "g'(x) = 2x",
+          "|g'(2)| = 4 > 1",
+          "ıraksar"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "sabit nokta",
+        "tip": "sayi",
+        "deger": 2.0,
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik kök x = 2; yakınsama |g'(x*)| ile"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T23:46:05",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+          "verilenler": [
+            {
+              "ad": "x",
+              "deger": "2",
+              "birim": ""
+            },
+            {
+              "ad": "x = x^2 - 2",
+              "deger": "2,5",
+              "birim": ""
+            }
+          ],
+          "istenen": "iterasyonun yakınsama koşuluyla gerekçelendirilmesi"
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 2.183,
+        "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"x\", \"deger\": \"2\", \"birim\": \"\"},\n    {\"ad\": \"x = x^2 - 2\", \"deger\": \"2,5\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"iterasyonun yakınsama koşuluyla gerekçelendirilmesi\"\n}",
+        "yukleme_sn": 0.0073972,
+        "uretim_sn": 1.89153,
+        "girdi_token": 493,
+        "cikti_token": 229
+      },
+      {
+        "asama": "konu_formu:sabit_nokta:a",
+        "alt_soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. 10^-5 toleransla",
+        "cevap": {
+          "denklemler": [
+            "x = 2.0",
+            "x = x^2 - 2"
+          ],
+          "baslangic": [
+            2.5
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.592,
+        "ham_cevap": "{\n  \"denklemler\": [\"x = 2.0\", \"x = x^2 - 2\"],\n  \"baslangic\": [2.5],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0058374,
+        "uretim_sn": 0.479778,
+        "girdi_token": 275,
+        "cikti_token": 63
+      },
+      {
+        "asama": "konu_formu:sabit_nokta:b",
+        "alt_soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+        "cevap": {
+          "denklemler": [
+            "x = 2.5",
+            "y = √(y + 2)"
+          ],
+          "baslangic": [
+            2.5
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.576,
+        "ham_cevap": "{\n  \"denklemler\": [\"x = 2.5\", \"y = √(y + 2)\"],\n  \"baslangic\": [2.5],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0060881,
+        "uretim_sn": 0.503735,
+        "girdi_token": 255,
+        "cikti_token": 65
+      }
+    ],
+    "konu_model": "sabit_nokta",
+    "konu": "sabit_nokta",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "karar",
+        "metin": "x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz."
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz."
+      }
+    ],
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 1e-05 (soru metninden)",
+      "tolerans 0.0001 → 1e-05 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Karar: Hayır, yakınsamaz.</b> Gerekçe: 6. iterasyonda |x| = 1.84e+19: iterasyon ıraksıyor. Uyarı: Başlangıçta |g'(x0)| = 5 ≥ 1: bu düzenleme yakınsamayabilir (yakınsama için kök çevresinde |g'(x)| < 1 gerekir). Uyarı: Ardışık adımlar büyüyor: bu düzenleme ıraksıyor; |g'(x)| < 1 olan başka bir x = g(x) düzenlemesi deneyin.",
+        "<b>y* ≈ 2.000001833</b>"
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Karar: Hayır, yakınsamaz. Gerekçe: 6. iterasyonda |x| = 1.84e+19: iterasyon ıraksıyor. Uyarı: Başlangıçta |g'(x0)| = 5 ≥ 1: bu düzenleme yakınsamayabilir (yakınsama için kök çevresinde |g'(x)| < 1 gerekir). Uyarı: Ardışık adımlar büyüyor: bu düzenleme ıraksıyor; |g'(x)| < 1 olan başka bir x = g(x) düzenlemesi deneyin. Bu şık bir karar sorusu: yöntem soruda verilen değerlerle çalıştırıldı ve karar yöntemin kendi kontrollerinden (durma nedeni, ön koşullar) kod tarafından çıkarıldı. Form düzeltme (kod) iterasyon fonksiyonu olmayan satırlar atıldı: ['x = 2.0'] İterasyon fonksiyonu g(x) = x**2 - 2 |g'(x₀)| < 1 5 Durma nedeni: 6. iterasyonda |x| = 1.84e+19: iterasyon ıraksıyor. Uyarı: Başlangıçta |g'(x0)| = 5 ≥ 1: bu düzenleme yakınsamayabilir (yakınsama için kök çevresinde |g'(x)| < 1 gerekir). Uyarı: Ardışık adımlar büyüyor: bu düzenleme ıraksıyor; |g'(x)| < 1 olan başka bir x = g(x) düzenlemesi deneyin.",
+      "sayilar": [
+        6.0,
+        1.84e+19,
+        5.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "b": {
+      "metin": "y* ≈ 2.000001833 Yöntemlerin karşılaştırması: (a) Sabit nokta: 6 iterasyon, 6 fonksiyon değerlendirmesi;  (b) Sabit nokta: 9 iterasyon, 9 fonksiyon değerlendirmesi. Form düzeltme (kod) iterasyon fonksiyonu olmayan satırlar atıldı: ['x = 2.5'] İterasyon fonksiyonu g(y) = sqrt(y + 2) |g'(x₀)| < 1 0.2357 Durma nedeni: 9. iterasyonda |x_(n+1) - x_n| = 5.498e-06 < tol = 1e-05.",
+      "sayilar": [
+        2.000001833
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 2,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "dogru"
+      },
+      {
+        "sik": "b",
+        "ad": "sabit nokta",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1304,
+    "tepe_vram_mib": 3047,
+    "eklenen_vram_mib": 1743,
+    "tepe_ram_rss_mib": 1056.6,
+    "tepe_ram_uss_mib": 854.5,
+    "ornek_sayisi": 18,
+    "sure_sn": 5.64,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

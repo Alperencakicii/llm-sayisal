@@ -1,0 +1,173 @@
+{
+  "soru": {
+    "id": "H3",
+    "konu": "integral",
+    "turler": [
+      "coklu"
+    ],
+    "istenen_yontem": "trapez_basit, trapez_bilesik",
+    "soru": "e^x fonksiyonunun [0, 1] aralığındaki integralini (a) basit trapez kuralıyla, (b) dört alt aralıklı bileşik trapez kuralıyla yaklaşık olarak hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "basit trapez",
+        "tip": "sayi",
+        "deger": 1.8591409142295225,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "bileşik trapez n = 4",
+        "tip": "sayi",
+        "deger": 1.7272219045575166,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile; gerçek değer e − 1"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T17:32:58",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "e^x fonksiyonunun [0, 1] aralığındaki integralini (a) basit trapez kuralıyla, (b) dört alt aralıklı bileşik trapez kuralıyla yaklaşık olarak hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kavram_aciklama",
+          "ozet": "Trapez kuralıyla integral hesaplaması.",
+          "verilenler": [],
+          "istenen": "e^x fonksiyonunun [0, 1] aralığındaki integralini (a) basit trapez kuralıyla, (b) dört alt aralıklı bileşik trapez kuralıyla yaklaşık olarak hesaplayınız."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"Trapez kuralıyla integral hesaplaması.\",\n\"verilenler\": [],\n\"istenen\": \"e^x fonksiyonunun [0, 1] aralığındaki integralini (a) basit trapez kuralıyla, (b) dört alt aralıklı bileşik trapez kuralıyla yaklaşık olarak hesaplayınız.\"\n}",
+        "yukleme_sn": 0.0050996,
+        "uretim_sn": 0.806327,
+        "girdi_token": 381,
+        "cikti_token": 97,
+        "sure_sn": 1.127
+      },
+      {
+        "asama": "konu_formu:integral:a",
+        "alt_soru": "e^x fonksiyonunun [0, 1] aralığındaki integralini basit trapez kuralıyla hesaplayınız.",
+        "cevap": {
+          "yontem": "trapez_basit",
+          "fonksiyon": "e^x",
+          "alt_sinir": 0,
+          "ust_sinir": 1,
+          "n_degerleri": [
+            8,
+            16
+          ]
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n  \"yontem\": \"trapez_basit\",\n  \"fonksiyon\": \"e^x\",\n  \"alt_sinir\": 0,\n  \"ust_sinir\": 1,\n  \"n_degerleri\": [8, 16]\n}",
+        "yukleme_sn": 0.0056351,
+        "uretim_sn": 0.640912,
+        "girdi_token": 201,
+        "cikti_token": 67,
+        "sure_sn": 0.748
+      },
+      {
+        "asama": "konu_formu:integral:b",
+        "alt_soru": "e^x fonksiyonunun [0, 1] aralığındaki integralini dört alt aralıklı bileşik trapez kuralıyla yaklaşık olarak hesaplayınız.",
+        "cevap": {
+          "yontem": "trapez_basit",
+          "fonksiyon": "e^x",
+          "alt_sinir": 1,
+          "ust_sinir": 1,
+          "n_degerleri": [
+            8,
+            16
+          ]
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n  \"yontem\": \"trapez_basit\",\n  \"fonksiyon\": \"e^x\",\n  \"alt_sinir\": 1,\n  \"ust_sinir\": 1,\n  \"n_degerleri\": [8, 16]\n}",
+        "yukleme_sn": 0.0050347,
+        "uretim_sn": 0.679076,
+        "girdi_token": 209,
+        "cikti_token": 68,
+        "sure_sn": 0.774
+      }
+    ],
+    "konu_model": "kavram_aciklama",
+    "konu": "integral",
+    "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Sayısal integral' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'integral' olarak düzeltti.",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "hesap",
+        "metin": "basit trapez kuralıyla,"
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "dört alt aralıklı bileşik trapez kuralıyla yaklaşık olarak hesaplayınız."
+      }
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>n = 1:</b> 1.859140914",
+        "<b>Çözülemedi:</b> integral sınırları veya n değerleri soruda geçmiyor ([8, 16])."
+      ]
+    },
+    "_sinif_turu": "integral"
+  },
+  "cevap": {
+    "a": {
+      "metin": "n = 1: 1.859140914 İfade çözümleme 'e^x' → exp(x) Kaynak kontrolü sınırlar [0, 1], n = [1] Bağımsız kontrol (sembolik integral): 1.718281828;  en büyük n için gerçek hata 0.141.",
+      "sayilar": [
+        1.0,
+        1.859140914
+      ]
+    },
+    "b": {
+      "metin": "Çözülemedi: integral sınırları veya n değerleri soruda geçmiyor ([8, 16]). İfade çözümleme 'e^x' → exp(x) Metinden okundu (kod) yöntem: model trapez_basit → soruda yazan trapez_bilesik Kaynak kontrolü [8, 16] soruda yok",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 1,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "basit trapez",
+        "tip": "sayi",
+        "durum": "dogru"
+      },
+      {
+        "sik": "b",
+        "ad": "bileşik trapez n = 4",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1557,
+    "tepe_vram_mib": 2506,
+    "eklenen_vram_mib": 949,
+    "tepe_ram_rss_mib": 1040.9,
+    "tepe_ram_uss_mib": 844.1,
+    "ornek_sayisi": 16,
+    "sure_sn": 4.98,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

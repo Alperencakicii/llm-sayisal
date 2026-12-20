@@ -1,0 +1,212 @@
+{
+  "soru": {
+    "id": "H14",
+    "konu": "turev",
+    "turler": [
+      "sozel",
+      "coklu"
+    ],
+    "istenen_yontem": "merkezi_fark",
+    "soru": "Bir aracın t = 0, 1, 2, 3, 4 saniyelerindeki konumları sırasıyla 0; 4,5; 16; 33,5 ve 56 metre olarak ölçülmüştür. (a) t = 2 s anındaki hızı merkezi farkla, (b) aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "hız (t = 2)",
+        "tip": "sayi",
+        "deger": 14.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      },
+      {
+        "sik": "b",
+        "ad": "ivme (t = 2)",
+        "tip": "sayi",
+        "deger": 6.0,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s²"
+      }
+    ],
+    "referans_yontemi": "fark formülleri ölçüm değerleriyle doğrudan"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T17:59:56",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "Bir aracın t = 0, 1, 2, 3, 4 saniyelerindeki konumları sırasıyla 0; 4,5; 16; 33,5 ve 56 metre olarak ölçülmüştür. (a) t = 2 s anındaki hızı merkezi farkla, (b) aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kavram_aciklama",
+          "ozet": "Aracın hızı ve ivmesi hesaplanması",
+          "verilenler": [
+            {
+              "ad": "t",
+              "deger": "2",
+              "birim": "saniye"
+            },
+            {
+              "ad": "t",
+              "deger": "4",
+              "birim": "saniye"
+            },
+            {
+              "ad": "x",
+              "deger": "0",
+              "birim": ""
+            },
+            {
+              "ad": "x",
+              "deger": "4,5",
+              "birim": ""
+            },
+            {
+              "ad": "x",
+              "deger": "16",
+              "birim": ""
+            },
+            {
+              "ad": "x",
+              "deger": "33,5",
+              "birim": ""
+            },
+            {
+              "ad": "x",
+              "deger": "56",
+              "birim": ""
+            }
+          ],
+          "istenen": "Hızı ve ivmesi hesaplayın."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "ham_cevap": "{\"soru_turu\": \"kavram_aciklama\", \"ozet\": \"Aracın hızı ve ivmesi hesaplanması\", \"verilenler\": [{\"ad\": \"t\", \"deger\": \"2\", \"birim\": \"saniye\"}, {\"ad\": \"t\", \"deger\": \"4\", \"birim\": \"saniye\"}, {\"ad\": \"x\", \"deger\": \"0\", \"birim\": \"\"}, {\"ad\": \"x\", \"deger\": \"4,5\", \"birim\": \"\"}, {\"ad\": \"x\", \"deger\": \"16\", \"birim\": \"\"}, {\"ad\": \"x\", \"deger\": \"33,5\", \"birim\": \"\"}, {\"ad\": \"x\", \"deger\": \"56\", \"birim\": \"\"}], \"istenen\": \"Hızı ve ivmesi hesaplayın.\"}",
+        "yukleme_sn": 0.0055997,
+        "uretim_sn": 2.36425,
+        "girdi_token": 429,
+        "cikti_token": 193,
+        "sure_sn": 2.62
+      },
+      {
+        "asama": "konu_formu:turev:a",
+        "alt_soru": "Bir aracın t = 0, 1, 2, 3, 4 saniyelerindeki konumları sırasıyla 0; 4,5; 16; 33,5 ve 56 metre olarak ölçülmüştür. t = 2 s anındaki hızı merkezi farkla hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "hiz",
+          "nokta": 2,
+          "h_degerleri": [
+            4.5,
+            16,
+            33.5,
+            56
+          ],
+          "fark_turu": "belirtilmemis",
+          "mertebe": 1
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "ham_cevap": "{\"fonksiyon\": \"hiz\", \"nokta\": 2, \"h_degerleri\": [4.5, 16, 33.5, 56], \"fark_turu\": \"belirtilmemis\", \"mertebe\": 1}",
+        "yukleme_sn": 0.0055257,
+        "uretim_sn": 0.720873,
+        "girdi_token": 240,
+        "cikti_token": 60,
+        "sure_sn": 0.851
+      },
+      {
+        "asama": "konu_formu:turev:b",
+        "alt_soru": "Bir aracın t = 0, 1, 2, 3, 4 saniyelerindeki konumları sırasıyla 0; 4,5; 16; 33,5 ve 56 metre olarak ölçülmüştür. aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "ivme",
+          "nokta": 2,
+          "h_degerleri": [
+            4,
+            7,
+            11,
+            15,
+            19
+          ],
+          "fark_turu": "geri",
+          "mertebe": 2
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "ham_cevap": "{\"fonksiyon\": \"ivme\", \"nokta\": 2, \"h_degerleri\": [4, 7, 11, 15, 19], \"fark_turu\": \"geri\", \"mertebe\": 2}",
+        "yukleme_sn": 0.0058396,
+        "uretim_sn": 0.764499,
+        "girdi_token": 243,
+        "cikti_token": 56,
+        "sure_sn": 0.853
+      }
+    ],
+    "konu_model": "kavram_aciklama",
+    "konu": "turev",
+    "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Sayısal türev' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'turev' olarak düzeltti.",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "hesap",
+        "metin": "t = 2 s anındaki hızı merkezi farkla,"
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle hesaplayınız."
+      }
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> modelin verdiği ifade çözümlenemedi ('hiz').",
+        "<b>Çözülemedi:</b> modelin verdiği ifade çözümlenemedi ('ivme')."
+      ]
+    },
+    "_sinif_turu": "turev"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözülemedi: modelin verdiği ifade çözümlenemedi ('hiz'). İfade çözümleme İzin verilmeyen isim 'hiz': 'hiz'",
+      "sayilar": []
+    },
+    "b": {
+      "metin": "Çözülemedi: modelin verdiği ifade çözümlenemedi ('ivme'). İfade çözümleme İzin verilmeyen isim 'ivme': 'ivme'",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "hız (t = 2)",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "ivme (t = 2)",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1664,
+    "tepe_vram_mib": 4195,
+    "eklenen_vram_mib": 2531,
+    "tepe_ram_rss_mib": 1099.4,
+    "tepe_ram_uss_mib": 899.4,
+    "ornek_sayisi": 22,
+    "sure_sn": 7.02,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

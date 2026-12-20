@@ -1,0 +1,124 @@
+{
+  "soru": {
+    "id": "K1",
+    "konu": "kok_bulma",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "newton_raphson",
+    "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "deger": 2.094551481542327,
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "200 adımlık sıkı bisection; çapraz kontrol numpy.roots"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T23:50:40",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kavram_aciklama",
+          "ozet": "Newton-Raphson yöntemi ile x^3 - 2x - 5 = 0 denkleminin kökünü bulmak.",
+          "verilenler": [],
+          "istenen": "x0 = 2 ile 0,0001 toleransla x'in değerini bulunuz."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.55,
+        "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"Newton-Raphson yöntemi ile x^3 - 2x - 5 = 0 denkleminin kökünü bulmak.\",\n\"verilenler\": [],\n\"istenen\": \"x0 = 2 ile 0,0001 toleransla x'in değerini bulunuz.\"\n}",
+        "yukleme_sn": 0.0051787,
+        "uretim_sn": 1.145549,
+        "girdi_token": 382,
+        "cikti_token": 95
+      },
+      {
+        "asama": "konu_formu:kok_bulma",
+        "cevap": {
+          "yontem": "bisection",
+          "fonksiyon": "x^3 - 2x - 5 = 0",
+          "aralik": [
+            2,
+            0
+          ],
+          "baslangic_degerleri": [
+            2
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.226,
+        "ham_cevap": "{\n  \"yontem\": \"bisection\",\n  \"fonksiyon\": \"x^3 - 2x - 5 = 0\",\n  \"aralik\": [2, 0],\n  \"baslangic_degerleri\": [2],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0057589,
+        "uretim_sn": 1.094889,
+        "girdi_token": 233,
+        "cikti_token": 89
+      }
+    ],
+    "konu_model": "kavram_aciklama",
+    "konu": "kok_bulma",
+    "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Kök bulma' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'kok_bulma' olarak düzeltti.",
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> yöntem tolerans içinde bir köke ulaşmadı."
+      ]
+    },
+    "_sinif_turu": "kok_bulma"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözülemedi: yöntem tolerans içinde bir köke ulaşmadı. İfade çözümleme 'x^3 - 2x - 5 = 0' → x**3 - 2*x - 5 Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor f(a)·f(b) < 0  [0, 2] -5 · -1 Durma nedeni: Uygulanamaz: f(a) = -5 ve f(b) = -1 aynı işaretli; aralıkta işaret değişimi yok. Uyarı: Bisection'ın ön koşulu f(a)·f(b) < 0 sağlanmıyor.",
+      "sayilar": []
+    },
+    "-": {
+      "metin": "Çözülemedi: yöntem tolerans içinde bir köke ulaşmadı. İfade çözümleme 'x^3 - 2x - 5 = 0' → x**3 - 2*x - 5 Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor f(a)·f(b) < 0  [0, 2] -5 · -1 Durma nedeni: Uygulanamaz: f(a) = -5 ve f(b) = -1 aynı işaretli; aralıkta işaret değişimi yok. Uyarı: Bisection'ın ön koşulu f(a)·f(b) < 0 sağlanmıyor.",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1440,
+    "tepe_vram_mib": 2444,
+    "eklenen_vram_mib": 1004,
+    "tepe_ram_rss_mib": 1027.0,
+    "tepe_ram_uss_mib": 827.4,
+    "ornek_sayisi": 16,
+    "sure_sn": 4.97,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

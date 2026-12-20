@@ -1,0 +1,107 @@
+{
+  "zaman": "2026-12-20T10:44:24",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için (a) basit trapez, (b) n = 4 ile bileşik trapez, (c) n = 8 ile bileşik trapez sonuçlarını hesaplayınız. (d) Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "integral",
+        "ozet": "sin(x) fonksiyonunun [0, π] aralığındaki integrali, trapez yöntemleri ile hesaplanabilir.",
+        "verilenler": [],
+        "istenen": "sin(x) fonksiyonunun [0, π] aralığındaki integrali için (a) basit trapez, (b) n = 4 ile bileşik trapez, (c) n = 8 ile bileşik trapez sonuçlarını hesaplayınız. (d) Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.59,
+      "ham_cevap": "{\n\"soru_turu\": \"integral\",\n\"ozet\": \"sin(x) fonksiyonunun [0, π] aralığındaki integrali, trapez yöntemleri ile hesaplanabilir.\",\n\"verilenler\": [],\"istenen\": \"sin(x) fonksiyonunun [0, π] aralığındaki integrali için (a) basit trapez, (b) n = 4 ile bileşik trapez, (c) n = 8 ile bileşik trapez sonuçlarını hesaplayınız. (d) Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız.\"\n}",
+      "yukleme_sn": 0.0050524,
+      "uretim_sn": 1.270138,
+      "girdi_token": 432,
+      "cikti_token": 153
+    },
+    {
+      "asama": "konu_formu:integral:a",
+      "alt_soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için basit trapez hesaplayınız.",
+      "cevap": {
+        "yontem": "trapez_basit",
+        "fonksiyon": "sin(x)",
+        "alt_sinir": 0,
+        "ust_sinir": 0,
+        "n_degerleri": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.408,
+      "ham_cevap": "{\n  \"yontem\": \"trapez_basit\",\n  \"fonksiyon\": \"sin(x)\",\n  \"alt_sinir\": 0,\n  \"ust_sinir\": 0,\n  \"n_degerleri\": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]\n}",
+      "yukleme_sn": 0.004868,
+      "uretim_sn": 1.307422,
+      "girdi_token": 204,
+      "cikti_token": 118
+    },
+    {
+      "asama": "konu_formu:integral:b",
+      "hata": "Expecting ',' delimiter: line 6 column 727 (char 819)"
+    },
+    {
+      "asama": "konu_formu:integral:c",
+      "hata": "Expecting ',' delimiter: line 6 column 727 (char 819)"
+    }
+  ],
+  "konu_model": "integral",
+  "konu": "integral",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "hesap",
+      "metin": "basit trapez,"
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "n = 4 ile bileşik trapez,"
+    },
+    {
+      "etiket": "c",
+      "tur": "hesap",
+      "metin": "n = 8 ile bileşik trapez sonuçlarını hesaplayınız."
+    },
+    {
+      "etiket": "d",
+      "tur": "analiz",
+      "metin": "Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız."
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>n = 1:</b> 0",
+      "<b>Çözülemedi:</b> dil modelinin cevabı okunamadı (Expecting ',' delimiter: line 6 column 727 (char 819)).",
+      "<b>Çözülemedi:</b> dil modelinin cevabı okunamadı (Expecting ',' delimiter: line 6 column 727 (char 819)).",
+      "<b>Gerçek değer:</b> 2,  <b>mutlak hata:</b> 2"
+    ]
+  }
+}

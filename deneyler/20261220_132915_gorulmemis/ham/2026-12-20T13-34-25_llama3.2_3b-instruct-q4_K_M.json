@@ -1,0 +1,96 @@
+{
+  "zaman": "2026-12-20T13:34:25",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "Bir piyasa modelinde denge fiyatı p, p = 10/(p + 1) + 1 bağıntısını sağlamaktadır. (a) Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz. (b) Denge fiyatını 10^-4 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "Sabit nokta iterasyonu p₀ = 2 başlangıcından yakınsamaz.",
+        "verilenler": [],
+        "istenen": "p₀ = 2 ile sabit nokta iterasyonun yakınsızlığını belirleyin."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.219,
+      "ham_cevap": "{ \"soru_turu\": \"sabit_nokta\", \"ozet\": \"Sabit nokta iterasyonu p₀ = 2 başlangıcından yakınsamaz.\", \"verilenler\": [  ], \"istenen\": \"p₀ = 2 ile sabit nokta iterasyonun yakınsızlığını belirleyin.\" }",
+      "yukleme_sn": 0.0059174,
+      "uretim_sn": 0.963772,
+      "girdi_token": 427,
+      "cikti_token": 75
+    },
+    {
+      "asama": "konu_formu:sabit_nokta:a",
+      "alt_soru": "Bir piyasa modelinde denge fiyatı p, p = 10/(p + 1) + 1 bağıntısını sağlamaktadır. Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz. 10^-4 toleransla",
+      "cevap": {
+        "denklemler": [
+          "p = 10/(p + 1) + 1",
+          "p₀ = 2"
+        ],
+        "baslangic": [
+          -1,
+          2
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 0.834,
+      "ham_cevap": "{\"denklemler\": [\"p = 10/(p + 1) + 1\", \"p₀ = 2\"], \"baslangic\": [-1, 2], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0059462,
+      "uretim_sn": 0.711503,
+      "girdi_token": 244,
+      "cikti_token": 59
+    },
+    {
+      "asama": "konu_formu:sabit_nokta:b",
+      "alt_soru": "Bir piyasa modelinde denge fiyatı p, p = 10/(p + 1) + 1 bağıntısını sağlamaktadır. Denge fiyatını 10^-4 toleransla bulunuz.",
+      "cevap": {
+        "denklemler": [
+          "p = 10/(p + 1) + 1",
+          "p - 10/(p + 1) - 1 = 0"
+        ],
+        "baslangic": [
+          -1
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 0.883,
+      "ham_cevap": "{\"denklemler\": [\"p = 10/(p + 1) + 1\", \"p - 10/(p + 1) - 1 = 0\"], \"baslangic\": [-1], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0059249,
+      "uretim_sn": 0.802902,
+      "girdi_token": 214,
+      "cikti_token": 67
+    }
+  ],
+  "konu_model": "sabit_nokta",
+  "konu": "sabit_nokta",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "karar",
+      "metin": "Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz."
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "Denge fiyatını 10^-4 toleransla bulunuz."
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Karar: Evet, yakınsar.</b> Gerekçe: 18. iterasyonda |x_(n+1) - x_n| = 6.415e-05 < tol = 0.0001. Uyarı: Başlangıçta |g'(x0)| = 1.111 ≥ 1: bu düzenleme yakınsamayabilir (yakınsama için kök çevresinde |g'(x)| < 1 gerekir). Form düzeltme (kod): iterasyon fonksiyonu olmayan satırlar atıldı: ['p₀ = 2'] Sonuç: <b>p* ≈ 3.316602385</b>",
+      "<b>Çözülemedi:</b> iterasyon fonksiyonu çözümlenemedi (Cannot convert complex to float)."
+    ]
+  }
+}

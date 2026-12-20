@@ -1,0 +1,97 @@
+{
+  "zaman": "2026-12-20T12:30:47",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "4x1 + 3x2 = 24, 3x1 + 4x2 - x3 = 30, -x2 + 4x3 = -24 sistemini SOR yöntemiyle ω = 1,25 alarak, (1, 1, 1) başlangıç vektörü ve 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "dogrusal_sistem",
+        "ozet": "4x1 + 3x2 = 24, 3x1 + 4x2 - x3 = 30, -x2 + 4x3 = -24 sistemini SOR yöntemiyle ω = 1,25 alarak, (1, 1, 1) başlangıç vektörü ve 10^-5 toleransla çözünüz.",
+        "verilenler": [
+          {
+            "ad": "x1",
+            "deger": "1",
+            "birim": ""
+          },
+          {
+            "ad": "x2",
+            "deger": "1",
+            "birim": ""
+          },
+          {
+            "ad": "x3",
+            "deger": "1",
+            "birim": ""
+          }
+        ],
+        "istenen": "Sistemini SOR yöntemiyle ω = 1,25 alarak, (1, 1, 1) başlangıç vektörü ve 10^-5 toleransla çözünüz."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 2.203,
+      "ham_cevap": "{\n  \"soru_turu\": \"dogrusal_sistem\",\n  \"ozet\": \"4x1 + 3x2 = 24, 3x1 + 4x2 - x3 = 30, -x2 + 4x3 = -24 sistemini SOR yöntemiyle ω = 1,25 alarak, (1, 1, 1) başlangıç vektörü ve 10^-5 toleransla çözünüz.\",\n  \"verilenler\": [\n    {\"ad\": \"x1\", \"deger\": \"1\", \"birim\": \"\"},\n    {\"ad\": \"x2\", \"deger\": \"1\", \"birim\": \"\"},\n    {\"ad\": \"x3\", \"deger\": \"1\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"Sistemini SOR yöntemiyle ω = 1,25 alarak, (1, 1, 1) başlangıç vektörü ve 10^-5 toleransla çözünüz.\"\n}",
+      "yukleme_sn": 0.005752,
+      "uretim_sn": 1.934241,
+      "girdi_token": 458,
+      "cikti_token": 235
+    },
+    {
+      "asama": "konu_formu:dogrusal_sistem",
+      "cevap": {
+        "yontem": "sor",
+        "A": [
+          [
+            4,
+            3,
+            0
+          ],
+          [
+            3,
+            4,
+            -1
+          ],
+          [
+            0,
+            -1,
+            4
+          ]
+        ],
+        "b": [
+          24,
+          30,
+          -24
+        ],
+        "baslangic": [
+          1,
+          1,
+          1
+        ],
+        "omega": 1.25,
+        "tolerans": 1e-05,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 1.014,
+      "ham_cevap": "{\n  \"yontem\": \"sor\",\n  \"A\": [\n    [4, 3, 0],\n    [3, 4, -1],\n    [0, -1, 4]\n  ],\n  \"b\": [24, 30, -24],\n  \"baslangic\": [1, 1, 1],\n  \"omega\": 1.25,\n  \"tolerans\": 1e-5,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0054209,
+      "uretim_sn": 0.909561,
+      "girdi_token": 304,
+      "cikti_token": 113
+    }
+  ],
+  "konu_model": "dogrusal_sistem",
+  "konu": "dogrusal_sistem",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Çözüm:</b> x1 ≈ 2.999999313,  x2 ≈ 4.000000057,  x3 ≈ -4.999999616"
+    ]
+  }
+}

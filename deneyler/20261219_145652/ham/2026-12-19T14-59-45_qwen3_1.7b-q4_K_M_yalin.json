@@ -1,0 +1,36 @@
+{
+  "zaman": "2026-12-19T14:59:45",
+  "kosul": "yalin",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır; r metre cinsinden yarıçaptır. Deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini [1, 2] metre başlangıç aralığıyla bisection yöntemini kullanarak 10^-3 toleransla bulunuz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": false,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 10.836,
+      "ham_cevap": "Verilen problem:\n\n> Küresel bir su deposunun hacmi $ V = \\frac{4}{3} \\pi r^3 $ bağıntısıyla hesaplanır. Deponun hacmi $ V = 10 \\, \\text{m}^3 $ olması için yarıçapın ne olması gerektiğini, başlangıç aralığı [1, 2] metre olarak verilen bir bisection yöntemiyle, $ 10^{-3} $ toleransla bulunuz.\n\n---\n\n### **1. Yöntem ve Formülleri:**\n\nBisection yöntemi, bir fonksiyonun bir aralığında tanımlı ve sürekli olup, bir uçta pozitif, diğer uçta negatif değer veriyorsa, bu fonksiyonun aralıktaki bir kökü vardır diye söyler. Bu yöntemin temelini veren fonksiyon:\n\n$$\nf(r) = \\frac{4}{3} \\pi r^3 - 10\n$$\n\nBu fonksiyonun $ r $ değerine göre değiştiği için, $ f(r) $ fonksiyonunun sıfıra yakınsak olduğu aralıktaki bir kökü bulmak istiyoruz.\n\n---\n\n### **2. Başlangıç Aralığı ve Tolerans:**\n\n- Başlangıç aralığı: $ [1, 2] $\n- Tolerans: $ 10^{-3} $\n- İterasyon sayısı: Daha fazla olabilir, ama bu soruda sadece tolerans ve başlangıç aralığı verilmiş, bu yüzden iterasyon sayısını belirtmek gerekmez.\n\n---\n\n### **3. İterasyonlar ve Ara Adımlar:**\n\nİterasyon adımları:\n\n1. $ r_0 = 1 $\n2. $ r_1 = 2 $\n3. $ r_2 = \\frac{r_0 + r_1}{2} = \\frac{1 + 2}{2} = 1.5 $\n4. $ f(1.5) = \\frac{4}{3} \\pi (1.5)^3 - 10 $\n5. $ f(1.5) \\approx \\frac{4}{3} \\pi (3.375) - 10 \\approx 14.137 - 10 = 4.137 > 0 $\n6. $ f(1) = \\frac{4}{3} \\pi (1)^3 - 10 \\approx 4.188 - 10 = -5.812 < 0 $\n7. $ f(2) = \\frac{4}{3} \\pi (8) - 10 \\approx 33.510 - 10 = 23.510 > 0 $\n\nSonuç olarak, $ f(1) < 0 $, $ f(2) > 0 $, bu da bir kök var.\n\n---\n\n### **4. Bisection Yöntemi İterasyonları:**\n\n| İterasyon | $ r_0 $ | $ r_1 $ | $ r_2 $ | $ f(r_2) $ |\n|-----------|----------|----------|----------|--------------|\n| 0         | 1        | 2        | 1.5      | 4.137        |\n| 1         | 1        | 1.5      | 1.25     | 2.356        |\n| 2         | 1.25     | 1.5      | 1.375    | 2.073        |\n| 3         | 1.375    | 1.5      | 1.4375   | 1.883        |\n| 4         | 1.4375   | 1.5      | 1.46875  | 1.784        |\n| 5         | 1.46875  | 1.5      | 1.484375 | 1.733        |\n| 6         | 1.484375 | 1.5      | 1.4921875| 1.707        |\n| 7         | 1.4921875| 1.5      | 1.4959969| 1.698        |\n| 8         | 1.4959969| 1.5      | 1.4984942| 1.693        |\n| 9         | 1.4984942| 1.5      | 1.4992471| 1.691        |\n| 10        | 1.4992471| 1.5      | 1.4996736| 1.690        |\n\n---\n\n### **5. Sonuç:**\n\n- $ f(1.4996736) \\approx 1.690 > 0 $\n- $ f(1.4921875) \\approx 1.707 > 0 $\n- $ f(1.484375) \\approx 1.784 > 0 $\n\nBu değerler, $ f(r) = 0 $ olduğu nokta yakınında. Bu nedenle, $ r $ değerini $ 1.499 $ olarak tahmin edebiliriz.\n\n---\n\n### **6. SONUÇ:**\n\nSONUÇ: (a) **1.499**",
+      "yukleme_sn": 0.0057736,
+      "uretim_sn": 10.763512,
+      "girdi_token": 262,
+      "cikti_token": 1299
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "SONUÇ: (a) 1.499",
+    "sayilar": [
+      1.499
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

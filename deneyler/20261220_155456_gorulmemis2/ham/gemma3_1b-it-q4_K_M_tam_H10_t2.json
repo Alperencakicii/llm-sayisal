@@ -1,0 +1,166 @@
+{
+  "soru": {
+    "id": "H10",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "jacobi",
+    "soru": "Katsayı matrisi A = [[5, −1, 1], [2, 8, −1], [−1, 1, 4]] ve sağ taraf vektörü b = [10, 11, 3] olan Ax = b sistemini, x(0) = (0, 0, 0) alarak Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3)",
+        "tip": "vektor",
+        "deger": [
+          2.0,
+          1.0,
+          1.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; A·x = b kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T16:23:48",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "Katsayı matrisi A = [[5, −1, 1], [2, 8, −1], [−1, 1, 4]] ve sağ taraf vektörü b = [10, 11, 3] olan Ax = b sistemini, x(0) = (0, 0, 0) alarak Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "Jacobi yöntemiyle Ax = b sistemini çözüyoruz.",
+          "verilenler": [
+            {
+              "ad": "A",
+              "deger": "5, −1, 1",
+              "birim": ""
+            },
+            {
+              "ad": "b",
+              "deger": "10, 11, 3",
+              "birim": ""
+            }
+          ],
+          "istenen": "Ax = b sistemini x(0) = (0, 0, 0) çözümü için Jacobi yöntemiyle 10^-5 toleransla."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"Jacobi yöntemiyle Ax = b sistemini çözüyoruz.\",\n  \"verilenler\": [\n    {\"ad\": \"A\", \"deger\": \"5, −1, 1\", \"birim\": \"\"},\n    {\"ad\": \"b\", \"deger\": \"10, 11, 3\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"Ax = b sistemini x(0) = (0, 0, 0) çözümü için Jacobi yöntemiyle 10^-5 toleransla.\"\n}",
+        "yukleme_sn": 0.0064641,
+        "uretim_sn": 1.311267,
+        "girdi_token": 426,
+        "cikti_token": 149,
+        "sure_sn": 1.635
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem",
+        "cevap": {
+          "yontem": "belirtilmemis",
+          "A": [
+            [
+              5,
+              -1,
+              1
+            ],
+            [
+              2,
+              8,
+              -1
+            ],
+            [
+              -1,
+              1,
+              4
+            ]
+          ],
+          "b": [
+            10,
+            11,
+            3
+          ],
+          "baslangic": [],
+          "omega": 0,
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"A\": [[5, -1, 1], [2, 8, -1], [-1, 1, 4]],\n  \"b\": [10, 11, 3],\n  \"baslangic\": [],\n  \"omega\": 0,\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0054293,
+        "uretim_sn": 1.060454999,
+        "girdi_token": 282,
+        "cikti_token": 108,
+        "sure_sn": 1.176
+      }
+    ],
+    "konu_model": "sabit_nokta",
+    "konu": "dogrusal_sistem",
+    "konu_duzeltme": "Dil modeli soruyu 'sabit_nokta' olarak sınıflandırdı; soruda yalnızca 'Doğrusal sistem' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'dogrusal_sistem' olarak düzeltti.",
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 1e-05 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Çözüm:</b> x1 ≈ 1.99999842,  x2 ≈ 1.000001654,  x3 ≈ 0.9999995816"
+      ]
+    },
+    "_sinif_turu": "dogrusal_sistem"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözüm: x1 ≈ 1.99999842,  x2 ≈ 1.000001654,  x3 ≈ 0.9999995816 Kaynak kontrolü bütün katsayılar soruda geçiyor Metinden okundu (kod) yöntem: soruda yazan jacobi Köşegen baskınlık sağlanıyor Spektral yarıçap ρ(T) 0.3653 Durma nedeni: 13. iterasyonda ||x_(k) - x_(k-1)||∞ = 6.329e-06 < tol = 1e-05. Artık ||Ax − b||∞ = 1.05e-05 Bağımsız kontrol (doğrudan çözüm): [2.0, 1.0, 1.0];  en büyük fark 1.65e-06",
+      "sayilar": [
+        1.99999842,
+        1.000001654,
+        0.9999995816
+      ]
+    },
+    "-": {
+      "metin": "Çözüm: x1 ≈ 1.99999842,  x2 ≈ 1.000001654,  x3 ≈ 0.9999995816 Kaynak kontrolü bütün katsayılar soruda geçiyor Metinden okundu (kod) yöntem: soruda yazan jacobi Köşegen baskınlık sağlanıyor Spektral yarıçap ρ(T) 0.3653 Durma nedeni: 13. iterasyonda ||x_(k) - x_(k-1)||∞ = 6.329e-06 < tol = 1e-05. Artık ||Ax − b||∞ = 1.05e-05 Bağımsız kontrol (doğrudan çözüm): [2.0, 1.0, 1.0];  en büyük fark 1.65e-06",
+      "sayilar": [
+        1.99999842,
+        1.000001654,
+        0.9999995816
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3)",
+        "tip": "vektor",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1439,
+    "tepe_vram_mib": 2504,
+    "eklenen_vram_mib": 1065,
+    "tepe_ram_rss_mib": 1041.1,
+    "tepe_ram_uss_mib": 847.0,
+    "ornek_sayisi": 17,
+    "sure_sn": 5.42,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

@@ -1,0 +1,64 @@
+{
+  "zaman": "2026-12-19T15:20:50",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevini merkezi fark formülüyle h = 0,1 alarak hesaplayınız ve gerçek değerle karşılaştırınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kavram_aciklama",
+        "ozet": "Merkezi fark formülü ile f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevi hesaplanır.",
+        "verilenler": [],
+        "istenen": "Merkezi fark formülü ile f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevi değerini gerçek değerle karşılaştırınız."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.041,
+      "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"Merkezi fark formülü ile f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevi hesaplanır.\",\n\"verilenler\": [],\n\"istenen\": \"Merkezi fark formülü ile f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevi değerini gerçek değerle karşılaştırınız.\"\n}",
+      "yukleme_sn": 0.0051387,
+      "uretim_sn": 0.883812,
+      "girdi_token": 381,
+      "cikti_token": 109
+    },
+    {
+      "asama": "kavram_cevabi",
+      "cevap": "[1] birinci türevinin merkezi fark formülü, fonksiyonun değerinin zamanla değişimiyle ilgili bir bilgiyi sağlar. [1] Bu formül, fonksiyonun değerini, bir noktadaki değişim oranını temsil eder. [1] Merkezi fark, fonksiyonun değerinin zamanla nasıl değiştiğini anlamamıza yardımcı olur. [1]\n\n[2] Yüksek mertebeden türevler, fonksiyonun bir noktadaki değişimini daha iyi yakalayan bir yöntemdir. [2] Bu yöntem, fonksiyonun değerinin bir noktadaki değişimini daha hassas bir şekilde temsil eder. [2] Merkezi fark, fonksiyonun değerinin bir noktadaki değişim oranını belirler. [2]\n\n[3] f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevi, merkezi fark formülüyle hesaplanabilir. [3] h = 0.1 değeriyle, türev hesaplanır. [3]\n\n[3] Türev hesaplaması için merkezi fark formülü, fonksiyonun değerinin zamanla nasıl değiştiğini anlamamıza yardımcı olur. [3] Bu formül, fonksiyonun değerinin zamanla nasıl değiştiğini belirler. [3]\n\n[3] Merkezi fark, fonksiyonun değerinin bir noktadaki değişim oranını belirler. [3] Bu oran, fonksiyonun değerinin zamanla nasıl değiştiğini anlamamıza yardımcı olur. [3]\n\n[3] f(1) = sin(1) fonksiyonunun x = 1 noktasındaki birinci türevi, merkezi fark formülüyle hesaplanabilir. [3] Bu değer, gerçek değerle karşılaştırılmalıdır. [3]",
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 2.598,
+      "ham_cevap": "[1] birinci türevinin merkezi fark formülü, fonksiyonun değerinin zamanla değişimiyle ilgili bir bilgiyi sağlar. [1] Bu formül, fonksiyonun değerini, bir noktadaki değişim oranını temsil eder. [1] Merkezi fark, fonksiyonun değerinin zamanla nasıl değiştiğini anlamamıza yardımcı olur. [1]\n\n[2] Yüksek mertebeden türevler, fonksiyonun bir noktadaki değişimini daha iyi yakalayan bir yöntemdir. [2] Bu yöntem, fonksiyonun değerinin bir noktadaki değişimini daha hassas bir şekilde temsil eder. [2] Merkezi fark, fonksiyonun değerinin bir noktadaki değişim oranını belirler. [2]\n\n[3] f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevi, merkezi fark formülüyle hesaplanabilir. [3] h = 0.1 değeriyle, türev hesaplanır. [3]\n\n[3] Türev hesaplaması için merkezi fark formülü, fonksiyonun değerinin zamanla nasıl değiştiğini anlamamıza yardımcı olur. [3] Bu formül, fonksiyonun değerinin zamanla nasıl değiştiğini belirler. [3]\n\n[3] Merkezi fark, fonksiyonun değerinin bir noktadaki değişim oranını belirler. [3] Bu oran, fonksiyonun değerinin zamanla nasıl değiştiğini anlamamıza yardımcı olur. [3]\n\n[3] f(1) = sin(1) fonksiyonunun x = 1 noktasındaki birinci türevi, merkezi fark formülüyle hesaplanabilir. [3] Bu değer, gerçek değerle karşılaştırılmalıdır. [3]",
+      "yukleme_sn": 0.0065847,
+      "uretim_sn": 2.479011,
+      "girdi_token": 557,
+      "cikti_token": 363
+    }
+  ],
+  "rag": [
+    {
+      "kaynak": "Sayısal türev › Sonlu fark yaklaşımları (turev.md)",
+      "puan": 12.188,
+      "kapsama": 0.33
+    },
+    {
+      "kaynak": "Sayısal türev › Yüksek mertebeden türevler (turev.md)",
+      "puan": 11.131,
+      "kapsama": 0.33
+    },
+    {
+      "kaynak": "Sabit nokta iterasyonu › Doğrusal olmayan sistemlerde sabit nokta (sabit_nokta.md)",
+      "puan": 9.428,
+      "kapsama": 0.33
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "[1] birinci türevinin merkezi fark formülü, fonksiyonun değerinin zamanla değişimiyle ilgili bir bilgiyi sağlar. [1] Bu formül, fonksiyonun değerini, bir noktadaki değişim oranını temsil eder. [1] Merkezi fark, fonksiyonun değerinin zamanla nasıl değiştiğini anlamamıza yardımcı olur. [1]<br/>[2] Yüksek mertebeden türevler, fonksiyonun bir noktadaki değişimini daha iyi yakalayan bir yöntemdir. [2] Bu yöntem, fonksiyonun değerinin bir noktadaki değişimini daha hassas bir şekilde temsil eder. [2] Merkezi fark, fonksiyonun değerinin bir noktadaki değişim oranını belirler. [2]<br/>[3] f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevi, merkezi fark formülüyle hesaplanabilir. [3] h = 0.1 değeriyle, türev hesaplanır. [3]<br/>[3] Türev hesaplaması için merkezi fark formülü, fonksiyonun değerinin zamanla nasıl değiştiğini anlamamıza yardımcı olur. [3] Bu formül, fonksiyonun değerinin zamanla nasıl değiştiğini belirler. [3]<br/>[3] Merkezi fark, fonksiyonun değerinin bir noktadaki değişim oranını belirler. [3] Bu oran, fonksiyonun değerinin zamanla nasıl değiştiğini anlamamıza yardımcı olur. [3]<br/>[3] f(1) = sin(1) fonksiyonunun x = 1 noktasındaki birinci türevi, merkezi fark formülüyle hesaplanabilir. [3] Bu değer, gerçek değerle karşılaştırılmalıdır. [3]"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "zaman": "2026-12-20T15:58:25",
+  "kosul": "yalin",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "Yukarı doğru atılan bir topun yerden yüksekliği h(t) = 20t − 4,9t^2 + 2 metredir. Topun yere çarptığı anı, 4 ile 5 saniye arasında regula falsi (yanlış konum) yöntemiyle 10^-4 toleransla bulunuz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": false,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 17.01,
+      "ham_cevap": "Verilen fonksiyon:\n\n$$\nh(t) = 20t - 4.9t^2 + 2\n$$\n\nTopun yere çarptığı an, yani **h(t) = 0** olduğu andır. Bu durumda, **t** değerini 4 ile 5 saniye arasında bulmamız gerekir. Bu problemde **regula falsi** (yanlış konum) yöntemi kullanacağız.\n\n---\n\n### **1. Regula Falsi Yöntemi Nedir?**\n\nRegula falsi, bir fonksiyonun sıfırı bulmak için **bir başlangıç aralığı** verilir ve bu aralıda fonksiyonun değerleri hesaplanır. Bu değerler, aralığın uç noktaları ile karşılaştırılır. Eğer fonksiyonun değerleri **çok farklı** ise, aralıda bir sıfır vardır. Bu yöntemin temelini **bir başlangıç aralığı** ve **fonksiyonun değerleri** içerir.\n\n---\n\n### **2. Verilen Bilgiler**\n\n- $ h(t) = 20t - 4.9t^2 + 2 $\n- $ h(4) = 20(4) - 4.9(4)^2 + 2 = 80 - 4.9(16) + 2 = 80 - 78.4 + 2 = 3.6 $\n- $ h(5) = 20(5) - 4.9(25) + 2 = 100 - 122.5 + 2 = -20.5 $\n\nSonuç olarak:\n\n- $ h(4) = 3.6 > 0 $\n- $ h(5) = -20.5 < 0 $\n\nBu durumda, **bir sıfır** vardır. Bu aralıda **regula falsi** yöntemi kullanılır.\n\n---\n\n### **3. Regula Falsi Algoritması**\n\nRegula falsi algoritması şu adımları içerir:\n\n1. $ t_1 $ ve $ t_2 $ değerlerini seçeriz (örneğin, $ t_1 = 4 $, $ t_2 = 5 $).\n2. $ t_3 $ değerini hesaplar: $ t_3 = t_2 - \\frac{h(t_2)(t_1 - t_2)}{h(t_1) - h(t_2)} $\n3. $ h(t_3) $ değerini hesaplar.\n4. Eğer $ h(t_3) = 0 $ ya da $ |h(t_3)| < \\text{tolerans} $ ise, $ t_3 $ değerini sonuc olarak alır.\n5. Aksi halde, $ t_1 $ ve $ t_2 $ değerlerini yeniden seçer (örneğin, $ t_1 = t_3 $, $ t_2 = t_2 $) ve işlemi tekrar eder.\n\n---\n\n### **4. Regula Falsi Uygulaması**\n\nVerilen tolerans: $ 10^{-4} = 0.0001 $\n\nİlk değerler:\n\n- $ t_1 = 4 $\n- $ t_2 = 5 $\n\n---\n\n### **4.1. İlk Iterasyon**\n\n- $ h(4) = 3.6 $\n- $ h(5) = -20.5 $\n- $ t_3 = 5 - \\frac{-20.5 \\cdot (4 - 5)}{3.6 - (-20.5)} = 5 - \\frac{-20.5 \\cdot (-1)}{24.1} = 5 - \\frac{20.5}{24.1} \\approx 5 - 0.851 = 4.149 $\n\n- $ h(4.149) = 20(4.149) - 4.9(4.149)^2 + 2 $\n\nHesaplamalar:\n\n- $ 20(4.149) = 82.98 $\n- $ 4.9(4.149)^2 = 4.9 \\cdot 17.21 = 84.329 $\n- $ h(4.149) = 82.98 - 84.329 + 2 = -0.349 $\n\n- $ h(4.149) = -0.349 < 0 $\n\nBu durumda, $ t_1 = 4 $, $ t_2 = 5 $ arasında sıfır vardır. $ t_3 = 4.149 $, $ h(t_3) < 0 $, bu da $ t_1 $ ile $ t_2 $ arasında sıfır vardır.\n\n---\n\n### **4.2. İkinci Iterasyon**\n\n- $ t_1 = 4 $, $ t_2 = 5 $\n- $ t_3 = 4.149 $, $ h(t_3) = -0.349 < 0 $\n- $ t_4 = 4 + \\frac{0 - h(t_3)}{h(t_1) - h(t_3)} = 4 + \\frac{0 - (-0.349)}{3.6 - (-0.349)} = 4 + \\frac{0.349}{3.949} \\approx 4 + 0.088 = 4.088 $\n\n- $ h(4.088) = 20(4.088) - 4.9(4.088)^2 + 2 $\n\nHesaplamalar:\n\n- $ 20(4.088) = 81.76 $\n- $ 4.9(4.088)^2 = 4.9 \\cdot 16.74 = 81.906 $\n- $ h(4.088) = 81.76 - 81.906 + 2 = 1.854 $\n\n- $ h(4.088) = 1.854 > 0 $\n\nBu durumda, $ t_1 = 4 $, $ t_2 = 5 $ arasında sıfır vardır. $ t_3 = 4.149 $, $ h(t_3) < 0 $, $ t_4 = 4.088 $, $ h(t_4) > 0 $, bu da $ t_1 $ ile $ t_2 $ arasında sıfır vardır.\n\n---\n\n### **4.3. Üçüncü Iterasyon**\n\n- $ t_1 = 4 $, $ t_2 = 5 $\n- $ t_3 = 4.149 $, $ h(t_3) = -0.349 < 0 $\n- $ t_4 = 4.088 $, $ h(t_4) = 1.854 > 0 $\n- $ t_5 = 4.088 - \\frac{1.854 \\cdot (4.149 - 4.088)}{1.854 - (-0.349)} = 4.088 - \\frac{1.854 \\cdot 0.061}{2.203} \\approx 4.088 - 0.049 = 4.039 $\n\n- $ h(4.039) = 20(4.039) - 4.9(4.039)^2 + 2 $\n\nHesaplamalar:\n\n- $ 20(4.039) = 80.78 $\n- $ 4.9(4.039)^2 = 4.9 \\cdot 16.32 = 80.07 $\n- $ h(4.039) = 80.78 - 80.07 + 2 = 2.71 $\n\n- $ h(4.039) = 2.71 > 0 $\n\n---\n\n### **4.4. Dördüncü Iterasyon**\n\n- $ t_1 = 4 $, $ t_2 = 5 $\n- $ t_3 = 4.149 $, $ h(t_3) = -0.349 < 0 $\n- $ t_4 = 4.088 $, $ h(t_4) = 1.854 > 0 $\n- $ t_5 = 4.039 $, $ h(t_5) = 2.71 > 0 $\n\nBu durumda, $ t_1 = 4 $, $ t_2 = 5 $ arasında sıfır vardır. $ t_3 = 4.149 $, $ h(t_3) < 0 $,",
+      "yukleme_sn": 0.0068543,
+      "uretim_sn": 16.778503,
+      "girdi_token": 245,
+      "cikti_token": 2048
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "",
+    "sayilar": [],
+    "sonuc_satiri_var": false,
+    "yarim_kaldi": true
+  }
+}

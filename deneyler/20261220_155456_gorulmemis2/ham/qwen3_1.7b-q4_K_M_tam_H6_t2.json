@@ -1,0 +1,228 @@
+{
+  "soru": {
+    "id": "H6",
+    "konu": "kok_bulma",
+    "turler": [
+      "coklu",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "bisection",
+    "soru": "f(x) = x^2 − 3 fonksiyonu veriliyor. (a) [2, 3] aralığında ikiye bölme yöntemi uygulanabilir mi? Gerekçesini yazınız. (b) Kökü [1, 2] aralığında ikiye bölme yöntemiyle 10^-4 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "uygulanabilirlik",
+        "tip": "karar",
+        "deger": "uygulanamaz",
+        "anahtar_noktalar": [
+          "f(2)·f(3) > 0",
+          "işaret değişimi yok"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "kök",
+        "tip": "sayi",
+        "deger": 1.7320508075688772,
+        "mutlak_tol": 0.0001,
+        "aciklama": "√3"
+      }
+    ],
+    "referans_yontemi": "analitik √3; uç değerlerinin işareti"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T16:08:24",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "f(x) = x^2 − 3 fonksiyonu veriliyor. (a) [2, 3] aralığında ikiye bölme yöntemi uygulanabilir mi? Gerekçesini yazınız. (b) Kökü [1, 2] aralığında ikiye bölme yöntemiyle 10^-4 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kok_bulma",
+          "ozet": "f(x) = x² − 3 fonksiyonunun [2, 3] ve [1, 2] aralıklarında ikiye bölme yöntemi uygulanabilir mi? Kök [1, 2] aralığında 10⁻⁴ toleransla bulunuz.",
+          "verilenler": [
+            {
+              "ad": "a",
+              "deger": "[2, 3]",
+              "birim": ""
+            },
+            {
+              "ad": "b",
+              "deger": "[1, 2]",
+              "birim": ""
+            }
+          ],
+          "istenen": "f(x) = x² − 3 fonksiyonunun [2, 3] aralığında ikiye bölme yöntemi uygulanabilir mi? Kök [1, 2] aralığında 10⁻⁴ toleransla bulunuz."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "ham_cevap": "{\n  \"soru_turu\": \"kok_bulma\",\n  \"ozet\": \"f(x) = x² − 3 fonksiyonunun [2, 3] ve [1, 2] aralıklarında ikiye bölme yöntemi uygulanabilir mi? Kök [1, 2] aralığında 10⁻⁴ toleransla bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"a\", \"deger\": \"[2, 3]\", \"birim\": \"\"},\n    {\"ad\": \"b\", \"deger\": \"[1, 2]\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"f(x) = x² − 3 fonksiyonunun [2, 3] aralığında ikiye bölme yöntemi uygulanabilir mi? Kök [1, 2] aralığında 10⁻⁴ toleransla bulunuz.\"\n}",
+        "yukleme_sn": 0.0056849,
+        "uretim_sn": 1.76049,
+        "girdi_token": 454,
+        "cikti_token": 212,
+        "sure_sn": 2.016
+      },
+      {
+        "asama": "konu_formu:kok_bulma",
+        "cevap": {
+          "yontem": "bisection",
+          "fonksiyon": "f(x) = x^2 - 3",
+          "aralik": [
+            2,
+            3
+          ],
+          "baslangic_degerleri": [
+            2,
+            3
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "ham_cevap": "{\n  \"yontem\": \"bisection\",\n  \"fonksiyon\": \"f(x) = x^2 - 3\",\n  \"aralik\": [2, 3],\n  \"baslangic_degerleri\": [2, 3],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.005498,
+        "uretim_sn": 0.74218,
+        "girdi_token": 295,
+        "cikti_token": 83,
+        "sure_sn": 0.881
+      },
+      {
+        "asama": "konu_formu:kok_bulma:a",
+        "alt_soru": "f(x) = x^2 − 3 fonksiyonu veriliyor. [2, 3] aralığında ikiye bölme yöntemi uygulanabilir mi? Gerekçesini yazınız. 10^-4 toleransla",
+        "cevap": {
+          "yontem": "bisection",
+          "fonksiyon": "f(x) = x^2 - 3",
+          "aralik": [
+            2,
+            3
+          ],
+          "baslangic_degerleri": [
+            2,
+            3
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "ham_cevap": "{\n  \"yontem\": \"bisection\",\n  \"fonksiyon\": \"f(x) = x^2 - 3\",\n  \"aralik\": [2, 3],\n  \"baslangic_degerleri\": [2, 3],\n  \"tolerans\": 1e-4,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0660971,
+        "uretim_sn": 0.772887,
+        "girdi_token": 267,
+        "cikti_token": 81,
+        "sure_sn": 1.012
+      },
+      {
+        "asama": "konu_formu:kok_bulma:b",
+        "alt_soru": "f(x) = x^2 − 3 fonksiyonu veriliyor. Kökü [1, 2] aralığında ikiye bölme yöntemiyle 10^-4 toleransla bulunuz.",
+        "cevap": {
+          "yontem": "bisection",
+          "fonksiyon": "f(x) = x^2 - 3",
+          "aralik": [
+            1,
+            2
+          ],
+          "baslangic_degerleri": [
+            1,
+            2
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "ham_cevap": "{\n  \"yontem\": \"bisection\",\n  \"fonksiyon\": \"f(x) = x^2 - 3\",\n  \"aralik\": [1, 2],\n  \"baslangic_degerleri\": [1, 2],\n  \"tolerans\": 1e-4,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0055175,
+        "uretim_sn": 0.684838,
+        "girdi_token": 259,
+        "cikti_token": 82,
+        "sure_sn": 0.731
+      }
+    ],
+    "konu_model": "kok_bulma",
+    "konu": "kok_bulma",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "karar",
+        "metin": "[2, 3] aralığında ikiye bölme yöntemi uygulanabilir mi? Gerekçesini yazınız."
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "Kökü [1, 2] aralığında ikiye bölme yöntemiyle 10^-4 toleransla bulunuz."
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Karar: Hayır, uygulanamaz.</b> Gerekçe: Uygulanamaz: f(a) = 1 ve f(b) = 6 aynı işaretli; aralıkta işaret değişimi yok. Uyarı: Bisection'ın ön koşulu f(a)·f(b) < 0 sağlanmıyor. f(a)·f(b) < 0  [2, 3]: 1 · 6",
+        "<b>Kök:</b> x ≈ 1.732055664"
+      ]
+    },
+    "_sinif_turu": "kok_bulma"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Karar: Hayır, uygulanamaz. Gerekçe: Uygulanamaz: f(a) = 1 ve f(b) = 6 aynı işaretli; aralıkta işaret değişimi yok. Uyarı: Bisection'ın ön koşulu f(a)·f(b) < 0 sağlanmıyor. f(a)·f(b) < 0  [2, 3]: 1 · 6 Bu şık bir karar sorusu: yöntem soruda verilen değerlerle çalıştırıldı ve karar yöntemin kendi kontrollerinden (durma nedeni, ön koşullar) kod tarafından çıkarıldı. İfade çözümleme 'f(x) = x^2 - 3' → x**2 - 3 Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor f(a)·f(b) < 0  [2, 3] 1 · 6 Durma nedeni: Uygulanamaz: f(a) = 1 ve f(b) = 6 aynı işaretli; aralıkta işaret değişimi yok. Uyarı: Bisection'ın ön koşulu f(a)·f(b) < 0 sağlanmıyor.",
+      "sayilar": [
+        1.0,
+        6.0,
+        0.0,
+        0.0,
+        2.0,
+        3.0,
+        1.0,
+        6.0
+      ]
+    },
+    "b": {
+      "metin": "Kök: x ≈ 1.732055664 Yöntemlerin karşılaştırması: (a) bisection: 0 iterasyon, 2 fonksiyon değerlendirmesi;  (b) bisection: 13 iterasyon, 15 fonksiyon değerlendirmesi. İfade çözümleme 'f(x) = x^2 - 3' → x**2 - 3 Kaynak kontrolü aralık ve başlangıç değerleri soruda geçiyor f(a)·f(b) < 0  [1, 2] -2 · 1 Durma nedeni: 13. iterasyonda |f(c)| = 1.682e-05 < tol = 0.0001. Artık: |f(1.7320557)| = 1.68e-05;  13 iterasyon, 15 fonksiyon değerlendirmesi.",
+      "sayilar": [
+        1.732055664
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 2,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "uygulanabilirlik",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "dogru"
+      },
+      {
+        "sik": "b",
+        "ad": "kök",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1324,
+    "tepe_vram_mib": 3059,
+    "eklenen_vram_mib": 1735,
+    "tepe_ram_rss_mib": 1119.4,
+    "tepe_ram_uss_mib": 917.9,
+    "ornek_sayisi": 22,
+    "sure_sn": 7.1,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

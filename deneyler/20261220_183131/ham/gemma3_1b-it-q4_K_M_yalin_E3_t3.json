@@ -1,0 +1,131 @@
+{
+  "soru": {
+    "id": "E3",
+    "konu": "turev",
+    "turler": [
+      "coklu",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "merkezi fark (ikinci türev)",
+    "soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "f''(0), h=0.1",
+        "tip": "sayi",
+        "deger": 1.0008336111607228,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "f''(0), h=0.01",
+        "tip": "sayi",
+        "deger": 1.000008333360558,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      },
+      {
+        "sik": "c",
+        "ad": "yorum",
+        "tip": "karar",
+        "deger": "hata yaklaşık 100 kat azalır",
+        "anahtar_noktalar": [
+          "kesme hatası O(h²)",
+          "h 10 kat küçülünce hata ~100 kat azalır"
+        ],
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "ikinci türev merkezi fark formülü doğrudan; gerçek değer e^0 = 1"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T19:01:22",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 3.714,
+        "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**Öncelikle, ikinci türevinin formülünü hatırlayalım:**\n\nf'(x) = d/dx (e^x) = e^x\n\n**a) h = 0.1 için ikinci türevinin hesaplanması:**\n\nf'(x) = e^x  olduğunu biliyoruz.  Bu nedenle, h = 0.1 için ikinci türevinin değeri:\n\nf'(0.1) = e^(0.1) ≈ 1.10517\n\n**b) h = 0.01 için ikinci türevinin hesaplanması:**\n\nf'(x) = e^x  olduğunu biliyoruz. Bu nedenle, h = 0.01 için ikinci türevinin değeri:\n\nf'(0.01) = e^(0.01) ≈ 1.00043\n\n**c) Sonuçların Hatalarının Karşılaştırılması ve Hata Mertebesinin Yorumlanması:**\n\n*   **a) h = 0.1 için f'(0.1):**  Yaklaşık değer 1.10517.  Bu değer, gerçek değer 1'e oldukça yakın.  Hata, yaklaşık değerin gerçek değerden 0.1'lik bir farklıkta olmasıdır.\n*   **b) h = 0.01 için f'(0.01):** Yaklaşık değer 1.00043. Bu değer, gerçek değer 1'e oldukça yakın.  Hata, yaklaşık değerin gerçek değerden 0.01'lik bir farklıkta olmasıdır.\n\n**Sonuç:**\n\nHata mertebesi, iki değer arasındaki farkın büyüklüğüne bağlıdır.  Bu durumda, h = 0.01'lik fark, h = 0.1'lik farka kıyasla daha küçük bir hata içerir.  Bu, iki değerin de oldukça yakın olduğunu gösterir.  Bu durumda, hata mertebesi **düşük** olarak kabul edilebilir.  Bu, iki değerin yaklaşık değerinin birbirine yakın olduğunu ve herhangi bir önemli farklılığın olmaması anlamına gelir.\n\n**SONUÇ:**\n\n*   (a) f'(0.1) ≈ 1.10517\n*   (b) f'(0.01) ≈ 1.00043\n*   Hata mertebesi: Düşük",
+        "yukleme_sn": 0.005832,
+        "uretim_sn": 3.445143,
+        "girdi_token": 218,
+        "cikti_token": 553
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "* (a) f'(0.1) ≈ 1.10517",
+      "sayilar": [
+        0.1,
+        1.10517
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "a": {
+      "metin": " f'(0.1) ≈ 1.10517 Tamam, bu soruyu adım adım çözelim.\n\n**Öncelikle, ikinci türevinin formülünü hatırlayalım:**\n\nf'(x) = d/dx (e^x) = e^x\n\n**a) h = 0.1 için ikinci türevinin hesaplanması:**\n\nf'(x) = e^x  olduğunu biliyoruz.  Bu nedenle, h = 0.1 için ikinci türevinin değeri:\n\nf'(0.1) = e^(0.1) ≈ 1.10517\n\n**b) h = 0.01 için ikinci türevinin hesaplanması:**\n\nf'(x) = e^x  olduğunu biliyoruz. Bu nedenle, h = 0.01 için ikinci türevinin değeri:\n\nf'(0.01) = e^(0.01) ≈ 1.00043\n\n**c) Sonuçların Hatalarının Karşılaştırılması ve Hata Mertebesinin Yorumlanması:**\n\n*   **a) h = 0.1 için f'(0.1):**  Yaklaşık değer 1.10517.  Bu değer, gerçek değer 1'e oldukça yakın.  Hata, yaklaşık değerin gerçek değerden 0.1'lik bir farklıkta olmasıdır.\n*   **b) h = 0.01 için f'(0.01):** Yaklaşık değer 1.00043. Bu değer, gerçek değer 1'e oldukça yakın.  Hata, yaklaşık değerin gerçek değerden 0.01'lik bir farklıkta olmasıdır.\n\n**Sonuç:**\n\nHata mertebesi, iki değer arasındaki farkın büyüklüğüne bağlıdır.  Bu durumda, h = 0.01'lik fark, h = 0.1'lik farka kıyasla daha küçük bir hata içerir.  Bu, iki değerin de oldukça yakın olduğunu gösterir.  Bu durumda, hata mertebesi **düşük** olarak kabul edilebilir.  Bu, iki değerin yaklaşık değerinin birbirine yakın olduğunu ve herhangi bir önemli farklılığın olmaması anlamına gelir.\n\n**SONUÇ:**\n\n*   (a) f'(0.1) ≈ 1.10517\n*   (b) f'(0.01) ≈ 1.00043\n*   Hata mertebesi: Düşük",
+      "sayilar": [
+        0.1,
+        1.10517
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "f''(0), h=0.1",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "f''(0), h=0.01",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "c",
+        "ad": "yorum",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1494,
+    "tepe_vram_mib": 2438,
+    "eklenen_vram_mib": 944,
+    "tepe_ram_rss_mib": 1004.0,
+    "tepe_ram_uss_mib": 803.2,
+    "ornek_sayisi": 19,
+    "sure_sn": 6.0,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

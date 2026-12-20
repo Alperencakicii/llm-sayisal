@@ -1,0 +1,61 @@
+{
+  "zaman": "2026-12-19T15:20:15",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "Bu, x ve y'nin çözümlerini bulmak için verilen doğrusal olmayan denklemleri kullanarak bir sabit nokta iterasyonu gerçekleştirir.",
+        "verilenler": [
+          {
+            "ad": "x",
+            "deger": "0",
+            "birim": ""
+          }
+        ],
+        "istenen": "x ve y'nin çözümlerini (x0, y0) olarak bulmak, 10^-5 toleransla."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.151,
+      "ham_cevap": "{\n\"soru_turu\": \"sabit_nokta\",\n\"ozet\": \"Bu, x ve y'nin çözümlerini bulmak için verilen doğrusal olmayan denklemleri kullanarak bir sabit nokta iterasyonu gerçekleştirir.\",\n\"verilenler\": [{\"ad\": \"x\", \"deger\": \"0\", \"birim\": \"\"}],\n\"istenen\": \"x ve y'nin çözümlerini (x0, y0) olarak bulmak, 10^-5 toleransla.\"\n}",
+      "yukleme_sn": 0.0051994,
+      "uretim_sn": 1.043015,
+      "girdi_token": 448,
+      "cikti_token": 115
+    },
+    {
+      "asama": "konu_formu:sabit_nokta",
+      "cevap": {
+        "denklemler": [
+          "x^2 - 10x + y^2 + 8 = 0",
+          "x·y^2 + x - 10y + 8 = 0"
+        ],
+        "baslangic": [],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 0.77,
+      "ham_cevap": "{\n  \"denklemler\": [\n    \"x^2 - 10x + y^2 + 8 = 0\",\n    \"x·y^2 + x - 10y + 8 = 0\"\n  ],\n  \"baslangic\": [],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0056236,
+      "uretim_sn": 0.647935,
+      "girdi_token": 274,
+      "cikti_token": 92
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> başlangıç değeri sayısı denklem sayısına eşit değil."
+    ]
+  }
+}

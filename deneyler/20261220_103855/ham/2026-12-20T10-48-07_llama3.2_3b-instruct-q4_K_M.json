@@ -1,0 +1,99 @@
+{
+  "zaman": "2026-12-20T10:48:07",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "4x1 + 3x2 = 24, 3x1 + 4x2 - x3 = 30, -x2 + 4x3 = -24 sistemini SOR yöntemiyle ω = 1,25 alarak, (1, 1, 1) başlangıç vektörü ve 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "dogrusal_sistem",
+        "ozet": "4x1 + 3x2 = 24, 3x1 + 4x2 - x3 = 30, -x2 + 4x3 = -24",
+        "verilenler": [
+          {
+            "ad": "x1",
+            "deger": "1",
+            "birim": ""
+          },
+          {
+            "ad": "x2",
+            "deger": "1",
+            "birim": ""
+          },
+          {
+            "ad": "x3",
+            "deger": "1",
+            "birim": ""
+          }
+        ],
+        "istenen": "Sistem SOR yöntemiyle Ö = 1,25 ile ±(1, 1, 1) başlangıc vçkörú ve 10^-5 toleransla ×nún şözlemi."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 2.857,
+      "ham_cevap": "{\"soru_turu\": \"dogrusal_sistem\", \"ozet\": \"4x1 + 3x2 = 24, 3x1 + 4x2 - x3 = 30, -x2 + 4x3 = -24\", \"verilenler\": [{\"ad\": \"x1\", \"deger\": \"1\", \"birim\": \"\"}, {\"ad\": \"x2\", \"deger\": \"1\", \"birim\": \"\"}, {\"ad\": \"x3\", \"deger\": \"1\", \"birim\": \"\"}], \"istenen\": \"Sistem SOR yöntemiyle \\u00d6 = 1,25 ile \\u00b1(1, 1, 1) başlang\\u0131c v\\u00e7k\\u00f6r\\u00fa ve 10^-5 toleransla \\u00d7n\\u00fan \\u015f\\u00f6zlemi.\"}",
+      "yukleme_sn": 0.0055768,
+      "uretim_sn": 2.566235,
+      "girdi_token": 419,
+      "cikti_token": 213
+    },
+    {
+      "asama": "konu_formu:dogrusal_sistem",
+      "cevap": {
+        "yontem": "sor",
+        "A": [
+          [
+            4,
+            3
+          ],
+          [
+            3,
+            4,
+            -1
+          ],
+          [
+            -1,
+            0,
+            4
+          ]
+        ],
+        "b": [
+          24,
+          30,
+          -24
+        ],
+        "baslangic": [
+          1,
+          1,
+          1
+        ],
+        "omega": 1.25,
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.247,
+      "ham_cevap": "{\"yontem\": \"sor\", \"A\": [[4, 3], [3, 4, -1], [-1, 0, 4]], \"b\": [24, 30, -24], \"baslangic\": [1, 1, 1], \"omega\": 1.25, \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0057484,
+      "uretim_sn": 1.109877,
+      "girdi_token": 278,
+      "cikti_token": 89
+    }
+  ],
+  "konu_model": "dogrusal_sistem",
+  "konu": "dogrusal_sistem",
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-05 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> A kare değil veya b'nin boyutu uyumsuz (A: [2, 3, 3], b: 3)."
+    ]
+  }
+}

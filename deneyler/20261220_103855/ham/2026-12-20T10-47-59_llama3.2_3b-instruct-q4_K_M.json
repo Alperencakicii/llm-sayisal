@@ -1,0 +1,136 @@
+{
+  "zaman": "2026-12-20T10:47:59",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. (a) Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. (b) Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "dogrusal_sistem",
+        "ozet": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözme",
+        "verilenler": [
+          {
+            "ad": "x",
+            "deger": "0",
+            "birim": ""
+          },
+          {
+            "ad": "y",
+            "deger": "0",
+            "birim": ""
+          }
+        ],
+        "istenen": "Sistemin Jacobi iterasyonuna yakınsın mı?"
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.664,
+      "ham_cevap": "{\"soru_turu\": \"dogrusal_sistem\", \"ozet\": \"x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözme\", \"verilenler\": [{\"ad\": \"x\", \"deger\": \"0\", \"birim\": \"\"}, {\"ad\": \"y\", \"deger\": \"0\", \"birim\": \"\"}], \"istenen\": \"Sistemin Jacobi iterasyonuna yakınsın mı?\"}",
+      "yukleme_sn": 0.0056788,
+      "uretim_sn": 1.3879,
+      "girdi_token": 439,
+      "cikti_token": 110
+    },
+    {
+      "asama": "konu_formu:dogrusal_sistem:a",
+      "alt_soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. 10^-5 toleransla",
+      "cevap": {
+        "yontem": "jacobi",
+        "A": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "b": [
+          3,
+          4
+        ],
+        "baslangic": [
+          0,
+          0
+        ],
+        "omega": 0,
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.009,
+      "ham_cevap": "{\"yontem\": \"jacobi\", \"A\": [[1, 2], [3, 1]], \"b\": [3, 4], \"baslangic\": [0, 0], \"omega\": 0, \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0050669,
+      "uretim_sn": 0.871582,
+      "girdi_token": 269,
+      "cikti_token": 69
+    },
+    {
+      "asama": "konu_formu:dogrusal_sistem:b",
+      "alt_soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+      "cevap": {
+        "yontem": "jacobi",
+        "A": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "b": [
+          3,
+          4
+        ],
+        "baslangic": [
+          0,
+          0
+        ],
+        "omega": 0,
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 0.938,
+      "ham_cevap": "{\"yontem\": \"jacobi\", \"A\": [[1, 2], [3, 1]], \"b\": [3, 4], \"baslangic\": [0, 0], \"omega\": 0, \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0050364,
+      "uretim_sn": 0.873541,
+      "girdi_token": 256,
+      "cikti_token": 69
+    }
+  ],
+  "konu_model": "dogrusal_sistem",
+  "konu": "dogrusal_sistem",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "karar",
+      "metin": "Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz."
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz."
+    }
+  ],
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-05 (soru metninden)",
+    "tolerans 0.0001 → 1e-05 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Karar: Hayır, yakınsamaz.</b> Gerekçe: 31. iterasyonda değerler çok büyüdü: yöntem ıraksıyor. Uyarı: A kesin köşegen baskın değil (satır [1, 2]); yakınsama garanti değil. Uyarı: İterasyon matrisinin spektral yarıçapı ρ = 2.449 ≥ 1: yöntem yakınsamaz.",
+      "<b>Çözüm:</b> x1 ≈ 1.000001191,  x2 ≈ 1.000001786"
+    ]
+  }
+}

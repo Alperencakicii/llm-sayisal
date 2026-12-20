@@ -1,0 +1,201 @@
+
+====================================================================================================
+Q1  ·  qwen3:1.7b-q4_K_M
+====================================================================================================
+
+⏳ qwen3:1.7b-q4_K_M soruyu yorumluyor...
+✓ çözüldü: (a) Seçilen yöntem: Secant (kiriş) yöntemi.
+   (b) 3. çalıştırma: P ≈ 1.09 kW
+   (c) 4. çalıştırma: P ≈ 1.52 kW
+📄 PDF: C:\Projeler\llm-sayisal\cikti\20261220_200457_cevap.pdf
+   [siniflandirma] 4.537 sn  {
+  "soru_turu": "kok_bulma",
+  "ozet": "Endüstriyel su ısıtıcısının çıkış suyu sıcaklığı T (°C) ile ısıtıcı güç ayarı P (kW) arasındaki ilişki kapalı bir formü
+   [konu_formu:kok_bulma] 0.931 sn  {
+  "yontem": "bisection",
+  "fonksiyon": "T(P)",
+  "aralik": [2, 3],
+  "baslangic_degerleri": [2, 3],
+  "tolerans": 0.0001,
+  "max_iter": 100
+}
+   [veri_formu:kok_bulma] 1.24 sn  {
+  "girdi_adi": "P",
+  "girdi_birimi": "kW",
+  "cikti_adi": "T",
+  "cikti_birimi": "°C",
+  "hedef_deger": 60,
+  "veri_noktalari": [
+    {"girdi": 2, "cikti": 7
+
+====================================================================================================
+Q1  ·  llama3.2:3b-instruct-q4_K_M
+====================================================================================================
+
+⏳ llama3.2:3b-instruct-q4_K_M soruyu yorumluyor...
+✓ çözüldü: (a) Seçilen yöntem: Secant (kiriş) yöntemi.
+   (b) 3. çalıştırma: P ≈ 1.09 kW
+   (c) 4. çalıştırma: P ≈ 1.52 kW
+📄 PDF: C:\Projeler\llm-sayisal\cikti\20261220_200506_cevap.pdf
+   [siniflandirma] 4.341 sn  { "soru_turu": "kok_bulma", "ozet": "Outlet suyunun sıcaklığı T (°C) ile ısıtıcı güç ayarı P (kW) arasındaki ilişkisi only bir bilgisayar simülasyonu ile elde e
+   [konu_formu:kok_bulma] 1.124 sn  { "yontem": "bisection", "fonksiyon": "T(P)", "aralik": [2, 3], "baslangic_degerleri": [2, 3], "tolerans": 0.01, "max_iter": 100 }
+   [veri_formu:kok_bulma] 1.682 sn  { "girdi_adi": "P", "girdi_birimi": "kW", "cikti_adi": "T", "cikti_birimi": "°C", "hedef_deger": 60, "veri_noktalari": [ { "girdi": 2, "cikti": 70.57 }, { "gird
+
+====================================================================================================
+Q1  ·  gemma3:1b-it-q4_K_M
+====================================================================================================
+
+⏳ gemma3:1b-it-q4_K_M soruyu yorumluyor...
+💬 Elbette, bu soruyu adım adım çözelim.
+
+**(a) Kök Bulma Yöntemi Seçimi ve Nedenleri**
+
+Bu soruda, en uygun kök bulma yöntemi, **Newton-Raphson yöntemi** olacaktır. Bunun nedeni, simülasyonun yaklaşık 6 saat sürmesi ve proje bütçesi sınırlı olmasıdır. Bu durumda, iterasyon sayısını azaltmak ve daha hızlı bir şekilde kök bulmak için bu yöntem daha uygundur. Newton-Raphson yöntemi, bir fonksiyonun kökünü bulmak için bir iterasyon yapar ve bu iterasyon, fonksiyonun değerini değiştirerek kökün daha yakın olmasını sağlar.
+   [siniflandirma] 4.133 sn  {
+  "soru_turu": "matematik_degil",
+  "ozet": "Çıkış su sıcaklığını 60°C'ye çıkarmak için P değerini bulmak.",
+  "verilenler": [{"ad": "T", "deger": "70.57 °C",
+
+====================================================================================================
+Q2  ·  qwen3:1.7b-q4_K_M
+====================================================================================================
+
+⏳ qwen3:1.7b-q4_K_M soruyu yorumluyor...
+✗ çözülemedi: Çözülemedi: model soruda olmayan değerler üretti ([20.0, 30.0, 40.0]).
+📄 PDF: C:\Projeler\llm-sayisal\cikti\20261220_200523_cevap.pdf
+   [siniflandirma] 5.624 sn  {
+  "soru_turu": "kok_bulma",
+  "ozet": "Kritik yükü 10 kN ile 50 kN arasında bulmak için sayısal kök bulma yöntemi uygulanır. Fonksiyon değeri bilinmiyorsa, f(
+   [konu_formu:kok_bulma] 1.071 sn  {
+  "yontem": "bisection",
+  "fonksiyon": "f(x) = kritik yük - 10 kN",
+  "aralik": [10, 50],
+  "baslangic_degerleri": [10, 50],
+  "tolerans": 0.0001,
+  "max_ite
+   [veri_formu:kok_bulma] 1.662 sn  {
+  "girdi_adi": "yük",
+  "girdi_birimi": "kN",
+  "cikti_adi": "kritik_yük",
+  "cikti_birimi": "kN",
+  "hedef_deger": 0,
+  "veri_noktalari": [
+    {"girdi": 10,
+
+====================================================================================================
+Q2  ·  llama3.2:3b-instruct-q4_K_M
+====================================================================================================
+
+⏳ llama3.2:3b-instruct-q4_K_M soruyu yorumluyor...
+✗ çözülemedi: Notlarda bu soruyla ilgili bir bölüm bulunamadı.
+📄 PDF: C:\Projeler\llm-sayisal\cikti\20261220_200529_cevap.pdf
+   [siniflandirma] 4.877 sn  {"soru_turu": "kavram_aciklama", "ozet": "Kritik yükü-containing aralığın uzunluğunu en aza indirmek istenen bir durum. Bu durum, hasar yükü için sayısal bir de
+
+====================================================================================================
+Q2  ·  gemma3:1b-it-q4_K_M
+====================================================================================================
+
+⏳ gemma3:1b-it-q4_K_M soruyu yorumluyor...
+✗ çözülemedi: Notlarda bu soruyla ilgili bir bölüm bulunamadı.
+📄 PDF: C:\Projeler\llm-sayisal\cikti\20261220_200534_cevap.pdf
+   [siniflandirma] 3.636 sn  {
+  "soru_turu": "kavram_aciklama",
+  "ozet": "Kirişin kritik yükünü, 0.5 kN'nin altına indirmek için sayısal bir kök bulma yöntemini ve hesaplama sürecini beli
+
+====================================================================================================
+Q3  ·  qwen3:1.7b-q4_K_M
+====================================================================================================
+
+⏳ qwen3:1.7b-q4_K_M soruyu yorumluyor...
+✗ çözülemedi: (a) Çözülemedi: Uygulanamaz: Köşegende sıfır var (satır [1, 2, 3, 4, 5, 6]): a_ii = 0 olduğu için bu satır kendi değişkenine bölünemez. Satırların yerini değiştirmeyi deneyin.
+   (b) Çözülemedi: Uygulanamaz: Köşegende sıfır var (satır [1, 2, 3, 4, 5, 6]): a_ii = 0 olduğu için bu satır kendi değişkenine bölünemez. Satırların yerini değiştirmeyi deneyin.
+   (c) Çözülemedi: A kare değil veya b'nin boyutu uyumsuz (A: [12, 12], b: 1).
+   (d) Çözülemedi: karşılaştırma için gerçek değer ya da önceki şıkların sayısal sonuçları bulunamadı.
+📄 PDF: C:\Projeler\llm-sayisal\cikti\20261220_200552_cevap.pdf
+   [siniflandirma] 5.001 sn  {
+  "soru_turu": "dogrusal_sistem",
+  "ozet": "Yatay dairesel kanalda su akmaktadır. Su yüzeyinin iki ucu ile kanal merkezi arasındaki açı θ, ıslak kesit alanı 
+   [konu_formu:dogrusal_sistem:a] 1.883 sn  { "yontem": "sor",
+
+  "A": [
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 
+   [konu_formu:dogrusal_sistem:b] 1.722 sn  {
+  "yontem": "belirtilmemis",
+  "A": [
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+
+   [konu_formu:dogrusal_sistem:c] 7.828 sn  {
+  "yontem": "belirtilmemis",
+  "A": [
+    [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+
+====================================================================================================
+Q3  ·  llama3.2:3b-instruct-q4_K_M
+====================================================================================================
+
+⏳ llama3.2:3b-instruct-q4_K_M soruyu yorumluyor...
+✗ çözülemedi: Çözülemedi: en az iki ölçüm noktası ve bir hedef değer gerekli (bulunan: 0 nokta, hedef: 2.0).
+📄 PDF: C:\Projeler\llm-sayisal\cikti\20261220_200601_cevap.pdf
+   [siniflandirma] 4.901 sn  { "soru_turu": "kok_bulma", "ozet": "Yatay dairesel kanalda su akmaktadır ve su yüzeyinin iki ucu ile kanal merkezi arasındaki açı θ (radyan) ile ıslak kesit al
+   [konu_formu:kok_bulma] 1.527 sn  { "yontem": "newton_raphson", "fonksiyon": "f(\\u03b8) = (R^2/2)(\\u03b8 - sin(\\u03b8)) - A", "aralik": [0, 10],"baslangic_degerleri": [2.4], "tolerans": 0.000
+   [veri_formu:kok_bulma] 1.241 sn  { "girdi_adi": "θ", "girdi_birimi": "rad", "cikti_adi": "A", "cikti_birimi": "m²", "hedef_deger": 2.0, "veri_noktalari": [  ], "ondalik_basamak": 6 }
+
+====================================================================================================
+Q3  ·  gemma3:1b-it-q4_K_M
+====================================================================================================
+
+⏳ gemma3:1b-it-q4_K_M soruyu yorumluyor...
+✗ çözülemedi: (a) Çözülemedi: x = g(x) biçiminde bir iterasyon fonksiyonu bulunamadı.
+   (b) Çözülemedi: x = g(x) biçiminde bir iterasyon fonksiyonu bulunamadı.
+   (c) Çözülemedi: x = g(x) biçiminde bir iterasyon fonksiyonu bulunamadı.
+   (d) Çözülemedi: karşılaştırma için gerçek değer ya da önceki şıkların sayısal sonuçları bulunamadı.
+📄 PDF: C:\Projeler\llm-sayisal\cikti\20261220_200609_cevap.pdf
+   [siniflandirma] 3.647 sn  {
+"soru_turu": "sabit_nokta",
+"ozet": "Su yüzeyinin açısını ve su yüksekliğini hesaplayarak, kanalın su akışını analiz eder.",
+"verilenler": [],
+"istenen": "θ =
+   [konu_formu:sabit_nokta:a] 0.877 sn  {
+  "denklemler": [
+    "A(θ) = (R²/2)(θ − sin θ)",
+    "Debi = 2.0 m²"
+  ],
+  "baslangic": [
+    1.0
+  ],
+  "tolerans": 1e-6,
+  "max_iter": 100
+}
+   [konu_formu:sabit_nokta:b] 0.929 sn  {
+  "denklemler": [
+    "f(θ) = 0",
+    "θ = arctan(r / R) + 2πk",
+    "r = R * θ"
+  ],
+  "baslangic": [
+    2.4,
+    12
+  ],
+  "tolerans": 1e-6,
+  "max_iter": 
+   [konu_formu:sabit_nokta:c] 0.909 sn  {
+  "denklemler": [
+    "A(θ) = (R²/2)(θ − sin θ)",
+    "h = R(1 - cos(θ/2))"
+  ],
+  "baslangic": [
+    1.0
+  ],
+  "tolerans": 0.0001,
+  "max_iter": 100
+}

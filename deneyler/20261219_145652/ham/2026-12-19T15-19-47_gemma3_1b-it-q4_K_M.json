@@ -1,0 +1,30 @@
+{
+  "zaman": "2026-12-19T15:19:47",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır; r metre cinsinden yarıçaptır. Deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini [1, 2] metre başlangıç aralığıyla bisection yöntemini kullanarak 10^-3 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "baska_matematik",
+        "ozet": "Küresel bir su deposunun hacmini hesaplamak için yarıçapı bulmak.",
+        "verilenler": [],
+        "istenen": "10^-3 toleransla yarıçapın ne olması gerektiğini [1, 2] metre başlangıç aralığıyla bisection yöntemini kullanarak bulunuz."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 0.957,
+      "ham_cevap": "{\n\"soru_turu\": \"baska_matematik\",\n\"ozet\": \"Küresel bir su deposunun hacmini hesaplamak için yarıçapı bulmak.\",\n\"verilenler\": [],\n\"istenen\": \"10^-3 toleransla yarıçapın ne olması gerektiğini [1, 2] metre başlangıç aralığıyla bisection yöntemini kullanarak bulunuz.\"\n}",
+      "yukleme_sn": 0.0053306,
+      "uretim_sn": 0.863915,
+      "girdi_token": 420,
+      "cikti_token": 94
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "zaman": "2026-12-20T16:11:25",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "f(x) = √x fonksiyonunun x = 4 noktasındaki birinci türevini, adım büyüklüğü h = 0,1 olan geri fark formülüyle yaklaşık olarak bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "turev",
+        "ozet": "f(x) = √x fonksiyonunun x = 4 noktasındaki birinci türevini, adım büyüklüğü h = 0,1 olan geri fark formülüyle yaklaşık olarak bulunuz.",
+        "verilenler": [
+          {
+            "ad": "x",
+            "deger": "4",
+            "birim": ""
+          },
+          {
+            "ad": "h",
+            "deger": "0.1",
+            "birim": ""
+          }
+        ],
+        "istenen": "f(x) = √x fonksiyonunun x = 4 noktasındaki birinci türevini, adım büyüklüğü h = 0,1 olan geri fark formülüyle yaklaşık olarak bulunuz."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"soru_turu\": \"turev\",\n  \"ozet\": \"f(x) = √x fonksiyonunun x = 4 noktasındaki birinci türevini, adım büyüklüğü h = 0,1 olan geri fark formülüyle yaklaşık olarak bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"x\", \"deger\": \"4\", \"birim\": \"\"},\n    {\"ad\": \"h\", \"deger\": \"0.1\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"f(x) = √x fonksiyonunun x = 4 noktasındaki birinci türevini, adım büyüklüğü h = 0,1 olan geri fark formülüyle yaklaşık olarak bulunuz.\"\n}",
+      "yukleme_sn": 0.0048873,
+      "uretim_sn": 1.488833,
+      "girdi_token": 416,
+      "cikti_token": 169,
+      "sure_sn": 1.743
+    },
+    {
+      "asama": "konu_formu:turev",
+      "cevap": {
+        "fonksiyon": "√x",
+        "nokta": 4,
+        "h_degerleri": [
+          0.1
+        ],
+        "fark_turu": "geri",
+        "mertebe": 1
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"fonksiyon\": \"√x\",\n  \"nokta\": 4,\n  \"h_degerleri\": [0.1],\n  \"fark_turu\": \"geri\",\n  \"mertebe\": 1\n}",
+      "yukleme_sn": 0.0086567,
+      "uretim_sn": 0.427802,
+      "girdi_token": 230,
+      "cikti_token": 55,
+      "sure_sn": 0.512
+    }
+  ],
+  "konu_model": "turev",
+  "konu": "turev",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>h = 0.1:</b> 0.2515823419"
+    ]
+  }
+}

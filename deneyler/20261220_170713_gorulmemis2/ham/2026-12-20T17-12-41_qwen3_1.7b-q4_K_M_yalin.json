@@ -1,0 +1,37 @@
+{
+  "zaman": "2026-12-20T17:12:41",
+  "kosul": "yalin",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "x^3 + x − 1 = 0 denklemini x = 1/(1 + x^2) biçiminde yazarak, x0 = 0,5 değerinden başlayan sabit nokta iterasyonuyla 10^-5 toleransla çözünüz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": false,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 3.041,
+      "ham_cevap": "Verilen denklem:  \n$$\nx^3 + x - 1 = 0\n$$\n\nİterasyon yöntemi:  \n$$\nx_{n+1} = \\frac{1}{1 + x_n^2}\n$$\n\nİterasyon başlangıç noktası:  \n$$\nx_0 = 0.5\n$$\n\nTolerans:  \n$$\n\\varepsilon = 10^{-5}\n$$\n\n---\n\n### **Ara Adımlar ve Iterasyonlar**\n\nİterasyonu adım adım yapalım:\n\n| Iterasyon | $x_n$         | $x_{n+1} = \\frac{1}{1 + x_n^2}$ | $|x_{n+1} - x_n|$ |\n|-----------|------------------|--------------------------------------|---------------------|\n| 0         | 0.5              | 0.5                                   | 0.0                  |\n| 1         | 0.5              | 0.5                                   | 0.0                  |\n| 2         | 0.5              | 0.5                                   | 0.0                  |\n\nİterasyonun her bir adımı aynı değer üretiyor. Bu durumda, **iterasyonun konvergesi yoktur**.\n\n---\n\n### **Sonuç**\n\nİterasyon yöntemi, verilen başlangıç noktası ve tolerans koşulu altında, **konverge etmedi**. Her iterasyonun sonucu aynı değerdir.\n\n---\n\n### **SONUÇ**\n\nSONUÇ: (a) 0.5; (b) 0.5; ...",
+      "yukleme_sn": 0.0054434,
+      "uretim_sn": 2.80747,
+      "girdi_token": 225,
+      "cikti_token": 356
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "(a) 0.5; (b) 0.5; ...",
+    "sayilar": [
+      0.5,
+      0.5
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

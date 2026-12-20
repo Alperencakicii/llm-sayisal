@@ -1,0 +1,176 @@
+{
+  "zaman": "2026-12-20T12:59:53",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "dogrusal_sistem",
+        "ozet": "Bir aracın konumu ölçülmüş ve verilen tablodan hız değerlerini merkezi, ileri ve geri fark yöntemiyle hesaplayınız.",
+        "verilenler": [
+          {
+            "ad": "t",
+            "deger": "0",
+            "birim": "s"
+          },
+          {
+            "ad": "t",
+            "deger": "1",
+            "birim": "s"
+          },
+          {
+            "ad": "t",
+            "deger": "2",
+            "birim": "s"
+          },
+          {
+            "ad": "t",
+            "deger": "3",
+            "birim": "s"
+          },
+          {
+            "ad": "t",
+            "deger": "4",
+            "birim": "s"
+          },
+          {
+            "ad": "x",
+            "deger": "0",
+            "birim": "m"
+          },
+          {
+            "ad": "x",
+            "deger": "2.5",
+            "birim": "m"
+          },
+          {
+            "ad": "x",
+            "deger": "12",
+            "birim": "m"
+          },
+          {
+            "ad": "x",
+            "deger": "31.5",
+            "birim": "m"
+          },
+          {
+            "ad": "x",
+            "deger": "64",
+            "birim": "m"
+          }
+        ],
+        "istenen": "t = 2 s anındaki hızı merkezi farkla, t = 0 s anındaki hızı ileri farkla ve t = 4 s anındaki hızı geri farkla hesaplayınız."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 3.053,
+      "ham_cevap": "{\n  \"soru_turu\": \"dogrusal_sistem\",\n  \"ozet\": \"Bir aracın konumu ölçülmüş ve verilen tablodan hız değerlerini merkezi, ileri ve geri fark yöntemiyle hesaplayınız.\",\n  \"verilenler\": [\n    {\"ad\": \"t\", \"deger\": \"0\", \"birim\": \"s\"},\n    {\"ad\": \"t\", \"deger\": \"1\", \"birim\": \"s\"},\n    {\"ad\": \"t\", \"deger\": \"2\", \"birim\": \"s\"},\n    {\"ad\": \"t\", \"deger\": \"3\", \"birim\": \"s\"},\n    {\"ad\": \"t\", \"deger\": \"4\", \"birim\": \"s\"},\n    {\"ad\": \"x\", \"deger\": \"0\", \"birim\": \"m\"},\n    {\"ad\": \"x\", \"deger\": \"2.5\", \"birim\": \"m\"},\n    {\"ad\": \"x\", \"deger\": \"12\", \"birim\": \"m\"},\n    {\"ad\": \"x\", \"deger\": \"31.5\", \"birim\": \"m\"},\n    {\"ad\": \"x\", \"deger\": \"64\", \"birim\": \"m\"}\n  ],\n  \"istenen\": \"t = 2 s anındaki hızı merkezi farkla, t = 0 s anındaki hızı ileri farkla ve t = 4 s anındaki hızı geri farkla hesaplayınız.\"\n}",
+      "yukleme_sn": 0.0056864,
+      "uretim_sn": 2.795568,
+      "girdi_token": 492,
+      "cikti_token": 340
+    },
+    {
+      "asama": "konu_formu:turev:a",
+      "alt_soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. t = 2 s anındaki hızı merkezi farkla hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "x",
+        "nokta": 2,
+        "h_degerleri": [
+          1,
+          2,
+          3
+        ],
+        "fark_turu": "merkezi",
+        "mertebe": 1
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.562,
+      "ham_cevap": "{\n  \"fonksiyon\": \"x\",\n  \"nokta\": 2,\n  \"h_degerleri\": [1, 2, 3],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 1\n}",
+      "yukleme_sn": 0.005539,
+      "uretim_sn": 0.438482,
+      "girdi_token": 269,
+      "cikti_token": 59
+    },
+    {
+      "asama": "konu_formu:turev:b",
+      "alt_soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. t = 0 s anındaki hızı ileri farkla hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "x",
+        "nokta": 0,
+        "h_degerleri": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "fark_turu": "ileri",
+        "mertebe": 1
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.495,
+      "ham_cevap": "{\n  \"fonksiyon\": \"x\",\n  \"nokta\": 0,\n  \"h_degerleri\": [1, 2, 3, 4],\n  \"fark_turu\": \"ileri\",\n  \"mertebe\": 1\n}",
+      "yukleme_sn": 0.0052846,
+      "uretim_sn": 0.456843,
+      "girdi_token": 268,
+      "cikti_token": 61
+    },
+    {
+      "asama": "konu_formu:turev:c",
+      "alt_soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. t = 4 s anındaki hızı geri farkla hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "x",
+        "nokta": 4,
+        "h_degerleri": [
+          1,
+          2,
+          3
+        ],
+        "fark_turu": "geri",
+        "mertebe": 1
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.482,
+      "ham_cevap": "{\n  \"fonksiyon\": \"x\",\n  \"nokta\": 4,\n  \"h_degerleri\": [1, 2, 3],\n  \"fark_turu\": \"geri\",\n  \"mertebe\": 1\n}",
+      "yukleme_sn": 0.0063272,
+      "uretim_sn": 0.43389,
+      "girdi_token": 268,
+      "cikti_token": 58
+    }
+  ],
+  "konu_model": "dogrusal_sistem",
+  "konu": "turev",
+  "konu_duzeltme": "Dil modeli soruyu 'dogrusal_sistem' olarak sınıflandırdı; soruda yalnızca 'Sayısal türev' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'turev' olarak düzeltti.",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "hesap",
+      "metin": "t = 2 s anındaki hızı merkezi farkla,"
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "t = 0 s anındaki hızı ileri farkla,"
+    },
+    {
+      "etiket": "c",
+      "tur": "hesap",
+      "metin": "t = 4 s anındaki hızı geri farkla hesaplayınız."
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>t = 2:</b> 14.5",
+      "<b>t = 0:</b> 2.5",
+      "<b>t = 4:</b> 32.5"
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "soru": {
+    "id": "H4",
+    "konu": "kok_bulma",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "newton_raphson",
+    "soru": "cos(x) − x^2 = 0 denkleminin pozitif kökünü, x0 = 1 başlangıç değeriyle Newton yöntemini kullanarak ε = 10^-6 için hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "deger": 0.8241323123025224,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "200 adımlık sıkı bisection; |f| ≈ 0 kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T16:13:49",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "cos(x) − x^2 = 0 denkleminin pozitif kökünü, x0 = 1 başlangıç değeriyle Newton yöntemini kullanarak ε = 10^-6 için hesaplayınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 5.194,
+        "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**1. Problem Tanımı**\n\nVerilen denklemin pozitif kökünü bulmak için Newton yöntemini kullanacağız. Newton yönteminin temel amacı, bir fonksiyonun bir iterasyonla daha iyi bir değerine ulaşmasını sağlamaktır.\n\n**2. Newton Yöntemi**\n\nNewton yöntemini uygulamak için, aşağıdaki formülü kullanacağız:\n\nx_(n+1) = x_n - f(x_n) / f'(x_n)\n\nBurada:\n\n*   x_(n+1) = Newton yönteminin sonraki iterasyon değeri\n*   x_n = Newton yönteminin mevcut değeri\n*   f(x_n) = x_n - 0 = x_n\n*   f'(x_n) = 0 (Newton yönteminin temelinde)\n\n**3. Denklemin f(x) ile İlişkisi**\n\nVerilen denklemin f(x) = cos(x) - x^2'ye göre, Newton yöntemini kullanarak çözmek için aşağıdaki formülü kullanabiliriz:\n\nx_(n+1) = x_n - (cos(x_n) - x_n^2) / (0 - x_n^2)\n\nBu formülü daha kolay çözmek için, bir iterasyonla başlayıp, bu formülü kullanarak çözümleri bulabiliriz.\n\n**4. Newton Yöntemi Uygulaması**\n\n*   **Başlangıç Değeri (x₀):** x₀ = 1\n*   **Tolerans (ε):** ε = 10^-6\n*   **Iterasyon Sayısı (n):**  Öncelikle, x₀'ı kullanarak bir iterasyon için gerekli değerleri bulalım.\n\n    *   x₁ = 1 - (cos(1) - 1^2) / 0 = 1 - (0 - 1) / 0 = 1\n    *   x₂ = 1 - (cos(1) - 1^2) / 0 = 1\n    *   x₃ = 1 - (cos(1) - 1^2) / 0 = 1\n\nBu durumda, iterasyonlar sürekli olarak 1'e yakın değerler üretiyor.  Bu, Newton yönteminin iterasyonları,  x₀'a yakın bir değer elde etmeye çalışırken,  x_n'nin değerini  x_1, x_2, x_3'e  yavaş yavaş düşürdüğümüz için gerçekleşiyor.\n\n**5.  Newton Yöntemi'nin Çalışması**\n\nNewton yöntemini kullanarak, x₀ = 1'e yakın bir değer elde ederiz.  Bu değer,  x₀'a yakın bir değer elde etmeye devam ederken,  x_n'nin değerini  x_1, x_2, x_3'e  yavaş yavaş düşürdüğümüz için,  x_n'nin değerini  x₀'a yakın bir değerine  yaklaştırıyoruz.\n\n**6.  Sonuç**\n\nNewton yöntemini kullanarak, x0 = 1'e yakın bir değer elde ederiz.  Bu değer yaklaşık olarak **x0 ≈ 0.841**'dir.\n\n**SONUÇ: x0 ≈ 0.841**",
+        "yukleme_sn": 0.0054399,
+        "uretim_sn": 4.928509,
+        "girdi_token": 184,
+        "cikti_token": 731
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "x0 ≈ 0.841",
+      "sayilar": [
+        0.841
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "-": {
+      "metin": "Tamam, bu soruyu adım adım çözelim.\n\n**1. Problem Tanımı**\n\nVerilen denklemin pozitif kökünü bulmak için Newton yöntemini kullanacağız. Newton yönteminin temel amacı, bir fonksiyonun bir iterasyonla daha iyi bir değerine ulaşmasını sağlamaktır.\n\n**2. Newton Yöntemi**\n\nNewton yöntemini uygulamak için, aşağıdaki formülü kullanacağız:\n\nx_(n+1) = x_n - f(x_n) / f'(x_n)\n\nBurada:\n\n*   x_(n+1) = Newton yönteminin sonraki iterasyon değeri\n*   x_n = Newton yönteminin mevcut değeri\n*   f(x_n) = x_n - 0 = x_n\n*   f'(x_n) = 0 (Newton yönteminin temelinde)\n\n**3. Denklemin f(x) ile İlişkisi**\n\nVerilen denklemin f(x) = cos(x) - x^2'ye göre, Newton yöntemini kullanarak çözmek için aşağıdaki formülü kullanabiliriz:\n\nx_(n+1) = x_n - (cos(x_n) - x_n^2) / (0 - x_n^2)\n\nBu formülü daha kolay çözmek için, bir iterasyonla başlayıp, bu formülü kullanarak çözümleri bulabiliriz.\n\n**4. Newton Yöntemi Uygulaması**\n\n*   **Başlangıç Değeri (x₀):** x₀ = 1\n*   **Tolerans (ε):** ε = 10^-6\n*   **Iterasyon Sayısı (n):**  Öncelikle, x₀'ı kullanarak bir iterasyon için gerekli değerleri bulalım.\n\n    *   x₁ = 1 - (cos(1) - 1^2) / 0 = 1 - (0 - 1) / 0 = 1\n    *   x₂ = 1 - (cos(1) - 1^2) / 0 = 1\n    *   x₃ = 1 - (cos(1) - 1^2) / 0 = 1\n\nBu durumda, iterasyonlar sürekli olarak 1'e yakın değerler üretiyor.  Bu, Newton yönteminin iterasyonları,  x₀'a yakın bir değer elde etmeye çalışırken,  x_n'nin değerini  x_1, x_2, x_3'e  yavaş yavaş düşürdüğümüz için gerçekleşiyor.\n\n**5.  Newton Yöntemi'nin Çalışması**\n\nNewton yöntemini kullanarak, x₀ = 1'e yakın bir değer elde ederiz.  Bu değer,  x₀'a yakın bir değer elde etmeye devam ederken,  x_n'nin değerini  x_1, x_2, x_3'e  yavaş yavaş düşürdüğümüz için,  x_n'nin değerini  x₀'a yakın bir değerine  yaklaştırıyoruz.\n\n**6.  Sonuç**\n\nNewton yöntemini kullanarak, x0 = 1'e yakın bir değer elde ederiz.  Bu değer yaklaşık olarak **x0 ≈ 0.841**'dir.\n\n**SONUÇ: x0 ≈ 0.841**",
+      "sayilar": [
+        0.841
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 934,
+    "tepe_vram_mib": 1878,
+    "eklenen_vram_mib": 944,
+    "tepe_ram_rss_mib": 1043.8,
+    "tepe_ram_uss_mib": 843.1,
+    "ornek_sayisi": 25,
+    "sure_sn": 8.0,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

@@ -1,0 +1,141 @@
+{
+  "soru": {
+    "id": "K3",
+    "konu": "kok_bulma",
+    "turler": [
+      "hata_teshisi",
+      "cok_sikli"
+    ],
+    "istenen_yontem": "newton_raphson",
+    "soru": "f(x) = x^3 - 3x + 1 denklemi için (a) x0 = 1 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Gerekçesini açıklayınız. (b) x0 = 0 başlangıç değeriyle Newton-Raphson yöntemini 10^-6 toleransla uygulayarak kökü bulunuz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "uygulanabilirlik",
+        "tip": "karar",
+        "deger": "uygulanamaz",
+        "anahtar_noktalar": [
+          "f'(1) = 0",
+          "teğet yatay",
+          "sıfıra bölme"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "kök",
+        "tip": "sayi",
+        "deger": 0.3472963553338606,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "f'(x) analitik; kök sıkı bisection, çapraz kontrol numpy.roots"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:08:57",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "f(x) = x^3 - 3x + 1 denklemi için (a) x0 = 1 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Gerekçesini açıklayınız. (b) x0 = 0 başlangıç değeriyle Newton-Raphson yöntemini 10^-6 toleransla uygulayarak kökü bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kok_bulma",
+          "ozet": "f(x) = x³ - 3x + 1 denklemi için Newton-Raphson yöntemi uygulanabilir mi? x0 = 1 ve x0 = 0 için 10⁻⁶ toleransla kökü bulunuz.",
+          "verilenler": [
+            {
+              "ad": "x0",
+              "deger": "1",
+              "birim": ""
+            },
+            {
+              "ad": "x0",
+              "deger": "0",
+              "birim": ""
+            }
+          ],
+          "istenen": "Newton-Raphson yöntemi uygulanabilir mi? x0 = 1 için 10⁻⁶ toleransla kökü bulunuz."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 1.563,
+        "ham_cevap": "{\n  \"soru_turu\": \"kok_bulma\",\n  \"ozet\": \"f(x) = x³ - 3x + 1 denklemi için Newton-Raphson yöntemi uygulanabilir mi? x0 = 1 ve x0 = 0 için 10⁻⁶ toleransla kökü bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"x0\", \"deger\": \"1\", \"birim\": \"\"},\n    {\"ad\": \"x0\", \"deger\": \"0\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"Newton-Raphson yöntemi uygulanabilir mi? x0 = 1 için 10⁻⁶ toleransla kökü bulunuz.\"\n}",
+        "yukleme_sn": 0.0058059,
+        "uretim_sn": 1.44291,
+        "girdi_token": 463,
+        "cikti_token": 165
+      },
+      {
+        "asama": "konu_formu:kok_bulma",
+        "cevap": {
+          "yontem": "newton_raphson",
+          "fonksiyon": "f(x) = x^3 - 3x + 1",
+          "aralik": [
+            1,
+            1
+          ],
+          "baslangic_degerleri": [
+            1
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.935,
+        "ham_cevap": "{\n  \"yontem\": \"newton_raphson\",\n  \"fonksiyon\": \"f(x) = x^3 - 3x + 1\",\n  \"aralik\": [1, 1],\n  \"baslangic_degerleri\": [1],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0060626,
+        "uretim_sn": 0.828181,
+        "girdi_token": 304,
+        "cikti_token": 86
+      }
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> yöntem tolerans içinde bir köke ulaşmadı."
+      ]
+    },
+    "_sinif_turu": "kok_bulma"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 1,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "uygulanabilirlik",
+        "tip": "karar",
+        "durum": "dogru",
+        "elle_kontrol": true
+      },
+      {
+        "sik": "b",
+        "ad": "kök",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 3112,
+    "tepe_vram_mib": 3112,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 7341.9,
+    "tepe_ram_uss_mib": 7139.8,
+    "ornek_sayisi": 8,
+    "sure_sn": 2.9,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

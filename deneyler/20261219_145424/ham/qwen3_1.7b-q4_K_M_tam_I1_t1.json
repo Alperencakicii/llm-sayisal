@@ -1,0 +1,117 @@
+{
+  "soru": {
+    "id": "I1",
+    "konu": "integral",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "trapez_bilesik",
+    "soru": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alarak hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "I(n=4)",
+        "tip": "sayi",
+        "deger": 0.7429840978003812,
+        "mutlak_tol": 5e-05,
+        "aciklama": "bileşik trapez, h = 0.25"
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile doğrudan; çapraz kontrol: n büyükken √π/2·erf(1)"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T14:55:13",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alarak hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "integral",
+          "ozet": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 ile hesaplayınız.",
+          "verilenler": [
+            {
+              "ad": "f(x)",
+              "deger": "e^(-x^2)",
+              "birim": ""
+            },
+            {
+              "ad": "n",
+              "deger": "4",
+              "birim": ""
+            }
+          ],
+          "istenen": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 ile hesaplayınız."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 1.571,
+        "ham_cevap": "{\n  \"soru_turu\": \"integral\",\n  \"ozet\": \"f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 ile hesaplayınız.\",\n  \"verilenler\": [\n    {\"ad\": \"f(x)\", \"deger\": \"e^(-x^2)\", \"birim\": \"\"},\n    {\"ad\": \"n\", \"deger\": \"4\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 ile hesaplayınız.\"\n}",
+        "yukleme_sn": 0.0062936,
+        "uretim_sn": 1.400616,
+        "girdi_token": 419,
+        "cikti_token": 176
+      },
+      {
+        "asama": "konu_formu:integral",
+        "cevap": {
+          "yontem": "trapez_bilesik",
+          "fonksiyon": "e(-x^2)",
+          "alt_sinir": 0,
+          "ust_sinir": 1,
+          "n_degerleri": [
+            4
+          ]
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.612,
+        "ham_cevap": "{\n  \"yontem\": \"trapez_bilesik\",\n  \"fonksiyon\": \"e(-x^2)\",\n  \"alt_sinir\": 0,\n  \"ust_sinir\": 1,\n  \"n_degerleri\": [4]\n}",
+        "yukleme_sn": 0.0054855,
+        "uretim_sn": 0.505813,
+        "girdi_token": 249,
+        "cikti_token": 58
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>n = 4:</b> -0.9344093785"
+      ]
+    },
+    "_sinif_turu": "integral"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "I(n=4)",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 3142,
+    "tepe_vram_mib": 3142,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 1742.5,
+    "tepe_ram_uss_mib": 1541.2,
+    "ornek_sayisi": 8,
+    "sure_sn": 2.48,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

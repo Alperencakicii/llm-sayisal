@@ -1,0 +1,104 @@
+{
+  "zaman": "2026-12-20T13:30:12",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "Bir piyasa modelinde denge fiyatı p, p = 10/(p + 1) + 1 bağıntısını sağlamaktadır. (a) Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz. (b) Denge fiyatını 10^-4 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz. Denge fiyatını 10^-4 toleransla bulunuz.",
+        "verilenler": [
+          {
+            "ad": "p",
+            "deger": "10/(p + 1) + 1",
+            "birim": ""
+          },
+          {
+            "ad": "p₀",
+            "deger": "2",
+            "birim": ""
+          }
+        ],
+        "istenen": "Sabit nokta iterasyonu yakınsar mı? Denge fiyatını 10^-4 toleransla bulunuz."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 1.696,
+      "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz. Denge fiyatını 10^-4 toleransla bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"p\", \"deger\": \"10/(p + 1) + 1\", \"birim\": \"\"},\n    {\"ad\": \"p₀\", \"deger\": \"2\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"Sabit nokta iterasyonu yakınsar mı? Denge fiyatını 10^-4 toleransla bulunuz.\"\n}",
+      "yukleme_sn": 0.0055436,
+      "uretim_sn": 1.423597,
+      "girdi_token": 465,
+      "cikti_token": 170
+    },
+    {
+      "asama": "konu_formu:sabit_nokta:a",
+      "alt_soru": "Bir piyasa modelinde denge fiyatı p, p = 10/(p + 1) + 1 bağıntısını sağlamaktadır. Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz. 10^-4 toleransla",
+      "cevap": {
+        "denklemler": [
+          "p = 10/(p + 1) + 1"
+        ],
+        "baslangic": [
+          2
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.531,
+      "ham_cevap": "{\n  \"denklemler\": [\"p = 10/(p + 1) + 1\"],\n  \"baslangic\": [2],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0054706,
+      "uretim_sn": 0.435901,
+      "girdi_token": 268,
+      "cikti_token": 59
+    },
+    {
+      "asama": "konu_formu:sabit_nokta:b",
+      "alt_soru": "Bir piyasa modelinde denge fiyatı p, p = 10/(p + 1) + 1 bağıntısını sağlamaktadır. Denge fiyatını 10^-4 toleransla bulunuz.",
+      "cevap": {
+        "denklemler": [
+          "x = 10/(x + 1) + 1"
+        ],
+        "baslangic": [
+          1.0
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.465,
+      "ham_cevap": "{\n  \"denklemler\": [\"x = 10/(x + 1) + 1\"],\n  \"baslangic\": [1.0],\n  \"tolerans\": 1e-4,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0054989,
+      "uretim_sn": 0.440517,
+      "girdi_token": 236,
+      "cikti_token": 59
+    }
+  ],
+  "konu_model": "sabit_nokta",
+  "konu": "sabit_nokta",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "karar",
+      "metin": "Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz."
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "Denge fiyatını 10^-4 toleransla bulunuz."
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Karar: Evet, yakınsar.</b> Gerekçe: 18. iterasyonda |x_(n+1) - x_n| = 6.415e-05 < tol = 0.0001. Uyarı: Başlangıçta |g'(x0)| = 1.111 ≥ 1: bu düzenleme yakınsamayabilir (yakınsama için kök çevresinde |g'(x)| < 1 gerekir). |g'(x₀)| < 1: 1.1111 Sonuç: <b>p* ≈ 3.316602385</b>",
+      "<b>x* ≈ 3.316650849</b>"
+    ]
+  }
+}

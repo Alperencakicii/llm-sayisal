@@ -1,0 +1,77 @@
+{
+  "zaman": "2026-12-20T16:08:40",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "x^3 + x − 1 = 0 denklemini x = 1/(1 + x^2) biçiminde yazarak, x0 = 0,5 değerinden başlayan sabit nokta iterasyonuyla 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "x^3 + x − 1 = 0 denklemini x = 1/(1 + x^2) biçiminde yazarak, x0 = 0,5 değerinden başlayan sabit nokta iterasyonuyla 10^-5 toleransla çözünüz.",
+        "verilenler": [
+          {
+            "ad": "x",
+            "deger": "0,5",
+            "birim": ""
+          },
+          {
+            "ad": "x^3",
+            "deger": "0,5",
+            "birim": ""
+          },
+          {
+            "ad": "x",
+            "deger": "0,5",
+            "birim": ""
+          }
+        ],
+        "istenen": "x değerinin 10^-5 toleransla yakınsama sonucu"
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"x^3 + x − 1 = 0 denklemini x = 1/(1 + x^2) biçiminde yazarak, x0 = 0,5 değerinden başlayan sabit nokta iterasyonuyla 10^-5 toleransla çözünüz.\",\n  \"verilenler\": [\n    {\"ad\": \"x\", \"deger\": \"0,5\", \"birim\": \"\"},\n    {\"ad\": \"x^3\", \"deger\": \"0,5\", \"birim\": \"\"},\n    {\"ad\": \"x\", \"deger\": \"0,5\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"x değerinin 10^-5 toleransla yakınsama sonucu\"\n}",
+      "yukleme_sn": 0.0053075,
+      "uretim_sn": 1.649466,
+      "girdi_token": 430,
+      "cikti_token": 183,
+      "sure_sn": 1.888
+    },
+    {
+      "asama": "konu_formu:sabit_nokta",
+      "cevap": {
+        "denklemler": [
+          "x = 1/(1 + x²)"
+        ],
+        "baslangic": [
+          0.5
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"denklemler\": [\"x = 1/(1 + x²)\"],\n  \"baslangic\": [0.5],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0056358,
+      "uretim_sn": 0.41955,
+      "girdi_token": 246,
+      "cikti_token": 57,
+      "sure_sn": 0.509
+    }
+  ],
+  "konu_model": "sabit_nokta",
+  "konu": "sabit_nokta",
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-05 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>x* ≈ 0.6823244257</b>"
+    ]
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "soru": {
+    "id": "G8",
+    "konu": "sabit_nokta",
+    "turler": [
+      "sozel",
+      "coklu",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "Bir piyasa modelinde denge fiyatı p, p = 10/(p + 1) + 1 bağıntısını sağlamaktadır. (a) Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz. (b) Denge fiyatını 10^-4 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "deger": "yakinsar",
+        "anahtar_noktalar": [
+          "g'(p) = −10/(p + 1)²",
+          "|g'| < 1",
+          "yakınsar"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "p*",
+        "tip": "sayi",
+        "deger": 3.3166247903554,
+        "mutlak_tol": 0.0001,
+        "aciklama": "√11"
+      }
+    ],
+    "referans_yontemi": "analitik: (p − 1)(p + 1) = 10 → p = √11"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:34:25",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "Bir piyasa modelinde denge fiyatı p, p = 10/(p + 1) + 1 bağıntısını sağlamaktadır. (a) Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz. (b) Denge fiyatını 10^-4 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "Sabit nokta iterasyonu p₀ = 2 başlangıcından yakınsamaz.",
+          "verilenler": [],
+          "istenen": "p₀ = 2 ile sabit nokta iterasyonun yakınsızlığını belirleyin."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.219,
+        "ham_cevap": "{ \"soru_turu\": \"sabit_nokta\", \"ozet\": \"Sabit nokta iterasyonu p₀ = 2 başlangıcından yakınsamaz.\", \"verilenler\": [  ], \"istenen\": \"p₀ = 2 ile sabit nokta iterasyonun yakınsızlığını belirleyin.\" }",
+        "yukleme_sn": 0.0059174,
+        "uretim_sn": 0.963772,
+        "girdi_token": 427,
+        "cikti_token": 75
+      },
+      {
+        "asama": "konu_formu:sabit_nokta:a",
+        "alt_soru": "Bir piyasa modelinde denge fiyatı p, p = 10/(p + 1) + 1 bağıntısını sağlamaktadır. Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz. 10^-4 toleransla",
+        "cevap": {
+          "denklemler": [
+            "p = 10/(p + 1) + 1",
+            "p₀ = 2"
+          ],
+          "baslangic": [
+            -1,
+            2
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 0.834,
+        "ham_cevap": "{\"denklemler\": [\"p = 10/(p + 1) + 1\", \"p₀ = 2\"], \"baslangic\": [-1, 2], \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0059462,
+        "uretim_sn": 0.711503,
+        "girdi_token": 244,
+        "cikti_token": 59
+      },
+      {
+        "asama": "konu_formu:sabit_nokta:b",
+        "alt_soru": "Bir piyasa modelinde denge fiyatı p, p = 10/(p + 1) + 1 bağıntısını sağlamaktadır. Denge fiyatını 10^-4 toleransla bulunuz.",
+        "cevap": {
+          "denklemler": [
+            "p = 10/(p + 1) + 1",
+            "p - 10/(p + 1) - 1 = 0"
+          ],
+          "baslangic": [
+            -1
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 0.883,
+        "ham_cevap": "{\"denklemler\": [\"p = 10/(p + 1) + 1\", \"p - 10/(p + 1) - 1 = 0\"], \"baslangic\": [-1], \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0059249,
+        "uretim_sn": 0.802902,
+        "girdi_token": 214,
+        "cikti_token": 67
+      }
+    ],
+    "konu_model": "sabit_nokta",
+    "konu": "sabit_nokta",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "karar",
+        "metin": "Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz."
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "Denge fiyatını 10^-4 toleransla bulunuz."
+      }
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Karar: Evet, yakınsar.</b> Gerekçe: 18. iterasyonda |x_(n+1) - x_n| = 6.415e-05 < tol = 0.0001. Uyarı: Başlangıçta |g'(x0)| = 1.111 ≥ 1: bu düzenleme yakınsamayabilir (yakınsama için kök çevresinde |g'(x)| < 1 gerekir). Form düzeltme (kod): iterasyon fonksiyonu olmayan satırlar atıldı: ['p₀ = 2'] Sonuç: <b>p* ≈ 3.316602385</b>",
+        "<b>Çözülemedi:</b> iterasyon fonksiyonu çözümlenemedi (Cannot convert complex to float)."
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Karar: Evet, yakınsar. Gerekçe: 18. iterasyonda |x_(n+1) - x_n| = 6.415e-05 p* ≈ 3.316602385 Bu şık bir karar sorusu: yöntem soruda verilen değerlerle çalıştırıldı ve karar yöntemin kendi kontrollerinden (durma nedeni, ön koşullar) kod tarafından çıkarıldı. Form düzeltme (kod) iterasyon fonksiyonu olmayan satırlar atıldı: ['p₀ = 2'] Metinden okundu (kod) başlangıç: model [-1.0, 2.0] → soruda [2.0] İterasyon fonksiyonu g(p) = 1 + 10/(p + 1) |g'(x₀)| < 1 1.1111 Durma nedeni: 18. iterasyonda |x_(n+1) - x_n| = 6.415e-05 < tol = 0.0001. Uyarı: Başlangıçta |g'(x0)| = 1.111 ≥ 1: bu düzenleme yakınsamayabilir (yakınsama için kök çevresinde |g'(x)| < 1 gerekir).",
+      "sayilar": [
+        18.0,
+        1.0,
+        6.415e-05,
+        3.316602385
+      ]
+    },
+    "b": {
+      "metin": "Çözülemedi: iterasyon fonksiyonu çözümlenemedi (Cannot convert complex to float). Form düzeltme (kod) iterasyon fonksiyonu olmayan satırlar atıldı: ['p - 10/(p + 1) - 1 = 0'] İterasyon fonksiyonu g(p) = 1 + 10/(p + 1)",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 1,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "dogru"
+      },
+      {
+        "sik": "b",
+        "ad": "p*",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1399,
+    "tepe_vram_mib": 3916,
+    "eklenen_vram_mib": 2517,
+    "tepe_ram_rss_mib": 1118.8,
+    "tepe_ram_uss_mib": 919.2,
+    "ornek_sayisi": 18,
+    "sure_sn": 5.59,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

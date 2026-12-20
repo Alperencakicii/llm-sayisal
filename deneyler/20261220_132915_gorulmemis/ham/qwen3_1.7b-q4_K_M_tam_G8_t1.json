@@ -1,0 +1,194 @@
+{
+  "soru": {
+    "id": "G8",
+    "konu": "sabit_nokta",
+    "turler": [
+      "sozel",
+      "coklu",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "Bir piyasa modelinde denge fiyatı p, p = 10/(p + 1) + 1 bağıntısını sağlamaktadır. (a) Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz. (b) Denge fiyatını 10^-4 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "deger": "yakinsar",
+        "anahtar_noktalar": [
+          "g'(p) = −10/(p + 1)²",
+          "|g'| < 1",
+          "yakınsar"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "p*",
+        "tip": "sayi",
+        "deger": 3.3166247903554,
+        "mutlak_tol": 0.0001,
+        "aciklama": "√11"
+      }
+    ],
+    "referans_yontemi": "analitik: (p − 1)(p + 1) = 10 → p = √11"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:30:12",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "Bir piyasa modelinde denge fiyatı p, p = 10/(p + 1) + 1 bağıntısını sağlamaktadır. (a) Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz. (b) Denge fiyatını 10^-4 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz. Denge fiyatını 10^-4 toleransla bulunuz.",
+          "verilenler": [
+            {
+              "ad": "p",
+              "deger": "10/(p + 1) + 1",
+              "birim": ""
+            },
+            {
+              "ad": "p₀",
+              "deger": "2",
+              "birim": ""
+            }
+          ],
+          "istenen": "Sabit nokta iterasyonu yakınsar mı? Denge fiyatını 10^-4 toleransla bulunuz."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 1.696,
+        "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz. Denge fiyatını 10^-4 toleransla bulunuz.\",\n  \"verilenler\": [\n    {\"ad\": \"p\", \"deger\": \"10/(p + 1) + 1\", \"birim\": \"\"},\n    {\"ad\": \"p₀\", \"deger\": \"2\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"Sabit nokta iterasyonu yakınsar mı? Denge fiyatını 10^-4 toleransla bulunuz.\"\n}",
+        "yukleme_sn": 0.0055436,
+        "uretim_sn": 1.423597,
+        "girdi_token": 465,
+        "cikti_token": 170
+      },
+      {
+        "asama": "konu_formu:sabit_nokta:a",
+        "alt_soru": "Bir piyasa modelinde denge fiyatı p, p = 10/(p + 1) + 1 bağıntısını sağlamaktadır. Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz. 10^-4 toleransla",
+        "cevap": {
+          "denklemler": [
+            "p = 10/(p + 1) + 1"
+          ],
+          "baslangic": [
+            2
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.531,
+        "ham_cevap": "{\n  \"denklemler\": [\"p = 10/(p + 1) + 1\"],\n  \"baslangic\": [2],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0054706,
+        "uretim_sn": 0.435901,
+        "girdi_token": 268,
+        "cikti_token": 59
+      },
+      {
+        "asama": "konu_formu:sabit_nokta:b",
+        "alt_soru": "Bir piyasa modelinde denge fiyatı p, p = 10/(p + 1) + 1 bağıntısını sağlamaktadır. Denge fiyatını 10^-4 toleransla bulunuz.",
+        "cevap": {
+          "denklemler": [
+            "x = 10/(x + 1) + 1"
+          ],
+          "baslangic": [
+            1.0
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.465,
+        "ham_cevap": "{\n  \"denklemler\": [\"x = 10/(x + 1) + 1\"],\n  \"baslangic\": [1.0],\n  \"tolerans\": 1e-4,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0054989,
+        "uretim_sn": 0.440517,
+        "girdi_token": 236,
+        "cikti_token": 59
+      }
+    ],
+    "konu_model": "sabit_nokta",
+    "konu": "sabit_nokta",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "karar",
+        "metin": "Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz."
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "Denge fiyatını 10^-4 toleransla bulunuz."
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Karar: Evet, yakınsar.</b> Gerekçe: 18. iterasyonda |x_(n+1) - x_n| = 6.415e-05 < tol = 0.0001. Uyarı: Başlangıçta |g'(x0)| = 1.111 ≥ 1: bu düzenleme yakınsamayabilir (yakınsama için kök çevresinde |g'(x)| < 1 gerekir). |g'(x₀)| < 1: 1.1111 Sonuç: <b>p* ≈ 3.316602385</b>",
+        "<b>x* ≈ 3.316650849</b>"
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Karar: Evet, yakınsar. Gerekçe: 18. iterasyonda |x_(n+1) - x_n| = 6.415e-05 p* ≈ 3.316602385 Bu şık bir karar sorusu: yöntem soruda verilen değerlerle çalıştırıldı ve karar yöntemin kendi kontrollerinden (durma nedeni, ön koşullar) kod tarafından çıkarıldı. İterasyon fonksiyonu g(p) = 1 + 10/(p + 1) |g'(x₀)| < 1 1.1111 Durma nedeni: 18. iterasyonda |x_(n+1) - x_n| = 6.415e-05 < tol = 0.0001. Uyarı: Başlangıçta |g'(x0)| = 1.111 ≥ 1: bu düzenleme yakınsamayabilir (yakınsama için kök çevresinde |g'(x)| < 1 gerekir).",
+      "sayilar": [
+        18.0,
+        1.0,
+        6.415e-05,
+        3.316602385
+      ]
+    },
+    "b": {
+      "metin": "x* ≈ 3.316650849 Yöntemlerin karşılaştırması: (a) Sabit nokta: 18 iterasyon, 18 fonksiyon değerlendirmesi;  (b) Sabit nokta: 19 iterasyon, 19 fonksiyon değerlendirmesi. İterasyon fonksiyonu g(x) = 1 + 10/(x + 1) |g'(x₀)| < 1 2.5 Durma nedeni: 19. iterasyonda |x_(n+1) - x_n| = 7.461e-05 < tol = 0.0001. Uyarı: Başlangıçta |g'(x0)| = 2.5 ≥ 1: bu düzenleme yakınsamayabilir (yakınsama için kök çevresinde |g'(x)| < 1 gerekir).",
+      "sayilar": [
+        3.316650849
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 2,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "dogru"
+      },
+      {
+        "sik": "b",
+        "ad": "p*",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1367,
+    "tepe_vram_mib": 3100,
+    "eklenen_vram_mib": 1733,
+    "tepe_ram_rss_mib": 1095.4,
+    "tepe_ram_uss_mib": 894.3,
+    "ornek_sayisi": 16,
+    "sure_sn": 4.99,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

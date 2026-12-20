@@ -1,0 +1,36 @@
+{
+  "zaman": "2026-12-19T23:31:01",
+  "kosul": "yalin",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alarak hesaplayınız.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": false,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 11.487,
+      "ham_cevap": "Verilen fonksiyon:  \n$$ f(x) = e^{-x^2} $$  \nİntegrali [0, 1] aralığında **n = 4** adımla **bileşik trapez yöntemi** ile hesaplayalım.\n\n---\n\n### 1. **İntegrali Hesaplamak İçin Gerekli Kavramlar**\n\n- **Bileşik Trapez Yöntemi**:  \n  Verilen aralı [a, b]’yi n eşit parçaya bölerek, her bir parçanın ortasındaki fonksiyon değerini alıp, parçanın yüksekliği olarak hesaplayarak toplam alan hesaplar.  \n  Formülü:  \n  $$\n  \\int_a^b f(x) \\, dx \\approx \\frac{h}{2} \\left[ f(x_0) + 2f(x_1) + 2f(x_2) + \\cdots + 2f(x_{n-1}) + f(x_n) \\right]\n  $$  \n  Burada:  \n  - $ h = \\frac{b - a}{n} $  \n  - $ x_i = a + i \\cdot h $, $ i = 0, 1, ..., n $\n\n---\n\n### 2. **Verilen Değerler**\n\n- $ a = 0 $, $ b = 1 $  \n- $ n = 4 $  \n- $ f(x) = e^{-x^2} $\n\n---\n\n### 3. **Adım Sayısı ve H**\n\n$$\nh = \\frac{b - a}{n} = \\frac{1 - 0}{4} = \\frac{1}{4} = 0.25\n$$\n\n---\n\n### 4. **İterasyonlar (x_0, x_1, x_2, x_3, x_4)**\n\n$$\nx_0 = 0, \\quad x_1 = 0.25, \\quad x_2 = 0.5, \\quad x_3 = 0.75, \\quad x_4 = 1\n$$\n\n---\n\n### 5. **Fonksiyon Değerleri Hesapla**\n\n$$\n\\begin{align*}\nf(x_0) &= f(0) = e^{-0^2} = e^0 = 1 \\\\\nf(x_1) &= f(0.25) = e^{-(0.25)^2} = e^{-0.0625} \\approx 0.9394 \\\\\nf(x_2) &= f(0.5) = e^{-(0.5)^2} = e^{-0.25} \\approx 0.7788 \\\\\nf(x_3) &= f(0.75) = e^{-(0.75)^2} = e^{-0.5625} \\approx 0.5675 \\\\\nf(x_4) &= f(1) = e^{-1^2} = e^{-1} \\approx 0.3679\n\\end{align*}\n$$\n\n---\n\n### 6. **Bileşik Trapez Yöntemi Uygulaması**\n\n$$\n\\int_0^1 e^{-x^2} \\, dx \\approx \\frac{h}{2} \\left[ f(x_0) + 2(f(x_1) + f(x_2) + f(x_3)) + f(x_4) \\right]\n$$\n\n$$\n\\approx \\frac{0.25}{2} \\left[ 1 + 2(0.9394 + 0.7788 + 0.5675) + 0.3679 \\right]\n$$\n\n$$\n\\approx \\frac{0.125}{1} \\left[ 1 + 2(2.2857) + 0.3679 \\right]\n$$\n\n$$\n\\approx 0.125 \\left[ 1 + 4.5714 + 0.3679 \\right] = 0.125 \\times 5.9393 \\approx 0.7424\n$$\n\n---\n\n### 7. **SONUÇ**\n\nSONUÇ: (a) **0.7424**\n\n---\n\n### 8. **İterasyonlar (Sonuç)**\n\n- $ x_0 = 0 $, $ x_1 = 0.25 $, $ x_2 = 0.5 $, $ x_3 = 0.75 $, $ x_4 = 1 $\n- Fonksiyon değerleri: $ f(x_0) = 1 $, $ f(x_1) \\approx 0.9394 $, $ f(x_2) \\approx 0.7788 $, $ f(x_3) \\approx 0.5675 $, $ f(x_4) \\approx 0.3679 $\n- Bileşik trapez yöntemi sonucu: **0.7424**\n\n---\n\n### ✅ **Sonuç:**\n\nSONUÇ: (a) **0.7424**",
+      "yukleme_sn": 0.0064915,
+      "uretim_sn": 11.225831,
+      "girdi_token": 214,
+      "cikti_token": 1172
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "SONUÇ: (a) 0.7424",
+    "sayilar": [
+      0.7424
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

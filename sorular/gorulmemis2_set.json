@@ -1,0 +1,397 @@
+{
+  "aciklama": "GÖRÜLMEMİŞ soru kümesi 2 (geliştirmede kullanılmadı; sorular/gorulmemis2_hesapla.py ile üretildi).",
+  "dogruluk_olcutu": "sayı/vektör: |cevap − referans| ≤ mutlak_tol; karar: beklenen karar + anahtar noktalar",
+  "sorular": [
+    {
+      "id": "H1",
+      "konu": "integral",
+      "turler": [
+        "sozel"
+      ],
+      "istenen_yontem": "trapez_bilesik",
+      "soru": "Doğrusal hareket eden bir aracın hızı v(t) = 3t^2 − 2t + 1 m/s olarak veriliyor. Aracın t = 0 ile t = 4 saniye arasında aldığı yolu, 8 alt aralıklı bileşik trapez kuralıyla yaklaşık olarak bulunuz.",
+      "beklenen": [
+        {
+          "sik": null,
+          "ad": "yol (trapez, n=8)",
+          "tip": "sayi",
+          "deger": 52.5,
+          "mutlak_tol": 5e-05,
+          "aciklama": "metre; gerçek değer 52"
+        }
+      ],
+      "referans_yontemi": "trapez formülü numpy ile; çapraz kontrol: analitik integral ve trapez hata formülü"
+    },
+    {
+      "id": "H2",
+      "konu": "integral",
+      "turler": [
+        "dogrudan"
+      ],
+      "istenen_yontem": "trapez_bilesik",
+      "soru": "sin(x) fonksiyonunun 0 ile π arasındaki integralini, aralığı n = 6 alt aralığa ayırarak bileşik trapez yöntemiyle hesaplayınız.",
+      "beklenen": [
+        {
+          "sik": null,
+          "ad": "I (n=6)",
+          "tip": "sayi",
+          "deger": 1.9540972333137065,
+          "mutlak_tol": 5e-05,
+          "aciklama": "gerçek değer 2"
+        }
+      ],
+      "referans_yontemi": "trapez formülü numpy ile; analitik değer 2"
+    },
+    {
+      "id": "H3",
+      "konu": "integral",
+      "turler": [
+        "coklu"
+      ],
+      "istenen_yontem": "trapez_basit, trapez_bilesik",
+      "soru": "e^x fonksiyonunun [0, 1] aralığındaki integralini (a) basit trapez kuralıyla, (b) dört alt aralıklı bileşik trapez kuralıyla yaklaşık olarak hesaplayınız.",
+      "beklenen": [
+        {
+          "sik": "a",
+          "ad": "basit trapez",
+          "tip": "sayi",
+          "deger": 1.8591409142295225,
+          "mutlak_tol": 5e-05,
+          "aciklama": ""
+        },
+        {
+          "sik": "b",
+          "ad": "bileşik trapez n = 4",
+          "tip": "sayi",
+          "deger": 1.7272219045575166,
+          "mutlak_tol": 5e-05,
+          "aciklama": ""
+        }
+      ],
+      "referans_yontemi": "trapez formülü numpy ile; gerçek değer e − 1"
+    },
+    {
+      "id": "H4",
+      "konu": "kok_bulma",
+      "turler": [
+        "dogrudan"
+      ],
+      "istenen_yontem": "newton_raphson",
+      "soru": "cos(x) − x^2 = 0 denkleminin pozitif kökünü, x0 = 1 başlangıç değeriyle Newton yöntemini kullanarak ε = 10^-6 için hesaplayınız.",
+      "beklenen": [
+        {
+          "sik": null,
+          "ad": "kök",
+          "tip": "sayi",
+          "deger": 0.8241323123025224,
+          "mutlak_tol": 1e-06,
+          "aciklama": ""
+        }
+      ],
+      "referans_yontemi": "200 adımlık sıkı bisection; |f| ≈ 0 kontrolü"
+    },
+    {
+      "id": "H5",
+      "konu": "kok_bulma",
+      "turler": [
+        "sozel"
+      ],
+      "istenen_yontem": "regula_falsi",
+      "soru": "Yukarı doğru atılan bir topun yerden yüksekliği h(t) = 20t − 4,9t^2 + 2 metredir. Topun yere çarptığı anı, 4 ile 5 saniye arasında regula falsi (yanlış konum) yöntemiyle 10^-4 toleransla bulunuz.",
+      "beklenen": [
+        {
+          "sik": null,
+          "ad": "çarpma anı t",
+          "tip": "sayi",
+          "deger": 4.179295819988528,
+          "mutlak_tol": 0.0001,
+          "aciklama": "saniye"
+        }
+      ],
+      "referans_yontemi": "ikinci derece denklem formülü (analitik)"
+    },
+    {
+      "id": "H6",
+      "konu": "kok_bulma",
+      "turler": [
+        "coklu",
+        "hata_teshisi"
+      ],
+      "istenen_yontem": "bisection",
+      "soru": "f(x) = x^2 − 3 fonksiyonu veriliyor. (a) [2, 3] aralığında ikiye bölme yöntemi uygulanabilir mi? Gerekçesini yazınız. (b) Kökü [1, 2] aralığında ikiye bölme yöntemiyle 10^-4 toleransla bulunuz.",
+      "beklenen": [
+        {
+          "sik": "a",
+          "ad": "uygulanabilirlik",
+          "tip": "karar",
+          "deger": "uygulanamaz",
+          "anahtar_noktalar": [
+            "f(2)·f(3) > 0",
+            "işaret değişimi yok"
+          ],
+          "aciklama": ""
+        },
+        {
+          "sik": "b",
+          "ad": "kök",
+          "tip": "sayi",
+          "deger": 1.7320508075688772,
+          "mutlak_tol": 0.0001,
+          "aciklama": "√3"
+        }
+      ],
+      "referans_yontemi": "analitik √3; uç değerlerinin işareti"
+    },
+    {
+      "id": "H7",
+      "konu": "sabit_nokta",
+      "turler": [
+        "dogrudan"
+      ],
+      "istenen_yontem": "sabit_nokta",
+      "soru": "x^3 + x − 1 = 0 denklemini x = 1/(1 + x^2) biçiminde yazarak, x0 = 0,5 değerinden başlayan sabit nokta iterasyonuyla 10^-5 toleransla çözünüz.",
+      "beklenen": [
+        {
+          "sik": null,
+          "ad": "x*",
+          "tip": "sayi",
+          "deger": 0.6823278038280194,
+          "mutlak_tol": 1e-05,
+          "aciklama": ""
+        }
+      ],
+      "referans_yontemi": "200 adımlık sıkı bisection (x³ + x − 1); |g'(x*)| < 1 kontrolü"
+    },
+    {
+      "id": "H8",
+      "konu": "sabit_nokta",
+      "turler": [
+        "sozel",
+        "coklu",
+        "hata_teshisi"
+      ],
+      "istenen_yontem": "sabit_nokta",
+      "soru": "Bir reaksiyonda denge derişimi x (mol/L), x^2 + x − 3 = 0 denklemini sağlamaktadır. (a) Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı? (b) x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz.",
+      "beklenen": [
+        {
+          "sik": "a",
+          "ad": "yakınsama",
+          "tip": "karar",
+          "deger": "yakinsamaz",
+          "anahtar_noktalar": [
+            "g'(x) = −2x",
+            "|g'(x*)| > 1",
+            "ıraksar"
+          ],
+          "aciklama": ""
+        },
+        {
+          "sik": "b",
+          "ad": "x*",
+          "tip": "sayi",
+          "deger": 1.3027756377319946,
+          "mutlak_tol": 1e-05,
+          "aciklama": "mol/L; (−1 + √13)/2"
+        }
+      ],
+      "referans_yontemi": "analitik: (−1 + √13)/2; türev koşulları"
+    },
+    {
+      "id": "H9",
+      "konu": "sabit_nokta",
+      "turler": [
+        "dogrudan"
+      ],
+      "istenen_yontem": "sabit_nokta_sistem",
+      "soru": "u = (u^2 + v^2 + 8)/10 ve v = (u·v^2 + u + 8)/10 doğrusal olmayan sistemini (u, v) = (0, 0) başlangıcıyla sabit nokta iterasyonu kullanarak 10^-5 toleransla çözünüz.",
+      "beklenen": [
+        {
+          "sik": null,
+          "ad": "(u, v)",
+          "tip": "vektor",
+          "deger": [
+            1.0,
+            1.0
+          ],
+          "mutlak_tol": 1e-05,
+          "aciklama": ""
+        }
+      ],
+      "referans_yontemi": "analitik çözüm (1, 1); kalıntı ≈ 0 ve adalet kontrolü"
+    },
+    {
+      "id": "H10",
+      "konu": "dogrusal_sistem",
+      "turler": [
+        "dogrudan"
+      ],
+      "istenen_yontem": "jacobi",
+      "soru": "Katsayı matrisi A = [[5, −1, 1], [2, 8, −1], [−1, 1, 4]] ve sağ taraf vektörü b = [10, 11, 3] olan Ax = b sistemini, x(0) = (0, 0, 0) alarak Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+      "beklenen": [
+        {
+          "sik": null,
+          "ad": "(x1, x2, x3)",
+          "tip": "vektor",
+          "deger": [
+            2.0,
+            1.0,
+            1.0
+          ],
+          "mutlak_tol": 1e-05,
+          "aciklama": ""
+        }
+      ],
+      "referans_yontemi": "numpy.linalg.solve; A·x = b kontrolü"
+    },
+    {
+      "id": "H11",
+      "konu": "dogrusal_sistem",
+      "turler": [
+        "sozel"
+      ],
+      "istenen_yontem": "gauss_seidel",
+      "soru": "Bir diyetisyen üç besinin günlük porsiyon sayılarını p, q ve r ile gösteriyor. Besin gereksinimleri 4p + q = 9, p + 5q + 2r = 13 ve 2q + 6r = 20 eşitliklerini sağlamalıdır. Porsiyon sayılarını sıfırdan başlayarak Gauss-Seidel yöntemiyle 10^-4 toleransla hesaplayınız.",
+      "beklenen": [
+        {
+          "sik": null,
+          "ad": "(p, q, r)",
+          "tip": "vektor",
+          "deger": [
+            2.0,
+            1.0,
+            3.0
+          ],
+          "mutlak_tol": 0.0001,
+          "aciklama": "porsiyon"
+        }
+      ],
+      "referans_yontemi": "numpy.linalg.solve; A·x = b kontrolü"
+    },
+    {
+      "id": "H12",
+      "konu": "dogrusal_sistem",
+      "turler": [
+        "coklu",
+        "hata_teshisi"
+      ],
+      "istenen_yontem": "jacobi, sor",
+      "soru": "x + 4y = 9 ve 3x − y = 1 denklemlerinden oluşan sistem veriliyor. (a) Denklemler bu sırayla yazıldığında sıfır başlangıçlı Jacobi iterasyonu yakınsar mı? Nedenini açıklayınız. (b) Sistemi köşegen baskın olacak şekilde yeniden sıralayıp SOR yöntemiyle (ω = 1,1) sıfır başlangıçtan 10^-5 toleransla çözünüz.",
+      "beklenen": [
+        {
+          "sik": "a",
+          "ad": "yakınsama",
+          "tip": "karar",
+          "deger": "yakinsamaz",
+          "anahtar_noktalar": [
+            "köşegen baskın değil",
+            "ρ > 1",
+            "ıraksar"
+          ],
+          "aciklama": ""
+        },
+        {
+          "sik": "b",
+          "ad": "(x, y)",
+          "tip": "vektor",
+          "deger": [
+            1.0,
+            2.0
+          ],
+          "mutlak_tol": 1e-05,
+          "aciklama": ""
+        }
+      ],
+      "referans_yontemi": "numpy.linalg.solve; spektral yarıçap; SOR adalet kontrolü"
+    },
+    {
+      "id": "H13",
+      "konu": "turev",
+      "turler": [
+        "dogrudan"
+      ],
+      "istenen_yontem": "geri_fark",
+      "soru": "f(x) = √x fonksiyonunun x = 4 noktasındaki birinci türevini, adım büyüklüğü h = 0,1 olan geri fark formülüyle yaklaşık olarak bulunuz.",
+      "beklenen": [
+        {
+          "sik": null,
+          "ad": "f'(4) geri fark",
+          "tip": "sayi",
+          "deger": 0.2515823418685015,
+          "mutlak_tol": 5e-05,
+          "aciklama": "gerçek değer 0,25"
+        }
+      ],
+      "referans_yontemi": "geri fark formülü doğrudan; gerçek türev 1/(2√x)"
+    },
+    {
+      "id": "H14",
+      "konu": "turev",
+      "turler": [
+        "sozel",
+        "coklu"
+      ],
+      "istenen_yontem": "merkezi_fark",
+      "soru": "Bir aracın t = 0, 1, 2, 3, 4 saniyelerindeki konumları sırasıyla 0; 4,5; 16; 33,5 ve 56 metre olarak ölçülmüştür. (a) t = 2 s anındaki hızı merkezi farkla, (b) aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle hesaplayınız.",
+      "beklenen": [
+        {
+          "sik": "a",
+          "ad": "hız (t = 2)",
+          "tip": "sayi",
+          "deger": 14.5,
+          "mutlak_tol": 5e-05,
+          "aciklama": "m/s"
+        },
+        {
+          "sik": "b",
+          "ad": "ivme (t = 2)",
+          "tip": "sayi",
+          "deger": 6.0,
+          "mutlak_tol": 5e-05,
+          "aciklama": "m/s²"
+        }
+      ],
+      "referans_yontemi": "fark formülleri ölçüm değerleriyle doğrudan"
+    },
+    {
+      "id": "H15",
+      "konu": "turev",
+      "turler": [
+        "coklu",
+        "hata_teshisi"
+      ],
+      "istenen_yontem": "ileri_fark",
+      "soru": "f(x) = e^x fonksiyonunun x = 1 noktasındaki türevini ileri fark formülüyle (a) h = 0,1 ve (b) h = 0,05 için hesaplayınız. (c) Gerçek türev e olduğuna göre, h yarıya indirildiğinde hatanın yaklaşık kaç kat azaldığını yorumlayınız.",
+      "beklenen": [
+        {
+          "sik": "a",
+          "ad": "f'(1), h=0,1",
+          "tip": "sayi",
+          "deger": 2.858841954873883,
+          "mutlak_tol": 5e-05,
+          "aciklama": ""
+        },
+        {
+          "sik": "b",
+          "ad": "f'(1), h=0,05",
+          "tip": "sayi",
+          "deger": 2.7873857920823752,
+          "mutlak_tol": 5e-05,
+          "aciklama": ""
+        },
+        {
+          "sik": "c",
+          "ad": "yorum",
+          "tip": "karar",
+          "deger": "hata yaklaşık 2 kat azalır",
+          "anahtar_noktalar": [
+            "ileri fark O(h)",
+            "yaklaşık 2 kat"
+          ],
+          "aciklama": ""
+        }
+      ],
+      "referans_yontemi": "ileri fark formülü doğrudan; gerçek değer e"
+    }
+  ],
+  "ek_kavram_sorulari": []
+}

@@ -1,0 +1,57 @@
+{
+  "zaman": "2026-12-20T13:35:04",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "f(x) = x·ln(x) fonksiyonunun x = 2 noktasındaki türevini ileri fark formülüyle h = 0,05 alarak hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "turev",
+        "ozet": "f(x) = x·ln(x) fonksiyonunun x = 2 noktasındaki türevini hesaplamak",
+        "verilenler": [],
+        "istenen": "f(x) = x·ln(x) fonksiyonunun x = 2 noktasındaki türevi, h = 0.05 ile hesaplanacak."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.384,
+      "ham_cevap": "{\"soru_turu\": \"turev\", \"ozet\": \"f(x) = x·ln(x) fonksiyonunun x = 2 noktasındaki türevini hesaplamak\", \"verilenler\": [], \"istenen\": \"f(x) = x·ln(x) fonksiyonunun x = 2 noktasındaki türevi, h = 0.05 ile hesaplanacak.\"}",
+      "yukleme_sn": 0.0059109,
+      "uretim_sn": 1.114812,
+      "girdi_token": 376,
+      "cikti_token": 89
+    },
+    {
+      "asama": "konu_formu:turev",
+      "cevap": {
+        "fonksiyon": "x · ln(x)",
+        "nokta": 2,
+        "h_degerleri": [
+          0.05
+        ],
+        "fark_turu": "ileri",
+        "mertebe": 1
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 0.676,
+      "ham_cevap": "{\"fonksiyon\": \"x · ln(x)\", \"nokta\": 2, \"h_degerleri\": [0.05], \"fark_turu\": \"ileri\", \"mertebe\": 1}",
+      "yukleme_sn": 0.0074647,
+      "uretim_sn": 0.559721,
+      "girdi_token": 209,
+      "cikti_token": 47
+    }
+  ],
+  "konu_model": "turev",
+  "konu": "turev",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>h = 0.05:</b> 1.705544297"
+    ]
+  }
+}

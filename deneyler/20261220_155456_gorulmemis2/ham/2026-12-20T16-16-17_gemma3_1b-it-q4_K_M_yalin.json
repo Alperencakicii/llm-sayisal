@@ -1,0 +1,36 @@
+{
+  "zaman": "2026-12-20T16:16:17",
+  "kosul": "yalin",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "Bir reaksiyonda denge derişimi x (mol/L), x^2 + x − 3 = 0 denklemini sağlamaktadır. (a) Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı? (b) x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 6.462,
+      "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**a) Denklem x = 3 - x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı?**\n\nBu soruyu cevaplamak için, denklemi x = 3 - x^2 biçimine dönüştürmemiz gerekiyor. Bunu yapmak için, x^2 = 3 - x olacak şekilde x'i çözmemiz gerekiyor.\n\nx^2 + x - 3 = 0 denklemini çözerek x'i bulalım:\n\nx = \\frac{-1 \\pm \\sqrt{1^2 - 4(1)(-3)}}{2} = \\frac{-1 \\pm \\sqrt{1 + 12}}{2} = \\frac{-1 \\pm \\sqrt{13}}{2}\n\nx = \\frac{-1 + \\sqrt{13}}{2} veya x = \\frac{-1 - \\sqrt{13}}{2}\n\nŞimdi, x = 3 - x^2 biçiminde düzenlenmiş olduğunda, x = \\frac{-1 + \\sqrt{13}}{2} olarak düzenlenir. Bu durumda, x = 3 - (\\frac{-1 + \\sqrt{13}}{2})^2\n\nx = 3 - (\\frac{1 - 2\\sqrt{13} + 13}{4}) = 3 - (\\frac{14 - 2\\sqrt{13}}{4}) = 3 - \\frac{7 - \\sqrt{13}}{2} = \\frac{6 - 7 + \\sqrt{13}}{2} = \\frac{-1 + \\sqrt{13}}{2}\n\nBu nedenle, x = \\frac{-1 + \\sqrt{13}}{2}  değil.\n\nŞimdi, x = 3 - x^2 biçiminde düzenlenmiş olduğunda, x = \\frac{-1 - \\sqrt{13}}{2} olarak düzenlenir. Bu durumda, x = 3 - (\\frac{-1 - \\sqrt{13}}{2})^2\n\nx = 3 - (\\frac{1 + 2\\sqrt{13} + 13}{4}) = 3 - (\\frac{14 + 2\\sqrt{13}}{4}) = 3 - \\frac{7 + \\sqrt{13}}{2} = \\frac{6 - 7 - \\sqrt{13}}{2} = \\frac{-1 - \\sqrt{13}}{2}\n\nBu nedenle, x = \\frac{-1 - \\sqrt{13}}{2}  değil.\n\nBu nedenle, x = 3 - x^2 biçiminde düzenlenemez.\n\n**Sonuç:** Denklem x = 3 - x^2 biçiminde düzenlenemez.\n\n**b) x = √(3 - x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz.**\n\nBu soruyu çözmek için, x = √(3 - x) denklemini çözmemiz gerekiyor. Bu denklemi çözmek için, x'i 3 - x olarak yazabiliriz.\n\nx = √(3 - x)  =>  x^2 = 3 - x  =>  x^2 + x - 3 = 0\n\nBu denklemi çözerek x'i bulalım:\n\nx = \\frac{-1 \\pm \\sqrt{1^2 - 4(1)(-3)}}{2} = \\frac{-1 \\pm \\sqrt{1 + 12}}{2} = \\frac{-1 \\pm \\sqrt{13}}{2}\n\nx = \\frac{-1 + \\sqrt{13}}{2} veya x = \\frac{-1 - \\sqrt{13}}{2}\n\nŞimdi, x = √(3 - x) denklemini çözelim:\n\n√(3 - x) = √(3 - x)  =>  √(3 - x) = √(3 - x)\n\nBu denklem, x = 3 - x  denkleminin çözümü olduğu için, x = 3 - x  olduğunda, x = 0  olur.\n\nŞimdi, x = 0'ı 10^-5 toleransla bulalım:\n\nx = 0\n\n**SONUÇ:** x = 0",
+      "yukleme_sn": 0.0063366,
+      "uretim_sn": 6.190722,
+      "girdi_token": 244,
+      "cikti_token": 952
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "x = 0",
+    "sayilar": [
+      0.0
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

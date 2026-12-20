@@ -1,0 +1,63 @@
+{
+  "zaman": "2026-12-20T16:22:08",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "Yukarı doğru atılan bir topun yerden yüksekliği h(t) = 20t − 4,9t^2 + 2 metredir. Topun yere çarptığı anı, 4 ile 5 saniye arasında regula falsi (yanlış konum) yöntemiyle 10^-4 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "dogrusal_sistem",
+        "ozet": "Topun yere çarptığı anı, 4 ile 5 saniye arasında bulun.",
+        "verilenler": [],
+        "istenen": "10^-4 toleransla topun yere çarptığı anı bulun."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"soru_turu\": \"dogrusal_sistem\",\n  \"ozet\": \"Topun yere çarptığı anı, 4 ile 5 saniye arasında bulun.\",\n  \"verilenler\": [],\n  \"istenen\": \"10^-4 toleransla topun yere çarptığı anı bulun.\"\n}",
+      "yukleme_sn": 0.0057611,
+      "uretim_sn": 0.752399,
+      "girdi_token": 409,
+      "cikti_token": 80,
+      "sure_sn": 1.064
+    },
+    {
+      "asama": "konu_formu:kok_bulma",
+      "cevap": {
+        "yontem": "regula_falsi",
+        "fonksiyon": "20t - 4.9t^2 + 2",
+        "aralik": [
+          4,
+          5
+        ],
+        "baslangic_degerleri": [
+          0.0,
+          0.0
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"yontem\": \"regula_falsi\",\n  \"fonksiyon\": \"20t - 4.9t^2 + 2\",\n  \"aralik\": [4, 5],\n  \"baslangic_degerleri\": [0.0, 0.0],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0051672,
+      "uretim_sn": 0.862099,
+      "girdi_token": 260,
+      "cikti_token": 99,
+      "sure_sn": 0.979
+    }
+  ],
+  "konu_model": "dogrusal_sistem",
+  "konu": "kok_bulma",
+  "konu_duzeltme": "Dil modeli soruyu 'dogrusal_sistem' olarak sınıflandırdı; soruda yalnızca 'Kök bulma' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'kok_bulma' olarak düzeltti.",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Kök:</b> t ≈ 4.179292561"
+    ]
+  }
+}

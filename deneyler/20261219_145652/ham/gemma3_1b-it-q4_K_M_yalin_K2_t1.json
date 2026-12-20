@@ -1,0 +1,87 @@
+{
+  "soru": {
+    "id": "K2",
+    "konu": "kok_bulma",
+    "turler": [
+      "sozel"
+    ],
+    "istenen_yontem": "bisection",
+    "soru": "Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır; r metre cinsinden yarıçaptır. Deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini [1, 2] metre başlangıç aralığıyla bisection yöntemini kullanarak 10^-3 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "yarıçap r",
+        "tip": "sayi",
+        "deger": 1.336504617571976,
+        "mutlak_tol": 0.001,
+        "aciklama": "metre"
+      }
+    ],
+    "referans_yontemi": "sıkı bisection; çapraz kontrol analitik küp kök"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:13:42",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır; r metre cinsinden yarıçaptır. Deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini [1, 2] metre başlangıç aralığıyla bisection yöntemini kullanarak 10^-3 toleransla bulunuz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 3.442,
+        "ham_cevap": "**SONUÇ:** 2.000 m³\n\n**Bisection Yöntemi Adımları:**\n\n1.  **Başlangıç Değerleri:**\n    *   V = 4πr³  (Hacim formülü)\n    *   r = 1.000 m (Başlangıç yarıçap)\n    *   Tolerans = 0.01 m (10^-3)\n\n2.  **İlk Şeklini Belirleme:**\n    *   Başlangıç hacmi (V1) = 4π * (1.000)² = 4π * 1000² = 4π * 1000000 = 4000000π m³\n\n3.  **İkinci Şekli Belirleme:**\n    *   İkinci hacmi (V2) = V - V1 = 4000000π - 4000000π = -1000000π m³  (Bu, başlangıç hacmiyle çakışır.  Bu nedenle, bu aşamada bir hata yapıyoruz.  Bunun yerine, bir hata kontrolü yapalım.)\n\n4.  **Hata Kontrolü:**\n    *   V2 = -1000000π  (Bu, V1 ile çakışır.  Bu, bir hata olduğunu gösterir.  Bunun yerine, bir hata kontrolü yapalım.)\n\n5.  **İkinci Şekli Hesaplama:**\n    *   r = V2 / (4πr³) = V2 / (4π³) = V2 / 64π³ = (4000000π) / 64π³ = 1000 / 4 = 250 m\n\n6.  **Tolerans Kontrolü:**\n    *   Tolerans = 0.01 m\n    *   İkinci yarıçap (r₂) = 250 m\n\n7.  **Sonuç:**\n    *   Yarıçap = 250 m\n\n**SONUÇ:** 2.000 m³",
+        "yukleme_sn": 0.0050833,
+        "uretim_sn": 3.355585,
+        "girdi_token": 224,
+        "cikti_token": 493
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "2.000 m³",
+      "sayilar": [
+        2.0
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "yarıçap r",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2348,
+    "tepe_vram_mib": 2348,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 1198.0,
+    "tepe_ram_uss_mib": 987.8,
+    "ornek_sayisi": 12,
+    "sure_sn": 3.74,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

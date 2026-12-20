@@ -1,0 +1,36 @@
+{
+  "zaman": "2026-12-19T15:07:04",
+  "kosul": "yalin",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevini merkezi fark formülüyle h = 0,1 alarak hesaplayınız ve gerçek değerle karşılaştırınız.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": false,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 5.177,
+      "ham_cevap": "Verilen soru:  \n**f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevini merkezi fark formülüyle h = 0,1 alarak hesaplayınız ve gerçek değerle karşılaştırınız.**\n\n---\n\n### **1. Yöntem ve Formülleri:**\n\nMerkezi fark formülü, bir fonksiyonun birinci türevini hesaplamak için kullanılır. Bu formül şu şekildedir:\n\n$$\nf'(x) \\approx \\frac{f(x + h) - f(x - h)}{2h}\n$$\n\nBurada:\n- $ h = 0,1 $\n- $ x = 1 $\n- $ f(x) = \\sin(x) $\n\n---\n\n### **2. Ara Adımları ve Iterasyonları:**\n\n#### **a) h = 0,1**\n\n- $ x = 1 $\n- $ f(x) = \\sin(1) \\approx 0.841470985 $\n- $ f(x + h) = f(1 + 0.1) = \\sin(1.1) \\approx 0.891207304 $\n- $ f(x - h) = f(1 - 0.1) = \\sin(0.9) \\approx 0.783326943 $\n\nAra adım:\n\n$$\nf'(1) \\approx \\frac{f(1.1) - f(0.9)}{2 \\cdot 0.1} = \\frac{0.891207304 - 0.783326943}{0.2} = \\frac{0.107880361}{0.2} = 0.539401805\n$$\n\n---\n\n### **3. Gerçek Değer:**\n\n$$\nf'(1) = \\cos(1) \\approx 0.540302306\n$$\n\n---\n\n### **4. Sonuç:**\n\n$$\n\\text{Yöntem: Merkezi Difăr Formülü} \\\\\n\\text{Hesaplanan Türev: } 0.539401805 \\\\\n\\text{Gerçek Türev: } 0.540302306 \\\\\n\\text{SONUÇ: } (a) 0.539401805\n$$\n\n---\n\n### **5. Sonuç Sonuç:**\n\n$$\n\\boxed{\\text{SONUÇ: } (a) 0.539401805}\n$$",
+      "yukleme_sn": 0.0061332,
+      "uretim_sn": 5.113761,
+      "girdi_token": 215,
+      "cikti_token": 597
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "(a) 0.539401805",
+    "sayilar": [
+      0.539401805
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

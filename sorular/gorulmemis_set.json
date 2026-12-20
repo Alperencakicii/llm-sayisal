@@ -1,0 +1,410 @@
+{
+  "aciklama": "GÖRÜLMEMİŞ soru kümesi (geliştirmede kullanılmadı; sorular/gorulmemis_hesapla.py ile üretildi).",
+  "dogruluk_olcutu": "sayı/vektör: |cevap − referans| ≤ mutlak_tol; karar: beklenen karar + anahtar noktalar",
+  "sorular": [
+    {
+      "id": "G1",
+      "konu": "integral",
+      "turler": [
+        "sozel"
+      ],
+      "istenen_yontem": "trapez_bilesik",
+      "soru": "Bir depoya t dakika boyunca Q(t) = 20 + 4t − 0,3t^2 litre/dakika debiyle su akmaktadır. 0 ile 6. dakikalar arasında depoya giren toplam su miktarını, zaman aralığını 6 eşit parçaya bölerek trapez kuralıyla yaklaşık olarak hesaplayınız.",
+      "beklenen": [
+        {
+          "sik": null,
+          "ad": "toplam su (trapez, n=6)",
+          "tip": "sayi",
+          "deger": 170.1,
+          "mutlak_tol": 5e-05,
+          "aciklama": "litre; gerçek değer 170,4"
+        }
+      ],
+      "referans_yontemi": "trapez formülü numpy ile; çapraz kontrol: analitik integral ve trapez hata formülü"
+    },
+    {
+      "id": "G2",
+      "konu": "integral",
+      "turler": [
+        "dogrudan"
+      ],
+      "istenen_yontem": "trapez_bilesik",
+      "soru": "ln(x) fonksiyonunun 1'den 2'ye kadar integralini h = 0,25 adım uzunluğu ile bileşik trapez kuralını kullanarak hesaplayınız.",
+      "beklenen": [
+        {
+          "sik": null,
+          "ad": "I (h=0,25 → n=4)",
+          "tip": "sayi",
+          "deger": 0.38369950940944236,
+          "mutlak_tol": 5e-05,
+          "aciklama": ""
+        }
+      ],
+      "referans_yontemi": "trapez formülü numpy ile; analitik değer 2·ln2 − 1"
+    },
+    {
+      "id": "G3",
+      "konu": "integral",
+      "turler": [
+        "coklu",
+        "hata_teshisi"
+      ],
+      "istenen_yontem": "trapez_bilesik",
+      "soru": "g(x) = 1/(1 + x^2) fonksiyonu için [0, 1] aralığında (a) n = 2 ve (b) n = 4 alarak bileşik trapez kuralını uygulayınız. (c) Gerçek değer π/4 olduğuna göre iki sonucun mutlak hatalarını bulup alt aralık sayısı iki katına çıkınca hatanın yaklaşık kaç kat azaldığını yorumlayınız.",
+      "beklenen": [
+        {
+          "sik": "a",
+          "ad": "n = 2",
+          "tip": "sayi",
+          "deger": 0.775,
+          "mutlak_tol": 5e-05,
+          "aciklama": ""
+        },
+        {
+          "sik": "b",
+          "ad": "n = 4",
+          "tip": "sayi",
+          "deger": 0.7827941176470589,
+          "mutlak_tol": 5e-05,
+          "aciklama": ""
+        },
+        {
+          "sik": "c",
+          "ad": "yorum",
+          "tip": "karar",
+          "deger": "hata yaklaşık 4 kat azalır",
+          "anahtar_noktalar": [
+            "hata O(h²)",
+            "yaklaşık 4 kat"
+          ],
+          "aciklama": ""
+        }
+      ],
+      "referans_yontemi": "trapez formülü numpy ile; gerçek değer π/4; hata oranı kontrolü"
+    },
+    {
+      "id": "G4",
+      "konu": "kok_bulma",
+      "turler": [
+        "dogrudan"
+      ],
+      "istenen_yontem": "secant",
+      "soru": "e^(-x) = x denkleminin kökünü x0 = 0 ve x1 = 1 başlangıç değerleriyle sekant yöntemini kullanarak 10^-6 hassasiyetle bulunuz.",
+      "beklenen": [
+        {
+          "sik": null,
+          "ad": "kök",
+          "tip": "sayi",
+          "deger": 0.5671432904097837,
+          "mutlak_tol": 1e-06,
+          "aciklama": ""
+        }
+      ],
+      "referans_yontemi": "200 adımlık sıkı bisection; |f| ≈ 0 kontrolü"
+    },
+    {
+      "id": "G5",
+      "konu": "kok_bulma",
+      "turler": [
+        "sozel"
+      ],
+      "istenen_yontem": "bisection",
+      "soru": "Bir şirketin kârı K(q) = −q^3 + 6q^2 + 15q − 40 (bin TL) bağıntısıyla veriliyor; q üretim miktarıdır (bin adet). Kârın sıfır olduğu başa baş üretim miktarını, 1 ile 3 bin adet arasında ikiye bölme yöntemiyle 0,001 toleransla bulunuz.",
+      "beklenen": [
+        {
+          "sik": null,
+          "ad": "başa baş q",
+          "tip": "sayi",
+          "deger": 1.7773690890817564,
+          "mutlak_tol": 0.001,
+          "aciklama": "bin adet"
+        }
+      ],
+      "referans_yontemi": "200 adımlık sıkı bisection; çapraz kontrol numpy.roots"
+    },
+    {
+      "id": "G6",
+      "konu": "kok_bulma",
+      "turler": [
+        "coklu",
+        "hata_teshisi"
+      ],
+      "istenen_yontem": "newton_raphson",
+      "soru": "f(x) = x^3 − 3x^2 + 2 fonksiyonu için (a) x0 = 2 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Nedenini açıklayınız. (b) x0 = 2,5 alarak Newton-Raphson yöntemiyle kökü 10^-6 toleransla bulunuz.",
+      "beklenen": [
+        {
+          "sik": "a",
+          "ad": "uygulanabilirlik",
+          "tip": "karar",
+          "deger": "uygulanamaz",
+          "anahtar_noktalar": [
+            "f'(2) = 0",
+            "teğet yatay",
+            "sıfıra bölme"
+          ],
+          "aciklama": ""
+        },
+        {
+          "sik": "b",
+          "ad": "kök",
+          "tip": "sayi",
+          "deger": 2.732050807568877,
+          "mutlak_tol": 1e-06,
+          "aciklama": "1 + √3"
+        }
+      ],
+      "referans_yontemi": "analitik: f = (x − 1)(x² − 2x − 2) → 1 + √3; f'(2) = 0"
+    },
+    {
+      "id": "G7",
+      "konu": "sabit_nokta",
+      "turler": [
+        "dogrudan"
+      ],
+      "istenen_yontem": "sabit_nokta",
+      "soru": "x − 2·sin(x) = 0 denkleminin pozitif kökünü g(x) = 2·sin(x) iterasyon fonksiyonunu kullanarak x₀ = 2 başlangıcından sabit nokta yöntemiyle 10^-5 toleransla bulunuz.",
+      "beklenen": [
+        {
+          "sik": null,
+          "ad": "x*",
+          "tip": "sayi",
+          "deger": 1.895494267033981,
+          "mutlak_tol": 1e-05,
+          "aciklama": ""
+        }
+      ],
+      "referans_yontemi": "200 adımlık sıkı bisection (x − 2sin x); |g'(x*)| < 1 kontrolü"
+    },
+    {
+      "id": "G8",
+      "konu": "sabit_nokta",
+      "turler": [
+        "sozel",
+        "coklu",
+        "hata_teshisi"
+      ],
+      "istenen_yontem": "sabit_nokta",
+      "soru": "Bir piyasa modelinde denge fiyatı p, p = 10/(p + 1) + 1 bağıntısını sağlamaktadır. (a) Bu düzenlemeyle p₀ = 2 başlangıcından sabit nokta iterasyonu yakınsar mı? Türev koşuluyla gerekçelendiriniz. (b) Denge fiyatını 10^-4 toleransla bulunuz.",
+      "beklenen": [
+        {
+          "sik": "a",
+          "ad": "yakınsama",
+          "tip": "karar",
+          "deger": "yakinsar",
+          "anahtar_noktalar": [
+            "g'(p) = −10/(p + 1)²",
+            "|g'| < 1",
+            "yakınsar"
+          ],
+          "aciklama": ""
+        },
+        {
+          "sik": "b",
+          "ad": "p*",
+          "tip": "sayi",
+          "deger": 3.3166247903554,
+          "mutlak_tol": 0.0001,
+          "aciklama": "√11"
+        }
+      ],
+      "referans_yontemi": "analitik: (p − 1)(p + 1) = 10 → p = √11"
+    },
+    {
+      "id": "G9",
+      "konu": "sabit_nokta",
+      "turler": [
+        "dogrudan"
+      ],
+      "istenen_yontem": "sabit_nokta_sistem",
+      "soru": "x = 0,5·cos(y) ve y = 0,5·sin(x) sistemini (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-6 toleransla çözünüz.",
+      "beklenen": [
+        {
+          "sik": null,
+          "ad": "(x, y)",
+          "tip": "vektor",
+          "deger": [
+            0.48640515466592127,
+            0.23372550195872077
+          ],
+          "mutlak_tol": 1e-06,
+          "aciklama": ""
+        }
+      ],
+      "referans_yontemi": "500 iterasyon (daralma katsayısı ≤ 0,5); kalıntı ≈ 0 kontrolü"
+    },
+    {
+      "id": "G10",
+      "konu": "dogrusal_sistem",
+      "turler": [
+        "dogrudan"
+      ],
+      "istenen_yontem": "gauss_seidel",
+      "soru": "Aşağıdaki sistemi Gauss-Seidel yöntemiyle, başlangıç vektörünü (0, 0, 0) alarak 10^-5 toleransla çözünüz: 8a + b − c = 8;  a − 7b + 2c = −4;  2a + b + 9c = 12.",
+      "beklenen": [
+        {
+          "sik": null,
+          "ad": "(a, b, c)",
+          "tip": "vektor",
+          "deger": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mutlak_tol": 1e-05,
+          "aciklama": ""
+        }
+      ],
+      "referans_yontemi": "numpy.linalg.solve; A·x = b kontrolü"
+    },
+    {
+      "id": "G11",
+      "konu": "dogrusal_sistem",
+      "turler": [
+        "sozel"
+      ],
+      "istenen_yontem": "jacobi",
+      "soru": "Bir elektrik devresinde I1, I2 ve I3 akımları (amper) şu denklemleri sağlamaktadır: 6·I1 − 2·I2 = 10, −2·I1 + 7·I2 − 3·I3 = 0, −3·I2 + 8·I3 = 5. Akımları Jacobi yöntemiyle, sıfır başlangıç vektörüyle ve 10^-4 toleransla bulunuz.",
+      "beklenen": [
+        {
+          "sik": null,
+          "ad": "(I1, I2, I3)",
+          "tip": "vektor",
+          "deger": [
+            2.0,
+            1.0,
+            0.9999999999999999
+          ],
+          "mutlak_tol": 0.0001,
+          "aciklama": "amper"
+        }
+      ],
+      "referans_yontemi": "numpy.linalg.solve; A·x = b kontrolü"
+    },
+    {
+      "id": "G12",
+      "konu": "dogrusal_sistem",
+      "turler": [
+        "coklu",
+        "hata_teshisi"
+      ],
+      "istenen_yontem": "gauss_seidel",
+      "soru": "2x + 5y = 7 ve 4x − y = 3 sistemi verilmiştir. (a) Denklemler verildiği sırayla kullanılırsa sıfır başlangıçtan Gauss-Seidel iterasyonu yakınsar mı? Gerekçelendiriniz. (b) Denklemlerin yerini değiştirip sistemi Gauss-Seidel yöntemiyle 10^-5 toleransla çözünüz.",
+      "beklenen": [
+        {
+          "sik": "a",
+          "ad": "yakınsama",
+          "tip": "karar",
+          "deger": "yakinsamaz",
+          "anahtar_noktalar": [
+            "köşegen baskın değil",
+            "ρ > 1",
+            "ıraksar"
+          ],
+          "aciklama": ""
+        },
+        {
+          "sik": "b",
+          "ad": "(x, y)",
+          "tip": "vektor",
+          "deger": [
+            1.0,
+            1.0
+          ],
+          "mutlak_tol": 1e-05,
+          "aciklama": ""
+        }
+      ],
+      "referans_yontemi": "numpy.linalg.solve; spektral yarıçaplar"
+    },
+    {
+      "id": "G13",
+      "konu": "turev",
+      "turler": [
+        "dogrudan"
+      ],
+      "istenen_yontem": "ileri_fark",
+      "soru": "f(x) = x·ln(x) fonksiyonunun x = 2 noktasındaki türevini ileri fark formülüyle h = 0,05 alarak hesaplayınız.",
+      "beklenen": [
+        {
+          "sik": null,
+          "ad": "f'(2) ileri fark",
+          "tip": "sayi",
+          "deger": 1.7055442967651713,
+          "mutlak_tol": 5e-05,
+          "aciklama": "gerçek değer ln2 + 1"
+        }
+      ],
+      "referans_yontemi": "ileri fark formülü doğrudan; gerçek türev ln x + 1"
+    },
+    {
+      "id": "G14",
+      "konu": "turev",
+      "turler": [
+        "sozel",
+        "coklu"
+      ],
+      "istenen_yontem": "merkezi_fark, geri_fark",
+      "soru": "Bir ısıl deneyde ölçülen sıcaklıklar şöyledir. Zaman (dk): 0, 2, 4, 6, 8. Sıcaklık (°C): 20,0; 26,4; 31,2; 34,8; 37,1. (a) 4. dakikadaki sıcaklık değişim hızını merkezi farkla, (b) 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız.",
+      "beklenen": [
+        {
+          "sik": "a",
+          "ad": "dT/dt (4) merkezi",
+          "tip": "sayi",
+          "deger": 2.0999999999999996,
+          "mutlak_tol": 5e-05,
+          "aciklama": "°C/dk"
+        },
+        {
+          "sik": "b",
+          "ad": "dT/dt (8) geri",
+          "tip": "sayi",
+          "deger": 1.1500000000000021,
+          "mutlak_tol": 5e-05,
+          "aciklama": "°C/dk"
+        }
+      ],
+      "referans_yontemi": "fark formülleri tablo değerleriyle doğrudan"
+    },
+    {
+      "id": "G15",
+      "konu": "turev",
+      "turler": [
+        "coklu",
+        "hata_teshisi"
+      ],
+      "istenen_yontem": "merkezi_fark",
+      "soru": "f(x) = cos(x) fonksiyonunun x = 0,5 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,2 ve (b) h = 0,1 için hesaplayınız. (c) Gerçek değer −cos(0,5) olduğuna göre h yarıya inince hatanın yaklaşık kaç kat azaldığını belirtiniz.",
+      "beklenen": [
+        {
+          "sik": "a",
+          "ad": "f''(0,5), h=0,2",
+          "tip": "sayi",
+          "deger": -0.8746611842662758,
+          "mutlak_tol": 5e-05,
+          "aciklama": ""
+        },
+        {
+          "sik": "b",
+          "ad": "f''(0,5), h=0,1",
+          "tip": "sayi",
+          "deger": -0.8768514868182085,
+          "mutlak_tol": 5e-05,
+          "aciklama": ""
+        },
+        {
+          "sik": "c",
+          "ad": "yorum",
+          "tip": "karar",
+          "deger": "hata yaklaşık 4 kat azalır",
+          "anahtar_noktalar": [
+            "kesme hatası O(h²)",
+            "yaklaşık 4 kat"
+          ],
+          "aciklama": ""
+        }
+      ],
+      "referans_yontemi": "ikinci türev merkezi fark formülü doğrudan; gerçek değer −cos(0,5)"
+    }
+  ],
+  "ek_kavram_sorulari": []
+}

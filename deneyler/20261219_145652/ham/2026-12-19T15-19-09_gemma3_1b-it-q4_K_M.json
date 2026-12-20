@@ -1,0 +1,70 @@
+{
+  "zaman": "2026-12-19T15:19:09",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t^2 + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. (a) Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız. (b) Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "dogrusal_sistem",
+        "ozet": "Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle hesaplayıp, gerçeği analitik olarak ve trapez sonucunun mutlak hatasıyla bulalım.",
+        "verilenler": [],
+        "istenen": "Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.078,
+      "ham_cevap": "{\n\"soru_turu\": \"dogrusal_sistem\",\n\"ozet\": \"Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle hesaplayıp, gerçeği analitik olarak ve trapez sonucunun mutlak hatasıyla bulalım.\",\n\"verilenler\": [],\n\"istenen\": \"Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız.\"\n}",
+      "yukleme_sn": 0.0055185,
+      "uretim_sn": 0.96755,
+      "girdi_token": 431,
+      "cikti_token": 108
+    },
+    {
+      "asama": "konu_formu:dogrusal_sistem",
+      "cevap": {
+        "yontem": "belirtilmemis",
+        "A": [
+          [
+            3,
+            2
+          ],
+          [
+            6,
+            4
+          ]
+        ],
+        "b": [
+          0,
+          0
+        ],
+        "baslangic": [
+          0,
+          0
+        ],
+        "omega": 0,
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.174,
+      "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"A\": [\n    [3, 2],\n    [6, 4]\n  ],\n  \"b\": [\n    0,\n    0\n  ],\n  \"baslangic\": [\n    0,\n    0\n  ],\n  \"omega\": 0,\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0056072,
+      "uretim_sn": 1.08482,
+      "girdi_token": 287,
+      "cikti_token": 110
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> model soruda olmayan katsayılar üretti ([6])."
+    ]
+  }
+}

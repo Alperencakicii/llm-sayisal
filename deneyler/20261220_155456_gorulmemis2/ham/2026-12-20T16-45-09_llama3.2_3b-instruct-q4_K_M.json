@@ -1,0 +1,125 @@
+{
+  "zaman": "2026-12-20T16:45:09",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "f(x) = x^2 − 3 fonksiyonu veriliyor. (a) [2, 3] aralığında ikiye bölme yöntemi uygulanabilir mi? Gerekçesini yazınız. (b) Kökü [1, 2] aralığında ikiye bölme yöntemiyle 10^-4 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kok_bulma",
+        "ozet": "Fonksiyonun kökünü [2, 3] aralığında ikiye bölme yöntemiyle bulmak istendi.",
+        "verilenler": [],
+        "istenen": "Fonksiyonun kökünü [2, 3] aralığında ikiye bölme yöntemiyle bulan bir değer."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"soru_turu\": \"kok_bulma\", \"ozet\": \"Fonksiyonun kökünü [2, 3] aralığında ikiye bölme yöntemiyle bulmak istendi.\", \"verilenler\": [], \"istenen\": \"Fonksiyonun kökünü [2, 3] aralığında ikiye bölme yöntemiyle bulan bir değer.\"}",
+      "yukleme_sn": 0.0053694,
+      "uretim_sn": 1.088373,
+      "girdi_token": 417,
+      "cikti_token": 88,
+      "sure_sn": 1.366
+    },
+    {
+      "asama": "konu_formu:kok_bulma",
+      "cevap": {
+        "yontem": "bisection",
+        "fonksiyon": "x^2 - 3",
+        "aralik": [
+          2,
+          3
+        ],
+        "baslangic_degerleri": [
+          2,
+          3
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"yontem\": \"bisection\", \"fonksiyon\": \"x^2 - 3\", \"aralik\": [2, 3], \"baslangic_degerleri\": [2, 3], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0053796,
+      "uretim_sn": 0.912297,
+      "girdi_token": 269,
+      "cikti_token": 67,
+      "sure_sn": 1.054
+    },
+    {
+      "asama": "konu_formu:kok_bulma:a",
+      "alt_soru": "f(x) = x^2 − 3 fonksiyonu veriliyor. [2, 3] aralığında ikiye bölme yöntemi uygulanabilir mi? Gerekçesini yazınız. 10^-4 toleransla",
+      "cevap": {
+        "yontem": "bisection",
+        "fonksiyon": "x^2 - 3",
+        "aralik": [
+          2,
+          3
+        ],
+        "baslangic_degerleri": [
+          2,
+          3
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"yontem\": \"bisection\", \"fonksiyon\": \"x^2 - 3\", \"aralik\": [2, 3], \"baslangic_degerleri\": [2, 3], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0056856,
+      "uretim_sn": 0.885529,
+      "girdi_token": 240,
+      "cikti_token": 66,
+      "sure_sn": 0.958
+    },
+    {
+      "asama": "konu_formu:kok_bulma:b",
+      "alt_soru": "f(x) = x^2 − 3 fonksiyonu veriliyor. Kökü [1, 2] aralığında ikiye bölme yöntemiyle 10^-4 toleransla bulunuz.",
+      "cevap": {
+        "yontem": "bisection",
+        "fonksiyon": "x^2 - 3",
+        "aralik": [
+          1,
+          2
+        ],
+        "baslangic_degerleri": [
+          1,
+          2
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"yontem\": \"bisection\", \"fonksiyon\": \"x^2 - 3\", \"aralik\": [1, 2], \"baslangic_degerleri\": [1, 2], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0057185,
+      "uretim_sn": 0.930035,
+      "girdi_token": 235,
+      "cikti_token": 67,
+      "sure_sn": 1.004
+    }
+  ],
+  "konu_model": "kok_bulma",
+  "konu": "kok_bulma",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "karar",
+      "metin": "[2, 3] aralığında ikiye bölme yöntemi uygulanabilir mi? Gerekçesini yazınız."
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "Kökü [1, 2] aralığında ikiye bölme yöntemiyle 10^-4 toleransla bulunuz."
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Karar: Hayır, uygulanamaz.</b> Gerekçe: Uygulanamaz: f(a) = 1 ve f(b) = 6 aynı işaretli; aralıkta işaret değişimi yok. Uyarı: Bisection'ın ön koşulu f(a)·f(b) < 0 sağlanmıyor. f(a)·f(b) < 0  [2, 3]: 1 · 6",
+      "<b>Kök:</b> x ≈ 1.732055664"
+    ]
+  }
+}

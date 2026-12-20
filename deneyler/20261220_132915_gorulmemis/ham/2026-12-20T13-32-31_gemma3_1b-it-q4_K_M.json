@@ -1,0 +1,64 @@
+{
+  "zaman": "2026-12-20T13:32:31",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "Bir elektrik devresinde I1, I2 ve I3 akımları (amper) şu denklemleri sağlamaktadır: 6·I1 − 2·I2 = 10, −2·I1 + 7·I2 − 3·I3 = 0, −3·I2 + 8·I3 = 5. Akımları Jacobi yöntemiyle, sıfır başlangıç vektörüyle ve 10^-4 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kavram_aciklama",
+        "ozet": "Jacobi yöntemiyle I1, I2 ve I3 akımlarını 10^-4 toleransla bulacağız.",
+        "verilenler": [
+          {
+            "ad": "I1",
+            "deger": ".5",
+            "birim": "amper"
+          }
+        ],
+        "istenen": "I1, I2 ve I3 akımlarını 10^-4 toleransla bulunuz."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.459,
+      "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"Jacobi yöntemiyle I1, I2 ve I3 akımlarını 10^-4 toleransla bulacağız.\",\n\"verilenler\": [{\n\"ad\": \"I1\",\n\"deger\": \".5\",\n\"birim\": \"amper\"\n}],\n\"istenen\": \"I1, I2 ve I3 akımlarını 10^-4 toleransla bulunuz.\"\n}",
+      "yukleme_sn": 0.0156108,
+      "uretim_sn": 1.115588,
+      "girdi_token": 442,
+      "cikti_token": 120
+    },
+    {
+      "asama": "konu_formu:dogrusal_sistem",
+      "cevap": {
+        "yontem": "belirtilmemis",
+        "A": [],
+        "b": [],
+        "baslangic": [],
+        "omega": 0,
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 0.967,
+      "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"A\": [ \n    ],\n  \"b\": [ \n    ],\n  \"baslangic\": [\n    ],\n  \"omega\": 0,\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0053533,
+      "uretim_sn": 0.863917,
+      "girdi_token": 298,
+      "cikti_token": 82
+    }
+  ],
+  "konu_model": "kavram_aciklama",
+  "konu": "dogrusal_sistem",
+  "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Doğrusal sistem' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'dogrusal_sistem' olarak düzeltti.",
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> katsayı matrisi A veya sağ taraf b soruda bulunamadı."
+    ]
+  }
+}

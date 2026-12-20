@@ -1,0 +1,167 @@
+{
+  "soru": {
+    "id": "G5",
+    "konu": "kok_bulma",
+    "turler": [
+      "sozel"
+    ],
+    "istenen_yontem": "bisection",
+    "soru": "Bir şirketin kârı K(q) = −q^3 + 6q^2 + 15q − 40 (bin TL) bağıntısıyla veriliyor; q üretim miktarıdır (bin adet). Kârın sıfır olduğu başa baş üretim miktarını, 1 ile 3 bin adet arasında ikiye bölme yöntemiyle 0,001 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "başa baş q",
+        "tip": "sayi",
+        "deger": 1.7773690890817564,
+        "mutlak_tol": 0.001,
+        "aciklama": "bin adet"
+      }
+    ],
+    "referans_yontemi": "200 adımlık sıkı bisection; çapraz kontrol numpy.roots"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:31:49",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "Bir şirketin kârı K(q) = −q^3 + 6q^2 + 15q − 40 (bin TL) bağıntısıyla veriliyor; q üretim miktarıdır (bin adet). Kârın sıfır olduğu başa baş üretim miktarını, 1 ile 3 bin adet arasında ikiye bölme yöntemiyle 0,001 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kavram_aciklama",
+          "ozet": "Şirketin kârı sıfır olduğu üretim miktarı (q) değerini 0,001 toleransla bulmak.",
+          "verilenler": [],
+          "istenen": "0,001 toleransla q değerini bulunuz."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.121,
+        "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"Şirketin kârı sıfır olduğu üretim miktarı (q) değerini 0,001 toleransla bulmak.\",\n\"verilenler\": [],\n\"istenen\": \"0,001 toleransla q değerini bulunuz.\"\n}",
+        "yukleme_sn": 0.008452,
+        "uretim_sn": 0.802106,
+        "girdi_token": 426,
+        "cikti_token": 85
+      },
+      {
+        "asama": "konu_formu:kok_bulma",
+        "cevap": {
+          "yontem": "belirtilmemis",
+          "fonksiyon": "kökü aranan denklem veya fonksiyon, soruda yazıldığı gibi.",
+          "aralik": [
+            -40,
+            0
+          ],
+          "baslangic_degerleri": [],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.967,
+        "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"fonksiyon\": \"kökü aranan denklem veya fonksiyon, soruda yazıldığı gibi.\",\n  \"aralik\": [-40, 0],\n  \"baslangic_degerleri\": [],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0143573,
+        "uretim_sn": 0.839567,
+        "girdi_token": 277,
+        "cikti_token": 92
+      },
+      {
+        "asama": "veri_formu:kok_bulma",
+        "cevap": {
+          "girdi_adi": "K(q)",
+          "girdi_birimi": "bin TL",
+          "cikti_adi": "q",
+          "cikti_birimi": ".001",
+          "hedef_deger": -40,
+          "veri_noktalari": [
+            {
+              "girdi": 1,
+              "cikti": 1
+            },
+            {
+              "girdi": 2,
+              "cikti": 2
+            },
+            {
+              "girdi": 3,
+              "cikti": 3
+            }
+          ],
+          "ondalik_basamak": 2
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.195,
+        "ham_cevap": "{\n  \"girdi_adi\": \"K(q)\",\n  \"girdi_birimi\": \"bin TL\",\n  \"cikti_adi\": \"q\",\n  \"cikti_birimi\": \".001\",\n  \"hedef_deger\": -40,\n  \"veri_noktalari\": [\n    {\"girdi\": 1, \"cikti\": 1},\n    {\"girdi\": 2, \"cikti\": 2},\n    {\"girdi\": 3, \"cikti\": 3}\n  ],\n  \"ondalik_basamak\": 2\n}",
+        "yukleme_sn": 0.0054007,
+        "uretim_sn": 1.071063,
+        "girdi_token": 315,
+        "cikti_token": 142
+      }
+    ],
+    "konu_model": "kavram_aciklama",
+    "konu": "kok_bulma",
+    "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Kök bulma' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'kok_bulma' olarak düzeltti.",
+    "karar": "fonksiyon 'kökü aranan denklem veya fonksiyon, soruda yazıldığı gibi.' açık bir ifade değil → formülsüz (veri noktalı) mod",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Seçilen yöntem: Secant (kiriş) yöntemi.</b>",
+        "<b>3. çalıştırma: K ≈ -40.00 bin TL</b>",
+        "<b>4. çalıştırma: K ≈ -40.00 bin TL</b>"
+      ]
+    },
+    "_sinif_turu": "kok_bulma"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Seçilen yöntem: Secant (kiriş) yöntemi. Formül ve türev olmadığı, her değerlendirme pahalı olduğu ve elde iki nokta bulunduğu için. Kaynak kontrolü hedef -40 ve 3 ölçümün hepsi soruda geçiyor q(K) için kapalı formül yok (değerler simülasyon/ölçümle) Türev bilgisi yok Başlangıçta eldeki nokta sayısı 2 İlk iki noktada işaret değişimi g = 41 ve 42 → YOK (ikisi de aynı tarafta) Fonksiyon değerlendirmesi pahalı mı belirtilmemiş Seçim, 3. bölümdeki özellik tablosundan kurallarla türetildi; her yöntemin ön koşulu tek tek kontrol edildi (formül, türev, nokta sayısı, işaret değişimi, maliyet).",
+      "sayilar": []
+    },
+    "b": {
+      "metin": "3. çalıştırma: K ≈ -40.00 bin TL K > 0 (fiziksel anlam) -40 Soruda denenen değerle karşılaştırma hesaplanan -40 / soruda 3 Kiriş doğrusu (1, 41) ve (2, 42) noktalarından geçer ve K = -40 noktasında sıfırdır (doğru üzerinde kontrol: 0). Soruda bir sonraki çalıştırmada K = 3 kullanılmış; hesap bununla tutarlı değil.",
+      "sayilar": [
+        3.0,
+        -40.0
+      ]
+    },
+    "c": {
+      "metin": "4. çalıştırma: K ≈ -40.00 bin TL Not (alternatifler): Artık üç nokta olduğu için Müller (parabol) -40.00 verir. (a) şıkkında Secant seçildiği için cevap standart Secant adımıdır (son iki nokta). K > 0 (fiziksel anlam) -40 Kiriş doğrusu (2, 42) ve (3, 43) noktalarından geçer ve K = -40 noktasında sıfırdır (doğru üzerinde kontrol: 0).",
+      "sayilar": [
+        4.0,
+        -40.0
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "başa baş q",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1367,
+    "tepe_vram_mib": 2314,
+    "eklenen_vram_mib": 947,
+    "tepe_ram_rss_mib": 1118.3,
+    "tepe_ram_uss_mib": 900.5,
+    "ornek_sayisi": 19,
+    "sure_sn": 6.09,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

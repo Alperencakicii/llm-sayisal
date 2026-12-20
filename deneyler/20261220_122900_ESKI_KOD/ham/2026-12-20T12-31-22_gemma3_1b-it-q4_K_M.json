@@ -1,0 +1,34 @@
+{
+  "zaman": "2026-12-20T12:31:22",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alarak hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "dogrusal_sistem",
+        "ozet": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle 4 alınıyor.",
+        "verilenler": [],
+        "istenen": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle 4 alınıyor."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.151,
+      "ham_cevap": "{\n\"soru_turu\": \"dogrusal_sistem\",\n\"ozet\": \"f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle 4 alınıyor.\",\n\"verilenler\": [],\n\"istenen\": \"f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle 4 alınıyor.\"\n}",
+      "yukleme_sn": 0.005141,
+      "uretim_sn": 0.839199,
+      "girdi_token": 376,
+      "cikti_token": 114
+    }
+  ],
+  "konu_model": "dogrusal_sistem",
+  "konu": "integral",
+  "konu_duzeltme": "Dil modeli soruyu 'dogrusal_sistem' olarak sınıflandırdı; soruda yalnızca 'Sayısal integral' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'integral' olarak düzeltti.",
+  "hata": "LLM HATASI: Expecting value: line 6 column 726 (char 819)"
+}

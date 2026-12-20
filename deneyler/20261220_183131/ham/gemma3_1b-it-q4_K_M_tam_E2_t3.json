@@ -1,0 +1,260 @@
+{
+  "soru": {
+    "id": "E2",
+    "konu": "turev",
+    "turler": [
+      "sozel",
+      "coklu"
+    ],
+    "istenen_yontem": "ileri, geri, merkezi fark",
+    "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "v(2) merkezi",
+        "tip": "sayi",
+        "deger": 14.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      },
+      {
+        "sik": "b",
+        "ad": "v(0) ileri",
+        "tip": "sayi",
+        "deger": 2.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      },
+      {
+        "sik": "c",
+        "ad": "v(4) geri",
+        "tip": "sayi",
+        "deger": 32.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      }
+    ],
+    "referans_yontemi": "fark formülleri tablodan doğrudan"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T19:08:29",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "Hız hesaplamaları",
+          "verilenler": [
+            {
+              "ad": "t (s)",
+              "deger": "2 s",
+              "birim": "s"
+            },
+            {
+              "ad": "x (m)",
+              "deger": "2.5",
+              "birim": "m"
+            },
+            {
+              "ad": "x (m)",
+              "deger": "12",
+              "birim": "m"
+            },
+            {
+              "ad": "x (m)",
+              "deger": "31.5",
+              "birim": "m"
+            },
+            {
+              "ad": "x (m)",
+              "deger": "64",
+              "birim": "m"
+            }
+          ],
+          "istenen": "Hız hesaplamaları"
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"Hız hesaplamaları\",\n  \"verilenler\": [\n    {\"ad\": \"t (s)\", \"deger\": \"2 s\", \"birim\": \"s\"},\n    {\"ad\": \"x (m)\", \"deger\": \"2.5\", \"birim\": \"m\"},\n    {\"ad\": \"x (m)\", \"deger\": \"12\", \"birim\": \"m\"},\n    {\"ad\": \"x (m)\", \"deger\": \"31.5\", \"birim\": \"m\"},\n    {\"ad\": \"x (m)\", \"deger\": \"64\", \"birim\": \"m\"}\n  ],\n  \"istenen\": \"Hız hesaplamaları\"\n}",
+        "yukleme_sn": 0.0054155,
+        "uretim_sn": 1.550181,
+        "girdi_token": 448,
+        "cikti_token": 185,
+        "sure_sn": 1.866
+      },
+      {
+        "asama": "konu_formu:turev:a",
+        "alt_soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. t = 2 s anındaki hızı merkezi farkla hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "hızı",
+          "nokta": 2,
+          "h_degerleri": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fark_turu": "merkezi",
+          "mertebe": 2
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n  \"fonksiyon\": \"hızı\",\n  \"nokta\": 2,\n  \"h_degerleri\": [1, 2, 3, 4, 5],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 2\n}",
+        "yukleme_sn": 0.0049752,
+        "uretim_sn": 0.48196,
+        "girdi_token": 239,
+        "cikti_token": 69,
+        "sure_sn": 0.586
+      },
+      {
+        "asama": "konu_formu:turev:b",
+        "alt_soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. t = 0 s anındaki hızı ileri farkla hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "ileri fark",
+          "nokta": 1,
+          "h_degerleri": [
+            1,
+            2,
+            3,
+            4,
+            0
+          ],
+          "fark_turu": "merkezi",
+          "mertebe": 1
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n  \"fonksiyon\": \"ileri fark\",\n  \"nokta\": 1,\n  \"h_degerleri\": [1, 2, 3, 4, 0],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 1\n}",
+        "yukleme_sn": 0.0049637,
+        "uretim_sn": 0.483353,
+        "girdi_token": 239,
+        "cikti_token": 69,
+        "sure_sn": 0.585
+      },
+      {
+        "asama": "konu_formu:turev:c",
+        "alt_soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. t = 4 s anındaki hızı geri farkla hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "geri_fark",
+          "nokta": 1,
+          "h_degerleri": [
+            1,
+            2,
+            3,
+            4,
+            0
+          ],
+          "fark_turu": "merkezi",
+          "mertebe": 1
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "ham_cevap": "{\n  \"fonksiyon\": \"geri_fark\",\n  \"nokta\": 1,\n  \"h_degerleri\": [1, 2, 3, 4, 0],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 1\n}",
+        "yukleme_sn": 0.0049791,
+        "uretim_sn": 0.482018,
+        "girdi_token": 239,
+        "cikti_token": 71,
+        "sure_sn": 0.593
+      }
+    ],
+    "konu_model": "sabit_nokta",
+    "konu": "turev",
+    "konu_duzeltme": "Dil modeli soruyu 'sabit_nokta' olarak sınıflandırdı; soruda yalnızca 'Sayısal türev' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'turev' olarak düzeltti.",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "hesap",
+        "metin": "t = 2 s anındaki hızı merkezi farkla,"
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "t = 0 s anındaki hızı ileri farkla,"
+      },
+      {
+        "etiket": "c",
+        "tur": "hesap",
+        "metin": "t = 4 s anındaki hızı geri farkla hesaplayınız."
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>t = 2:</b> 14.5",
+        "<b>t = 0:</b> 2.5",
+        "<b>t = 4:</b> 32.5"
+      ]
+    },
+    "_sinif_turu": "turev"
+  },
+  "cevap": {
+    "a": {
+      "metin": "t = 2: 14.5 Metinden okundu (kod) t = [0.0, 1.0, 2.0, 3.0, 4.0];  x = [0.0, 2.5, 12.0, 31.5, 64.0] Metinden okundu (kod) türev mertebesi: model 2 → soruda 1 Fark türü (metinden) merkezi Fonksiyon bilinmediği için gerçek değerle karşılaştırma yapılamaz; sonuç yalnızca tablo değerlerine dayanır. Kesme hatası O(h²).",
+      "sayilar": [
+        2.0,
+        14.5
+      ]
+    },
+    "b": {
+      "metin": "t = 0: 2.5 Metinden okundu (kod) t = [0.0, 1.0, 2.0, 3.0, 4.0];  x = [0.0, 2.5, 12.0, 31.5, 64.0] Fark türü (metinden) ileri Fonksiyon bilinmediği için gerçek değerle karşılaştırma yapılamaz; sonuç yalnızca tablo değerlerine dayanır. Kesme hatası O(h).",
+      "sayilar": [
+        0.0,
+        2.5
+      ]
+    },
+    "c": {
+      "metin": "t = 4: 32.5 Metinden okundu (kod) t = [0.0, 1.0, 2.0, 3.0, 4.0];  x = [0.0, 2.5, 12.0, 31.5, 64.0] Fark türü (metinden) geri Fonksiyon bilinmediği için gerçek değerle karşılaştırma yapılamaz; sonuç yalnızca tablo değerlerine dayanır. Kesme hatası O(h).",
+      "sayilar": [
+        4.0,
+        32.5
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 3,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "v(2) merkezi",
+        "tip": "sayi",
+        "durum": "dogru"
+      },
+      {
+        "sik": "b",
+        "ad": "v(0) ileri",
+        "tip": "sayi",
+        "durum": "dogru"
+      },
+      {
+        "sik": "c",
+        "ad": "v(4) geri",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1483,
+    "tepe_vram_mib": 2438,
+    "eklenen_vram_mib": 955,
+    "tepe_ram_rss_mib": 1039.1,
+    "tepe_ram_uss_mib": 837.9,
+    "ornek_sayisi": 19,
+    "sure_sn": 6.03,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

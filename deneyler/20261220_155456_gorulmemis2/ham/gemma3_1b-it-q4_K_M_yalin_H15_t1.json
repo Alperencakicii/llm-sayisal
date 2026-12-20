@@ -1,0 +1,131 @@
+{
+  "soru": {
+    "id": "H15",
+    "konu": "turev",
+    "turler": [
+      "coklu",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "ileri_fark",
+    "soru": "f(x) = e^x fonksiyonunun x = 1 noktasındaki türevini ileri fark formülüyle (a) h = 0,1 ve (b) h = 0,05 için hesaplayınız. (c) Gerçek türev e olduğuna göre, h yarıya indirildiğinde hatanın yaklaşık kaç kat azaldığını yorumlayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "f'(1), h=0,1",
+        "tip": "sayi",
+        "deger": 2.858841954873883,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "f'(1), h=0,05",
+        "tip": "sayi",
+        "deger": 2.7873857920823752,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "c",
+        "ad": "yorum",
+        "tip": "karar",
+        "deger": "hata yaklaşık 2 kat azalır",
+        "anahtar_noktalar": [
+          "ileri fark O(h)",
+          "yaklaşık 2 kat"
+        ],
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "ileri fark formülü doğrudan; gerçek değer e"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T16:19:48",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "f(x) = e^x fonksiyonunun x = 1 noktasındaki türevini ileri fark formülüyle (a) h = 0,1 ve (b) h = 0,05 için hesaplayınız. (c) Gerçek türev e olduğuna göre, h yarıya indirildiğinde hatanın yaklaşık kaç kat azaldığını yorumlayınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 3.396,
+        "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**Öncelikle, f(x) = e^x fonksiyonunun x = 1 noktasındaki türevini ileri fark formülüyle bulalım.**\n\nİleri fark formülü şu şekilde:\n\nf'(x) = lim (h→0) [f(x + h) - f(x)]\n\nBu durumda:\n\nf'(1) = lim (h→0) [e^(1 + h) - e^1]\n\nŞimdi, e^(1 + h) ve e^1'i hesaplayalım:\n\ne^(1 + h) = e^1 * e^h = e * e^h = e * (1 + h)\n\ne^1 = e\n\nBu durumda:\n\nf'(1) = lim (h→0) [e * (1 + h) - e] = e * lim (h→0) (1 + h) - e\n\nŞimdi, lim (h→0) (1 + h) değerini bulalım:\n\nlim (h→0) (1 + h) = 1 + 0 = 1\n\nBu durumda:\n\nf'(1) = e * 1 - e = e - e = 0\n\n**Şimdi, h = 0,1 ve h = 0,05 için f'(x) değerlerini hesaplayalım.**\n\n(a) h = 0,1 için:\n\nf'(1) = 0\n\n(b) h = 0,05 için:\n\nf'(1) = 0\n\n**Sonuç:**\n\nf'(1) = 0  (Her iki h için de aynı sonuç)\n\n**c) Gerçek türev e olduğuna göre, h yarıya indirildiğinde hatanın yaklaşık kaç kat azaldığını yorumlayınız.**\n\nGerçek türev e olduğundan, h'nin değeri 0,05'e düştüğünde hatanın yaklaşık 10 kat azaldığını söyleyebiliriz.\n\n**SONUÇ:**\n\n(a) f'(1) = 0\n(b) h = 0,05 için hatanın yaklaşık 10 kat azaldığını yorumlayız.",
+        "yukleme_sn": 0.0066412,
+        "uretim_sn": 3.144992,
+        "girdi_token": 218,
+        "cikti_token": 476
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "(a) f'(1) = 0",
+      "sayilar": [
+        1.0,
+        0.0
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "a": {
+      "metin": " f'(1) = 0 Tamam, bu soruyu adım adım çözelim.\n\n**Öncelikle, f(x) = e^x fonksiyonunun x = 1 noktasındaki türevini ileri fark formülüyle bulalım.**\n\nİleri fark formülü şu şekilde:\n\nf'(x) = lim (h→0) [f(x + h) - f(x)]\n\nBu durumda:\n\nf'(1) = lim (h→0) [e^(1 + h) - e^1]\n\nŞimdi, e^(1 + h) ve e^1'i hesaplayalım:\n\ne^(1 + h) = e^1 * e^h = e * e^h = e * (1 + h)\n\ne^1 = e\n\nBu durumda:\n\nf'(1) = lim (h→0) [e * (1 + h) - e] = e * lim (h→0) (1 + h) - e\n\nŞimdi, lim (h→0) (1 + h) değerini bulalım:\n\nlim (h→0) (1 + h) = 1 + 0 = 1\n\nBu durumda:\n\nf'(1) = e * 1 - e = e - e = 0\n\n**Şimdi, h = 0,1 ve h = 0,05 için f'(x) değerlerini hesaplayalım.**\n\n(a) h = 0,1 için:\n\nf'(1) = 0\n\n(b) h = 0,05 için:\n\nf'(1) = 0\n\n**Sonuç:**\n\nf'(1) = 0  (Her iki h için de aynı sonuç)\n\n**c) Gerçek türev e olduğuna göre, h yarıya indirildiğinde hatanın yaklaşık kaç kat azaldığını yorumlayınız.**\n\nGerçek türev e olduğundan, h'nin değeri 0,05'e düştüğünde hatanın yaklaşık 10 kat azaldığını söyleyebiliriz.\n\n**SONUÇ:**\n\n(a) f'(1) = 0\n(b) h = 0,05 için hatanın yaklaşık 10 kat azaldığını yorumlayız.",
+      "sayilar": [
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "f'(1), h=0,1",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "f'(1), h=0,05",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "c",
+        "ad": "yorum",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1052,
+    "tepe_vram_mib": 2051,
+    "eklenen_vram_mib": 999,
+    "tepe_ram_rss_mib": 1004.8,
+    "tepe_ram_uss_mib": 804.2,
+    "ornek_sayisi": 20,
+    "sure_sn": 6.45,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

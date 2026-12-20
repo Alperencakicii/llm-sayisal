@@ -1,0 +1,57 @@
+{
+  "zaman": "2026-12-20T16:47:57",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "f(x) = √x fonksiyonunun x = 4 noktasındaki birinci türevini, adım büyüklüğü h = 0,1 olan geri fark formülüyle yaklaşık olarak bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "turev",
+        "ozet": "f(x) = Åöx fonksiyonunun x = 4 noktasındaki birinci türevini, Öh = 0.1 adımlı geri fark formülüyle yaklaşık olarak bulunulumuz.",
+        "verilenler": [],
+        "istenen": "f(x) = Åöx fonksiyonunun x = 4 noktasındaki birinci türevini, Öh = 0.1 adımlı geri fark formülüyle yaklaşık olarak bulunulumuz."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"soru_turu\": \"turev\", \"ozet\": \"f(x) = \\u00C5\\u00F6x fonksiyonunun x = 4 noktasındaki birinci türevini, \\u00D6h = 0.1 adımlı geri fark formülüyle yaklaşık olarak bulunulumuz.\", \"verilenler\": [], \"istenen\": \"f(x) = \\u00C5\\u00F6x fonksiyonunun x = 4 noktasındaki birinci türevini, \\u00D6h = 0.1 adımlı geri fark formülüyle yaklaşık olarak bulunulumuz.\"}",
+      "yukleme_sn": 0.0056132,
+      "uretim_sn": 1.665046,
+      "girdi_token": 382,
+      "cikti_token": 138,
+      "sure_sn": 1.925
+    },
+    {
+      "asama": "konu_formu:turev",
+      "cevap": {
+        "fonksiyon": "f(x) = Éx",
+        "nokta": 4,
+        "h_degerleri": [
+          0.1
+        ],
+        "fark_turu": "geri",
+        "mertebe": 1
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"fonksiyon\": \"f(x) = \\u00c9x\", \"nokta\": 4, \"h_degerleri\": [0.1], \"fark_turu\": \"geri\", \"mertebe\": 1}",
+      "yukleme_sn": 0.0066709,
+      "uretim_sn": 0.642948,
+      "girdi_token": 215,
+      "cikti_token": 54,
+      "sure_sn": 0.764
+    }
+  ],
+  "konu_model": "turev",
+  "konu": "turev",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>h = 0.1:</b> 0.2515823419"
+    ]
+  }
+}

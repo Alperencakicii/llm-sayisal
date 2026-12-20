@@ -1,0 +1,37 @@
+{
+  "zaman": "2026-12-19T15:19:56",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "x^2 - 2 = 0 denkleminin pozitif kökünü (a) x0 = 1, x1 = 2 başlangıç değerleriyle Secant, (b) [1, 2] aralığında Regula Falsi, (c) x0 = 0, x1 = 1, x2 = 2 değerleriyle Müller yöntemiyle 10^-6 toleransla bulunuz. Yöntemleri iterasyon sayısı bakımından karşılaştırınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kavram_aciklama",
+        "ozet": "Denklemin pozitif kökünü (a) bulmak ve farklı yöntemlerle (Secant, Regula Falsi, Müller) hesaplamaları karşılaştırmak.",
+        "verilenler": [],
+        "istenen": "x^2 - 2 = 0 denkleminin pozitif kökünü (a) x0 = 1, x1 = 2 başlangıç değerleriyle Secant, (b) [1, 2] aralığında Regula Falsi, (c) x0 = 0, x1 = 1, x2 = 2 değerleriyle Müller yöntemiyle 10^-6 toleransla bulunuz. Yöntemleri iterasyon sayısı bakımından karşılaştırınız."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.599,
+      "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"Denklemin pozitif kökünü (a) bulmak ve farklı yöntemlerle (Secant, Regula Falsi, Müller) hesaplamaları karşılaştırmak.\",\n\"verilenler\": [],\n\"istenen\": \"x^2 - 2 = 0 denkleminin pozitif kökünü (a) x0 = 1, x1 = 2 başlangıç değerleriyle Secant, (b) [1, 2] aralığında Regula Falsi, (c) x0 = 0, x1 = 1, x2 = 2 değerleriyle Müller yöntemiyle 10^-6 toleransla bulunuz. Yöntemleri iterasyon sayısı bakımından karşılaştırınız.\"\n}",
+      "yukleme_sn": 0.0054056,
+      "uretim_sn": 1.496448,
+      "girdi_token": 441,
+      "cikti_token": 183
+    }
+  ],
+  "rag": [],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Notlarda bu soruyla ilgili bir bölüm bulunamadı.</b>"
+    ]
+  }
+}

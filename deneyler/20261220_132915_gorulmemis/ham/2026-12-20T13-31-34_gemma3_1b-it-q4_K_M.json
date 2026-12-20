@@ -1,0 +1,121 @@
+{
+  "zaman": "2026-12-20T13:31:34",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "g(x) = 1/(1 + x^2) fonksiyonu için [0, 1] aralığında (a) n = 2 ve (b) n = 4 alarak bileşik trapez kuralını uygulayınız. (c) Gerçek değer π/4 olduğuna göre iki sonucun mutlak hatalarını bulup alt aralık sayısı iki katına çıkınca hatanın yaklaşık kaç kat azaldığını yorumlayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "dogrusal_sistem",
+        "ozet": "Trapez kuralını kullanarak [0, 1] aralığında g(x) = 1/(1 + x^2) fonksiyonunun değerlerini hesaplayacak ve sonuçları karşılaştıracağız.",
+        "verilenler": [
+          {
+            "ad": "g(x)",
+            "deger": "{1/(1 + x^2)}",
+            "birim": ""
+          }
+        ],
+        "istenen": "Trapez kuralını uygulayarak [0, 1] aralığında g(x) = 1/(1 + x^2) fonksiyonunun değerlerini hesaplayın ve sonuçları karşılaştırın."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.624,
+      "ham_cevap": "{\n  \"soru_turu\": \"dogrusal_sistem\",\n  \"ozet\": \"Trapez kuralını kullanarak [0, 1] aralığında g(x) = 1/(1 + x^2) fonksiyonunun değerlerini hesaplayacak ve sonuçları karşılaştıracağız.\",\n  \"verilenler\": [\n    {\n      \"ad\": \"g(x)\",\n      \"deger\": \"{1/(1 + x^2)}\",\n      \"birim\": \"\"\n    }\n  ],\n  \"istenen\": \"Trapez kuralını uygulayarak [0, 1] aralığında g(x) = 1/(1 + x^2) fonksiyonunun değerlerini hesaplayın ve sonuçları karşılaştırın.\"\n}",
+      "yukleme_sn": 0.0058107,
+      "uretim_sn": 1.296061,
+      "girdi_token": 430,
+      "cikti_token": 174
+    },
+    {
+      "asama": "konu_formu:dogrusal_sistem:a",
+      "alt_soru": "g(x) = 1/(1 + x^2) fonksiyonu için [0, 1] aralığında n = 2 hesaplayınız.",
+      "cevap": {
+        "yontem": "belirtilmemis",
+        "A": [
+          [
+            0.0001
+          ],
+          [
+            0.0001
+          ]
+        ],
+        "b": [
+          0.0001
+        ],
+        "baslangic": [],
+        "omega": 0.0,
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.053,
+      "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"A\": [\n    [0.0001],\n    [0.0001]\n  ],\n  \"b\": [\n    0.0001\n  ],\n  \"baslangic\": [],\n  \"omega\": 0.0,\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0053246,
+      "uretim_sn": 0.948403,
+      "girdi_token": 225,
+      "cikti_token": 107
+    },
+    {
+      "asama": "konu_formu:dogrusal_sistem:b",
+      "alt_soru": "g(x) = 1/(1 + x^2) fonksiyonu için [0, 1] aralığında n = 4 alarak bileşik trapez kuralını uygulayınız.",
+      "cevap": {
+        "yontem": "belirtilmemis",
+        "A": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "b": [
+          0
+        ],
+        "baslangic": [],
+        "omega": 0,
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.027,
+      "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"A\": [\n    [0],\n    [1]\n  ],\n  \"b\": [\n    0\n  ],\n  \"baslangic\": [],\n  \"omega\": 0,\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0053216,
+      "uretim_sn": 0.918148,
+      "girdi_token": 233,
+      "cikti_token": 90
+    }
+  ],
+  "konu_model": "dogrusal_sistem",
+  "konu": "dogrusal_sistem",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "hesap",
+      "metin": "n = 2 ve"
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "n = 4 alarak bileşik trapez kuralını uygulayınız."
+    },
+    {
+      "etiket": "c",
+      "tur": "analiz",
+      "metin": "Gerçek değer π/4 olduğuna göre iki sonucun mutlak hatalarını bulup alt aralık sayısı iki katına çıkınca hatanın yaklaşık kaç kat azaldığını yorumlayınız."
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> A kare değil veya b'nin boyutu uyumsuz (A: [1, 1], b: 1).",
+      "<b>Çözülemedi:</b> A kare değil veya b'nin boyutu uyumsuz (A: [1, 1], b: 1).",
+      "<b>Çözülemedi:</b> karşılaştırma için gerçek değer ya da önceki şıkların sayısal sonuçları bulunamadı."
+    ]
+  }
+}

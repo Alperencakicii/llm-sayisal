@@ -1,0 +1,27 @@
+{
+  "modeller": [
+    "qwen3:1.7b-q4_K_M",
+    "gemma3:1b-it-q4_K_M",
+    "llama3.2:3b-instruct-q4_K_M"
+  ],
+  "kosullar": [
+    "tam"
+  ],
+  "tekrar": 1,
+  "sorular": null,
+  "kavram": false,
+  "bosalt": true,
+  "set": "gorulmemis",
+  "soru_dosyasi": "sorular\\gorulmemis_set.json",
+  "soru_dosyasi_sha256": "4e814b0084e934a50475fa34bd739150541c9bf78f0bb3c964535486b7a43f49",
+  "soru_sayisi": 15,
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "baslangic": "2026-12-20T13:29:15"
+}

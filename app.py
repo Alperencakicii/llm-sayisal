@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 from pdfgen.sheet import cevap_kagidi_olustur
+from pipeline import llm
 from pipeline.solve import coz
 from pipeline.yalin import yalin_coz
 
@@ -42,7 +43,12 @@ def tek_soru(soru: str, model: str, ac: bool = True, rag: bool = True) -> None:
         if ac:
             pdf_ac(yol.resolve())
     for a in kayit.get("asamalar", []):
-        print(f"   [{a['asama']}] {a['sure_sn']} sn  {a['ham_cevap'][:160]}")
+        if "sure_sn" in a:
+            print(f"   [{a['asama']}] {a['sure_sn']} sn  {a.get('ham_cevap', '')[:160]}")
+        else:
+            print(f"   [{a['asama']}] HATA: {a.get('hata', '?')}")
+    for h in kayit.get("kod_hatalari", []):
+        print(f"   ⚠ KOD HATASI ({h['etiket']}): {h['hata']}")
 
 
 def tek_soru_yalin(soru: str, model: str) -> None:
@@ -84,10 +90,15 @@ def main(argv):
             return
 
     def calistir(soru):
-        if yalin:
-            tek_soru_yalin(soru, model)
-        else:
-            tek_soru(soru, model, ac, rag)
+        try:
+            if yalin:
+                tek_soru_yalin(soru, model)
+            else:
+                tek_soru(soru, model, ac, rag)
+        finally:
+            # Model bellekte kaldıkça RAM her cevapla büyüyor (bellek teşhisi); her sorudan sonra boşaltılır.
+            # Bir sonraki soru ~2 sn yükleme süresiyle başlar, RAM ise 4096 MiB sınırının altında kalır.
+            llm.modelleri_bosalt()
 
     if argv:
         calistir(" ".join(argv))

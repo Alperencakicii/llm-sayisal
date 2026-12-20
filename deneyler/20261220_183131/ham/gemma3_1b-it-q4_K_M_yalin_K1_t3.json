@@ -1,0 +1,96 @@
+{
+  "soru": {
+    "id": "K1",
+    "konu": "kok_bulma",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "newton_raphson",
+    "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "deger": 2.094551481542327,
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "200 adımlık sıkı bisection; çapraz kontrol numpy.roots"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T18:53:44",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 5.925,
+        "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**Newton-Raphson Yöntemi**\n\nNewton-Raphson yöntemi, bir fonksiyonun köklerini bulmak için kullanılan bir iterasyonel yöntemdir. Bu yöntemde, bir fonksiyonun bir köküne yaklaşmak için, fonksiyonun değerini küçük adımlarla değiştirerek, fonksiyonun değerindeki küçük değişiklikler yaparak ilerleriz.\n\n**1. Fonksiyon ve İlk Koşullar**\n\nÖncelikle, denklemi şu şekilde yazalım:\n\nx³ - 2x - 5 = 0\n\nBu fonksiyonu, x = 2'ye eşitlemek için çözebiliriz:\n\n2³ - 2(2) - 5 = 8 - 4 - 5 = -1 ≠ 0\n\nBu nedenle, x = 2 kök değildir. Ancak, x = 2'ye yakın bir değer bulmak için, Newton-Raphson yöntemini kullanabiliriz.\n\n**2. Newton-Raphson Formülü**\n\nNewton-Raphson formülü şu şekildedir:\n\nx<sub>n+1</sub> = x<sub>n</sub> - f(x<sub>n</sub>) / f'(x<sub>n</sub>)\n\nBurada:\n\n*   x<sub>n</sub>, n adım sonraki tahmin edilen kök\n*   f(x) fonksiyonu, çözmek istediğimiz fonksiyon\n*   f'(x) fonksiyonunun türevi\n\n**3. Fonksiyonun f(x) değerini Hesaplama**\n\nf(x) = x³ - 2x - 5\n\nf'(x) = 3x² - 2\n\n**4. Newton-Raphson Yöntemi Uygulaması**\n\nx0 = 2\n\n*   **Adım 1:**\n    x<sub>1</sub> = 2 - (2³ - 2(2) - 5) / (3(2)² - 2) = 2 - (-1) / (12 - 2) = 2 - (-1)/10 = 2 - (-0.1) = 2.1\n*   **Adım 2:**\n    x<sub>2</sub> = 2.1 - (2.1³ - 2(2.1) - 5) / (3(2.1)² - 2) = 2.1 - (9.261 - 4.2 - 5) / (13.23 - 2) = 2.1 - (0.061) / 11.23 = 2.1 - 0.0054 = 2.0946\n*   **Adım 3:**\n    x<sub>3</sub> = 2.0946 - (2.0946³ - 2(2.0946) - 5) / (3(2.0946)² - 2) = 2.0946 - (0.00003) / (14.935) = 2.0946 - 0.000002 = 2.094598\n*   **Adım 4:**\n    x<sub>4</sub> = 2.094598 - (2.094598³ - 2(2.094598) - 5) / (3(2.094598)² - 2) = 2.094598 - (0.000000) / (14.935) = 2.094598 - 0.00000006 = 2.09459806\n\n**5. Tolerans ve Adım Sayısı**\n\nTolerans = 0.0001\n\nBu noktada, x<sub>4</sub> ≈ 2.09459806  ve tolerans değerine ulaşılmıştır.\n\n**SONUÇ:** x0 ≈ 2.09459806",
+        "yukleme_sn": 0.0062931,
+        "uretim_sn": 5.667675,
+        "girdi_token": 186,
+        "cikti_token": 904
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "x0 ≈ 2.09459806",
+      "sayilar": [
+        2.09459806
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "-": {
+      "metin": "Tamam, bu soruyu adım adım çözelim.\n\n**Newton-Raphson Yöntemi**\n\nNewton-Raphson yöntemi, bir fonksiyonun köklerini bulmak için kullanılan bir iterasyonel yöntemdir. Bu yöntemde, bir fonksiyonun bir köküne yaklaşmak için, fonksiyonun değerini küçük adımlarla değiştirerek, fonksiyonun değerindeki küçük değişiklikler yaparak ilerleriz.\n\n**1. Fonksiyon ve İlk Koşullar**\n\nÖncelikle, denklemi şu şekilde yazalım:\n\nx³ - 2x - 5 = 0\n\nBu fonksiyonu, x = 2'ye eşitlemek için çözebiliriz:\n\n2³ - 2(2) - 5 = 8 - 4 - 5 = -1 ≠ 0\n\nBu nedenle, x = 2 kök değildir. Ancak, x = 2'ye yakın bir değer bulmak için, Newton-Raphson yöntemini kullanabiliriz.\n\n**2. Newton-Raphson Formülü**\n\nNewton-Raphson formülü şu şekildedir:\n\nx<sub>n+1</sub> = x<sub>n</sub> - f(x<sub>n</sub>) / f'(x<sub>n</sub>)\n\nBurada:\n\n*   x<sub>n</sub>, n adım sonraki tahmin edilen kök\n*   f(x) fonksiyonu, çözmek istediğimiz fonksiyon\n*   f'(x) fonksiyonunun türevi\n\n**3. Fonksiyonun f(x) değerini Hesaplama**\n\nf(x) = x³ - 2x - 5\n\nf'(x) = 3x² - 2\n\n**4. Newton-Raphson Yöntemi Uygulaması**\n\nx0 = 2\n\n*   **Adım 1:**\n    x<sub>1</sub> = 2 - (2³ - 2(2) - 5) / (3(2)² - 2) = 2 - (-1) / (12 - 2) = 2 - (-1)/10 = 2 - (-0.1) = 2.1\n*   **Adım 2:**\n    x<sub>2</sub> = 2.1 - (2.1³ - 2(2.1) - 5) / (3(2.1)² - 2) = 2.1 - (9.261 - 4.2 - 5) / (13.23 - 2) = 2.1 - (0.061) / 11.23 = 2.1 - 0.0054 = 2.0946\n*   **Adım 3:**\n    x<sub>3</sub> = 2.0946 - (2.0946³ - 2(2.0946) - 5) / (3(2.0946)² - 2) = 2.0946 - (0.00003) / (14.935) = 2.0946 - 0.000002 = 2.094598\n*   **Adım 4:**\n    x<sub>4</sub> = 2.094598 - (2.094598³ - 2(2.094598) - 5) / (3(2.094598)² - 2) = 2.094598 - (0.000000) / (14.935) = 2.094598 - 0.00000006 = 2.09459806\n\n**5. Tolerans ve Adım Sayısı**\n\nTolerans = 0.0001\n\nBu noktada, x<sub>4</sub> ≈ 2.09459806  ve tolerans değerine ulaşılmıştır.\n\n**SONUÇ:** x0 ≈ 2.09459806",
+      "sayilar": [
+        2.09459806
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "kök",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1494,
+    "tepe_vram_mib": 2438,
+    "eklenen_vram_mib": 944,
+    "tepe_ram_rss_mib": 1002.8,
+    "tepe_ram_uss_mib": 802.0,
+    "ornek_sayisi": 27,
+    "sure_sn": 8.69,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

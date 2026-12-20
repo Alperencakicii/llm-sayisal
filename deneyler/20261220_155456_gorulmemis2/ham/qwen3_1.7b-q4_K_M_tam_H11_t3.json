@@ -1,0 +1,171 @@
+{
+  "soru": {
+    "id": "H11",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "sozel"
+    ],
+    "istenen_yontem": "gauss_seidel",
+    "soru": "Bir diyetisyen üç besinin günlük porsiyon sayılarını p, q ve r ile gösteriyor. Besin gereksinimleri 4p + q = 9, p + 5q + 2r = 13 ve 2q + 6r = 20 eşitliklerini sağlamalıdır. Porsiyon sayılarını sıfırdan başlayarak Gauss-Seidel yöntemiyle 10^-4 toleransla hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(p, q, r)",
+        "tip": "vektor",
+        "deger": [
+          2.0,
+          1.0,
+          3.0
+        ],
+        "mutlak_tol": 0.0001,
+        "aciklama": "porsiyon"
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; A·x = b kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T16:10:20",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "Bir diyetisyen üç besinin günlük porsiyon sayılarını p, q ve r ile gösteriyor. Besin gereksinimleri 4p + q = 9, p + 5q + 2r = 13 ve 2q + 6r = 20 eşitliklerini sağlamalıdır. Porsiyon sayılarını sıfırdan başlayarak Gauss-Seidel yöntemiyle 10^-4 toleransla hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "dogrusal_sistem",
+          "ozet": "Bir diyetisyen üç besinin günlük porsiyon sayılarını p, q ve r ile gösteriyor. Besin gereksinimleri 4p + q = 9, p + 5q + 2r = 13 ve 2q + 6r = 20 eşitliklerini sağlamalıdır. Porsiyon sayılarını sıfırdan başlayarak Gauss-Seidel yöntemiyle 10^-4 toleransla hesaplayınız.",
+          "verilenler": [
+            {
+              "ad": "p",
+              "deger": "0",
+              "birim": ""
+            },
+            {
+              "ad": "q",
+              "deger": "0",
+              "birim": ""
+            },
+            {
+              "ad": "r",
+              "deger": "0",
+              "birim": ""
+            }
+          ],
+          "istenen": "p, q ve r değerlerini Gauss-Seidel yöntemiyle 10^-4 toleransla hesaplayınız."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "ham_cevap": "{\n  \"soru_turu\": \"dogrusal_sistem\",\n  \"ozet\": \"Bir diyetisyen üç besinin günlük porsiyon sayılarını p, q ve r ile gösteriyor. Besin gereksinimleri 4p + q = 9, p + 5q + 2r = 13 ve 2q + 6r = 20 eşitliklerini sağlamalıdır. Porsiyon sayılarını sıfırdan başlayarak Gauss-Seidel yöntemiyle 10^-4 toleransla hesaplayınız.\",\n  \"verilenler\": [\n    {\"ad\": \"p\", \"deger\": \"0\", \"birim\": \"\"},\n    {\"ad\": \"q\", \"deger\": \"0\", \"birim\": \"\"},\n    {\"ad\": \"r\", \"deger\": \"0\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"p, q ve r değerlerini Gauss-Seidel yöntemiyle 10^-4 toleransla hesaplayınız.\"\n}",
+        "yukleme_sn": 0.0056327,
+        "uretim_sn": 1.909008,
+        "girdi_token": 477,
+        "cikti_token": 230,
+        "sure_sn": 2.173
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem",
+        "cevap": {
+          "yontem": "gauss_seidel",
+          "A": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              5,
+              2
+            ],
+            [
+              0,
+              2,
+              6
+            ]
+          ],
+          "b": [
+            9,
+            13,
+            20
+          ],
+          "baslangic": [
+            0,
+            0,
+            0
+          ],
+          "omega": 0,
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "ham_cevap": "{\n  \"yontem\": \"gauss_seidel\",\n  \"A\": [\n    [1, 0, 0],\n    [1, 5, 2],\n    [0, 2, 6]\n  ],\n  \"b\": [9, 13, 20],\n  \"baslangic\": [0, 0, 0],\n  \"omega\": 0,\n  \"tolerans\": 1e-4,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.005493,
+        "uretim_sn": 0.904083,
+        "girdi_token": 323,
+        "cikti_token": 111,
+        "sure_sn": 1.036
+      }
+    ],
+    "konu_model": "dogrusal_sistem",
+    "konu": "dogrusal_sistem",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Çözüm:</b> p ≈ 1.999989083,  q ≈ 1.000008005,  r ≈ 2.999997332"
+      ]
+    },
+    "_sinif_turu": "dogrusal_sistem"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözüm: p ≈ 1.999989083,  q ≈ 1.000008005,  r ≈ 2.999997332 Metinden okundu (kod) modelin A/b'si sorudakinden farklı → A = [[4.0, 1.0, 0.0], [1.0, 5.0, 2.0], [0.0, 2.0, 6.0]], b = [9.0, 13.0, 20.0] (p, q, r) Kaynak kontrolü bütün katsayılar soruda geçiyor Köşegen baskınlık sağlanıyor Spektral yarıçap ρ(T) 0.18333 Durma nedeni: 8. iterasyonda ||x_(k) - x_(k-1)||∞ = 4.863e-05 < tol = 0.0001. Artık ||Ax − b||∞ = 3.57e-05 Bağımsız kontrol (doğrudan çözüm): [2.0, 1.0, 3.0];  en büyük fark 1.09e-05",
+      "sayilar": [
+        1.999989083,
+        1.000008005,
+        2.999997332
+      ]
+    },
+    "-": {
+      "metin": "Çözüm: p ≈ 1.999989083,  q ≈ 1.000008005,  r ≈ 2.999997332 Metinden okundu (kod) modelin A/b'si sorudakinden farklı → A = [[4.0, 1.0, 0.0], [1.0, 5.0, 2.0], [0.0, 2.0, 6.0]], b = [9.0, 13.0, 20.0] (p, q, r) Kaynak kontrolü bütün katsayılar soruda geçiyor Köşegen baskınlık sağlanıyor Spektral yarıçap ρ(T) 0.18333 Durma nedeni: 8. iterasyonda ||x_(k) - x_(k-1)||∞ = 4.863e-05 < tol = 0.0001. Artık ||Ax − b||∞ = 3.57e-05 Bağımsız kontrol (doğrudan çözüm): [2.0, 1.0, 3.0];  en büyük fark 1.09e-05",
+      "sayilar": [
+        1.999989083,
+        1.000008005,
+        2.999997332
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(p, q, r)",
+        "tip": "vektor",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1324,
+    "tepe_vram_mib": 3057,
+    "eklenen_vram_mib": 1733,
+    "tepe_ram_rss_mib": 1113.3,
+    "tepe_ram_uss_mib": 911.5,
+    "ornek_sayisi": 18,
+    "sure_sn": 5.6,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

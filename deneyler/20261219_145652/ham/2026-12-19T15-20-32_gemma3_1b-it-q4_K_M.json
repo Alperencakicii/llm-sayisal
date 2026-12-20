@@ -1,0 +1,64 @@
+{
+  "zaman": "2026-12-19T15:20:32",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. (a) Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. (b) Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "Jacobi yöntemi ile sistemin çözümü.",
+        "verilenler": [
+          {
+            "ad": "x",
+            "deger": ": 3",
+            "birim": ""
+          }
+        ],
+        "istenen": "Jacobi yöntemiyle sistemin çözümü."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 0.998,
+      "ham_cevap": "{\n\"soru_turu\": \"sabit_nokta\",\n\"ozet\": \"Jacobi yöntemi ile sistemin çözümü.\",\n\"verilenler\": [{ \"ad\": \"x\", \"deger\": \": 3\", \"birim\": \"\" }],\n\"istenen\": \"Jacobi yöntemiyle sistemin çözümü.\"\n}",
+      "yukleme_sn": 0.0054597,
+      "uretim_sn": 0.857142,
+      "girdi_token": 424,
+      "cikti_token": 78
+    },
+    {
+      "asama": "konu_formu:sabit_nokta",
+      "cevap": {
+        "denklemler": [
+          "x + 2y = 3",
+          "3x + y = 4"
+        ],
+        "baslangic": [
+          1,
+          2
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 0.752,
+      "ham_cevap": "{\n  \"denklemler\": [\n    \"x + 2y = 3\",\n    \"3x + y = 4\"\n  ],\n  \"baslangic\": [\n    1,\n    2\n  ],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0044462,
+      "uretim_sn": 0.64413,
+      "girdi_token": 250,
+      "cikti_token": 81
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> başlangıç değerleri soruda yok ([1.0])."
+    ]
+  }
+}

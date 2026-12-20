@@ -1,0 +1,142 @@
+{
+  "soru": {
+    "id": "S3",
+    "konu": "sabit_nokta",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sabit_nokta_sistem",
+    "soru": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          1.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik çözüm (1, 1), denklemlere yerine koyarak kontrol"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T23:48:38",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini, x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 ile başlangıç noktası (0, 0) kullanarak 10^-5 toleransla çözünüz.",
+          "verilenler": [
+            {
+              "ad": "x",
+              "deger": "0",
+              "birim": ""
+            },
+            {
+              "ad": "y",
+              "deger": "0",
+              "birim": ""
+            }
+          ],
+          "istenen": "x ve y değerlerini 10^-5 toleransla bulun"
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 2.837,
+        "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini, x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 ile başlangıç noktası (0, 0) kullanarak 10^-5 toleransla çözünüz.\",\n  \"verilenler\": [\n    {\"ad\": \"x\", \"deger\": \"0\", \"birim\": \"\"},\n    {\"ad\": \"y\", \"deger\": \"0\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"x ve y değerlerini 10^-5 toleransla bulun\"\n}",
+        "yukleme_sn": 0.0061783,
+        "uretim_sn": 2.499303,
+        "girdi_token": 491,
+        "cikti_token": 198
+      },
+      {
+        "asama": "konu_formu:sabit_nokta",
+        "cevap": {
+          "denklemler": [
+            "x = (x² + y² + 8)/10",
+            "y = (x·y² + x + 8)/10"
+          ],
+          "baslangic": [
+            0,
+            0
+          ],
+          "tolerans": 1e-05,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 1.113,
+        "ham_cevap": "{\n  \"denklemler\": [\n    \"x = (x² + y² + 8)/10\",\n    \"y = (x·y² + x + 8)/10\"\n  ],\n  \"baslangic\": [0, 0],\n  \"tolerans\": 1e-5,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0056747,
+        "uretim_sn": 0.964279,
+        "girdi_token": 307,
+        "cikti_token": 82
+      }
+    ],
+    "konu_model": "sabit_nokta",
+    "konu": "sabit_nokta",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Çözüm:</b> x ≈ 0.9999972518,  y ≈ 0.9999972518"
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözüm: x ≈ 0.9999972518,  y ≈ 0.9999972518 Sistem x = x**2/10 + y**2/10 + 4/5; y = x*y**2/10 + x/10 + 4/5 ||J(X₀)||∞ < 1 0.1 Durma nedeni: 13. iterasyonda ||X_(n+1) - X_n||∞ = 4.122e-06 < tol = 1e-05.",
+      "sayilar": [
+        0.9999972518,
+        0.9999972518
+      ]
+    },
+    "-": {
+      "metin": "Çözüm: x ≈ 0.9999972518,  y ≈ 0.9999972518 Sistem x = x**2/10 + y**2/10 + 4/5; y = x*y**2/10 + x/10 + 4/5 ||J(X₀)||∞ < 1 0.1 Durma nedeni: 13. iterasyonda ||X_(n+1) - X_n||∞ = 4.122e-06 < tol = 1e-05.",
+      "sayilar": [
+        0.9999972518,
+        0.9999972518
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1429,
+    "tepe_vram_mib": 3172,
+    "eklenen_vram_mib": 1743,
+    "tepe_ram_rss_mib": 1040.4,
+    "tepe_ram_uss_mib": 838.5,
+    "ornek_sayisi": 20,
+    "sure_sn": 6.29,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

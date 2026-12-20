@@ -1,0 +1,280 @@
+
+====================================================================================================
+Q1  ·  qwen3:1.7b-q4_K_M
+====================================================================================================
+
+⏳ qwen3:1.7b-q4_K_M soruyu yorumluyor...
+✓ çözüldü: (a) Seçilen yöntem: Secant (kiriş) yöntemi.
+   (b) 3. çalıştırma: P ≈ 1.09 kW
+   (c) 4. çalıştırma: P ≈ 1.52 kW
+📄 PDF: C:\Projeler\llm-sayisal\cikti\20261220_202919_cevap.pdf
+   [siniflandirma] 2.324 sn  {
+  "soru_turu": "kok_bulma",
+  "ozet": "Endüstriyel su ısıtıcısının çıkış suyu sıcaklığı T (°C) ile ısıtıcı güç ayarı P (kW) arasındaki ilişki kapalı bir formü
+   [konu_formu:kok_bulma] 0.896 sn  {
+  "yontem": "bisection",
+  "fonksiyon": "T(P)",
+  "aralik": [2, 3],
+  "baslangic_degerleri": [2, 3],
+  "tolerans": 0.0001,
+  "max_iter": 100
+}
+   [veri_formu:kok_bulma] 1.212 sn  {
+  "girdi_adi": "P",
+  "girdi_birimi": "kW",
+  "cikti_adi": "T",
+  "cikti_birimi": "°C",
+  "hedef_deger": 60,
+  "veri_noktalari": [
+    {"girdi": 2, "cikti": 7
+
+--- Q1 · qwen3:1.7b-q4_K_M · DOĞRULUK KONTROLÜ (3/3 kalem)
+   (a) yöntem: Secant (kiriş)                                     ✓ (elle kontrol)
+   (b) 3. çalıştırma P ≈ 1,09 kW                                  ✓
+   (c) 4. çalıştırma P ≈ 1,52 kW (secant; regula falsi 1,43 verir) ✓
+--- Q1 · qwen3:1.7b-q4_K_M · ÖLÇÜM: önyükleme 2.2 sn, çözüm 4.5 sn, RAM (USS) 992 MiB, +VRAM 1741 MiB
+
+====================================================================================================
+Q1  ·  llama3.2:3b-instruct-q4_K_M
+====================================================================================================
+
+⏳ llama3.2:3b-instruct-q4_K_M soruyu yorumluyor...
+✓ çözüldü: (a) Seçilen yöntem: Secant (kiriş) yöntemi.
+   (b) 3. çalıştırma: P ≈ 1.09 kW
+   (c) 4. çalıştırma: P ≈ 1.52 kW
+📄 PDF: C:\Projeler\llm-sayisal\cikti\20261220_202928_cevap.pdf
+   [siniflandirma] 1.636 sn  { "soru_turu": "kok_bulma", "ozet": "Outlet suyunun sıcaklığı T (°C) ile ısıtıcı güç ayarı P (kW) arasındaki ilişkisi only bir bilgisayar simülasyonu ile elde e
+   [konu_formu:kok_bulma] 1.095 sn  { "yontem": "bisection", "fonksiyon": "T(P)", "aralik": [2, 3], "baslangic_degerleri": [2, 3], "tolerans": 0.01, "max_iter": 100 }
+   [veri_formu:kok_bulma] 1.814 sn  { "girdi_adi": "P", "girdi_birimi": "kW", "cikti_adi": "T", "cikti_birimi": "°C", "hedef_deger": 60, "veri_noktalari": [ { "girdi": 2, "cikti": 70.57 }, { "gird
+
+--- Q1 · llama3.2:3b-instruct-q4_K_M · DOĞRULUK KONTROLÜ (3/3 kalem)
+   (a) yöntem: Secant (kiriş)                                     ✓ (elle kontrol)
+   (b) 3. çalıştırma P ≈ 1,09 kW                                  ✓
+   (c) 4. çalıştırma P ≈ 1,52 kW (secant; regula falsi 1,43 verir) ✓
+--- Q1 · llama3.2:3b-instruct-q4_K_M · ÖLÇÜM: önyükleme 2.7 sn, çözüm 4.6 sn, RAM (USS) 981 MiB, +VRAM 2494 MiB
+
+====================================================================================================
+Q1  ·  gemma3:1b-it-q4_K_M
+====================================================================================================
+
+⏳ gemma3:1b-it-q4_K_M soruyu yorumluyor...
+💬 Elbette, bu soruyu adım adım çözelim.
+
+**(a) Kök Bulma Yöntemi Seçimi ve Nedenleri**
+
+Bu soruda, en uygun kök bulma yöntemi, **Newton-Raphson yöntemi** olacaktır. Bunun nedeni, simülasyonun yaklaşık 6 saat sürmesi ve proje bütçesi sınırlı olmasıdır. Bu durumda, iterasyon sayısını azaltmak ve daha hızlı bir şekilde kök bulmak için bu yöntem daha uygundur. Newton-Raphson yöntemi, bir fonksiyonun kökünü bulmak için bir iterasyon yapar ve bu iterasyon, fonksiyonun değerini değiştirerek kökün daha yakın olmasını sağlar.
+   [siniflandirma] 1.96 sn  {
+  "soru_turu": "matematik_degil",
+  "ozet": "Çıkış su sıcaklığını 60°C'ye çıkarmak için P değerini bulmak.",
+  "verilenler": [{"ad": "T", "deger": "70.57 °C",
+
+--- Q1 · gemma3:1b-it-q4_K_M · DOĞRULUK KONTROLÜ (0/3 kalem)
+   (a) yöntem: Secant (kiriş)                                     — cevap yok
+   (b) 3. çalıştırma P ≈ 1,09 kW                                  — cevap yok
+   (c) 4. çalıştırma P ≈ 1,52 kW (secant; regula falsi 1,43 verir) — cevap yok
+--- Q1 · gemma3:1b-it-q4_K_M · ÖLÇÜM: önyükleme 2.4 sn, çözüm 3.0 sn, RAM (USS) 844 MiB, +VRAM 947 MiB
+
+====================================================================================================
+Q2  ·  qwen3:1.7b-q4_K_M
+====================================================================================================
+
+⏳ qwen3:1.7b-q4_K_M soruyu yorumluyor...
+✗ çözülemedi: Çözülemedi: model soruda olmayan değerler üretti ([20.0, 30.0, 40.0]).
+📄 PDF: C:\Projeler\llm-sayisal\cikti\20261220_202945_cevap.pdf
+   [siniflandirma] 3.496 sn  {
+  "soru_turu": "kok_bulma",
+  "ozet": "Kritik yükü 10 kN ile 50 kN arasında bulmak için sayısal kök bulma yöntemi uygulanır. Fonksiyon değeri bilinmiyorsa, f(
+   [konu_formu:kok_bulma] 0.981 sn  {
+  "yontem": "bisection",
+  "fonksiyon": "f(x) = kritik yük - 10 kN",
+  "aralik": [10, 50],
+  "baslangic_degerleri": [10, 50],
+  "tolerans": 0.0001,
+  "max_ite
+   [veri_formu:kok_bulma] 1.638 sn  {
+  "girdi_adi": "yük",
+  "girdi_birimi": "kN",
+  "cikti_adi": "kritik_yük",
+  "cikti_birimi": "kN",
+  "hedef_deger": 0,
+  "veri_noktalari": [
+    {"girdi": 10,
+
+--- Q2 · qwen3:1.7b-q4_K_M · DOĞRULUK KONTROLÜ (0/5 kalem)
+   (a) yöntem: yarılama (bisection)                               — cevap yok
+   (b) en kötü durumda 7 test                                     — cevap yok
+   (c) 4. test yükü 37,5 kN                                       — cevap yok
+   (c) kritik yük aralığı [35, 40] kN                             — cevap yok
+   (d) gereksiz: kütle, akma gerilmesi, kiriş boyu                — cevap yok
+--- Q2 · qwen3:1.7b-q4_K_M · ÖLÇÜM: önyükleme 2.1 sn, çözüm 6.1 sn, RAM (USS) 1011 MiB, +VRAM 1741 MiB
+
+====================================================================================================
+Q2  ·  llama3.2:3b-instruct-q4_K_M
+====================================================================================================
+
+⏳ llama3.2:3b-instruct-q4_K_M soruyu yorumluyor...
+✗ çözülemedi: Notlarda bu soruyla ilgili bir bölüm bulunamadı.
+📄 PDF: C:\Projeler\llm-sayisal\cikti\20261220_202952_cevap.pdf
+   [siniflandirma] 2.455 sn  {"soru_turu": "kavram_aciklama", "ozet": "Kritik yükü-containing aralığın uzunluğunu en aza indirmek istenen bir durum. Bu durum, hasar yükü için sayısal bir de
+
+--- Q2 · llama3.2:3b-instruct-q4_K_M · DOĞRULUK KONTROLÜ (0/5 kalem)
+   (a) yöntem: yarılama (bisection)                               — cevap yok
+   (b) en kötü durumda 7 test                                     — cevap yok
+   (c) 4. test yükü 37,5 kN                                       — cevap yok
+   (c) kritik yük aralığı [35, 40] kN                             — cevap yok
+   (d) gereksiz: kütle, akma gerilmesi, kiriş boyu                — cevap yok
+--- Q2 · llama3.2:3b-instruct-q4_K_M · ÖLÇÜM: önyükleme 2.4 sn, çözüm 2.5 sn, RAM (USS) 826 MiB, +VRAM 2533 MiB
+
+====================================================================================================
+Q2  ·  gemma3:1b-it-q4_K_M
+====================================================================================================
+
+⏳ gemma3:1b-it-q4_K_M soruyu yorumluyor...
+✗ çözülemedi: Notlarda bu soruyla ilgili bir bölüm bulunamadı.
+📄 PDF: C:\Projeler\llm-sayisal\cikti\20261220_202958_cevap.pdf
+   [siniflandirma] 1.596 sn  {
+  "soru_turu": "kavram_aciklama",
+  "ozet": "Kirişin kritik yükünü, 0.5 kN'nin altına indirmek için sayısal bir kök bulma yöntemini ve hesaplama sürecini beli
+
+--- Q2 · gemma3:1b-it-q4_K_M · DOĞRULUK KONTROLÜ (0/5 kalem)
+   (a) yöntem: yarılama (bisection)                               — cevap yok
+   (b) en kötü durumda 7 test                                     — cevap yok
+   (c) 4. test yükü 37,5 kN                                       — cevap yok
+   (c) kritik yük aralığı [35, 40] kN                             — cevap yok
+   (d) gereksiz: kütle, akma gerilmesi, kiriş boyu                — cevap yok
+--- Q2 · gemma3:1b-it-q4_K_M · ÖLÇÜM: önyükleme 2.4 sn, çözüm 1.6 sn, RAM (USS) 824 MiB, +VRAM 947 MiB
+
+====================================================================================================
+Q3  ·  qwen3:1.7b-q4_K_M
+====================================================================================================
+
+⏳ qwen3:1.7b-q4_K_M soruyu yorumluyor...
+✗ çözülemedi: (a) Çözülemedi: Uygulanamaz: Köşegende sıfır var (satır [1, 2, 3, 4, 5, 6]): a_ii = 0 olduğu için bu satır kendi değişkenine bölünemez. Satırların yerini değiştirmeyi deneyin.
+   (b) Çözülemedi: Uygulanamaz: Köşegende sıfır var (satır [1, 2, 3, 4, 5, 6]): a_ii = 0 olduğu için bu satır kendi değişkenine bölünemez. Satırların yerini değiştirmeyi deneyin.
+   (c) Çözülemedi: A kare değil veya b'nin boyutu uyumsuz (A: [12, 12], b: 1).
+   (d) Çözülemedi: karşılaştırma için gerçek değer ya da önceki şıkların sayısal sonuçları bulunamadı.
+📄 PDF: C:\Projeler\llm-sayisal\cikti\20261220_203016_cevap.pdf
+   [siniflandirma] 2.616 sn  {
+  "soru_turu": "dogrusal_sistem",
+  "ozet": "Yatay dairesel kanalda su akmaktadır. Su yüzeyinin iki ucu ile kanal merkezi arasındaki açı θ, ıslak kesit alanı 
+   [konu_formu:dogrusal_sistem:a] 1.888 sn  { "yontem": "sor",
+
+  "A": [
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 
+   [konu_formu:dogrusal_sistem:b] 1.714 sn  {
+  "yontem": "belirtilmemis",
+  "A": [
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+
+   [konu_formu:dogrusal_sistem:c] 7.87 sn  {
+  "yontem": "belirtilmemis",
+  "A": [
+    [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+
+--- Q3 · qwen3:1.7b-q4_K_M · DOĞRULUK KONTROLÜ (0/4 kalem)
+   (a) yöntem: Newton-Raphson                                     ✗
+   (b) θ₂ ≈ 2,430466 (θ₁ ≈ 2,430644)                              ✗
+   (c) h ≈ 0,9778 m                                               ✗
+   (d) yarılama: yavaş/çok işlem, iyi başlangıç kullanılamaz      ✗
+--- Q3 · qwen3:1.7b-q4_K_M · ÖLÇÜM: önyükleme 2.2 sn, çözüm 14.1 sn, RAM (USS) 1049 MiB, +VRAM 1735 MiB
+
+====================================================================================================
+Q3  ·  llama3.2:3b-instruct-q4_K_M
+====================================================================================================
+
+⏳ llama3.2:3b-instruct-q4_K_M soruyu yorumluyor...
+✗ çözülemedi: Çözülemedi: en az iki ölçüm noktası ve bir hedef değer gerekli (bulunan: 0 nokta, hedef: 2.0).
+📄 PDF: C:\Projeler\llm-sayisal\cikti\20261220_203025_cevap.pdf
+   [siniflandirma] 2.21 sn  { "soru_turu": "kok_bulma", "ozet": "Yatay dairesel kanalda su akmaktadır ve su yüzeyinin iki ucu ile kanal merkezi arasındaki açı θ (radyan) ile ıslak kesit al
+   [konu_formu:kok_bulma] 1.522 sn  { "yontem": "newton_raphson", "fonksiyon": "f(\\u03b8) = (R^2/2)(\\u03b8 - sin(\\u03b8)) - A", "aralik": [0, 10],"baslangic_degerleri": [2.4], "tolerans": 0.000
+   [veri_formu:kok_bulma] 1.26 sn  { "girdi_adi": "θ", "girdi_birimi": "rad", "cikti_adi": "A", "cikti_birimi": "m²", "hedef_deger": 2.0, "veri_noktalari": [  ], "ondalik_basamak": 6 }
+
+--- Q3 · llama3.2:3b-instruct-q4_K_M · DOĞRULUK KONTROLÜ (0/4 kalem)
+   (a) yöntem: Newton-Raphson                                     — cevap yok
+   (b) θ₂ ≈ 2,430466 (θ₁ ≈ 2,430644)                              — cevap yok
+   (c) h ≈ 0,9778 m                                               — cevap yok
+   (d) yarılama: yavaş/çok işlem, iyi başlangıç kullanılamaz      — cevap yok
+--- Q3 · llama3.2:3b-instruct-q4_K_M · ÖLÇÜM: önyükleme 2.7 sn, çözüm 5.0 sn, RAM (USS) 991 MiB, +VRAM 2539 MiB
+
+====================================================================================================
+Q3  ·  gemma3:1b-it-q4_K_M
+====================================================================================================
+
+⏳ gemma3:1b-it-q4_K_M soruyu yorumluyor...
+✗ çözülemedi: (a) Çözülemedi: x = g(x) biçiminde bir iterasyon fonksiyonu bulunamadı.
+   (b) Çözülemedi: x = g(x) biçiminde bir iterasyon fonksiyonu bulunamadı.
+   (c) Çözülemedi: x = g(x) biçiminde bir iterasyon fonksiyonu bulunamadı.
+   (d) Çözülemedi: karşılaştırma için gerçek değer ya da önceki şıkların sayısal sonuçları bulunamadı.
+📄 PDF: C:\Projeler\llm-sayisal\cikti\20261220_203033_cevap.pdf
+   [siniflandirma] 1.262 sn  {
+"soru_turu": "sabit_nokta",
+"ozet": "Su yüzeyinin açısını ve su yüksekliğini hesaplayarak, kanalın su akışını analiz eder.",
+"verilenler": [],
+"istenen": "θ =
+   [konu_formu:sabit_nokta:a] 0.877 sn  {
+  "denklemler": [
+    "A(θ) = (R²/2)(θ − sin θ)",
+    "Debi = 2.0 m²"
+  ],
+  "baslangic": [
+    1.0
+  ],
+  "tolerans": 1e-6,
+  "max_iter": 100
+}
+   [konu_formu:sabit_nokta:b] 0.921 sn  {
+  "denklemler": [
+    "f(θ) = 0",
+    "θ = arctan(r / R) + 2πk",
+    "r = R * θ"
+  ],
+  "baslangic": [
+    2.4,
+    12
+  ],
+  "tolerans": 1e-6,
+  "max_iter": 
+   [konu_formu:sabit_nokta:c] 0.907 sn  {
+  "denklemler": [
+    "A(θ) = (R²/2)(θ − sin θ)",
+    "h = R(1 - cos(θ/2))"
+  ],
+  "baslangic": [
+    1.0
+  ],
+  "tolerans": 0.0001,
+  "max_iter": 100
+}
+
+--- Q3 · gemma3:1b-it-q4_K_M · DOĞRULUK KONTROLÜ (0/4 kalem)
+   (a) yöntem: Newton-Raphson                                     ✗
+   (b) θ₂ ≈ 2,430466 (θ₁ ≈ 2,430644)                              ✗
+   (c) h ≈ 0,9778 m                                               ✗
+   (d) yarılama: yavaş/çok işlem, iyi başlangıç kullanılamaz      ✗
+--- Q3 · gemma3:1b-it-q4_K_M · ÖLÇÜM: önyükleme 2.5 sn, çözüm 4.0 sn, RAM (USS) 863 MiB, +VRAM 947 MiB
+
+======================================================================================================================
+ÖZET (önyükleme = modelin belleğe yüklenmesi; çözüm = soru → cevap, PDF dahil)
+======================================================================================================================
+soru model                        durum  doğru önyükleme   çözüm  RAM USS  RAM RSS  +VRAM VRAM top. aşım  ilk satır
+Q1   qwen3:1.7b-q4_K_M                     3/3      2.2s    4.5s      992     1194   1741      3516    0  
+Q1   llama3.2:3b-instruct-q4_K_M           3/3      2.7s    4.6s      981     1177   2494      4269    0  
+Q1   gemma3:1b-it-q4_K_M                   0/3      2.4s    3.0s      844     1041    947      2677    0  
+Q2   qwen3:1.7b-q4_K_M                     0/5      2.1s    6.1s     1011     1210   1741      3471    0  
+Q2   llama3.2:3b-instruct-q4_K_M           0/5      2.4s    2.5s      826     1016   2533      4263    0  
+Q2   gemma3:1b-it-q4_K_M                   0/5      2.4s    1.6s      824     1017    947      2677    0  
+Q3   qwen3:1.7b-q4_K_M                     0/4      2.2s   14.1s     1049     1247   1735      3465    0  
+Q3   llama3.2:3b-instruct-q4_K_M           0/4      2.7s    5.0s      991     1187   2539      4269    0  
+Q3   gemma3:1b-it-q4_K_M                   0/4      2.5s    4.0s      863     1060    947      2677    0  
+Doğru = otomatik kontrolde geçen kalem sayısı; sözel kalemler (yöntem adı, gerekçe) '(elle kontrol)' işaretlidir: yalnızca anahtar sözcük arandı, gerekçe elle okunmalı.
+Bellek MiB. RAM USS = Python + Ollama süreçlerinin kendine ait belleği (sınır denetimi buna bakar); +VRAM = modelin eklediği GPU belleği; VRAM top. = Windows dahil toplam GPU kullanımı. Sınır 4096 MiB.

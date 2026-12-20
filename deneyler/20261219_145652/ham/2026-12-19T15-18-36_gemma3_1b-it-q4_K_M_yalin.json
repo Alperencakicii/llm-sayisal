@@ -1,0 +1,39 @@
+{
+  "zaman": "2026-12-19T15:18:36",
+  "kosul": "yalin",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 5.17,
+      "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**Öncelikle, ikinci türevinin formülünü hatırlayalım:**\n\nf'(x) = d/dx (e^x) = e^x\n\n**a) h = 0.1 için ikinci türevinin hesaplanması:**\n\nf'(x) = e^x  olduğunu biliyoruz.  Bu nedenle, h = 0.1 için ikinci türevinin değerini bulmak için:\n\nf'(0.1) = e^(0.1) ≈ 1.10517\n\n**b) h = 0.01 için ikinci türevinin hesaplanması:**\n\nf'(x) = e^x  olduğunu biliyoruz.  Bu nedenle, h = 0.01 için ikinci türevinin değerini bulmak için:\n\nf'(0.01) = e^(0.01) ≈ 1.00043\n\n**c) Hataların Karşılaştırılması ve Hata Mertebesinin Yorumlanması:**\n\n*   **h = 0.1 için:**  f'(0.1) ≈ 1.10517.  Bu, 1.10517'ye yakın bir değer elde ediyoruz.  Bu, h'nin değerinin, f'(x) değerinin bir önceki değerine göre biraz daha yüksek olduğunu gösterir.  Bu, **yanlış** olarak kabul edilebilir.  Hata, yaklaşık değerin, gerçek değerden (1) biraz daha yüksek olduğunu gösterir.  Hata mertebesi, yaklaşık değerin gerçek değerden ne kadar farklı olduğunu gösterir.\n\n*   **h = 0.01 için:**  f'(0.01) ≈ 1.00043.  Bu, 1.00043'e yakın bir değer elde ediyoruz.  Bu, h'nin değerinin, f'(x) değerinin bir önceki değerine göre biraz daha düşük olduğunu gösterir.  Bu, **doğru** olarak kabul edilebilir.  Hata, yaklaşık değerin, gerçek değerden biraz daha düşük olduğunu gösterir. Hata mertebesi, yaklaşık değerin gerçek değerden ne kadar farklı olduğunu gösterir.\n\n**Sonuç:**\n\n*   **h = 0.1 için:** Hata yaklaşık 0.10517 - 1 = 0.89513'tür.  Bu, **yüksek** bir hata mertebesine sahiptir.\n*   **h = 0.01 için:** Hata yaklaşık 1.00043 - 1 = 0.00043'tür.  Bu, **düşük** bir hata mertebesine sahiptir.\n\n**Özet:**\n\nHata mertebesi, iki değer arasındaki farkın ne kadar büyük olduğunu gösterir.  Bu durumda, h = 0.01'de hata daha azdır, bu da daha küçük bir hata mertebesine işaret eder.  Ancak, h = 0.1'de hata daha fazladır, bu da daha büyük bir hata mertebesine işaret eder.  Bu, iki değer arasındaki farkın, gerçek değerden önemli ölçüde farklı olabileceği anlamına gelir.\n\nUmarım bu açıklama yardımcı olmuştur! Başka sorunuz varsa lütfen sorun.",
+      "yukleme_sn": 0.0057144,
+      "uretim_sn": 5.054518,
+      "girdi_token": 218,
+      "cikti_token": 740
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "* h = 0.1 için: Hata yaklaşık 0.10517 - 1 = 0.89513'tür. Bu, yüksek bir hata mertebesine sahiptir.",
+    "sayilar": [
+      0.1,
+      0.10517,
+      1.0,
+      0.89513
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

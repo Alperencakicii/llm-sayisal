@@ -1,0 +1,36 @@
+{
+  "zaman": "2026-12-19T15:00:51",
+  "kosul": "yalin",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "f(x) = x^3 - 3x + 1 denklemi için (a) x0 = 1 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi? Gerekçesini açıklayınız. (b) x0 = 0 başlangıç değeriyle Newton-Raphson yöntemini 10^-6 toleransla uygulayarak kökü bulunuz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": false,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 8.613,
+      "ham_cevap": "### (a) **x₀ = 1 başlangıç değeriyle Newton-Raphson yöntemi uygulanabilir mi?**\n\n**Gerekçesi:**\n\nNewton-Raphson yöntemi, bir fonksiyonun türevinin bilinmesi gerekir. Bu yöntem, bir başlangıç değeri verildiğinde, fonksiyonun bu değerdeki türevinin bilinmesi gerekir. Eğer bu türev bilinmez ya da bilinmeyen bir değer verilirse, yöntemin uygulanması mümkün değildir.\n\n**Verilen fonksiyon:**\n$$\nf(x) = x^3 - 3x + 1\n$$\n\n**Türevi:**\n$$\nf'(x) = 3x^2 - 3\n$$\n\n**x₀ = 1 için:**\n$$\nf(1) = 1^3 - 3(1) + 1 = 1 - 3 + 1 = -1\n$$\n$$\nf'(1) = 3(1)^2 - 3 = 3 - 3 = 0\n$$\n\n**Türev 0'a eşit olduğu için, Newton-Raphson yöntemi uygulanamaz.**\n\n---\n\n### (b) **x₀ = 0 başlangıç değeriyle Newton-Raphson yöntemi 10⁻⁶ toleransla uygulanarak kökü bulunuz.**\n\n**Ara Adımları:**\n\nNewton-Raphson formülü:\n$$\nx_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}\n$$\n\n**Verilen fonksiyon:**\n$$\nf(x) = x^3 - 3x + 1\n$$\n$$\nf'(x) = 3x^2 - 3\n$$\n\n**Başlangıç değeri:**\n$$\nx_0 = 0\n$$\n\n**İterasyonlar:**\n\n| n | x_n       | f(x_n)       | f'(x_n)       | x_{n+1}         |\n|---|------------|----------------|----------------|------------------|\n| 0 | 0          | 0^3 - 3*0 + 1 = 1 | 3*0^2 - 3 = -3 | 0 - (1)/(-3) = 1/3 ≈ 0.3333 |\n| 1 | 1/3        | (1/3)^3 - 3*(1/3) + 1 ≈ 0.037037 - 1 + 1 = 0.037037 | 3*(1/3)^2 - 3 = 3*(1/9) - 3 = 1/3 - 3 = -2.6667 | 1/3 - (0.037037)/(-2.6667) ≈ 0.3333 - (-0.0138) ≈ 0.3471 |\n| 2 | 0.3471     | (0.3471)^3 - 3*(0.3471) + 1 ≈ 0.0417 - 1.0413 + 1 ≈ 0.0004 | 3*(0.3471)^2 - 3 ≈ 3*(0.1205) - 3 ≈ 0.3615 - 3 ≈ -2.6385 | 0.3471 - (0.0004)/(-2.6385) ≈ 0.3471 + 0.00015 ≈ 0.34725 |\n| 3 | 0.34725    | (0.34725)^3 - 3*(0.34725) + 1 ≈ 0.0417 - 1.04175 + 1 ≈ 0.0000 | 3*(0.34725)^2 - 3 ≈ 3*(0.1205) - 3 ≈ 0.3615 - 3 ≈ -2.6385 | 0.34725 - (0.0000)/(-2.6385) ≈ 0.34725 |\n\n**Tolerans: 10⁻⁶**\n\n**SONUÇ:**\n$$\n\\text{SONUÇ: (b)} \\quad \\boxed{0.34725}\n$$",
+      "yukleme_sn": 0.0053143,
+      "uretim_sn": 8.523138999,
+      "girdi_token": 258,
+      "cikti_token": 1056
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "(b) 0.34725",
+    "sayilar": [
+      0.34725
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

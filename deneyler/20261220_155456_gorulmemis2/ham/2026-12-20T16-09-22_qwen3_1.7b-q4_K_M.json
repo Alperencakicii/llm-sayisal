@@ -1,0 +1,84 @@
+{
+  "zaman": "2026-12-20T16:09:22",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "u = (u^2 + v^2 + 8)/10 ve v = (u·v^2 + u + 8)/10 doğrusal olmayan sistemini (u, v) = (0, 0) başlangıcıyla sabit nokta iterasyonu kullanarak 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "u = (u² + v² + 8)/10 ve v = (u·v² + u + 8)/10 doğrusal olmayan sistemini (u, v) = (0, 0) başlangıcıyla sabit nokta iterasyonu kullanarak 10⁻⁵ toleransla çözünüz.",
+        "verilenler": [
+          {
+            "ad": "u",
+            "deger": "+",
+            "birim": ""
+          },
+          {
+            "ad": "v",
+            "deger": "u·v² + u + 8",
+            "birim": ""
+          },
+          {
+            "ad": "u",
+            "deger": "u² + v² + 8",
+            "birim": ""
+          },
+          {
+            "ad": "v",
+            "deger": "10",
+            "birim": ""
+          }
+        ],
+        "istenen": "Bu sistem için sabit nokta iterasyonu kullanılarak (u, v) = (0, 0) başlangıç noktası ile 10⁻⁵ toleransla çözülmüş değerler."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"u = (u² + v² + 8)/10 ve v = (u·v² + u + 8)/10 doğrusal olmayan sistemini (u, v) = (0, 0) başlangıcıyla sabit nokta iterasyonu kullanarak 10⁻⁵ toleransla çözünüz.\",\n  \"verilenler\": [\n    {\"ad\": \"u\", \"deger\": \"+\", \"birim\": \"\"},\n    {\"ad\": \"v\", \"deger\": \"u·v² + u + 8\", \"birim\": \"\"},\n    {\"ad\": \"u\", \"deger\": \"u² + v² + 8\", \"birim\": \"\"},\n    {\"ad\": \"v\", \"deger\": \"10\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"Bu sistem için sabit nokta iterasyonu kullanılarak (u, v) = (0, 0) başlangıç noktası ile 10⁻⁵ toleransla çözülmüş değerler.\"\n}",
+      "yukleme_sn": 0.0054456,
+      "uretim_sn": 2.091929999,
+      "girdi_token": 448,
+      "cikti_token": 256,
+      "sure_sn": 2.347
+    },
+    {
+      "asama": "konu_formu:sabit_nokta",
+      "cevap": {
+        "denklemler": [
+          "u = (u^2 + v^2 + 8)/10",
+          "v = (u * v^2 + u + 8)/10"
+        ],
+        "baslangic": [
+          0,
+          0
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"denklemler\": [\n    \"u = (u^2 + v^2 + 8)/10\",\n    \"v = (u * v^2 + u + 8)/10\"\n  ],\n  \"baslangic\": [0, 0],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0057922,
+      "uretim_sn": 0.641649,
+      "girdi_token": 264,
+      "cikti_token": 87,
+      "sure_sn": 0.759
+    }
+  ],
+  "konu_model": "sabit_nokta",
+  "konu": "sabit_nokta",
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-05 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Çözüm:</b> u ≈ 0.9999972518,  v ≈ 0.9999972518"
+    ]
+  }
+}

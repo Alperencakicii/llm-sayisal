@@ -1,0 +1,37 @@
+{
+  "zaman": "2026-12-20T17:30:15",
+  "kosul": "yalin",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "x + 4y = 9 ve 3x − y = 1 denklemlerinden oluşan sistem veriliyor. (a) Denklemler bu sırayla yazıldığında sıfır başlangıçlı Jacobi iterasyonu yakınsar mı? Nedenini açıklayınız. (b) Sistemi köşegen baskın olacak şekilde yeniden sıralayıp SOR yöntemiyle (ω = 1,1) sıfır başlangıçtan 10^-5 toleransla çözünüz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 5.85,
+      "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**a) Denklemlerin Sırayla Yazıldığında Jacobi Iterasyonu**\n\nBu denklemleri sırayla yazıldığında aşağıdaki çözümler elde ederiz:\n\n*   x = 3y\n*   x = 3y - 1\n\nŞimdi bu iki denklemi x'i tek bir denklemde yerine koyarak birleştiririz:\n\n3y = 3y - 1\n0 = -1\n\nBu, bir çelişkili sonuç verir. Bu nedenle, bu denklemleri sırayla yazıldığında sıfır başlangıçlı Jacobi iterasyonu, bu denklemleri çözmek için uygun değildir.\n\n**b) SOR Yöntemi ile Çözüm**\n\nSOR (Sıfır Başlangıç) yöntemi, bir sistemin çözümlerini bulmak için kullanılan bir optimizasyon algoritmasıdır. Bu durumda, sistem şu denklemleri şu şekilde ifade edebiliriz:\n\n*   x + 4y = 9\n*   3x - y = 1\n\nSOR yöntemini kullanarak bu sistemin çözümlerini bulmak için aşağıdaki adımları izleyelim:\n\n1.  **Ön İşlem:**\n    *   Denklemleri birleştirerek bir sistem oluşturun:\n        x + 4y = 9\n        3x - y = 1\n\n2.  **Karakterleştirme:**\n    *   Sistemin kararlılığını belirlemek için karakterleştirme yapın.  Bu, her bir değişkenin (x, y) bir değer için bir değerini (x_0, y_0) belirlememizi sağlar.\n    *   x_0 = 0, y_0 = 0  (Bu, başlangıç değerleri)\n    *   Sistemin kararlılığını kontrol etmek için,  x_0 + 4y_0 = 9 ve 3x_0 - y_0 = 1  olduğundan emin olun.  Bu,  x = 3y = 3y - 1  olduğuna ve bu nedenle  x = 3y = 3y - 1  olduğuna işaret eder.\n\n3.  **SOR Algoritması:**\n    *   **A:**  x = 1\n    *   **B:**  x = 3\n    *   **C:**  y = 1\n    *   **K:**  x = 3\n    *   **D:**  y = 1\n    *   **E:**  x = 1\n    *   **F:**  y = 3\n\n4.  **Iterasyonlar:**\n    *   **Iterasyon 1:**\n        *   A: x = 1\n        *   B: x = 3\n        *   C: y = 1\n        *   K: x = 3\n        *   D: y = 1\n        *   E: x = 1\n        *   F: y = 3\n    *   **Iterasyon 2:**\n        *   A: x = 1\n        *   B: x = 3\n        *   C: y = 1\n        *   K: x = 3\n        *   D: y = 1\n        *   E: x = 1\n        *   F: y = 3\n    *   **Iterasyon 3:**\n        *   A: x = 1\n        *   B: x = 3\n        *   C: y = 1\n        *   K: x = 3\n        *   D: y = 1\n        *   E: x = 1\n        *   F: y = 3\n\n5.  **Çözüm:**\n    *   x = 1\n    *   y = 3\n\n**SONUÇ:**\n\nx = 1, y = 3",
+      "yukleme_sn": 0.0051335,
+      "uretim_sn": 5.593953,
+      "girdi_token": 241,
+      "cikti_token": 865
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "x = 1, y = 3",
+    "sayilar": [
+      1.0,
+      3.0
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

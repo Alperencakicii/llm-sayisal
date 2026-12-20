@@ -1,0 +1,125 @@
+{
+  "soru": {
+    "id": "K4",
+    "konu": "kok_bulma",
+    "turler": [
+      "coklu"
+    ],
+    "istenen_yontem": "secant, regula_falsi, muller",
+    "soru": "x^2 - 2 = 0 denkleminin pozitif kökünü (a) x0 = 1, x1 = 2 başlangıç değerleriyle Secant, (b) [1, 2] aralığında Regula Falsi, (c) x0 = 0, x1 = 1, x2 = 2 değerleriyle Müller yöntemiyle 10^-6 toleransla bulunuz. Yöntemleri iterasyon sayısı bakımından karşılaştırınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "kök (Secant)",
+        "tip": "sayi",
+        "deger": 1.4142135623730951,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "kök (Regula Falsi)",
+        "tip": "sayi",
+        "deger": 1.4142135623730951,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      },
+      {
+        "sik": "c",
+        "ad": "kök (Müller)",
+        "tip": "sayi",
+        "deger": 1.4142135623730951,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik √2"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T18:55:00",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "x^2 - 2 = 0 denkleminin pozitif kökünü (a) x0 = 1, x1 = 2 başlangıç değerleriyle Secant, (b) [1, 2] aralığında Regula Falsi, (c) x0 = 0, x1 = 1, x2 = 2 değerleriyle Müller yöntemiyle 10^-6 toleransla bulunuz. Yöntemleri iterasyon sayısı bakımından karşılaştırınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 6.05,
+        "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**1. Problem Tanımı**\n\nx² - 2 = 0 denkleminin pozitif kökünü bulmak isteniyoruz. Bu denklemi çözmek için, iki sayı bulmamız gerekiyor ki, bu sayılar x'in değerlerini verirler. Bu sayıları bulmak için, denklemi şu şekilde yazabiliriz:\n\nx² = 2\n\nBu ifadeyi çözmek için, her iki tarafı 2 ile çarparız:\n\n2x² = 4\n\nŞimdi her iki tarafı 2'ye böleriz:\n\nx² = 2\n\nŞimdi x'i bulmak için her iki tarafın karekökünü alalım:\n\nx = ±√2\n\nBu nedenle, x = √2 ve -√2, denklemin pozitif köküdür.\n\n**2. Yöntem Seçimi ve Karşılaştırması**\n\nBu soruyu çözmek için kullanabileceğimiz birkaç yöntem var. Burada, aşağıdaki yöntemleri inceleyeceğiz:\n\n*   **Secant Yöntemi:** Basit ve anlaşılır bir yöntemdir.\n*   **Regula Falsi Yöntemi:** Daha karmaşık bir yöntemdir, ancak daha hassas sonuçlar verebilir.\n*   **Müller Yöntemi:**  Regula Falsi yöntemine benzer, ancak daha karmaşık bir iterasyon süreci gerektirir.\n\n**3. Yöntemlerin Detaylı Açıklaması ve Karşılaştırması**\n\n*   **Secant Yöntemi:**\n    *   Denklemi şu şekilde yazabiliriz: x² = 2\n    *   x'i bulmak için her iki tarafın karekökünü alalım: x = √2\n    *   Bu nedenle, x = √2 (pozitif kök)\n    *   Bu yöntemin iterasyon sayısı, genellikle 10-20 arasında değişebilir.\n\n*   **Regula Falsi Yöntemi:**\n    *   Denklemi şu şekilde yazabiliriz: x² - 2 = 0\n    *   Bu denklemi çözmek için, x = √2 ve -√2'yi buluruz.\n    *   Regula Falsi yöntemi, bir sayıya yakın bir değer bulmak için, bir sayıya yakın bir değerle denklemi çarparak ve bu çarpanları bularak çözüme ulaşırız.\n    *   Bu yöntemde, iterasyon sayısı genellikle 100-200 arasında değişebilir.\n\n*   **Müller Yöntemi:**\n    *   Denklemi şu şekilde yazabiliriz: x² - 2 = 0\n    *   Müller Yöntemi'nde, bir iterasyonla başlayıp, denklemin iki terimini (x² ve -2)  çarpıp, bu çarpımın sonucu ile  x'i buluruz.\n    *   Bu yöntemde, iterasyon sayısı genellikle 100-200 arasında değişebilir.\n\n**4. Karşılaştırma ve Sonuç**\n\nBu soruyu çözmek için, her yöntemin iterasyon sayısını ve sonuçlarını karşılaştıralım:\n\n| Yöntem        | Iterasyon Sayısı (Yaklaşık) |\n| -------------- | -------------------------- |\n| Secant        | 10-20                       |\n| Regula Falsi   | 100-200                       |\n| Müller         | 100-200                       |\n\nMüller Yöntemi, Secant ve Regula Falsi yöntemlerine göre genellikle daha fazla iterasyon gerektirebilir.  Bu nedenle, bu sorunun çözümü için **Müller Yöntemi**'ni tercih etmemiz daha doğru olacaktır.\n\n**Sonuç:**\n\nx0 = 1, x1 = 2, x2 = 2,  Müller Yöntemi ile 10^-6 toleransla bulunacak x = 1.41421356...\n\nSONUÇ: 1.41421356...",
+        "yukleme_sn": 0.0053219,
+        "uretim_sn": 5.786444,
+        "girdi_token": 245,
+        "cikti_token": 896
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "1.41421356...",
+      "sayilar": [
+        1.41421356
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "-": {
+      "metin": "Tamam, bu soruyu adım adım çözelim.\n\n**1. Problem Tanımı**\n\nx² - 2 = 0 denkleminin pozitif kökünü bulmak isteniyoruz. Bu denklemi çözmek için, iki sayı bulmamız gerekiyor ki, bu sayılar x'in değerlerini verirler. Bu sayıları bulmak için, denklemi şu şekilde yazabiliriz:\n\nx² = 2\n\nBu ifadeyi çözmek için, her iki tarafı 2 ile çarparız:\n\n2x² = 4\n\nŞimdi her iki tarafı 2'ye böleriz:\n\nx² = 2\n\nŞimdi x'i bulmak için her iki tarafın karekökünü alalım:\n\nx = ±√2\n\nBu nedenle, x = √2 ve -√2, denklemin pozitif köküdür.\n\n**2. Yöntem Seçimi ve Karşılaştırması**\n\nBu soruyu çözmek için kullanabileceğimiz birkaç yöntem var. Burada, aşağıdaki yöntemleri inceleyeceğiz:\n\n*   **Secant Yöntemi:** Basit ve anlaşılır bir yöntemdir.\n*   **Regula Falsi Yöntemi:** Daha karmaşık bir yöntemdir, ancak daha hassas sonuçlar verebilir.\n*   **Müller Yöntemi:**  Regula Falsi yöntemine benzer, ancak daha karmaşık bir iterasyon süreci gerektirir.\n\n**3. Yöntemlerin Detaylı Açıklaması ve Karşılaştırması**\n\n*   **Secant Yöntemi:**\n    *   Denklemi şu şekilde yazabiliriz: x² = 2\n    *   x'i bulmak için her iki tarafın karekökünü alalım: x = √2\n    *   Bu nedenle, x = √2 (pozitif kök)\n    *   Bu yöntemin iterasyon sayısı, genellikle 10-20 arasında değişebilir.\n\n*   **Regula Falsi Yöntemi:**\n    *   Denklemi şu şekilde yazabiliriz: x² - 2 = 0\n    *   Bu denklemi çözmek için, x = √2 ve -√2'yi buluruz.\n    *   Regula Falsi yöntemi, bir sayıya yakın bir değer bulmak için, bir sayıya yakın bir değerle denklemi çarparak ve bu çarpanları bularak çözüme ulaşırız.\n    *   Bu yöntemde, iterasyon sayısı genellikle 100-200 arasında değişebilir.\n\n*   **Müller Yöntemi:**\n    *   Denklemi şu şekilde yazabiliriz: x² - 2 = 0\n    *   Müller Yöntemi'nde, bir iterasyonla başlayıp, denklemin iki terimini (x² ve -2)  çarpıp, bu çarpımın sonucu ile  x'i buluruz.\n    *   Bu yöntemde, iterasyon sayısı genellikle 100-200 arasında değişebilir.\n\n**4. Karşılaştırma ve Sonuç**\n\nBu soruyu çözmek için, her yöntemin iterasyon sayısını ve sonuçlarını karşılaştıralım:\n\n| Yöntem        | Iterasyon Sayısı (Yaklaşık) |\n| -------------- | -------------------------- |\n| Secant        | 10-20                       |\n| Regula Falsi   | 100-200                       |\n| Müller         | 100-200                       |\n\nMüller Yöntemi, Secant ve Regula Falsi yöntemlerine göre genellikle daha fazla iterasyon gerektirebilir.  Bu nedenle, bu sorunun çözümü için **Müller Yöntemi**'ni tercih etmemiz daha doğru olacaktır.\n\n**Sonuç:**\n\nx0 = 1, x1 = 2, x2 = 2,  Müller Yöntemi ile 10^-6 toleransla bulunacak x = 1.41421356...\n\nSONUÇ: 1.41421356...",
+      "sayilar": [
+        1.41421356
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 1,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "kök (Secant)",
+        "tip": "sayi",
+        "durum": "dogru",
+        "havuzdan": true
+      },
+      {
+        "sik": "b",
+        "ad": "kök (Regula Falsi)",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "c",
+        "ad": "kök (Müller)",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1494,
+    "tepe_vram_mib": 2443,
+    "eklenen_vram_mib": 949,
+    "tepe_ram_rss_mib": 1005.0,
+    "tepe_ram_uss_mib": 804.1,
+    "ornek_sayisi": 27,
+    "sure_sn": 8.73,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

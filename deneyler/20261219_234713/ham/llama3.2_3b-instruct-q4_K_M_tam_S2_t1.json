@@ -1,0 +1,77 @@
+{
+  "soru": {
+    "id": "S2",
+    "konu": "sabit_nokta",
+    "turler": [
+      "hata_teshisi",
+      "coklu"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "deger": "yakinsamaz",
+        "anahtar_noktalar": [
+          "g'(x) = 2x",
+          "|g'(2)| = 4 > 1",
+          "ıraksar"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "sabit nokta",
+        "tip": "sayi",
+        "deger": 2.0,
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik kök x = 2; yakınsama |g'(x*)| ile"
+  },
+  "kayit": {
+    "hata": "SyntaxError: duplicate argument 'x' in function definition (<lambdifygenerated-63>, line 1)",
+    "iz": "Traceback (most recent call last):\n  File \"C:\\Projeler\\llm-sayisal\\experiments\\deney.py\", line 150, in calistir\n    kagit, mesaj, kayit = coz(soru[\"soru\"], model, log_klasoru=ham, rag=True)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projeler\\llm-sayisal\\pipeline\\solve.py\", line 39, in coz\n    return _coz(soru, model, kayit, rag)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projeler\\llm-sayisal\\pipeline\\solve.py\", line 187, in _coz\n    siklar, model_formulleri = _coklu_coz(*bolum, tur, model, kayit)\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projeler\\llm-sayisal\\pipeline\\solve.py\", line 147, in _coklu_coz\n    sik = COZUCULER[tur](tolerans_duzelt(form, ss, kayit), ss, etiket=etiket)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projeler\\llm-sayisal\\pipeline\\solvers.py\", line 345, in sabit_nokta_coz\n    J = jakobiyen_sonsuz_normu(ifadeler, adlar)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projeler\\llm-sayisal\\numerics\\expr.py\", line 146, in jakobiyen_sonsuz_normu\n    satirlar = [sp.lambdify(semboller, sum(sp.Abs(J[i, j]) for j in range(J.cols)), modules=\"math\")\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projeler\\llm-sayisal\\.venv\\Lib\\site-packages\\sympy\\utilities\\lambdify.py\", line 919, in lambdify\n    c = compile(funcstr, filename, 'exec')\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<lambdifygenerated-63>\", line 1\nSyntaxError: duplicate argument 'x' in function definition\n",
+    "_sinif_turu": null
+  },
+  "cevap": {},
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "yok"
+      },
+      {
+        "sik": "b",
+        "ad": "sabit nokta",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1491,
+    "tepe_vram_mib": 3998,
+    "eklenen_vram_mib": 2507,
+    "tepe_ram_rss_mib": 1069.2,
+    "tepe_ram_uss_mib": 869.0,
+    "ornek_sayisi": 19,
+    "sure_sn": 6.28,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

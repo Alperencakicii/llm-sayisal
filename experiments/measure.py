@@ -18,13 +18,16 @@ MIB = 2 ** 20
 
 
 def vram_kullanimi_mib() -> int:
-    """Ekran kartında o an kullanılan toplam bellek (MiB)."""
-    cikti = subprocess.check_output(
-        ["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
-        text=True,
-        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),  # Windows'ta pencere açma
-    )
-    return int(cikti.strip().splitlines()[0])
+    """Ekran kartında o an kullanılan toplam bellek (MiB). nvidia-smi yoksa 0 döner (ölçüm yapılamadı)."""
+    try:
+        cikti = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
+            text=True,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),  # Windows'ta pencere açma
+        )
+        return int(cikti.strip().splitlines()[0])
+    except (OSError, subprocess.CalledProcessError, ValueError, IndexError):
+        return 0
 
 
 def ilgili_surecler() -> list:

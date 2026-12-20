@@ -1,0 +1,162 @@
+{
+  "zaman": "2026-12-20T19:31:31",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "x^2 - 2 = 0 denkleminin pozitif kökünü (a) x0 = 1, x1 = 2 başlangıç değerleriyle Secant, (b) [1, 2] aralığında Regula Falsi, (c) x0 = 0, x1 = 1, x2 = 2 değerleriyle Müller yöntemiyle 10^-6 toleransla bulunuz. Yöntemleri iterasyon sayısı bakımından karşılaştırınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kok_bulma",
+        "ozet": "x^2 - 2 = 0 denkleminin pozitif kökünü bulmak",
+        "verilenler": [],
+        "istenen": "Denkleminin pozitif kökünü bulan iki farklı yöntemle 10^-6 toleransla bulan iterasyon sayısını karşılaştırın."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"soru_turu\": \"kok_bulma\", \"ozet\": \"x^2 - 2 = 0 denkleminin pozitif kökünü bulmak\", \"verilenler\": [], \"istenen\": \"Denkleminin pozitif kökünü bulan iki farklı yöntemle 10^-6 toleransla bulan iterasyon sayısını karşılaştırın.\"}",
+      "yukleme_sn": 0.006106,
+      "uretim_sn": 1.032269,
+      "girdi_token": 446,
+      "cikti_token": 83,
+      "sure_sn": 1.309
+    },
+    {
+      "asama": "konu_formu:kok_bulma",
+      "cevap": {
+        "yontem": "secant",
+        "fonksiyon": "x^2 - 2 = 0",
+        "aralik": [
+          1,
+          2
+        ],
+        "baslangic_degerleri": [
+          1,
+          2
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"yontem\": \"secant\", \"fonksiyon\": \"x^2 - 2 = 0\", \"aralik\": [1, 2], \"baslangic_degerleri\": [1, 2], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0054852,
+      "uretim_sn": 0.975096,
+      "girdi_token": 298,
+      "cikti_token": 69,
+      "sure_sn": 1.174
+    },
+    {
+      "asama": "konu_formu:kok_bulma:a",
+      "alt_soru": "x^2 - 2 = 0 denkleminin pozitif kökünü x0 = 1, x1 = 2 başlangıç değerleriyle Secant 10^-6 toleransla hesaplayınız.",
+      "cevap": {
+        "yontem": "secant",
+        "fonksiyon": "x^2 - 2 = 0",
+        "aralik": [
+          1,
+          2
+        ],
+        "baslangic_degerleri": [
+          1,
+          2
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"yontem\": \"secant\", \"fonksiyon\": \"x^2 - 2 = 0\", \"aralik\": [1, 2], \"baslangic_degerleri\": [1, 2], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0073453,
+      "uretim_sn": 0.869177,
+      "girdi_token": 236,
+      "cikti_token": 68,
+      "sure_sn": 0.924
+    },
+    {
+      "asama": "konu_formu:kok_bulma:b",
+      "alt_soru": "x^2 - 2 = 0 denkleminin pozitif kökünü [1, 2] aralığında Regula Falsi 10^-6 toleransla hesaplayınız.",
+      "cevap": {
+        "yontem": "regula_falsi",
+        "fonksiyon": "x^2 - 2",
+        "aralik": [
+          1,
+          2
+        ],
+        "baslangic_degerleri": [
+          1,
+          2
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"yontem\": \"regula_falsi\", \"fonksiyon\": \"x^2 - 2\", \"aralik\": [1, 2], \"baslangic_degerleri\": [1, 2], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0055515,
+      "uretim_sn": 0.892919,
+      "girdi_token": 232,
+      "cikti_token": 68,
+      "sure_sn": 0.962
+    },
+    {
+      "asama": "konu_formu:kok_bulma:c",
+      "alt_soru": "x^2 - 2 = 0 denkleminin pozitif kökünü x0 = 0, x1 = 1, x2 = 2 değerleriyle Müller yöntemiyle 10^-6 toleransla bulunuz. Yöntemleri iterasyon sayısı bakımından karşılaştırınız.",
+      "cevap": {
+        "yontem": "muller",
+        "fonksiyon": "x^2 - 2",
+        "aralik": [
+          0,
+          2
+        ],
+        "baslangic_degerleri": [
+          0,
+          1,
+          2
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"yontem\": \"muller\", \"fonksiyon\": \"x^2 - 2\", \"aralik\": [0, 2], \"baslangic_degerleri\": [0, 1, 2], \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0056425,
+      "uretim_sn": 0.896278,
+      "girdi_token": 253,
+      "cikti_token": 69,
+      "sure_sn": 1.003
+    }
+  ],
+  "konu_model": "kok_bulma",
+  "konu": "kok_bulma",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "hesap",
+      "metin": "x0 = 1, x1 = 2 başlangıç değerleriyle Secant,"
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "[1, 2] aralığında Regula Falsi,"
+    },
+    {
+      "etiket": "c",
+      "tur": "hesap",
+      "metin": "x0 = 0, x1 = 1, x2 = 2 değerleriyle Müller yöntemiyle 10^-6 toleransla bulunuz. Yöntemleri iterasyon sayısı bakımından karşılaştırınız."
+    }
+  ],
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-06 (soru metninden)",
+    "tolerans 0.0001 → 1e-06 (soru metninden)",
+    "tolerans 0.0001 → 1e-06 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Kök:</b> x ≈ 1.414213562",
+      "<b>Kök:</b> x ≈ 1.4142135",
+      "<b>Kök:</b> x ≈ 1.414213562"
+    ]
+  }
+}

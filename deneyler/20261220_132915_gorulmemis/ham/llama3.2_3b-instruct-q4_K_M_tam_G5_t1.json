@@ -1,0 +1,129 @@
+{
+  "soru": {
+    "id": "G5",
+    "konu": "kok_bulma",
+    "turler": [
+      "sozel"
+    ],
+    "istenen_yontem": "bisection",
+    "soru": "Bir şirketin kârı K(q) = −q^3 + 6q^2 + 15q − 40 (bin TL) bağıntısıyla veriliyor; q üretim miktarıdır (bin adet). Kârın sıfır olduğu başa baş üretim miktarını, 1 ile 3 bin adet arasında ikiye bölme yöntemiyle 0,001 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "başa baş q",
+        "tip": "sayi",
+        "deger": 1.7773690890817564,
+        "mutlak_tol": 0.001,
+        "aciklama": "bin adet"
+      }
+    ],
+    "referans_yontemi": "200 adımlık sıkı bisection; çapraz kontrol numpy.roots"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:33:55",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "Bir şirketin kârı K(q) = −q^3 + 6q^2 + 15q − 40 (bin TL) bağıntısıyla veriliyor; q üretim miktarıdır (bin adet). Kârın sıfır olduğu başa baş üretim miktarını, 1 ile 3 bin adet arasında ikiye bölme yöntemiyle 0,001 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kavram_aciklama",
+          "ozet": "Kârın sıfır olduğu başa baş üretim miktarını bulmak için ikiye bölme yöntemiyle 0,001 toleransla tìmujemy.",
+          "verilenler": [],
+          "istenen": "Kârın sıfır olduğu başa baş üretim miktarı."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.242,
+        "ham_cevap": "{\"soru_turu\": \"kavram_aciklama\", \"ozet\": \"Kârın sıfır olduğu başa baş üretim miktarını bulmak için ikiye bölme yöntemiyle 0,001 toleransla tìmujemy.\", \"verilenler\": [], \"istenen\": \"Kârın sıfır olduğu başa baş üretim miktarı.\"}",
+        "yukleme_sn": 0.0054858,
+        "uretim_sn": 0.973718,
+        "girdi_token": 423,
+        "cikti_token": 80
+      },
+      {
+        "asama": "konu_formu:kok_bulma",
+        "cevap": {
+          "yontem": "bisection",
+          "fonksiyon": "K(q) = -q^3 + 6q^2 + 15q - 40",
+          "aralik": [
+            1,
+            3
+          ],
+          "baslangic_degerleri": [
+            2,
+            2.5
+          ],
+          "tolerans": 0.001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.222,
+        "ham_cevap": "{\"yontem\": \"bisection\", \"fonksiyon\": \"K(q) = -q^3 + 6q^2 + 15q - 40\", \"aralik\": [1, 3], \"baslangic_degerleri\": [2, 2.5], \"tolerans\": 0.001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0051108,
+        "uretim_sn": 1.077822,
+        "girdi_token": 275,
+        "cikti_token": 82
+      }
+    ],
+    "konu_model": "kavram_aciklama",
+    "konu": "kok_bulma",
+    "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Kök bulma' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'kok_bulma' olarak düzeltti.",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Kök:</b> q ≈ 1.77734375"
+      ]
+    },
+    "_sinif_turu": "kok_bulma"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Kök: q ≈ 1.77734375 İfade çözümleme 'K(q) = -q^3 + 6q^2 + 15q - 40' → -q**3 + 6*q**2 + 15*q - 40 Kaynak kontrolü [2.5] soruda yok → yok sayıldı f(a)·f(b) < 0  [1, 3] -20 · 32 Durma nedeni: 9. iterasyonda |f(c)| = 6.804e-04 < tol = 0.001. Artık: |f(1.7773438)| = 0.00068;  9 iterasyon, 11 fonksiyon değerlendirmesi.",
+      "sayilar": [
+        1.77734375
+      ]
+    },
+    "-": {
+      "metin": "Kök: q ≈ 1.77734375 İfade çözümleme 'K(q) = -q^3 + 6q^2 + 15q - 40' → -q**3 + 6*q**2 + 15*q - 40 Kaynak kontrolü [2.5] soruda yok → yok sayıldı f(a)·f(b) < 0  [1, 3] -20 · 32 Durma nedeni: 9. iterasyonda |f(c)| = 6.804e-04 < tol = 0.001. Artık: |f(1.7773438)| = 0.00068;  9 iterasyon, 11 fonksiyon değerlendirmesi.",
+      "sayilar": [
+        1.77734375
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "başa baş q",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1407,
+    "tepe_vram_mib": 3937,
+    "eklenen_vram_mib": 2530,
+    "tepe_ram_rss_mib": 1113.6,
+    "tepe_ram_uss_mib": 914.5,
+    "ornek_sayisi": 16,
+    "sure_sn": 4.99,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

@@ -1,0 +1,201 @@
+{
+  "soru": {
+    "id": "G14",
+    "konu": "turev",
+    "turler": [
+      "sozel",
+      "coklu"
+    ],
+    "istenen_yontem": "merkezi_fark, geri_fark",
+    "soru": "Bir ısıl deneyde ölçülen sıcaklıklar şöyledir. Zaman (dk): 0, 2, 4, 6, 8. Sıcaklık (°C): 20,0; 26,4; 31,2; 34,8; 37,1. (a) 4. dakikadaki sıcaklık değişim hızını merkezi farkla, (b) 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "dT/dt (4) merkezi",
+        "tip": "sayi",
+        "deger": 2.0999999999999996,
+        "mutlak_tol": 5e-05,
+        "aciklama": "°C/dk"
+      },
+      {
+        "sik": "b",
+        "ad": "dT/dt (8) geri",
+        "tip": "sayi",
+        "deger": 1.1500000000000021,
+        "mutlak_tol": 5e-05,
+        "aciklama": "°C/dk"
+      }
+    ],
+    "referans_yontemi": "fark formülleri tablo değerleriyle doğrudan"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:32:52",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "Bir ısıl deneyde ölçülen sıcaklıklar şöyledir. Zaman (dk): 0, 2, 4, 6, 8. Sıcaklık (°C): 20,0; 26,4; 31,2; 34,8; 37,1. (a) 4. dakikadaki sıcaklık değişim hızını merkezi farkla, (b) 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "Isıl deneyde sıcaklık değişimini analiz ederek, 4. dakikadaki sıcaklık değişim hızını ve 8. dakikadaki sıcaklık değişim hızını hesaplayacağız.",
+          "verilenler": [
+            {
+              "ad": "Sıcaklık (°C)",
+              "deger": "20,0",
+              "birim": "°C"
+            },
+            {
+              "ad": "Sıcaklık (°C)",
+              "deger": "26,4",
+              "birim": "°C"
+            },
+            {
+              "ad": "Sıcaklık (°C)",
+              "deger": "31,2",
+              "birim": "°C"
+            },
+            {
+              "ad": "Sıcaklık (°C)",
+              "deger": "34,8",
+              "birim": "°C"
+            },
+            {
+              "ad": "Sıcaklık (°C)",
+              "deger": "37,1",
+              "birim": "°C"
+            }
+          ],
+          "istenen": "4. dakikadaki sıcaklık değişim hızını merkezi farkla, 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 2.474,
+        "ham_cevap": "{\n\"soru_turu\": \"sabit_nokta\",\n\"ozet\": \"Isıl deneyde sıcaklık değişimini analiz ederek, 4. dakikadaki sıcaklık değişim hızını ve 8. dakikadaki sıcaklık değişim hızını hesaplayacağız.\",\n\"verilenler\": [\n    {\"ad\": \"Sıcaklık (°C)\", \"deger\": \"20,0\", \"birim\": \"°C\"},\n    {\"ad\": \"Sıcaklık (°C)\", \"deger\": \"26,4\", \"birim\": \"°C\"},\n    {\"ad\": \"Sıcaklık (°C)\", \"deger\": \"31,2\", \"birim\": \"°C\"},\n    {\"ad\": \"Sıcaklık (°C)\", \"deger\": \"34,8\", \"birim\": \"°C\"},\n    {\"ad\": \"Sıcaklık (°C)\", \"deger\": \"37,1\", \"birim\": \"°C\"}\n],\n\"istenen\": \"4. dakikadaki sıcaklık değişim hızını merkezi farkla, 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız.\"\n}",
+        "yukleme_sn": 0.011352,
+        "uretim_sn": 2.149851,
+        "girdi_token": 447,
+        "cikti_token": 275
+      },
+      {
+        "asama": "konu_formu:turev:a",
+        "alt_soru": "Bir ısıl deneyde ölçülen sıcaklıklar şöyledir. Zaman (dk): 0, 2, 4, 6, 8. Sıcaklık (°C): 20,0; 26,4; 31,2; 34,8; 37,1. 4. dakikadaki sıcaklık değişim hızını merkezi farkla hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "Ortalama sıcaklık",
+          "nokta": 4,
+          "h_degerleri": [
+            26.4,
+            31.2,
+            34.8,
+            37.1
+          ],
+          "fark_turu": "merkezi",
+          "mertebe": 1
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.708,
+        "ham_cevap": "{\n  \"fonksiyon\": \"Ortalama sıcaklık\",\n  \"nokta\": 4,\n  \"h_degerleri\": [26.4, 31.2, 34.8, 37.1],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 1\n}",
+        "yukleme_sn": 0.005577,
+        "uretim_sn": 0.600267,
+        "girdi_token": 251,
+        "cikti_token": 80
+      },
+      {
+        "asama": "konu_formu:turev:b",
+        "alt_soru": "Bir ısıl deneyde ölçülen sıcaklıklar şöyledir. Zaman (dk): 0, 2, 4, 6, 8. Sıcaklık (°C): 20,0; 26,4; 31,2; 34,8; 37,1. 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "geri_fark",
+          "nokta": 6,
+          "h_degerleri": [
+            26.4,
+            31.2,
+            34.8,
+            37.1
+          ],
+          "fark_turu": "geri",
+          "mertebe": 1
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.697,
+        "ham_cevap": "{\n  \"fonksiyon\": \"geri_fark\",\n  \"nokta\": 6,\n  \"h_degerleri\": [26.4, 31.2, 34.8, 37.1],\n  \"fark_turu\": \"geri\",\n  \"mertebe\": 1\n}",
+        "yukleme_sn": 0.004902,
+        "uretim_sn": 0.592394,
+        "girdi_token": 251,
+        "cikti_token": 79
+      }
+    ],
+    "konu_model": "sabit_nokta",
+    "konu": "turev",
+    "konu_duzeltme": "Dil modeli soruyu 'sabit_nokta' olarak sınıflandırdı; soruda yalnızca 'Sayısal türev' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'turev' olarak düzeltti.",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "hesap",
+        "metin": "4. dakikadaki sıcaklık değişim hızını merkezi farkla,"
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız."
+      }
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> modelin verdiği ifade çözümlenemedi ('Ortalama sıcaklık').",
+        "<b>Çözülemedi:</b> modelin verdiği ifade çözümlenemedi ('geri_fark')."
+      ]
+    },
+    "_sinif_turu": "turev"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözülemedi: modelin verdiği ifade çözümlenemedi ('Ortalama sıcaklık'). İfade çözümleme İzin verilmeyen karakter: 'Ortalama sıcaklık'",
+      "sayilar": []
+    },
+    "b": {
+      "metin": "Çözülemedi: modelin verdiği ifade çözümlenemedi ('geri_fark'). İfade çözümleme İzin verilmeyen isim 'geri_fark': 'geri_fark'",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "dT/dt (4) merkezi",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "dT/dt (8) geri",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1454,
+    "tepe_vram_mib": 2407,
+    "eklenen_vram_mib": 953,
+    "tepe_ram_rss_mib": 1076.2,
+    "tepe_ram_uss_mib": 875.4,
+    "ornek_sayisi": 21,
+    "sure_sn": 6.66,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

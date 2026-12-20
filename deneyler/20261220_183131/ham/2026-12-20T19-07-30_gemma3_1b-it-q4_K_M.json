@@ -1,0 +1,127 @@
+{
+  "zaman": "2026-12-20T19:07:30",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. (a) Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. (b) Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kavram_aciklama",
+        "ozet": "Jacobi yöntemi ile bir sistemin çözümü, denklemleri sırayla uygulayarak çözülür. Bu yöntem, sistemin çözümü için bir iterasyon noktası bulur ve bu noktadan sonra çözüme ulaşılır.",
+        "verilenler": [],
+        "istenen": "Jacobi yöntemiyle sistemin çözümü yakınsar mı?"
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"Jacobi yöntemi ile bir sistemin çözümü, denklemleri sırayla uygulayarak çözülür. Bu yöntem, sistemin çözümü için bir iterasyon noktası bulur ve bu noktadan sonra çözüme ulaşılır.\",\n\"verilenler\": [],\n\"istenen\": \"Jacobi yöntemiyle sistemin çözümü yakınsar mı?\"\n}",
+      "yukleme_sn": 0.0062146,
+      "uretim_sn": 0.866012,
+      "girdi_token": 424,
+      "cikti_token": 102,
+      "sure_sn": 1.191
+    },
+    {
+      "asama": "konu_formu:dogrusal_sistem:a",
+      "alt_soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. 10^-5 toleransla",
+      "cevap": {
+        "yontem": "belirtilmemis",
+        "A": [
+          [
+            3
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "b": [
+          3,
+          1,
+          0
+        ],
+        "baslangic": [
+          0,
+          0,
+          0
+        ],
+        "omega": 0,
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"A\": [\n    [3],\n    [1],\n    [0]\n  ],\n  \"b\": [\n    3,\n    1,\n    0\n  ],\n  \"baslangic\": [\n    0,\n    0,\n    0\n  ],\n  \"omega\": 0,\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0060117,
+      "uretim_sn": 1.001519,
+      "girdi_token": 254,
+      "cikti_token": 117,
+      "sure_sn": 1.108
+    },
+    {
+      "asama": "konu_formu:dogrusal_sistem:b",
+      "alt_soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+      "cevap": {
+        "yontem": "belirtilmemis",
+        "A": [
+          [
+            3
+          ],
+          [
+            1
+          ]
+        ],
+        "b": [
+          3,
+          1
+        ],
+        "baslangic": [
+          2,
+          0
+        ],
+        "omega": 0,
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"A\": [\n    [3],\n    [1]\n  ],\n  \"b\": [\n    3,\n    1\n  ],\n  \"baslangic\": [\n    2,\n    0\n  ],\n  \"omega\": 0,\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0051006,
+      "uretim_sn": 0.975014,
+      "girdi_token": 245,
+      "cikti_token": 104,
+      "sure_sn": 1.08
+    }
+  ],
+  "konu_model": "kavram_aciklama",
+  "konu": "dogrusal_sistem",
+  "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Doğrusal sistem' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'dogrusal_sistem' olarak düzeltti.",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "karar",
+      "metin": "Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz."
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz."
+    }
+  ],
+  "form_duzeltmeleri": [
+    "tolerans 0.0001 → 1e-05 (soru metninden)",
+    "tolerans 0.0001 → 1e-05 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Karar: Hayır, yakınsamaz.</b> Gerekçe: 31. iterasyonda değerler çok büyüdü: yöntem ıraksıyor. Uyarı: A kesin köşegen baskın değil (satır [1, 2]); yakınsama garanti değil. Uyarı: İterasyon matrisinin spektral yarıçapı ρ = 2.449 ≥ 1: yöntem yakınsamaz.",
+      "<b>Çözüm:</b> x ≈ 1.000003572,  y ≈ 0.9999964278"
+    ]
+  }
+}

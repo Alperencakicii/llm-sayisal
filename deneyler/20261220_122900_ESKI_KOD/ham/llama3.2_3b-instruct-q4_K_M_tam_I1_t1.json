@@ -1,0 +1,136 @@
+{
+  "soru": {
+    "id": "I1",
+    "konu": "integral",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "trapez_bilesik",
+    "soru": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alarak hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "I(n=4)",
+        "tip": "sayi",
+        "deger": 0.7429840978003812,
+        "mutlak_tol": 5e-05,
+        "aciklama": "bileşik trapez, h = 0.25"
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile doğrudan; çapraz kontrol: n büyükken √π/2·erf(1)"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T12:33:44",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alarak hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "integral",
+          "ozet": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini hesaplamak",
+          "verilenler": [
+            {
+              "ad": "n",
+              "deger": "4",
+              "birim": ""
+            },
+            {
+              "ad": "aralik",
+              "deger": "[0, 1]",
+              "birim": ""
+            }
+          ],
+          "istenen": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini hesaplayınız."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.857,
+        "ham_cevap": "{\"soru_turu\": \"integral\", \"ozet\": \"f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini hesaplamak\", \"verilenler\": [{\"ad\": \"n\", \"deger\": \"4\", \"birim\": \"\"}, {\"ad\": \"aralik\", \"deger\": \"[0, 1]\", \"birim\": \"\"}], \"istenen\": \"f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini hesaplayınız.\"}",
+        "yukleme_sn": 0.005275,
+        "uretim_sn": 1.591351,
+        "girdi_token": 382,
+        "cikti_token": 129
+      },
+      {
+        "asama": "konu_formu:integral",
+        "cevap": {
+          "yontem": "trapez_bilesik",
+          "fonksiyon": "e^(-x^2)",
+          "alt_sinir": 0,
+          "ust_sinir": 1,
+          "n_degerleri": [
+            4
+          ]
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 0.834,
+        "ham_cevap": "{\"yontem\": \"trapez_bilesik\", \"fonksiyon\": \"e^(-x^2)\", \"alt_sinir\": 0, \"ust_sinir\": 1, \"n_degerleri\": [4]}",
+        "yukleme_sn": 0.0394547,
+        "uretim_sn": 0.65061,
+        "girdi_token": 228,
+        "cikti_token": 51
+      }
+    ],
+    "konu_model": "integral",
+    "konu": "integral",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>n = 4:</b> 0.7429840978"
+      ]
+    },
+    "_sinif_turu": "integral"
+  },
+  "cevap": {
+    "a": {
+      "metin": "n = 4: 0.7429840978 İfade çözümleme 'e^(-x^2)' → exp(-x**2) Kaynak kontrolü sınırlar [0, 1], n = [4] Bağımsız kontrol (sembolik integral): 0.7468241328;  en büyük n için gerçek hata 0.00384.",
+      "sayilar": [
+        4.0,
+        0.7429840978
+      ]
+    },
+    "-": {
+      "metin": "n = 4: 0.7429840978 İfade çözümleme 'e^(-x^2)' → exp(-x**2) Kaynak kontrolü sınırlar [0, 1], n = [4] Bağımsız kontrol (sembolik integral): 0.7468241328;  en büyük n için gerçek hata 0.00384.",
+      "sayilar": [
+        4.0,
+        0.7429840978
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "I(n=4)",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1138,
+    "tepe_vram_mib": 3668,
+    "eklenen_vram_mib": 2530,
+    "tepe_ram_rss_mib": 1114.8,
+    "tepe_ram_uss_mib": 916.1,
+    "ornek_sayisi": 17,
+    "sure_sn": 5.55,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

@@ -1,0 +1,134 @@
+{
+  "zaman": "2026-12-20T19:30:02",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için (a) basit trapez, (b) n = 4 ile bileşik trapez, (c) n = 8 ile bileşik trapez sonuçlarını hesaplayınız. (d) Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "integral",
+        "ozet": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali",
+        "verilenler": [
+          {
+            "ad": "n",
+            "deger": "4",
+            "birim": ""
+          },
+          {
+            "ad": "n",
+            "deger": "8",
+            "birim": ""
+          }
+        ],
+        "istenen": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali hesaplayınız."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"soru_turu\": \"integral\", \"ozet\": \"f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali\", \"verilenler\": [{\"ad\": \"n\", \"deger\": \"4\", \"birim\": \"\"}, {\"ad\": \"n\", \"deger\": \"8\", \"birim\": \"\"}], \"istenen\": \"f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali hesaplayınız.\"}",
+      "yukleme_sn": 0.0066032,
+      "uretim_sn": 1.721785,
+      "girdi_token": 443,
+      "cikti_token": 112,
+      "sure_sn": 1.996
+    },
+    {
+      "asama": "konu_formu:integral:a",
+      "alt_soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için basit trapez hesaplayınız.",
+      "cevap": {
+        "yontem": "trapez_basit",
+        "fonksiyon": "sin(x)",
+        "alt_sinir": 0,
+        "ust_sinir": 3.14159,
+        "n_degerleri": [
+          100
+        ]
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"yontem\": \"trapez_basit\", \"fonksiyon\": \"sin(x)\", \"alt_sinir\": 0, \"ust_sinir\": 3.14159, \"n_degerleri\": [100]}",
+      "yukleme_sn": 0.0055503,
+      "uretim_sn": 0.629209,
+      "girdi_token": 213,
+      "cikti_token": 50,
+      "sure_sn": 0.758
+    },
+    {
+      "asama": "konu_formu:integral:b",
+      "alt_soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için n = 4 ile bileşik trapez hesaplayınız.",
+      "cevap": {
+        "yontem": "trapez_bilesik",
+        "fonksiyon": "sin(x)",
+        "alt_sinir": 0,
+        "ust_sinir": 3.14159,
+        "n_degerleri": [
+          4
+        ]
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"yontem\": \"trapez_bilesik\", \"fonksiyon\": \"sin(x)\", \"alt_sinir\": 0, \"ust_sinir\": 3.14159, \"n_degerleri\": [4]}",
+      "yukleme_sn": 0.0072348,
+      "uretim_sn": 0.610113,
+      "girdi_token": 220,
+      "cikti_token": 50,
+      "sure_sn": 0.712
+    },
+    {
+      "asama": "konu_formu:integral:c",
+      "alt_soru": "f(x) = sin(x) fonksiyonunun [0, π] aralığındaki integrali için n = 8 ile bileşik trapez sonuçlarını hesaplayınız.",
+      "cevap": {
+        "yontem": "trapez_bilesik",
+        "fonksiyon": "sin(x)",
+        "alt_sinir": 0,
+        "ust_sinir": 3.14159,
+        "n_degerleri": [
+          8
+        ]
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"yontem\": \"trapez_bilesik\", \"fonksiyon\": \"sin(x)\", \"alt_sinir\": 0, \"ust_sinir\": 3.14159, \"n_degerleri\": [8]}",
+      "yukleme_sn": 0.0063431,
+      "uretim_sn": 0.629656,
+      "girdi_token": 222,
+      "cikti_token": 50,
+      "sure_sn": 0.692
+    }
+  ],
+  "konu_model": "integral",
+  "konu": "integral",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "hesap",
+      "metin": "basit trapez,"
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "n = 4 ile bileşik trapez,"
+    },
+    {
+      "etiket": "c",
+      "tur": "hesap",
+      "metin": "n = 8 ile bileşik trapez sonuçlarını hesaplayınız."
+    },
+    {
+      "etiket": "d",
+      "tur": "analiz",
+      "metin": "Gerçek değer 2 olduğuna göre basit trapezin neden bu kadar kötü sonuç verdiğini ve n iki katına çıkınca hatanın yaklaşık kaç kat azaldığını açıklayınız."
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>n = 1:</b> 1.923670694e-16",
+      "<b>n = 4:</b> 1.896118898",
+      "<b>n = 8:</b> 1.974231602",
+      "<b>Mutlak hatalar:</b> n = 1: 2,  n = 4: 0.1039,  n = 8: 0.02577;  n 4 → 8: hata yaklaşık 4 kat azalır"
+    ]
+  }
+}

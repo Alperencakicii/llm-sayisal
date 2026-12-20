@@ -1,0 +1,69 @@
+{
+  "zaman": "2026-12-19T15:09:44",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "sabit_nokta",
+        "ozet": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.",
+        "verilenler": [
+          {
+            "ad": "x",
+            "deger": "0",
+            "birim": ""
+          },
+          {
+            "ad": "y",
+            "deger": "0",
+            "birim": ""
+          }
+        ],
+        "istenen": "x ve y değerlerini 10^-5 toleransla bulun"
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 2.005,
+      "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.\",\n  \"verilenler\": [\n    {\"ad\": \"x\", \"deger\": \"0\", \"birim\": \"\"},\n    {\"ad\": \"y\", \"deger\": \"0\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"x ve y değerlerini 10^-5 toleransla bulun\"\n}",
+      "yukleme_sn": 0.0054187,
+      "uretim_sn": 1.925467,
+      "girdi_token": 491,
+      "cikti_token": 215
+    },
+    {
+      "asama": "konu_formu:sabit_nokta",
+      "cevap": {
+        "denklemler": [
+          "x = (x² + y² + 8)/10",
+          "y = (x·y² + x + 8)/10"
+        ],
+        "baslangic": [
+          0,
+          0
+        ],
+        "tolerans": 1e-05,
+        "max_iter": 100
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.771,
+      "ham_cevap": "{\n  \"denklemler\": [\n    \"x = (x² + y² + 8)/10\",\n    \"y = (x·y² + x + 8)/10\"\n  ],\n  \"baslangic\": [0, 0],\n  \"tolerans\": 1e-5,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0058089,
+      "uretim_sn": 0.692649,
+      "girdi_token": 307,
+      "cikti_token": 82
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> iterasyon fonksiyonu çözümlenemedi (İzin verilmeyen karakter: ' (x² + y² + 8)/10')."
+    ]
+  }
+}

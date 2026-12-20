@@ -1,0 +1,34 @@
+{
+  "zaman": "2026-12-20T19:20:06",
+  "kosul": "yalin",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 25.387,
+      "ham_cevap": "Bu soruyu çözmek için, ilk olarak x ve y değişkenlerini 10^-5 toleransla sabit nokta iterasyonuna uygulayacağız.\n\n1. **Sabit Nokta Iterasyonu**: \n   - **Adım 1**: X ve Y değişkenlerini 10^-5 toleransla sabit nokta iterasyonuna uygulayalım.\n     - X = (x^2 + y^2 + 8)/10\n     - Y = (x·y^2 + x + 8)/10\n\n   - **Adım 2**: X ve Y değişkenlerini 10^-5 toleransla sabit nokta iterasyonuna uygulayalım.\n     - X = (X^2 + Y^2 + 8)/10\n     - Y = (X·Y^2 + X + 8)/10\n\n   - **Adım 3**: X ve Y değişkenlerini 10^-5 toleransla sabit nokta iterasyonuna uygulayalım.\n     - X = (X^2 + Y^2 + 8)/10\n     - Y = (X·Y^2 + X + 8)/10\n\n2. **Iterasyon**: \n   - **Iterasyon 1**:\n     - X = (X^2 + Y^2 + 8)/10\n     - Y = (X·Y^2 + X + 8)/10\n     - X0 = 0\n     - Y0 = 0\n\n   - **Iterasyon 2**:\n     - X = (X^2 + Y^2 + 8)/10\n     - Y = (X·Y^2 + X + 8)/10\n     - X1 = (0^2 + 0^2 + 8)/10 = 0.8\n     - Y1 = (0·0^2 + 0 + 8)/10 = 0.8\n\n   - **Iterasyon 3**:\n     - X = (X^2 + Y^2 + 8)/10\n     - Y = (X·Y^2 + X + 8)/10\n     - X2 = (0.8^2 + 0.8^2 + 8)/10 = 1.344\n     - Y2 = (0.8·0.8^2 + 0.8 + 8)/10 = 1.344\n\n   - **Iterasyon 4**:\n     - X = (X^2 + Y^2 + 8)/10\n     - Y = (X·Y^2 + X + 8)/10\n     - X3 = (1.344^2 + 1.344^2 + 8)/10 = 2.599\n     - Y3 = (1.344·1.344^2 + 1.344 + 8)/10 = 2.599\n\n   - **Iterasyon 5**:\n     - X = (X^2 + Y^2 + 8)/10\n     - Y = (X·Y^2 + X + 8)/10\n     - X4 = (2.599^2 + 2.599^2 + 8)/10 = 6.999\n     - Y4 = (2.599·2.599^2 + 2.599 + 8)/10 = 6.999\n\n   - **Iterasyon 6**:\n     - X = (X^2 + Y^2 + 8)/10\n     - Y = (X·Y^2 + X + 8)/10\n     - X5 = (6.999^2 + 6.999^2 + 8)/10 = 15.999\n     - Y5 = (6.999·6.999^2 + 6.999 + 8)/10 = 15.999\n\n   - **Iterasyon 7**:\n     - X = (X^2 + Y^2 + 8)/10\n     - Y = (X·Y^2 + X + 8)/10\n     - X6 = (15.999^2 + 15.999^2 + 8)/10 = 31.999\n     - Y6 = (15.999·15.999^2 + 15.999 + 8)/10 = 31.999\n\n   - **Iterasyon 8**:\n     - X = (X^2 + Y^2 + 8)/10\n     - Y = (X·Y^2 + X + 8)/10\n     - X7 = (31.999^2 + 31.999^2 + 8)/10 = 63.999\n     - Y7 = (31.999·31.999^2 + 31.999 + 8)/10 = 63.999\n\n   - **Iterasyon 9**:\n     - X = (X^2 + Y^2 + 8)/10\n     - Y = (X·Y^2 + X + 8)/10\n     - X8 = (63.999^2 + 63.999^2 + 8)/10 = 127.999\n     - Y8 = (63.999·63.999^2 + 63.999 + 8)/10 = 127.999\n\n   - **Iterasyon 10**:\n     - X = (X^2 + Y^2 + 8)/10\n     - Y = (X·Y^2 + X + 8)/10\n     - X9 = (127.999^2 + 127.999^2 + 8)/10 = 255.999\n     - Y9 = (127.999·127.999^2 + 127.999 + 8)/10 = 255.999\n\n   - **Iterasyon 11**:\n     - X = (X^2 + Y^2 + 8)/10\n     - Y = (X·Y^2 + X + 8)/10\n     - X10 = (255.999^2 + 255.999^2 + 8)/10 = 511.999\n     - Y10 = (255.999·255.999^2 + 255.999 + 8)/10 = 511.999\n\n   - **Iterasyon 12**:\n     - X = (X^2 + Y^2 + 8)/10\n     - Y = (X·Y^2 + X + 8)/10\n     - X11 = (511.999^2 + 511.999^2 + 8)/10 = 1023.999\n     - Y11 = (511.999·511.999^2 + 511.999 + 8)/10 = 1023.999\n\n   - **Iterasyon 13**:\n     - X = (X^2 + Y^2 + 8)/10\n     - Y = (X·Y^2 + X + 8)/10\n     - X12 = (1023.999^2 + 1023.999^2 + 8)/10 = 2047.999\n     - Y12 = (1023.999·1023.999^2 + 1023.999 + 8)/10 = 2047.999\n\n   - **Iterasyon 14**:\n     - X = (X^2 + Y^2 + 8)/10\n     - Y = (X·Y^2 + X + 8)/10\n     - X13 = (2047.999^2 + 2047.999^2 + 8)/10 = 4095.999\n     - Y13 = (2047.999·2047.999^2 + 2047.999 + 8)/10 = 4095.999\n\n   - **Iterasyon 15**:\n     - X = (X^2 + Y^2 + 8)/10\n     - Y = (X·Y^2 + X + 8)/10\n     - X14 = (4095.999^2 + 4095.999^2 + 8)/10 = 8191.999\n     - Y14 = (4095.999·4095.999^2 + 4095.999 + 8)/10 = 8191.999\n\n   - **Iterasyon 16**:\n     - X = (X^2 + Y^2 + 8)/10\n     - Y = (X·Y^2 + X + 8)/10\n     - X15 = (8191.999^2 + 8191.999^2 + 8)/10 = 16383.999\n     - Y15 = (8191.999·8191.999^2 + 8191.999 + 8)/10 = 16383.999\n\n   - **Iterasyon 17**:\n     - X = (X^2 + Y^2 + 8)/10\n     - Y = (X·Y^2 + X + 8)/10\n     - X16 = (16383.999^2 + 16383.999^2 + 8)/10 = 32767.999\n     - Y16 = (16383.999·16383.999^2 + 16383.999 + 8)/10 = 32767.999\n\n   - **Iterasyon 18**:",
+      "yukleme_sn": 0.0052147,
+      "uretim_sn": 25.164254,
+      "girdi_token": 262,
+      "cikti_token": 2048
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "",
+    "sayilar": [],
+    "sonuc_satiri_var": false,
+    "yarim_kaldi": true
+  }
+}

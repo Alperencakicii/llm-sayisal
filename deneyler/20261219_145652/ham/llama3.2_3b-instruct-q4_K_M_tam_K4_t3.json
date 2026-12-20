@@ -1,0 +1,139 @@
+{
+  "soru": {
+    "id": "K4",
+    "konu": "kok_bulma",
+    "turler": [
+      "cok_sikli"
+    ],
+    "istenen_yontem": "secant, regula_falsi, muller",
+    "soru": "x^2 - 2 = 0 denkleminin pozitif kökünü (a) x0 = 1, x1 = 2 başlangıç değerleriyle Secant, (b) [1, 2] aralığında Regula Falsi, (c) x0 = 0, x1 = 1, x2 = 2 değerleriyle Müller yöntemiyle 10^-6 toleransla bulunuz. Yöntemleri iterasyon sayısı bakımından karşılaştırınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "kök (Secant)",
+        "tip": "sayi",
+        "deger": 1.4142135623730951,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "kök (Regula Falsi)",
+        "tip": "sayi",
+        "deger": 1.4142135623730951,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      },
+      {
+        "sik": "c",
+        "ad": "kök (Müller)",
+        "tip": "sayi",
+        "deger": 1.4142135623730951,
+        "mutlak_tol": 1e-06,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik √2"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:37:58",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x^2 - 2 = 0 denkleminin pozitif kökünü (a) x0 = 1, x1 = 2 başlangıç değerleriyle Secant, (b) [1, 2] aralığında Regula Falsi, (c) x0 = 0, x1 = 1, x2 = 2 değerleriyle Müller yöntemiyle 10^-6 toleransla bulunuz. Yöntemleri iterasyon sayısı bakımından karşılaştırınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kok_bulma",
+          "ozet": "x^2 - 2 = 0 denkleminin pozitif kökünü bulmak",
+          "verilenler": [],
+          "istenen": "Denkleminin pozitif kökünü bulan iki farklı yöntemle 10^-6 toleransla bulan iterasyon sayısını karşılaştırın."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.169,
+        "ham_cevap": "{\"soru_turu\": \"kok_bulma\", \"ozet\": \"x^2 - 2 = 0 denkleminin pozitif kökünü bulmak\", \"verilenler\": [], \"istenen\": \"Denkleminin pozitif kökünü bulan iki farklı yöntemle 10^-6 toleransla bulan iterasyon sayısını karşılaştırın.\"}",
+        "yukleme_sn": 0.0067876,
+        "uretim_sn": 1.025442,
+        "girdi_token": 446,
+        "cikti_token": 83
+      },
+      {
+        "asama": "konu_formu:kok_bulma",
+        "cevap": {
+          "yontem": "secant",
+          "fonksiyon": "x^2 - 2 = 0",
+          "aralik": [
+            1,
+            2
+          ],
+          "baslangic_degerleri": [
+            1,
+            2
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.008,
+        "ham_cevap": "{\"yontem\": \"secant\", \"fonksiyon\": \"x^2 - 2 = 0\", \"aralik\": [1, 2], \"baslangic_degerleri\": [1, 2], \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0064253,
+        "uretim_sn": 0.91862,
+        "girdi_token": 298,
+        "cikti_token": 69
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Kök:</b> x ≈ 1.414211438"
+      ]
+    },
+    "_sinif_turu": "kok_bulma"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "kök (Secant)",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "kök (Regula Falsi)",
+        "tip": "sayi",
+        "durum": "yok"
+      },
+      {
+        "sik": "c",
+        "ad": "kök (Müller)",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 4043,
+    "tepe_vram_mib": 4043,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 7071.1,
+    "tepe_ram_uss_mib": 6870.9,
+    "ornek_sayisi": 7,
+    "sure_sn": 2.5,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

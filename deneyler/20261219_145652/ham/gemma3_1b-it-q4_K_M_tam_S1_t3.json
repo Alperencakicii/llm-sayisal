@@ -1,0 +1,105 @@
+{
+  "soru": {
+    "id": "S1",
+    "konu": "sabit_nokta",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 alarak 10^-4 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "sabit nokta x*",
+        "tip": "sayi",
+        "deger": 0.7390851332151607,
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "x − cos x = 0 için sıkı bisection; çapraz kontrol cos(x*) = x*"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:20:04",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 alarak 10^-4 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kavram_aciklama",
+          "ozet": "Sabit nokta iterasyonu ile cos(x) denkleminin x0 = 1'e yakın bir çözümü bulmak.",
+          "verilenler": [],
+          "istenen": "cos(x) denkleminin x0 = 1'e yakın bir çözümü bulmak."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.897,
+        "ham_cevap": "{\n  \"soru_turu\": \"kavram_aciklama\",\n  \"ozet\": \"Sabit nokta iterasyonu ile cos(x) denkleminin x0 = 1'e yakın bir çözümü bulmak.\",\n  \"verilenler\": [],\n  \"istenen\": \"cos(x) denkleminin x0 = 1'e yakın bir çözümü bulmak.\"\n}",
+        "yukleme_sn": 0.0053574,
+        "uretim_sn": 0.800242,
+        "girdi_token": 367,
+        "cikti_token": 93
+      },
+      {
+        "asama": "kavram_cevabi",
+        "cevap": "[1] Sabit nokta ve iterasyon fonksiyonu: f(x) = 0 denklemi x = g(x) biçimine getirilir. [2] g(x*) = x* sağlayan x* değerine g'nin sabit noktası denir ve f'nin köküdür. [3] İterasyon x_(n+1) = g(x_n) ile yapılır. [4] Aynı denklem birden çok biçimde x = g(x)'e dönüştürülebilir ve bu düzenlemelerin yakınsama davranışları farklıdır. [5] x0 = 1 alarak 10^-4 toleransla çözünüz.",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.038,
+        "ham_cevap": "[1] Sabit nokta ve iterasyon fonksiyonu: f(x) = 0 denklemi x = g(x) biçimine getirilir. [2] g(x*) = x* sağlayan x* değerine g'nin sabit noktası denir ve f'nin köküdür. [3] İterasyon x_(n+1) = g(x_n) ile yapılır. [4] Aynı denklem birden çok biçimde x = g(x)'e dönüştürülebilir ve bu düzenlemelerin yakınsama davranışları farklıdır. [5] x0 = 1 alarak 10^-4 toleransla çözünüz.",
+        "yukleme_sn": 0.0050654,
+        "uretim_sn": 0.982504,
+        "girdi_token": 329,
+        "cikti_token": 144
+      }
+    ],
+    "rag": [
+      {
+        "kaynak": "Sabit nokta iterasyonu › Sabit nokta ve iterasyon fonksiyonu (sabit_nokta.md)",
+        "puan": 11.142,
+        "kapsama": 0.42
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "[1] Sabit nokta ve iterasyon fonksiyonu: f(x) = 0 denklemi x = g(x) biçimine getirilir. [2] g(x*) = x* sağlayan x* değerine g'nin sabit noktası denir ve f'nin köküdür. [3] İterasyon x_(n+1) = g(x_n) ile yapılır. [4] Aynı denklem birden çok biçimde x = g(x)'e dönüştürülebilir ve bu düzenlemelerin yakınsama davranışları farklıdır. [5] x0 = 1 alarak 10^-4 toleransla çözünüz."
+      ]
+    },
+    "_sinif_turu": "kavram_aciklama"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "sabit nokta x*",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2367,
+    "tepe_vram_mib": 2367,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 1906.7,
+    "tepe_ram_uss_mib": 1688.1,
+    "ornek_sayisi": 7,
+    "sure_sn": 2.08,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

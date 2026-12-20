@@ -1,0 +1,209 @@
+{
+  "soru": {
+    "id": "G15",
+    "konu": "turev",
+    "turler": [
+      "coklu",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "merkezi_fark",
+    "soru": "f(x) = cos(x) fonksiyonunun x = 0,5 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,2 ve (b) h = 0,1 için hesaplayınız. (c) Gerçek değer −cos(0,5) olduğuna göre h yarıya inince hatanın yaklaşık kaç kat azaldığını belirtiniz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "f''(0,5), h=0,2",
+        "tip": "sayi",
+        "deger": -0.8746611842662758,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "f''(0,5), h=0,1",
+        "tip": "sayi",
+        "deger": -0.8768514868182085,
+        "mutlak_tol": 5e-05,
+        "aciklama": ""
+      },
+      {
+        "sik": "c",
+        "ad": "yorum",
+        "tip": "karar",
+        "deger": "hata yaklaşık 4 kat azalır",
+        "anahtar_noktalar": [
+          "kesme hatası O(h²)",
+          "yaklaşık 4 kat"
+        ],
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "ikinci türev merkezi fark formülü doğrudan; gerçek değer −cos(0,5)"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:33:00",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "f(x) = cos(x) fonksiyonunun x = 0,5 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,2 ve (b) h = 0,1 için hesaplayınız. (c) Gerçek değer −cos(0,5) olduğuna göre h yarıya inince hatanın yaklaşık kaç kat azaldığını belirtiniz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kavram_aciklama",
+          "ozet": "Merkezi fark formülü ile fonksiyonun ikinci türelerini hesaplayarak, gerçek değerin −cos(0,5) olduğuna göre h yarıya inince hatanın yaklaşık kaç kat azaldığını bulmak.",
+          "verilenler": [],
+          "istenen": "Merkezi fark formülü ile h = 0,2 ve h = 0,1 için fonksiyonun ikinci türelerini hesaplayınız."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.294,
+        "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"Merkezi fark formülü ile fonksiyonun ikinci türelerini hesaplayarak, gerçek değerin −cos(0,5) olduğuna göre h yarıya inince hatanın yaklaşık kaç kat azaldığını bulmak.\",\n\"verilenler\": [],\n\"istenen\": \"Merkezi fark formülü ile h = 0,2 ve h = 0,1 için fonksiyonun ikinci türelerini hesaplayınız.\"\n}",
+        "yukleme_sn": 0.005668,
+        "uretim_sn": 0.983162,
+        "girdi_token": 419,
+        "cikti_token": 115
+      },
+      {
+        "asama": "konu_formu:turev:a",
+        "alt_soru": "f(x) = cos(x) fonksiyonunun x = 0,5 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,2 hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "cos(x)",
+          "nokta": 0.5,
+          "h_degerleri": [],
+          "fark_turu": "merkezi",
+          "mertebe": 2
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.704,
+        "ham_cevap": "{\n  \"fonksiyon\": \"cos(x)\",\n  \"nokta\": 0.5,\n  \"h_degerleri\": [],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 2\n}",
+        "yukleme_sn": 0.0050538,
+        "uretim_sn": 0.594516,
+        "girdi_token": 200,
+        "cikti_token": 60
+      },
+      {
+        "asama": "konu_formu:turev:b",
+        "alt_soru": "f(x) = cos(x) fonksiyonunun x = 0,5 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 için hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "cos(x)",
+          "nokta": 0.5,
+          "h_degerleri": [
+            0.1
+          ],
+          "fark_turu": "merkezi",
+          "mertebe": 2
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.607,
+        "ham_cevap": "{\n  \"fonksiyon\": \"cos(x)\",\n  \"nokta\": 0.5,\n  \"h_degerleri\": [0.1],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 2\n}",
+        "yukleme_sn": 0.0053946,
+        "uretim_sn": 0.51103,
+        "girdi_token": 201,
+        "cikti_token": 62
+      }
+    ],
+    "konu_model": "kavram_aciklama",
+    "konu": "turev",
+    "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Sayısal türev' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'turev' olarak düzeltti.",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "hesap",
+        "metin": "h = 0,2 ve"
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "h = 0,1 için hesaplayınız."
+      },
+      {
+        "etiket": "c",
+        "tur": "analiz",
+        "metin": "Gerçek değer −cos(0,5) olduğuna göre h yarıya inince hatanın yaklaşık kaç kat azaldığını belirtiniz."
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>h = 0.2:</b> -0.8746611843",
+        "<b>h = 0.1:</b> -0.8768514868",
+        "<b>Mutlak hatalar:</b> h = 0.2: 0.002921,  h = 0.1: 0.0007311;  h 0.2 → 0.1: hata yaklaşık 4 kat azalır"
+      ]
+    },
+    "_sinif_turu": "turev"
+  },
+  "cevap": {
+    "a": {
+      "metin": "h = 0.2: -0.8746611843 İfade çözümleme 'cos(x)' → cos(x) Metinden okundu (kod) h: model [] → soruda yazan [0.2] Formül f''(x) ≈ [f(x-h) - 2f(x) + f(x+h)] / h^2 Bağımsız kontrol (sembolik türev): -0.8775825619;  h = 0.2 için gerçek hata 0.00292. h küçüldükçe kesme hatası azalır; ancak çok küçük h'de yuvarlama hatası (≈ ε/h) büyür.",
+      "sayilar": [
+        0.2,
+        -0.8746611843
+      ]
+    },
+    "b": {
+      "metin": "h = 0.1: -0.8768514868 İfade çözümleme 'cos(x)' → cos(x) Formül f''(x) ≈ [f(x-h) - 2f(x) + f(x+h)] / h^2 Bağımsız kontrol (sembolik türev): -0.8775825619;  h = 0.1 için gerçek hata 0.000731. h küçüldükçe kesme hatası azalır; ancak çok küçük h'de yuvarlama hatası (≈ ε/h) büyür.",
+      "sayilar": [
+        0.1,
+        -0.8768514868
+      ]
+    },
+    "c": {
+      "metin": "Mutlak hatalar: h = 0.2: 0.002921,  h = 0.1: 0.0007311;  h 0.2 → 0.1: hata yaklaşık 4 kat azalır h = 0.2 → 0.1 (adım 2 kat küçüldü): hata 0.00292 → 0.000731, yaklaşık 4 kat azalır; gözlenen mertebe ≈ 2.00. Hata adımın yaklaşık 2. kuvvetiyle azalıyor: kesme hatası O(h²). Yöntemlerin karşılaştırması: (a) h = 0.2 için hesap tablosu: 3 iterasyon, 3 fonksiyon değerlendirmesi;  (b) h = 0.1 için hesap tablosu: 3 iterasyon, 3 fonksiyon değerlendirmesi. Gerçek değer -0.8775825619 (analitik (sembolik) hesap; bağımsız kontrolden)",
+      "sayilar": [
+        0.2,
+        0.002921,
+        0.1,
+        0.0007311,
+        0.2,
+        0.1,
+        4.0
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 3,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "f''(0,5), h=0,2",
+        "tip": "sayi",
+        "durum": "dogru"
+      },
+      {
+        "sik": "b",
+        "ad": "f''(0,5), h=0,1",
+        "tip": "sayi",
+        "durum": "dogru"
+      },
+      {
+        "sik": "c",
+        "ad": "yorum",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1453,
+    "tepe_vram_mib": 2397,
+    "eklenen_vram_mib": 944,
+    "tepe_ram_rss_mib": 1084.1,
+    "tepe_ram_uss_mib": 889.4,
+    "ornek_sayisi": 16,
+    "sure_sn": 5.13,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

@@ -1,0 +1,48 @@
+{
+  "zaman": "2026-12-19T15:39:26",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kavram_aciklama",
+        "ozet": "Hızın farklı zamanlarda farklı yöntemlerle hesaplanması",
+        "verilenler": [
+          {
+            "ad": "t (s)",
+            "deger": "[0, 1, 2, 3, 4]",
+            "birim": ""
+          },
+          {
+            "ad": "x (m)",
+            "deger": "[0, 2.5, 12, 31.5, 64]",
+            "birim": ""
+          }
+        ],
+        "istenen": "Hızın farklı zamanlarda hesaplanması ve sonuçları."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.63,
+      "ham_cevap": "{\"soru_turu\": \"kavram_aciklama\", \"ozet\": \"Hızın farklı zamanlarda farklı yöntemlerle hesaplanması\", \"verilenler\": [{\"ad\": \"t (s)\", \"deger\": \"[0, 1, 2, 3, 4]\", \"birim\": \"\"}, {\"ad\": \"x (m)\", \"deger\": \"[0, 2.5, 12, 31.5, 64]\", \"birim\": \"\"}], \"istenen\": \"Hızın farklı zamanlarda hesaplanması ve sonuçları.\"}",
+      "yukleme_sn": 0.0062789,
+      "uretim_sn": 1.567084,
+      "girdi_token": 446,
+      "cikti_token": 127
+    }
+  ],
+  "rag": [],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Notlarda bu soruyla ilgili bir bölüm bulunamadı.</b>"
+    ]
+  }
+}

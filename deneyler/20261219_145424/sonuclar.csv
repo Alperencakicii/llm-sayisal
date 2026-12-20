@@ -1,0 +1,9 @@
+﻿model,kosul,soru_id,konu,turler,tekrar,dogru,dogru_kalem,toplam_kalem,kalem_durumlari,basarisizlik_turu,duvar_sure_sn,llm_sure_sn,yukleme_sn,uretim_sn,cikti_token,tepe_vram_mib,eklenen_vram_mib,tepe_ram_rss_mib,tepe_ram_uss_mib,sinir_asildi,sinif_turu,cevap_ozeti,ham_kayit
+qwen3:1.7b-q4_K_M,yalin,I1,integral,dogrudan,1,0,0,1,-:yanlis,yanlis_sonuc,9.305,8.851,0.006,8.766,1095,3161,2,991.5,790.5,0,,(a) 0.7423,ham\qwen3_1.7b-q4_K_M_yalin_I1_t1.json
+qwen3:1.7b-q4_K_M,yalin,K1,kok_bulma,dogrudan,1,0,0,1,-:yanlis,yanlis_sonuc,12.855,12.39,0.006,12.275,1506,3140,0,1135.1,934.1,0,,(a) 2.089,ham\qwen3_1.7b-q4_K_M_yalin_K1_t1.json
+qwen3:1.7b-q4_K_M,yalin,K3,kok_bulma,hata_teshisi+cok_sikli,1,0,0,2,a:yok b:yanlis,yanlis_sonuc,10.556,10.069,0.006,9.924,1214,3140,0,1336.8,1135.5,0,,(b) 0.347277,ham\qwen3_1.7b-q4_K_M_yalin_K3_t1.json
+qwen3:1.7b-q4_K_M,yalin,D3,dogrusal_sistem,hata_teshisi+cok_sikli,1,0,0,2,a:yok b:yanlis,yanlis_sonuc,10.676,10.414,0.005,10.295,1262,3142,2,1498.6,1297.3,0,,"(b) (0, 0)",ham\qwen3_1.7b-q4_K_M_yalin_D3_t1.json
+qwen3:1.7b-q4_K_M,tam,I1,integral,dogrudan,1,0,0,1,-:yanlis,yanlis_sonuc,2.562,2.183,0.012,1.906,234,3142,0,1742.5,1541.2,0,integral,✓ çözüldü: n = 4: -0.9344093785,ham\qwen3_1.7b-q4_K_M_tam_I1_t1.json
+qwen3:1.7b-q4_K_M,tam,K1,kok_bulma,dogrudan,1,1,1,1,-:dogru,,2.868,2.385,0.011,2.207,276,3142,0,1779.5,1577.9,0,kok_bulma,✓ çözüldü: Kök: x ≈ 2.094551482,ham\qwen3_1.7b-q4_K_M_tam_K1_t1.json
+qwen3:1.7b-q4_K_M,tam,K3,kok_bulma,hata_teshisi+cok_sikli,1,0,1,2,a:dogru b:yok,sik_eksik,2.831,2.327,0.011,2.084,251,3142,0,1783.1,1589.4,0,kok_bulma,✗ çözülemedi: Çözülemedi: yöntem tolerans içinde bir köke ulaşmadı.,ham\qwen3_1.7b-q4_K_M_tam_K3_t1.json
+qwen3:1.7b-q4_K_M,tam,D3,dogrusal_sistem,hata_teshisi+cok_sikli,1,0,1,2,a:dogru b:yok,sik_eksik,3.239,2.521,0.011,2.284,279,3142,0,1829.4,1627.3,0,dogrusal_sistem,✗ çözülemedi: Çözülemedi: 31. iterasyonda değerler çok büyüdü: yöntem ıraksıyor.,ham\qwen3_1.7b-q4_K_M_tam_D3_t1.json

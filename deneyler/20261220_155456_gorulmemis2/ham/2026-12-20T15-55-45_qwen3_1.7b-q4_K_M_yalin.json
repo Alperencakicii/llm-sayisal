@@ -1,0 +1,40 @@
+{
+  "zaman": "2026-12-20T15:55:45",
+  "kosul": "yalin",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "sin(x) fonksiyonunun 0 ile π arasındaki integralini, aralığı n = 6 alt aralığa ayırarak bileşik trapez yöntemiyle hesaplayınız.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": false,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 17.002,
+      "ham_cevap": "Verilen soru:  \n**sin(x) fonksiyonunun 0 ile π arasındaki integralini, aralığı n = 6 alt aralığa ayırarak bileşik trapez yöntemiyle hesaplayınız.**\n\n---\n\n### **1. Yöntem ve Formülleri:**\n\nBileşik trapez yöntemi, fonksiyonun verilen aralıda doğrusal olarak tahmin edilmesiyle ilgili bir yöntemdir. Bu yöntem, verilen aralıya n adet parçalara (alt aralıklara) bölünerek, her bir parçanın ortasındaki değerleri kullanarak bir trapez alanını hesaplar.\n\n**Formül:**\n\n$$\n\\int_{a}^{b} f(x) \\, dx \\approx \\frac{h}{2} \\left[ f(x_0) + 2f(x_1) + 2f(x_2) + \\cdots + 2f(x_{n-1}) + f(x_n) \\right]\n$$\n\nBurada:\n- $ a = 0 $, $ b = \\pi $, $ n = 6 $\n- $ h = \\frac{b - a}{n} = \\frac{\\pi - 0}{6} = \\frac{\\pi}{6} $\n- $ x_0 = 0 $, $ x_1 = \\frac{\\pi}{6} $, $ x_2 = \\frac{2\\pi}{6} $, ..., $ x_6 = \\pi $\n\n---\n\n### **2. Ara Adımları:**\n\nİlk olarak, aralığı 6 adet parçaya bölünerek, her bir parçanın başlangıç ve son değerlerini bulalım:\n\n$$\nx_0 = 0, \\quad x_1 = \\frac{\\pi}{6}, \\quad x_2 = \\frac{2\\pi}{6}, \\quad x_3 = \\frac{3\\pi}{6}, \\quad x_4 = \\frac{4\\pi}{6}, \\quad x_5 = \\frac{5\\pi}{6}, \\quad x_6 = \\pi\n$$\n\nHer bir $ x_i $ için $ f(x_i) = \\sin(x_i) $ değerini hesaplayalım:\n\n$$\n\\begin{align*}\nf(x_0) &= \\sin(0) = 0 \\\\\nf(x_1) &= \\sin\\left(\\frac{\\pi}{6}\\right) = \\frac{1}{2} \\\\\nf(x_2) &= \\sin\\left(\\frac{\\pi}{3}\\right) = \\frac{\\sqrt{3}}{2} \\approx 0.8660 \\\\\nf(x_3) &= \\sin\\left(\\frac{\\pi}{2}\\right) = 1 \\\\\nf(x_4) &= \\sin\\left(\\frac{2\\pi}{3}\\right) = \\frac{\\sqrt{3}}{2} \\approx 0.8660 \\\\\nf(x_5) &= \\sin\\left(\\frac{5\\pi}{6}\\right) = \\frac{1}{2} \\\\\nf(x_6) &= \\sin(\\pi) = 0 \\\\\n\\end{align*}\n$$\n\n---\n\n### **3. Bileşik Trapez Yöntemi Uygulaması:**\n\nAşağıdaki formülü kullanalım:\n\n$$\n\\int_{0}^{\\pi} \\sin(x) \\, dx \\approx \\frac{h}{2} \\left[ f(x_0) + 2f(x_1) + 2f(x_2) + 2f(x_3) + 2f(x_4) + 2f(x_5) + f(x_6) \\right]\n$$\n\nYukarıdaki değerleri yerine yazalım:\n\n$$\n\\begin{align*}\n\\text{Toplam} &= f(x_0) + 2f(x_1) + 2f(x_2) + 2f(x_3) + 2f(x_4) + 2f(x_5) + f(x_6) \\\\\n&= 0 + 2\\left(\\frac{1}{2}\\right) + 2\\left(\\frac{\\sqrt{3}}{2}\\right) + 2(1) + 2\\left(\\frac{\\sqrt{3}}{2}\\right) + 2\\left(\\frac{1}{2}\\right) + 0 \\\\\n&= 0 + 1 + \\sqrt{3} + 2 + \\sqrt{3} + 1 + 0 \\\\\n&= 4 + 2\\sqrt{3}\n\\end{align*}\n$$\n\n$$\n\\text{Bileşik Trapez Alanı} = \\frac{h}{2} \\cdot (4 + 2\\sqrt{3}) = \\frac{\\pi}{6} \\cdot (4 + 2\\sqrt{3})\n$$\n\n---\n\n### **4. Sonuç:**\n\n$$\n\\text{SONUÇ: } (a) \\frac{\\pi}{6} \\cdot (4 + 2\\sqrt{3}) \\approx (b) 2.0944\n$$\n\n---\n\n### **5. Sonuç (Son Satır):**\n\n$$\n\\text{SONUÇ: } (a) \\frac{\\pi}{6} \\cdot (4 + 2\\sqrt{3}) \\approx (b) 2.0944\n$$\n\n---\n\n### **6. Sonuç (Son Satır) (Yazılım Formatı):**\n\n$$\n\\text{SONUÇ: } (a) \\frac{\\pi}{6} \\cdot (4 + 2\\sqrt{3}) \\approx (b) 2.0944\n$$\n\n---\n\n### **7. Sonuç (Son Satır) (Yazılım Formatı) (Sonuç):**\n\n$$\n\\text{SONUÇ: } (a) \\frac{\\pi}{6} \\cdot (4 + 2\\sqrt{3}) \\approx (b) 2.0944\n$$\n\n---\n\n### **Sonuç (Son Satır) (Yazılım Formatı):**\n\n$$\n\\text{SONUÇ: } (a) \\frac{\\pi}{6} \\cdot (4 + 2\\sqrt{3}) \\approx (b) 2.0944\n$$\n\n---\n\n### **Sonuç (Son Satır) (Yazılım Formatı) (Sonuç):**\n\n$$\n\\text{SONUÇ: } (a) \\frac{\\pi}{6} \\cdot (4 + 2\\sqrt{3}) \\approx (b) 2.0944\n$$\n\n---\n\n### **Sonuç (Son Satır) (Yazılım Formatı) (Sonuç):**\n\n$$\n\\text{SONUÇ: } (a) \\frac{\\pi}{6} \\cdot (4 + 2\\sqrt{3}) \\approx (b) 2.0944\n$$\n\n---\n\n### **Sonuç (Son Satır) (Yazılım Formatı) (Sonuç):**\n\n$$\n\\text{SONUÇ: } (a) \\frac{\\pi}{6} \\cdot (4 + 2\\sqrt{3}) \\approx (b) 2.0944\n$$\n\n---\n\n### **Sonuç (Son Satır) (Yazılım Formatı) (Sonuç):**\n\n$$\n\\text{SONUÇ: } (a) \\frac{\\pi}{6} \\cdot (4 + 2\\sqrt{3}) \\approx (b) 2.0944\n$$\n\n---\n\n### **Sonuç (Son Satır) (Yazılım Formatı) (Sonuç):**\n\n$$\n\\text{SONUÇ: } (a) \\frac{\\pi}{6} \\cdot (4 + 2\\sqrt{3}) \\approx (b) 2.0944\n$$\n\n---\n\n### **Sonuç (Son Satır) (Yazılım Formatı) (Sonuç):**\n\n$$\n\\text{SONUÇ: } (a) \\frac{\\pi}{6} \\cdot (4 + 2\\sqrt{3}) \\approx (b) 2.0944\n$$\n\n---\n\n### **Sonuç (Son Satır) (Yazılım Formatı) (Sonuç):**\n\n$$\n\\text{SONUÇ: } (a) \\frac{\\pi}{6} \\cdot (4 + 2\\sqrt{3}) \\approx (b) 2.0944\n$$\n\n---\n\n### **Sonuç (Son Satır) (Yazılım Formatı) (Sonuç):**\n\n$$\n\\text{SONUÇ: } (a) \\frac{\\pi}{6} \\cdot (4 + 2\\sqrt{3}) \\approx (b) 2.0944\n$$\n\n---\n\n### **Sonuç (Son Satır) (Yazılım Formatı) (Sonuç):**\n\n$$\n\\text{SONUÇ: } (a) \\frac{\\pi}{6} \\cdot (4 + 2\\sqrt{3}) \\approx (b) 2.0944\n$$\n\n---\n\n###",
+      "yukleme_sn": 0.0056828,
+      "uretim_sn": 16.774773,
+      "girdi_token": 209,
+      "cikti_token": 2048
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "(a) frac pi 6 cdot (4 + 2 sqrt 3 ) (b) 2.0944",
+    "sayilar": [
+      6.0,
+      4.0,
+      2.0,
+      3.0,
+      2.0944
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": true
+  }
+}

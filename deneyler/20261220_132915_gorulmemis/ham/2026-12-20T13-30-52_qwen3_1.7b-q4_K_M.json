@@ -1,0 +1,148 @@
+{
+  "zaman": "2026-12-20T13:30:52",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "Bir ısıl deneyde ölçülen sıcaklıklar şöyledir. Zaman (dk): 0, 2, 4, 6, 8. Sıcaklık (°C): 20,0; 26,4; 31,2; 34,8; 37,1. (a) 4. dakikadaki sıcaklık değişim hızını merkezi farkla, (b) 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "turev",
+        "ozet": "4. dakikadaki sıcaklık değişim hızını merkezi farkla, 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız.",
+        "verilenler": [
+          {
+            "ad": "zaman (dk)",
+            "deger": "0",
+            "birim": "dk"
+          },
+          {
+            "ad": "zaman (dk)",
+            "deger": "2",
+            "birim": "dk"
+          },
+          {
+            "ad": "zaman (dk)",
+            "deger": "4",
+            "birim": "dk"
+          },
+          {
+            "ad": "zaman (dk)",
+            "deger": "6",
+            "birim": "dk"
+          },
+          {
+            "ad": "zaman (dk)",
+            "deger": "8",
+            "birim": "dk"
+          },
+          {
+            "ad": "sıcaklık (°C)",
+            "deger": "20,0",
+            "birim": "°C"
+          },
+          {
+            "ad": "sıcaklık (°C)",
+            "deger": "26,4",
+            "birim": "°C"
+          },
+          {
+            "ad": "sıcaklık (°C)",
+            "deger": "31,2",
+            "birim": "°C"
+          },
+          {
+            "ad": "sıcaklık (°C)",
+            "deger": "34,8",
+            "birim": "°C"
+          },
+          {
+            "ad": "sıcaklık (°C)",
+            "deger": "37,1",
+            "birim": "°C"
+          }
+        ],
+        "istenen": "4. dakikadaki sıcaklık değişim hızını merkezi farkla, 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 3.451,
+      "ham_cevap": "{\n  \"soru_turu\": \"turev\",\n  \"ozet\": \"4. dakikadaki sıcaklık değişim hızını merkezi farkla, 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız.\",\n  \"verilenler\": [\n    {\"ad\": \"zaman (dk)\", \"deger\": \"0\", \"birim\": \"dk\"},\n    {\"ad\": \"zaman (dk)\", \"deger\": \"2\", \"birim\": \"dk\"},\n    {\"ad\": \"zaman (dk)\", \"deger\": \"4\", \"birim\": \"dk\"},\n    {\"ad\": \"zaman (dk)\", \"deger\": \"6\", \"birim\": \"dk\"},\n    {\"ad\": \"zaman (dk)\", \"deger\": \"8\", \"birim\": \"dk\"},\n    {\"ad\": \"sıcaklık (°C)\", \"deger\": \"20,0\", \"birim\": \"°C\"},\n    {\"ad\": \"sıcaklık (°C)\", \"deger\": \"26,4\", \"birim\": \"°C\"},\n    {\"ad\": \"sıcaklık (°C)\", \"deger\": \"31,2\", \"birim\": \"°C\"},\n    {\"ad\": \"sıcaklık (°C)\", \"deger\": \"34,8\", \"birim\": \"°C\"},\n    {\"ad\": \"sıcaklık (°C)\", \"deger\": \"37,1\", \"birim\": \"°C\"}\n  ],\n  \"istenen\": \"4. dakikadaki sıcaklık değişim hızını merkezi farkla, 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız.\"\n}",
+      "yukleme_sn": 0.0061591,
+      "uretim_sn": 3.183866,
+      "girdi_token": 491,
+      "cikti_token": 390
+    },
+    {
+      "asama": "konu_formu:turev:a",
+      "alt_soru": "Bir ısıl deneyde ölçülen sıcaklıklar şöyledir. Zaman (dk): 0, 2, 4, 6, 8. Sıcaklık (°C): 20,0; 26,4; 31,2; 34,8; 37,1. 4. dakikadaki sıcaklık değişim hızını merkezi farkla hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "f",
+        "nokta": 4,
+        "h_degerleri": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "fark_turu": "merkezi",
+        "mertebe": 1
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.574,
+      "ham_cevap": "{\n  \"fonksiyon\": \"f\",\n  \"nokta\": 4,\n  \"h_degerleri\": [2, 2, 2, 2],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 1\n}",
+      "yukleme_sn": 0.0061203,
+      "uretim_sn": 0.460052,
+      "girdi_token": 281,
+      "cikti_token": 62
+    },
+    {
+      "asama": "konu_formu:turev:b",
+      "alt_soru": "Bir ısıl deneyde ölçülen sıcaklıklar şöyledir. Zaman (dk): 0, 2, 4, 6, 8. Sıcaklık (°C): 20,0; 26,4; 31,2; 34,8; 37,1. 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "f",
+        "nokta": 8,
+        "h_degerleri": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "fark_turu": "geri",
+        "mertebe": 1
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.507,
+      "ham_cevap": "{\n  \"fonksiyon\": \"f\",\n  \"nokta\": 8,\n  \"h_degerleri\": [2, 2, 2, 2],\n  \"fark_turu\": \"geri\",\n  \"mertebe\": 1\n}",
+      "yukleme_sn": 0.0056601,
+      "uretim_sn": 0.45578,
+      "girdi_token": 280,
+      "cikti_token": 61
+    }
+  ],
+  "konu_model": "turev",
+  "konu": "turev",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "hesap",
+      "metin": "4. dakikadaki sıcaklık değişim hızını merkezi farkla,"
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız."
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>h = 2:</b> 1,  <b>h = 2:</b> 1,  <b>h = 2:</b> 1,  <b>h = 2:</b> 1",
+      "<b>h = 2:</b> 1,  <b>h = 2:</b> 1,  <b>h = 2:</b> 1,  <b>h = 2:</b> 1"
+    ]
+  }
+}

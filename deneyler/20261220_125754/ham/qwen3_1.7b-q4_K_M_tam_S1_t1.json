@@ -1,0 +1,135 @@
+{
+  "soru": {
+    "id": "S1",
+    "konu": "sabit_nokta",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 alarak 10^-4 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "sabit nokta x*",
+        "tip": "sayi",
+        "deger": 0.7390851332151607,
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "x − cos x = 0 için sıkı bisection; çapraz kontrol cos(x*) = x*"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T12:58:56",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 alarak 10^-4 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "x = cos(x) denklemini x0 = 1 alarak 10^-4 toleransla sabit nokta iterasyonu ile çözünüz.",
+          "verilenler": [
+            {
+              "ad": "x",
+              "deger": "cos(x)",
+              "birim": ""
+            },
+            {
+              "ad": "x0",
+              "deger": "1",
+              "birim": ""
+            }
+          ],
+          "istenen": "x değerini 10^-4 toleransla bulunuz."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 1.402,
+        "ham_cevap": "{\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"x = cos(x) denklemini x0 = 1 alarak 10^-4 toleransla sabit nokta iterasyonu ile çözünüz.\",\n  \"verilenler\": [\n    {\"ad\": \"x\", \"deger\": \"cos(x)\", \"birim\": \"\"},\n    {\"ad\": \"x0\", \"deger\": \"1\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"x değerini 10^-4 toleransla bulunuz.\"\n}",
+        "yukleme_sn": 0.0056954,
+        "uretim_sn": 1.13725,
+        "girdi_token": 405,
+        "cikti_token": 128
+      },
+      {
+        "asama": "konu_formu:sabit_nokta",
+        "cevap": {
+          "denklemler": [
+            "x = cos(x)"
+          ],
+          "baslangic": [
+            1
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.444,
+        "ham_cevap": "{\n  \"denklemler\": [\"x = cos(x)\"],\n  \"baslangic\": [1],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0064047,
+        "uretim_sn": 0.371153,
+        "girdi_token": 221,
+        "cikti_token": 50
+      }
+    ],
+    "konu_model": "sabit_nokta",
+    "konu": "sabit_nokta",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>x* ≈ 0.7390547907</b>"
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "cevap": {
+    "a": {
+      "metin": "x* ≈ 0.7390547907 İterasyon fonksiyonu g(x) = cos(x) |g'(x₀)| < 1 0.84147 Durma nedeni: 23. iterasyonda |x_(n+1) - x_n| = 7.539e-05 < tol = 0.0001.",
+      "sayilar": [
+        0.7390547907
+      ]
+    },
+    "-": {
+      "metin": "x* ≈ 0.7390547907 İterasyon fonksiyonu g(x) = cos(x) |g'(x₀)| < 1 0.84147 Durma nedeni: 23. iterasyonda |x_(n+1) - x_n| = 7.539e-05 < tol = 0.0001.",
+      "sayilar": [
+        0.7390547907
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "sabit nokta x*",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1246,
+    "tepe_vram_mib": 2977,
+    "eklenen_vram_mib": 1731,
+    "tepe_ram_rss_mib": 1084.5,
+    "tepe_ram_uss_mib": 883.6,
+    "ornek_sayisi": 14,
+    "sure_sn": 4.72,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

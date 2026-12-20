@@ -1,0 +1,125 @@
+{
+  "soru": {
+    "id": "G13",
+    "konu": "turev",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "ileri_fark",
+    "soru": "f(x) = x·ln(x) fonksiyonunun x = 2 noktasındaki türevini ileri fark formülüyle h = 0,05 alarak hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "f'(2) ileri fark",
+        "tip": "sayi",
+        "deger": 1.7055442967651713,
+        "mutlak_tol": 5e-05,
+        "aciklama": "gerçek değer ln2 + 1"
+      }
+    ],
+    "referans_yontemi": "ileri fark formülü doğrudan; gerçek türev ln x + 1"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:35:04",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "f(x) = x·ln(x) fonksiyonunun x = 2 noktasındaki türevini ileri fark formülüyle h = 0,05 alarak hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "turev",
+          "ozet": "f(x) = x·ln(x) fonksiyonunun x = 2 noktasındaki türevini hesaplamak",
+          "verilenler": [],
+          "istenen": "f(x) = x·ln(x) fonksiyonunun x = 2 noktasındaki türevi, h = 0.05 ile hesaplanacak."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.384,
+        "ham_cevap": "{\"soru_turu\": \"turev\", \"ozet\": \"f(x) = x·ln(x) fonksiyonunun x = 2 noktasındaki türevini hesaplamak\", \"verilenler\": [], \"istenen\": \"f(x) = x·ln(x) fonksiyonunun x = 2 noktasındaki türevi, h = 0.05 ile hesaplanacak.\"}",
+        "yukleme_sn": 0.0059109,
+        "uretim_sn": 1.114812,
+        "girdi_token": 376,
+        "cikti_token": 89
+      },
+      {
+        "asama": "konu_formu:turev",
+        "cevap": {
+          "fonksiyon": "x · ln(x)",
+          "nokta": 2,
+          "h_degerleri": [
+            0.05
+          ],
+          "fark_turu": "ileri",
+          "mertebe": 1
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 0.676,
+        "ham_cevap": "{\"fonksiyon\": \"x · ln(x)\", \"nokta\": 2, \"h_degerleri\": [0.05], \"fark_turu\": \"ileri\", \"mertebe\": 1}",
+        "yukleme_sn": 0.0074647,
+        "uretim_sn": 0.559721,
+        "girdi_token": 209,
+        "cikti_token": 47
+      }
+    ],
+    "konu_model": "turev",
+    "konu": "turev",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>h = 0.05:</b> 1.705544297"
+      ]
+    },
+    "_sinif_turu": "turev"
+  },
+  "cevap": {
+    "a": {
+      "metin": "h = 0.05: 1.705544297 İfade çözümleme 'x · ln(x)' → x*log(x) Formül f'(x) ≈ [-f(x) + f(x+h)] / h Bağımsız kontrol (sembolik türev): 1.693147181;  h = 0.05 için gerçek hata 0.0124. h küçüldükçe kesme hatası azalır; ancak çok küçük h'de yuvarlama hatası (≈ ε/h) büyür.",
+      "sayilar": [
+        0.05,
+        1.705544297
+      ]
+    },
+    "-": {
+      "metin": "h = 0.05: 1.705544297 İfade çözümleme 'x · ln(x)' → x*log(x) Formül f'(x) ≈ [-f(x) + f(x+h)] / h Bağımsız kontrol (sembolik türev): 1.693147181;  h = 0.05 için gerçek hata 0.0124. h küçüldükçe kesme hatası azalır; ancak çok küçük h'de yuvarlama hatası (≈ ε/h) büyür.",
+      "sayilar": [
+        0.05,
+        1.705544297
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "f'(2) ileri fark",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1444,
+    "tepe_vram_mib": 4165,
+    "eklenen_vram_mib": 2721,
+    "tepe_ram_rss_mib": 1111.8,
+    "tepe_ram_uss_mib": 912.5,
+    "ornek_sayisi": 17,
+    "sure_sn": 5.67,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

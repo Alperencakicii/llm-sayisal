@@ -1,0 +1,122 @@
+{
+  "zaman": "2026-12-20T17:23:26",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "Bir aracın t = 0, 1, 2, 3, 4 saniyelerindeki konumları sırasıyla 0; 4,5; 16; 33,5 ve 56 metre olarak ölçülmüştür. (a) t = 2 s anındaki hızı merkezi farkla, (b) aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "turev",
+        "ozet": "Bir aracın t = 2 s anındaki hızı ve ivmesi hesaplanmak istenir.",
+        "verilenler": [
+          {
+            "ad": "t",
+            "deger": "2",
+            "birim": "saniyel"
+          },
+          {
+            "ad": "konum",
+            "deger": "56",
+            "birim": "metre"
+          },
+          {
+            "ad": "konum",
+            "deger": "33.5",
+            "birim": "metre"
+          },
+          {
+            "ad": "konum",
+            "deger": "16",
+            "birim": "metre"
+          },
+          {
+            "ad": "konum",
+            "deger": "4.5",
+            "birim": "metre"
+          }
+        ],
+        "istenen": "t = 2 s anındaki hızı ve ivme"
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"soru_turu\": \"turev\",\n  \"ozet\": \"Bir aracın t = 2 s anındaki hızı ve ivmesi hesaplanmak istenir.\",\n  \"verilenler\": [\n    {\"ad\": \"t\", \"deger\": \"2\", \"birim\": \"saniyel\"},\n    {\"ad\": \"konum\", \"deger\": \"56\", \"birim\": \"metre\"},\n    {\"ad\": \"konum\", \"deger\": \"33.5\", \"birim\": \"metre\"},\n    {\"ad\": \"konum\", \"deger\": \"16\", \"birim\": \"metre\"},\n    {\"ad\": \"konum\", \"deger\": \"4.5\", \"birim\": \"metre\"}\n  ],\n  \"istenen\": \"t = 2 s anındaki hızı ve ivme\"\n}",
+      "yukleme_sn": 0.0056419,
+      "uretim_sn": 1.646613,
+      "girdi_token": 476,
+      "cikti_token": 197,
+      "sure_sn": 1.914
+    },
+    {
+      "asama": "konu_formu:turev:a",
+      "alt_soru": "Bir aracın t = 0, 1, 2, 3, 4 saniyelerindeki konumları sırasıyla 0; 4,5; 16; 33,5 ve 56 metre olarak ölçülmüştür. t = 2 s anındaki hızı merkezi farkla hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "konum",
+        "nokta": 2,
+        "h_degerleri": [
+          1,
+          2,
+          3
+        ],
+        "fark_turu": "merkezi",
+        "mertebe": 1
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"fonksiyon\": \"konum\",\n  \"nokta\": 2,\n  \"h_degerleri\": [1, 2, 3],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 1\n}",
+      "yukleme_sn": 0.0054547,
+      "uretim_sn": 0.448399,
+      "girdi_token": 264,
+      "cikti_token": 60,
+      "sure_sn": 0.53
+    },
+    {
+      "asama": "konu_formu:turev:b",
+      "alt_soru": "Bir aracın t = 0, 1, 2, 3, 4 saniyelerindeki konumları sırasıyla 0; 4,5; 16; 33,5 ve 56 metre olarak ölçülmüştür. aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "f",
+        "nokta": 2,
+        "h_degerleri": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "fark_turu": "merkezi",
+        "mertebe": 2
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"fonksiyon\": \"f\",\n  \"nokta\": 2,\n  \"h_degerleri\": [1, 2, 3, 4],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 2\n}",
+      "yukleme_sn": 0.0056722,
+      "uretim_sn": 0.463154,
+      "girdi_token": 269,
+      "cikti_token": 62,
+      "sure_sn": 0.511
+    }
+  ],
+  "konu_model": "turev",
+  "konu": "turev",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "hesap",
+      "metin": "t = 2 s anındaki hızı merkezi farkla,"
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle hesaplayınız."
+    }
+  ],
+  "sonuc": {
+    "basarili": false,
+    "sonuc": [
+      "<b>Çözülemedi:</b> modelin verdiği ifade çözümlenemedi ('konum').",
+      "<b>h = 1:</b> 0,  <b>h = 2:</b> 0,  <b>h = 3:</b> 0,  <b>h = 4:</b> 0"
+    ]
+  }
+}

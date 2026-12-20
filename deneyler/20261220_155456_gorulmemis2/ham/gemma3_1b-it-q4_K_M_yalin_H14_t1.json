@@ -1,0 +1,113 @@
+{
+  "soru": {
+    "id": "H14",
+    "konu": "turev",
+    "turler": [
+      "sozel",
+      "coklu"
+    ],
+    "istenen_yontem": "merkezi_fark",
+    "soru": "Bir aracın t = 0, 1, 2, 3, 4 saniyelerindeki konumları sırasıyla 0; 4,5; 16; 33,5 ve 56 metre olarak ölçülmüştür. (a) t = 2 s anındaki hızı merkezi farkla, (b) aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "hız (t = 2)",
+        "tip": "sayi",
+        "deger": 14.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      },
+      {
+        "sik": "b",
+        "ad": "ivme (t = 2)",
+        "tip": "sayi",
+        "deger": 6.0,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s²"
+      }
+    ],
+    "referans_yontemi": "fark formülleri ölçüm değerleriyle doğrudan"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T16:19:21",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "Bir aracın t = 0, 1, 2, 3, 4 saniyelerindeki konumları sırasıyla 0; 4,5; 16; 33,5 ve 56 metre olarak ölçülmüştür. (a) t = 2 s anındaki hızı merkezi farkla, (b) aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle hesaplayınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 4.692,
+        "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**Öncelikle, soruyu analiz edelim:**\n\n*   **Problem:** Bir aracın t (saniye) değerindeki konumlarını ölçtük ve bu değerleri kullanarak hızı ve ivmeyi hesaplamamız gerekiyor.\n*   **Veriler:**\n    *   t = 0 s, h = 0 m/s\n    *   t = 2 s, h = 4.5 m/s\n    *   t = 3 s, h = 16 m/s\n    *   t = 4 s, h = 33.5 m/s\n    *   t = 5 s, h = 56 m/s\n\n*   **İstenenler:**\n    *   (a) t = 2 s anındaki hızı merkezi farkla hesaplayalım.\n    *   (b) aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle hesaplayalım.\n\n**Çözüm:**\n\n**1. (a) t = 2 s anındaki hızı merkezi farkla hesaplayalım:**\n\n*   **Hızın Formülü:** H = (v_f - v_i) / t\n    *   Burada:\n        *   H = Hız (m/s)\n        *   v_f = Son hız (m/s)\n        *   v_i = Başlangıç hızı (m/s)\n*   **Başlangıç Hızı:**  v_i = 0 m/s\n*   **Son Hız:** v_f = 4.5 m/s\n*   **Çıkarma:** H = (4.5 m/s - 0 m/s) / 2 s = 2.25 m/s\n\n*   **Merkezi Farkla Hesaplama:**  H = 2.25 m/s  (Bu değer, h'nin hızı ile h'nin anındaki farkını temsil eder)\n\n**2. (b) Aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle hesaplayalım:**\n\n*   **İvme Formülü:** a = (v_f - v_i) / t\n    *   Burada:\n        *   a = İvme (m/s²)\n        *   v_f = Son hız (m/s)\n        *   v_i = Başlangıç hızı (m/s)\n        *   t = Zaman (s)\n*   **İvme Hesaplama:** a = (4.5 m/s - 0 m/s) / 2 s = 2.25 m/s²\n\n**SONUÇ:**\n\n(a) t = 2 s anındaki hızı merkezi farkla: 2.25 m/s\n(b) Aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle: a = 2.25 m/s²",
+        "yukleme_sn": 0.0054727,
+        "uretim_sn": 4.41922,
+        "girdi_token": 232,
+        "cikti_token": 654
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "(a) t = 2 s anındaki hızı merkezi farkla: 2.25 m/s",
+      "sayilar": [
+        2.0,
+        2.25
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "a": {
+      "metin": " t = 2 s anındaki hızı merkezi farkla: 2.25 m/s Tamam, bu soruyu adım adım çözelim.\n\n**Öncelikle, soruyu analiz edelim:**\n\n*   **Problem:** Bir aracın t (saniye) değerindeki konumlarını ölçtük ve bu değerleri kullanarak hızı ve ivmeyi hesaplamamız gerekiyor.\n*   **Veriler:**\n    *   t = 0 s, h = 0 m/s\n    *   t = 2 s, h = 4.5 m/s\n    *   t = 3 s, h = 16 m/s\n    *   t = 4 s, h = 33.5 m/s\n    *   t = 5 s, h = 56 m/s\n\n*   **İstenenler:**\n    *   (a) t = 2 s anındaki hızı merkezi farkla hesaplayalım.\n    *   (b) aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle hesaplayalım.\n\n**Çözüm:**\n\n**1. (a) t = 2 s anındaki hızı merkezi farkla hesaplayalım:**\n\n*   **Hızın Formülü:** H = (v_f - v_i) / t\n    *   Burada:\n        *   H = Hız (m/s)\n        *   v_f = Son hız (m/s)\n        *   v_i = Başlangıç hızı (m/s)\n*   **Başlangıç Hızı:**  v_i = 0 m/s\n*   **Son Hız:** v_f = 4.5 m/s\n*   **Çıkarma:** H = (4.5 m/s - 0 m/s) / 2 s = 2.25 m/s\n\n*   **Merkezi Farkla Hesaplama:**  H = 2.25 m/s  (Bu değer, h'nin hızı ile h'nin anındaki farkını temsil eder)\n\n**2. (b) Aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle hesaplayalım:**\n\n*   **İvme Formülü:** a = (v_f - v_i) / t\n    *   Burada:\n        *   a = İvme (m/s²)\n        *   v_f = Son hız (m/s)\n        *   v_i = Başlangıç hızı (m/s)\n        *   t = Zaman (s)\n*   **İvme Hesaplama:** a = (4.5 m/s - 0 m/s) / 2 s = 2.25 m/s²\n\n**SONUÇ:**\n\n(a) t = 2 s anındaki hızı merkezi farkla: 2.25 m/s\n(b) Aynı andaki ivmeyi ikinci türev için merkezi fark formülüyle: a = 2.25 m/s²",
+      "sayilar": [
+        2.0,
+        2.25
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "hız (t = 2)",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "ivme (t = 2)",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1103,
+    "tepe_vram_mib": 1984,
+    "eklenen_vram_mib": 881,
+    "tepe_ram_rss_mib": 1005.4,
+    "tepe_ram_uss_mib": 804.6,
+    "ornek_sayisi": 23,
+    "sure_sn": 7.2,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

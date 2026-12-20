@@ -1,0 +1,73 @@
+{
+  "zaman": "2026-12-20T16:06:35",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "Doğrusal hareket eden bir aracın hızı v(t) = 3t^2 − 2t + 1 m/s olarak veriliyor. Aracın t = 0 ile t = 4 saniye arasında aldığı yolu, 8 alt aralıklı bileşik trapez kuralıyla yaklaşık olarak bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "integral",
+        "ozet": "Aracın t = 0 ile t = 4 saniye arasında aldığı yolu, 8 alt aralıklı bileşik trapez kuralıyla yaklaşık olarak bulunmak isteniyor.",
+        "verilenler": [
+          {
+            "ad": "v(t)",
+            "deger": "3t² − 2t + 1",
+            "birim": "m/s"
+          },
+          {
+            "ad": "t",
+            "deger": "4",
+            "birim": "saniye"
+          },
+          {
+            "ad": "t",
+            "deger": "0",
+            "birim": "saniye"
+          }
+        ],
+        "istenen": "Aracın t = 0 ile t = 4 saniye arasında aldığı yolu, 8 alt aralıklı bileşik trapez kuralıyla yaklaşık olarak bulunmak isteniyor."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"soru_turu\": \"integral\",\n  \"ozet\": \"Aracın t = 0 ile t = 4 saniye arasında aldığı yolu, 8 alt aralıklı bileşik trapez kuralıyla yaklaşık olarak bulunmak isteniyor.\",\n  \"verilenler\": [\n    {\"ad\": \"v(t)\", \"deger\": \"3t² − 2t + 1\", \"birim\": \"m/s\"},\n    {\"ad\": \"t\", \"deger\": \"4\", \"birim\": \"saniye\"},\n    {\"ad\": \"t\", \"deger\": \"0\", \"birim\": \"saniye\"}\n  ],\n  \"istenen\": \"Aracın t = 0 ile t = 4 saniye arasında aldığı yolu, 8 alt aralıklı bileşik trapez kuralıyla yaklaşık olarak bulunmak isteniyor.\"\n}",
+      "yukleme_sn": 0.0082522,
+      "uretim_sn": 1.630504,
+      "girdi_token": 446,
+      "cikti_token": 198,
+      "sure_sn": 1.9
+    },
+    {
+      "asama": "konu_formu:integral",
+      "cevap": {
+        "yontem": "trapez_bilesik",
+        "fonksiyon": "3t**2 - 2t + 1",
+        "alt_sinir": 0,
+        "ust_sinir": 4,
+        "n_degerleri": [
+          8
+        ]
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"yontem\": \"trapez_bilesik\",\n  \"fonksiyon\": \"3t**2 - 2t + 1\",\n  \"alt_sinir\": 0,\n  \"ust_sinir\": 4,\n  \"n_degerleri\": [8]\n}",
+      "yukleme_sn": 0.0054351,
+      "uretim_sn": 0.52785,
+      "girdi_token": 276,
+      "cikti_token": 64,
+      "sure_sn": 0.625
+    }
+  ],
+  "konu_model": "integral",
+  "konu": "integral",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>n = 8:</b> 52.5"
+    ]
+  }
+}

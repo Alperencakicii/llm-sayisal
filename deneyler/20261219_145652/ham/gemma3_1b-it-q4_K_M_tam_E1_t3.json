@@ -1,0 +1,115 @@
+{
+  "soru": {
+    "id": "E1",
+    "konu": "turev",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "merkezi fark",
+    "soru": "f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevini merkezi fark formülüyle h = 0,1 alarak hesaplayınız ve gerçek değerle karşılaştırınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "f'(1) ≈",
+        "tip": "sayi",
+        "deger": 0.53940225216976,
+        "mutlak_tol": 5e-05,
+        "aciklama": "gerçek cos(1) = 0.5403023"
+      }
+    ],
+    "referans_yontemi": "merkezi fark formülü doğrudan; gerçek değer analitik cos(1)"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:20:57",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevini merkezi fark formülüyle h = 0,1 alarak hesaplayınız ve gerçek değerle karşılaştırınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "kavram_aciklama",
+          "ozet": "Merkezi fark formülü ile f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevi hesaplanır.",
+          "verilenler": [],
+          "istenen": "Merkezi fark formülü ile f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevi değerini gerçek değerle karşılaştırınız."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.981,
+        "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"Merkezi fark formülü ile f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevi hesaplanır.\",\n\"verilenler\": [],\n\"istenen\": \"Merkezi fark formülü ile f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevi değerini gerçek değerle karşılaştırınız.\"\n}",
+        "yukleme_sn": 0.0058138,
+        "uretim_sn": 0.890884,
+        "girdi_token": 381,
+        "cikti_token": 109
+      },
+      {
+        "asama": "kavram_cevabi",
+        "cevap": "[1] Merkezi fark formüllerine göre, f'(x) = cos(x) olarak ifade edilir. [1] Bu formül, f(x) fonksiyonunun birinci türevinin, x = 1 noktasındaki değerine göre türevini hesaplamada kullanılır.\n\n[2] h = 0.1'lik bir değerle, f'(1) = cos(1) ≈ 0.5403 olarak bulunur. [2] Bu değer, f(1) = sin(1) ≈ 0.8415'e eşittir.\n\n[3] Bu değerler arasındaki fark, yaklaşık değerin gerçek değerden yaklaşık olarak 0.0002'dir. [3] Bu fark, merkezi fark formüllerinin doğruluğunu ve hassazesini gösterir.",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.25,
+        "ham_cevap": "[1] Merkezi fark formüllerine göre, f'(x) = cos(x) olarak ifade edilir. [1] Bu formül, f(x) fonksiyonunun birinci türevinin, x = 1 noktasındaki değerine göre türevini hesaplamada kullanılır.\n\n[2] h = 0.1'lik bir değerle, f'(1) = cos(1) ≈ 0.5403 olarak bulunur. [2] Bu değer, f(1) = sin(1) ≈ 0.8415'e eşittir.\n\n[3] Bu değerler arasındaki fark, yaklaşık değerin gerçek değerden yaklaşık olarak 0.0002'dir. [3] Bu fark, merkezi fark formüllerinin doğruluğunu ve hassazesini gösterir.",
+        "yukleme_sn": 0.0054311,
+        "uretim_sn": 1.183807,
+        "girdi_token": 557,
+        "cikti_token": 175
+      }
+    ],
+    "rag": [
+      {
+        "kaynak": "Sayısal türev › Sonlu fark yaklaşımları (turev.md)",
+        "puan": 12.188,
+        "kapsama": 0.33
+      },
+      {
+        "kaynak": "Sayısal türev › Yüksek mertebeden türevler (turev.md)",
+        "puan": 11.131,
+        "kapsama": 0.33
+      },
+      {
+        "kaynak": "Sabit nokta iterasyonu › Doğrusal olmayan sistemlerde sabit nokta (sabit_nokta.md)",
+        "puan": 9.428,
+        "kapsama": 0.33
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "[1] Merkezi fark formüllerine göre, f'(x) = cos(x) olarak ifade edilir. [1] Bu formül, f(x) fonksiyonunun birinci türevinin, x = 1 noktasındaki değerine göre türevini hesaplamada kullanılır.<br/>[2] h = 0.1'lik bir değerle, f'(1) = cos(1) ≈ 0.5403 olarak bulunur. [2] Bu değer, f(1) = sin(1) ≈ 0.8415'e eşittir.<br/>[3] Bu değerler arasındaki fark, yaklaşık değerin gerçek değerden yaklaşık olarak 0.0002'dir. [3] Bu fark, merkezi fark formüllerinin doğruluğunu ve hassazesini gösterir."
+      ]
+    },
+    "_sinif_turu": "kavram_aciklama"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "f'(1) ≈",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2367,
+    "tepe_vram_mib": 2367,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 1945.9,
+    "tepe_ram_uss_mib": 1735.2,
+    "ornek_sayisi": 8,
+    "sure_sn": 2.52,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

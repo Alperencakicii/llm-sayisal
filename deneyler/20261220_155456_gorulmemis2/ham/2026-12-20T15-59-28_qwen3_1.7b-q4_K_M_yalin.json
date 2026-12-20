@@ -1,0 +1,37 @@
+{
+  "zaman": "2026-12-20T15:59:28",
+  "kosul": "yalin",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "f(x) = x^2 − 3 fonksiyonu veriliyor. (a) [2, 3] aralığında ikiye bölme yöntemi uygulanabilir mi? Gerekçesini yazınız. (b) Kökü [1, 2] aralığında ikiye bölme yöntemiyle 10^-4 toleransla bulunuz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": false,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 13.152,
+      "ham_cevap": "### Soru (a): [2, 3] aralığında ikiye bölme yöntemi uygulanabilir mi?\n\n---\n\n### **1. Yöntem ve Formülleri:**\n\nİkiye bölme yöntemi (Bisection Method) bir fonksiyonun bir aralığında kökü bulmak için kullanılır. Bu yöntem, fonksiyonun bir aralıktaki iki noktada işaret değişimi varsa (yani $ f(a) $ ve $ f(b) $ aynı işarette değilse), kök bulmak için aralığın ortasında bir nokta seçer ve bu noktada fonksiyonun işaretini kontrol eder.\n\n**Yöntem:**\n- $ a $ ve $ b $, fonksiyonun bir aralığında iki nokta olacak.\n- $ c = \\frac{a + b}{2} $, aralığın ortasında bir nokta seçilir.\n- $ f(c) $ hesaplanır.\n- Eğer $ f(a) \\cdot f(c) < 0 $, yani işaret değişmişse, kök $ a $ ile $ c $ arasında.\n- Eğer $ f(c) \\cdot f(b) < 0 $, yani işaret değişmişse, kök $ c $ ile $ b $ arasında.\n- Bu işlemi tekrar edilir, aralıktaki uzunluğu ikiye bölünür.\n- Bu işlemi $ n $ kez yaparsak, aralıktaki uzunluk $ \\frac{b - a}{2^n} $ olur.\n\n---\n\n### **2. [2, 3] aralığında ikiye bölme yöntemi uygulanabilir mi?**\n\n- $ f(x) = x^2 - 3 $\n- $ f(2) = 2^2 - 3 = 4 - 3 = 1 $\n- $ f(3) = 3^2 - 3 = 9 - 3 = 6 $\n\n- $ f(2) > 0 $, $ f(3) > 0 $, yani **işaret değişmez**.\n- Bu nedenle, ikiye bölme yöntemi **uygulanabilir değildir**, çünkü fonksiyonun bu aralıktaki iki nokta arasında işaret değişmez.\n\n---\n\n### **3. Sonuç (a):**\n**SONUÇ: (a) Fonksiyon [2, 3] aralığında ikiye bölme yöntemi uygulanabilir değildir.**\n\n---\n\n### Soru (b): [1, 2] aralığında ikiye bölme yöntemiyle 10⁻⁴ toleransla kökü bulunuz.\n\n---\n\n### **1. Yöntem ve Formülleri:**\n\n- $ a = 1 $, $ b = 2 $\n- $ c = \\frac{a + b}{2} = \\frac{1 + 2}{2} = 1.5 $\n- $ f(1.5) = (1.5)^2 - 3 = 2.25 - 3 = -0.75 $\n- $ f(1) = 1^2 - 3 = -2 $\n- $ f(2) = 4 - 3 = 1 $\n\n- $ f(1) < 0 $, $ f(2) > 0 $, yani **işaret değişmiş**.\n- Kök $ [1, 2] aralığında.\n\n---\n\n### **2. Iterasyonlar:**\n\n| Iterasyon | a      | b      | c         | f(c)     | Sonuç |\n|-----------|--------|--------|-----------|----------|------|\n| 0         | 1      | 2      | 1.5       | -0.75    |      |\n| 1         | 1      | 1.5    | 1.25      | 1.5625 - 3 = -1.4375 |      |\n| 2         | 1.25   | 1.5    | 1.375     | 1.375² - 3 = 1.8906 - 3 = -1.1094 |      |\n| 3         | 1.25   | 1.375  | 1.3125    | 1.3125² - 3 ≈ 1.7227 - 3 = -1.2773 |      |\n| 4         | 1.3125  | 1.375  | 1.34375   | 1.34375² - 3 ≈ 1.805 - 3 = -1.195 |      |\n| 5         | 1.34375 | 1.375  | 1.359375  | 1.359375² - 3 ≈ 1.849 - 3 = -1.151 |      |\n| 6         | 1.359375 | 1.375  | 1.3671875 | 1.3671875² - 3 ≈ 1.871 - 3 = -1.129 |      |\n| 7         | 1.3671875 | 1.375  | 1.37109375 | 1.37109375² - 3 ≈ 1.879 - 3 = -1.121 |      |\n| 8         | 1.37109375 | 1.375  | 1.373046875 | 1.373046875² - 3 ≈ 1.885 - 3 = -1.115 |      |\n\n---\n\n### **3. Tolerans: 10⁻⁴**\n\n- $ |f(c)| < 10^{-4} $ olacak şekilde iterasyon yapılırsa, kök bulunmuş olur.\n- Bu iterasyonlar sonunda $ f(c) $ değeri $ 10^{-4} $ den küçük olur.\n\n---\n\n### **4. Sonuç (b):**\n\n**SONUÇ: (b) 1.373046875**\n\n---\n\n### **Sonuç Genel:**\n\n- (a) **Fonksiyon [2, 3] aralığında ikiye bölme yöntemi uygulanabilir değildir.**\n- (b) **Kök [1, 2] aralığında ikiye bölme yöntemiyle 10⁻⁴ toleransla: 1.373046875**\n\n---\n\n### **SONUÇ:**\n(a) Fonksiyon [2, 3] aralığında ikiye bölme yöntemi uygulanabilir değildir.  \n(b) 1.373046875",
+      "yukleme_sn": 0.0065236,
+      "uretim_sn": 12.918138,
+      "girdi_token": 249,
+      "cikti_token": 1603
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "(a) Fonksiyon [2, 3] aralığında ikiye bölme yöntemi uygulanabilir değildir.",
+    "sayilar": [
+      2.0,
+      3.0
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "zaman": "2026-12-19T23:49:37",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle (a) h = 0,1 ve (b) h = 0,01 için hesaplayınız. (c) Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "turev",
+        "ozet": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 ve h = 0,01 için hesaplayınız ve hataları karşılaştırın.",
+        "verilenler": [
+          {
+            "ad": "f(x)",
+            "deger": "e^x",
+            "birim": ""
+          },
+          {
+            "ad": "h",
+            "deger": "0,1",
+            "birim": ""
+          },
+          {
+            "ad": "h",
+            "deger": "0,01",
+            "birim": ""
+          }
+        ],
+        "istenen": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 ve h = 0,01 için hesaplayınız ve hataları karşılaştırın."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 2.803,
+      "ham_cevap": "{\n  \"soru_turu\": \"turev\",\n  \"ozet\": \"f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 ve h = 0,01 için hesaplayınız ve hataları karşılaştırın.\",\n  \"verilenler\": [\n    {\"ad\": \"f(x)\", \"deger\": \"e^x\", \"birim\": \"\"},\n    {\"ad\": \"h\", \"deger\": \"0,1\", \"birim\": \"\"},\n    {\"ad\": \"h\", \"deger\": \"0,01\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 ve h = 0,01 için hesaplayınız ve hataları karşılaştırın.\"\n}",
+      "yukleme_sn": 0.0058714,
+      "uretim_sn": 2.479,
+      "girdi_token": 460,
+      "cikti_token": 216
+    },
+    {
+      "asama": "konu_formu:turev:a",
+      "alt_soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,1 hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "e^x",
+        "nokta": 0,
+        "h_degerleri": [
+          0.1
+        ],
+        "fark_turu": "merkezi",
+        "mertebe": 2
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.805,
+      "ham_cevap": "{\n  \"fonksiyon\": \"e^x\",\n  \"nokta\": 0,\n  \"h_degerleri\": [0.1],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 2\n}",
+      "yukleme_sn": 0.0055953,
+      "uretim_sn": 0.676209,
+      "girdi_token": 225,
+      "cikti_token": 57
+    },
+    {
+      "asama": "konu_formu:turev:b",
+      "alt_soru": "f(x) = e^x fonksiyonunun x = 0 noktasındaki ikinci türevini merkezi fark formülüyle h = 0,01 için hesaplayınız.",
+      "cevap": {
+        "fonksiyon": "e^x",
+        "nokta": 0,
+        "h_degerleri": [
+          0.01
+        ],
+        "fark_turu": "merkezi",
+        "mertebe": 2
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "sure_sn": 0.763,
+      "ham_cevap": "{\n  \"fonksiyon\": \"e^x\",\n  \"nokta\": 0,\n  \"h_degerleri\": [0.01],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 2\n}",
+      "yukleme_sn": 0.0055518,
+      "uretim_sn": 0.685396,
+      "girdi_token": 227,
+      "cikti_token": 58
+    }
+  ],
+  "konu_model": "turev",
+  "konu": "turev",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "hesap",
+      "metin": "h = 0,1 ve"
+    },
+    {
+      "etiket": "b",
+      "tur": "hesap",
+      "metin": "h = 0,01 için hesaplayınız."
+    },
+    {
+      "etiket": "c",
+      "tur": "analiz",
+      "metin": "Gerçek değer 1 olduğuna göre iki sonucun hatalarını karşılaştırıp hata mertebesini yorumlayınız."
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>h = 0.1:</b> 1.000833611",
+      "<b>h = 0.01:</b> 1.000008333",
+      "<b>Mutlak hatalar:</b> h = 0.1: 0.0008336,  h = 0.01: 8.333e-06;  h 0.1 → 0.01: hata yaklaşık 100 kat azalır"
+    ]
+  }
+}

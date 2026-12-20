@@ -1,0 +1,38 @@
+{
+  "zaman": "2026-12-20T17:38:21",
+  "kosul": "yalin",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "sin(x) fonksiyonunun 0 ile π arasındaki integralini, aralığı n = 6 alt aralığa ayırarak bileşik trapez yöntemiyle hesaplayınız.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 4.161,
+      "ham_cevap": "Bileşik Trapez Yöntemi:\n\n1. Alan = (h/2) * (f(x0) + 2 * (f(x1) + f(x2) + ... + f(xn-1)) + f(xn))\n\n2. h = (π - 0) / 6 = π/6\n\n3. x0 = 0, x1 = π/6, x2 = 2π/6, x3 = 3π/6, x4 = 4π/6, x5 = 5π/6, x6 = π\n\n4. f(x) = sin(x)\n\n5. f(x0) = sin(0) = 0\nf(x1) = sin(π/6) = 1/2\nf(x2) = sin(2π/6) = √3/2\nf(x3) = sin(3π/6) = 1\nf(x4) = sin(4π/6) = √3/2\nf(x5) = sin(5π/6) = 1/2\nf(x6) = sin(π) = 0\n\n6. Alan = (π/6/2) * (0 + 2 * (1/2 + √3/2 + 1 + √3/2 + 1/2) + 0)\n= (π/12) * (4 + 4√3)\n\nSONUÇ: (a) 4 + 4√3",
+      "yukleme_sn": 0.0074378,
+      "uretim_sn": 3.962516,
+      "girdi_token": 193,
+      "cikti_token": 327
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "(a) 4 + 4√3",
+    "sayilar": [
+      4.0,
+      4.0,
+      3.0
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

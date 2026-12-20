@@ -1,0 +1,34 @@
+{
+  "zaman": "2026-12-19T15:32:35",
+  "kosul": "yalin",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "Bir fabrika üç ürün üretmektedir; x, y ve z bu ürünlerin günlük üretim miktarlarıdır (ton). Kesim tezgâhı için 5x + y + z = 10 saat, montaj hattı için x + 4y + z = 12 saat, paketleme için x + y + 6z = 21 saat tam olarak kullanılmaktadır. Günlük üretim miktarlarını Gauss-Seidel yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla bulunuz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 25.433,
+      "ham_cevap": "Bu problemi çözmek için, Gauss-Seidel yöntemi kullanacağız. Bu yöntemde, her iterasyon için, her değişken için, önceki iterasyonlardaki değişkenler ile current değişkenin formülünü kullanırız.\n\n**Step 1: Sıfır başlangıç vektörü oluşturun**\n\nx0 = 0\ny0 = 0\nz0 = 0\n\n**Step 2: Formül oluşturun**\n\nx1 = (10 - y1 - z1) / 5\ny1 = (12 - x1 - z1) / 4\nz1 = (21 - x1 - y1) / 6\n\n**Step 3: Iterasyonları yapın**\n\nIterasyon 1:\nx1 = (10 - y1 - z1) / 5\ny1 = (12 - x1 - z1) / 4\nz1 = (21 - x1 - y1) / 6\n\nIterasyon 2:\nx2 = (10 - y2 - z2) / 5\ny2 = (12 - x2 - z2) / 4\nz2 = (21 - x2 - y2) / 6\n\nIterasyon 3:\nx3 = (10 - y3 - z3) / 5\ny3 = (12 - x3 - z3) / 4\nz3 = (21 - x3 - y3) / 6\n\nIterasyon 4:\nx4 = (10 - y4 - z4) / 5\ny4 = (12 - x4 - z4) / 4\nz4 = (21 - x4 - y4) / 6\n\nIterasyon 5:\nx5 = (10 - y5 - z5) / 5\ny5 = (12 - x5 - z5) / 4\nz5 = (21 - x5 - y5) / 6\n\nIterasyon 6:\nx6 = (10 - y6 - z6) / 5\ny6 = (12 - x6 - z6) / 4\nz6 = (21 - x6 - y6) / 6\n\nIterasyon 7:\nx7 = (10 - y7 - z7) / 5\ny7 = (12 - x7 - z7) / 4\nz7 = (21 - x7 - y7) / 6\n\nIterasyon 8:\nx8 = (10 - y8 - z8) / 5\ny8 = (12 - x8 - z8) / 4\nz8 = (21 - x8 - y8) / 6\n\nIterasyon 9:\nx9 = (10 - y9 - z9) / 5\ny9 = (12 - x9 - z9) / 4\nz9 = (21 - x9 - y9) / 6\n\nIterasyon 10:\nx10 = (10 - y10 - z10) / 5\ny10 = (12 - x10 - z10) / 4\nz10 = (21 - x10 - y10) / 6\n\nIterasyon 11:\nx11 = (10 - y11 - z11) / 5\ny11 = (12 - x11 - z11) / 4\nz11 = (21 - x11 - y11) / 6\n\nIterasyon 12:\nx12 = (10 - y12 - z12) / 5\ny12 = (12 - x12 - z12) / 4\nz12 = (21 - x12 - y12) / 6\n\nIterasyon 13:\nx13 = (10 - y13 - z13) / 5\ny13 = (12 - x13 - z13) / 4\nz13 = (21 - x13 - y13) / 6\n\nIterasyon 14:\nx14 = (10 - y14 - z14) / 5\ny14 = (12 - x14 - z14) / 4\nz14 = (21 - x14 - y14) / 6\n\nIterasyon 15:\nx15 = (10 - y15 - z15) / 5\ny15 = (12 - x15 - z15) / 4\nz15 = (21 - x15 - y15) / 6\n\nIterasyon 16:\nx16 = (10 - y16 - z16) / 5\ny16 = (12 - x16 - z16) / 4\nz16 = (21 - x16 - y16) / 6\n\nIterasyon 17:\nx17 = (10 - y17 - z17) / 5\ny17 = (12 - x17 - z17) / 4\nz17 = (21 - x17 - y17) / 6\n\nIterasyon 18:\nx18 = (10 - y18 - z18) / 5\ny18 = (12 - x18 - z18) / 4\nz18 = (21 - x18 - y18) / 6\n\nIterasyon 19:\nx19 = (10 - y19 - z19) / 5\ny19 = (12 - x19 - z19) / 4\nz19 = (21 - x19 - y19) / 6\n\nIterasyon 20:\nx20 = (10 - y20 - z20) / 5\ny20 = (12 - x20 - z20) / 4\nz20 = (21 - x20 - y20) / 6\n\nIterasyon 21:\nx21 = (10 - y21 - z21) / 5\ny21 = (12 - x21 - z21) / 4\nz21 = (21 - x21 - y21) / 6\n\nIterasyon 22:\nx22 = (10 - y22 - z22) / 5\ny22 = (12 - x22 - z22) / 4\nz22 = (21 - x22 - y22) / 6\n\nIterasyon 23:\nx23 = (10 - y23 - z23) / 5\ny23 = (12 - x23 - z23) / 4\nz23 = (21 - x23 - y23) / 6\n\nIterasyon 24:\nx24 = (10 - y24 - z24) / 5\ny24 = (12 - x24 - z24) / 4\nz24 = (21 - x24 - y24) / 6\n\nIterasyon 25:\nx25 = (10 - y25 - z25) / 5\ny25 = (12 - x25 - z25) / 4\nz25 = (21 - x25 - y25) / 6\n\nIterasyon 26:\nx26 = (10 - y26 - z26) / 5\ny26 = (12 - x26 - z26) / 4\nz26 = (21 - x26 - y26) / 6\n\nIterasyon 27:\nx27 = (10 - y27 - z27) / 5\ny27 = (12 - x27 - z27) / 4\nz27 = (21 - x27 - y27) / 6\n\nIterasyon 28:\nx28 = (10 - y28 - z28) / 5\ny28 = (12 - x28 - z28) / 4\nz28 = (21 - x28 - y28) / 6\n\nIterasyon 29:\nx29 = (10 - y29 - z29) / 5\ny29 = (12 - x29 - z29) / 4\nz29 = (21 - x29 - y29) / 6\n\nIterasyon 30:\nx30 = (10 - y30 - z30) / 5\ny30 = (12 - x30 - z30) / 4\nz30 = (21 - x30 - y30) / 6\n\nIterasyon 31:\nx31 = (10 - y31 - z31) / 5\ny31 = (12 - x31 - z31) / 4\nz31 = (21 - x31 - y31) / 6\n\nIterasyon 32:\nx32 = (10 - y32 - z32) / 5\ny32 = (12 - x32 - z32) / 4\nz32 = (21 - x32 - y32) / 6\n\nIterasyon 33:\nx33 = (10 - y33 - z33) / 5\ny33 = (12 - x33 - z33) / 4\nz33 = (21 - x33 - y33) / 6\n\nIterasyon 34:\nx34 = (10 - y34 - z34) / 5\ny34 = (12 - x34 - z34) / 4\nz34 = (21 - x34 - y34) / 6\n\nIterasyon 35:\nx35 = (10 - y35 - z35) / 5\ny35 = (12 - x35 - z35) / 4\nz35 = (21 - x35 - y35) / 6\n\nIterasyon 36:\nx36 = (10 - y36 - z36) / 5",
+      "yukleme_sn": 0.0062171,
+      "uretim_sn": 25.355515,
+      "girdi_token": 272,
+      "cikti_token": 2048
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "",
+    "sayilar": [],
+    "sonuc_satiri_var": false,
+    "yarim_kaldi": true
+  }
+}

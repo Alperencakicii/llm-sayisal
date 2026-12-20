@@ -1,0 +1,139 @@
+{
+  "soru": {
+    "id": "E2",
+    "konu": "turev",
+    "turler": [
+      "sozel",
+      "coklu"
+    ],
+    "istenen_yontem": "ileri, geri, merkezi fark",
+    "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "v(2) merkezi",
+        "tip": "sayi",
+        "deger": 14.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      },
+      {
+        "sik": "b",
+        "ad": "v(0) ileri",
+        "tip": "sayi",
+        "deger": 2.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      },
+      {
+        "sik": "c",
+        "ad": "v(4) geri",
+        "tip": "sayi",
+        "deger": 32.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "m/s"
+      }
+    ],
+    "referans_yontemi": "fark formülleri tablodan doğrudan"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T18:44:25",
+    "kosul": "yalin",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "Bir aracın konumu ölçülmüş ve şu tablo elde edilmiştir: t (s) = 0, 1, 2, 3, 4; x (m) = 0; 2,5; 12; 31,5; 64. (a) t = 2 s anındaki hızı merkezi farkla, (b) t = 0 s anındaki hızı ileri farkla, (c) t = 4 s anındaki hızı geri farkla hesaplayınız.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": false,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 8.177,
+        "ham_cevap": "Verilen veri:\n\n| t (s) | x (m) |\n|--------|--------|\n| 0      | 0      |\n| 1      | 2.5    |\n| 2      | 12     |\n| 3      | 31.5   |\n| 4      | 64     |\n\n### (a) t = 2 s anındaki hızı merkezi farkla hesaplayınız.\n\n**Merkezi fark yöntemi**:\n$$\nv(2) = \\frac{x(3) - x(1)}{t(3) - t(1)} = \\frac{31.5 - 2.5}{3 - 1} = \\frac{29}{2} = 14.5 \\, \\text{m/s}\n$$\n\n**Ara adımlar:**\n- $ t_0 = 0 $, $ t_1 = 1 $, $ t_2 = 2 $, $ t_3 = 3 $, $ t_4 = 4 $\n- $ x_0 = 0 $, $ x_1 = 2.5 $, $ x_2 = 12 $, $ x_3 = 31.5 $, $ x_4 = 64 $\n\n**İterasyonlar:**\n- $ v_2 = \\frac{x_3 - x_1}{t_3 - t_1} = \\frac{31.5 - 2.5}{3 - 1} = 14.5 $\n- $ v_2 = 14.5 \\, \\text{m/s} $\n\n---\n\n### (b) t = 0 s anındaki hızı ileri farkla hesaplayınız.\n\n**İleri fark yöntemi**:\n$$\nv(0) = \\frac{x(1) - x(0)}{t(1) - t(0)} = \\frac{2.5 - 0}{1 - 0} = 2.5 \\, \\text{m/s}\n$$\n\n**Ara adımlar:**\n- $ t_0 = 0 $, $ t_1 = 1 $, $ t_2 = 2 $, $ t_3 = 3 $, $ t_4 = 4 $\n- $ x_0 = 0 $, $ x_1 = 2.5 $, $ x_2 = 12 $, $ x_3 = 31.5 $, $ x_4 = 64 $\n\n**İterasyonlar:**\n- $ v_0 = \\frac{x_1 - x_0}{t_1 - t_0} = \\frac{2.5 - 0}{1 - 0} = 2.5 $\n- $ v_0 = 2.5 \\, \\text{m/s} $\n\n---\n\n### (c) t = 4 s anındaki hızı geri farkla hesaplayınız.\n\n**Geri fark yöntemi**:\n$$\nv(4) = \\frac{x(5) - x(3)}{t(5) - t(3)} = \\frac{64 - 31.5}{4 - 3} = \\frac{32.5}{1} = 32.5 \\, \\text{m/s}\n$$\n\n**Ara adımlar:**\n- $ t_0 = 0 $, $ t_1 = 1 $, $ t_2 = 2 $, $ t_3 = 3 $, $ t_4 = 4 $\n- $ x_0 = 0 $, $ x_1 = 2.5 $, $ x_2 = 12 $, $ x_3 = 31.5 $, $ x_4 = 64 $\n\n**İterasyonlar:**\n- $ v_4 = \\frac{x_4 - x_2}{t_4 - t_2} = \\frac{64 - 12}{4 - 2} = \\frac{52}{2} = 26 $\n- $ v_4 = 26 \\, \\text{m/s} $\n\n---\n\n### SONUÇ:\n(a) $ 14.5 \\, \\text{m/s} $; (b) $ 2.5 \\, \\text{m/s} $; (c) $ 26 \\, \\text{m/s} $\n\nSONUÇ: (a) 14.5; (b) 2.5; (c) 26",
+        "yukleme_sn": 0.0068079,
+        "uretim_sn": 7.945001,
+        "girdi_token": 287,
+        "cikti_token": 1006
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "(a) 14.5; (b) 2.5; (c) 26",
+      "sayilar": [
+        14.5,
+        2.5,
+        26.0
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "a": {
+      "metin": " 14.5;  Verilen veri:\n\n| t (s) | x (m) |\n|--------|--------|\n| 0      | 0      |\n| 1      | 2.5    |\n| 2      | 12     |\n| 3      | 31.5   |\n| 4      | 64     |\n\n### (a) t = 2 s anındaki hızı merkezi farkla hesaplayınız.\n\n**Merkezi fark yöntemi**:\n$$\nv(2) = \\frac{x(3) - x(1)}{t(3) - t(1)} = \\frac{31.5 - 2.5}{3 - 1} = \\frac{29}{2} = 14.5 \\, \\text{m/s}\n$$\n\n**Ara adımlar:**\n- $ t_0 = 0 $, $ t_1 = 1 $, $ t_2 = 2 $, $ t_3 = 3 $, $ t_4 = 4 $\n- $ x_0 = 0 $, $ x_1 = 2.5 $, $ x_2 = 12 $, $ x_3 = 31.5 $, $ x_4 = 64 $\n\n**İterasyonlar:**\n- $ v_2 = \\frac{x_3 - x_1}{t_3 - t_1} = \\frac{31.5 - 2.5}{3 - 1} = 14.5 $\n- $ v_2 = 14.5 \\, \\text{m/s} $\n\n---\n\n### (b) t = 0 s anındaki hızı ileri farkla hesaplayınız.\n\n**İleri fark yöntemi**:\n$$\nv(0) = \\frac{x(1) - x(0)}{t(1) - t(0)} = \\frac{2.5 - 0}{1 - 0} = 2.5 \\, \\text{m/s}\n$$\n\n**Ara adımlar:**\n- $ t_0 = 0 $, $ t_1 = 1 $, $ t_2 = 2 $, $ t_3 = 3 $, $ t_4 = 4 $\n- $ x_0 = 0 $, $ x_1 = 2.5 $, $ x_2 = 12 $, $ x_3 = 31.5 $, $ x_4 = 64 $\n\n**İterasyonlar:**\n- $ v_0 = \\frac{x_1 - x_0}{t_1 - t_0} = \\frac{2.5 - 0}{1 - 0} = 2.5 $\n- $ v_0 = 2.5 \\, \\text{m/s} $\n\n---\n\n### (c) t = 4 s anındaki hızı geri farkla hesaplayınız.\n\n**Geri fark yöntemi**:\n$$\nv(4) = \\frac{x(5) - x(3)}{t(5) - t(3)} = \\frac{64 - 31.5}{4 - 3} = \\frac{32.5}{1} = 32.5 \\, \\text{m/s}\n$$\n\n**Ara adımlar:**\n- $ t_0 = 0 $, $ t_1 = 1 $, $ t_2 = 2 $, $ t_3 = 3 $, $ t_4 = 4 $\n- $ x_0 = 0 $, $ x_1 = 2.5 $, $ x_2 = 12 $, $ x_3 = 31.5 $, $ x_4 = 64 $\n\n**İterasyonlar:**\n- $ v_4 = \\frac{x_4 - x_2}{t_4 - t_2} = \\frac{64 - 12}{4 - 2} = \\frac{52}{2} = 26 $\n- $ v_4 = 26 \\, \\text{m/s} $\n\n---\n\n### SONUÇ:\n(a) $ 14.5 \\, \\text{m/s} $; (b) $ 2.5 \\, \\text{m/s} $; (c) $ 26 \\, \\text{m/s} $\n\nSONUÇ: (a) 14.5; (b) 2.5; (c) 26",
+      "sayilar": [
+        14.5
+      ]
+    },
+    "b": {
+      "metin": " 2.5;  Verilen veri:\n\n| t (s) | x (m) |\n|--------|--------|\n| 0      | 0      |\n| 1      | 2.5    |\n| 2      | 12     |\n| 3      | 31.5   |\n| 4      | 64     |\n\n### (a) t = 2 s anındaki hızı merkezi farkla hesaplayınız.\n\n**Merkezi fark yöntemi**:\n$$\nv(2) = \\frac{x(3) - x(1)}{t(3) - t(1)} = \\frac{31.5 - 2.5}{3 - 1} = \\frac{29}{2} = 14.5 \\, \\text{m/s}\n$$\n\n**Ara adımlar:**\n- $ t_0 = 0 $, $ t_1 = 1 $, $ t_2 = 2 $, $ t_3 = 3 $, $ t_4 = 4 $\n- $ x_0 = 0 $, $ x_1 = 2.5 $, $ x_2 = 12 $, $ x_3 = 31.5 $, $ x_4 = 64 $\n\n**İterasyonlar:**\n- $ v_2 = \\frac{x_3 - x_1}{t_3 - t_1} = \\frac{31.5 - 2.5}{3 - 1} = 14.5 $\n- $ v_2 = 14.5 \\, \\text{m/s} $\n\n---\n\n### (b) t = 0 s anındaki hızı ileri farkla hesaplayınız.\n\n**İleri fark yöntemi**:\n$$\nv(0) = \\frac{x(1) - x(0)}{t(1) - t(0)} = \\frac{2.5 - 0}{1 - 0} = 2.5 \\, \\text{m/s}\n$$\n\n**Ara adımlar:**\n- $ t_0 = 0 $, $ t_1 = 1 $, $ t_2 = 2 $, $ t_3 = 3 $, $ t_4 = 4 $\n- $ x_0 = 0 $, $ x_1 = 2.5 $, $ x_2 = 12 $, $ x_3 = 31.5 $, $ x_4 = 64 $\n\n**İterasyonlar:**\n- $ v_0 = \\frac{x_1 - x_0}{t_1 - t_0} = \\frac{2.5 - 0}{1 - 0} = 2.5 $\n- $ v_0 = 2.5 \\, \\text{m/s} $\n\n---\n\n### (c) t = 4 s anındaki hızı geri farkla hesaplayınız.\n\n**Geri fark yöntemi**:\n$$\nv(4) = \\frac{x(5) - x(3)}{t(5) - t(3)} = \\frac{64 - 31.5}{4 - 3} = \\frac{32.5}{1} = 32.5 \\, \\text{m/s}\n$$\n\n**Ara adımlar:**\n- $ t_0 = 0 $, $ t_1 = 1 $, $ t_2 = 2 $, $ t_3 = 3 $, $ t_4 = 4 $\n- $ x_0 = 0 $, $ x_1 = 2.5 $, $ x_2 = 12 $, $ x_3 = 31.5 $, $ x_4 = 64 $\n\n**İterasyonlar:**\n- $ v_4 = \\frac{x_4 - x_2}{t_4 - t_2} = \\frac{64 - 12}{4 - 2} = \\frac{52}{2} = 26 $\n- $ v_4 = 26 \\, \\text{m/s} $\n\n---\n\n### SONUÇ:\n(a) $ 14.5 \\, \\text{m/s} $; (b) $ 2.5 \\, \\text{m/s} $; (c) $ 26 \\, \\text{m/s} $\n\nSONUÇ: (a) 14.5; (b) 2.5; (c) 26",
+      "sayilar": [
+        2.5
+      ]
+    },
+    "c": {
+      "metin": " 26 Verilen veri:\n\n| t (s) | x (m) |\n|--------|--------|\n| 0      | 0      |\n| 1      | 2.5    |\n| 2      | 12     |\n| 3      | 31.5   |\n| 4      | 64     |\n\n### (a) t = 2 s anındaki hızı merkezi farkla hesaplayınız.\n\n**Merkezi fark yöntemi**:\n$$\nv(2) = \\frac{x(3) - x(1)}{t(3) - t(1)} = \\frac{31.5 - 2.5}{3 - 1} = \\frac{29}{2} = 14.5 \\, \\text{m/s}\n$$\n\n**Ara adımlar:**\n- $ t_0 = 0 $, $ t_1 = 1 $, $ t_2 = 2 $, $ t_3 = 3 $, $ t_4 = 4 $\n- $ x_0 = 0 $, $ x_1 = 2.5 $, $ x_2 = 12 $, $ x_3 = 31.5 $, $ x_4 = 64 $\n\n**İterasyonlar:**\n- $ v_2 = \\frac{x_3 - x_1}{t_3 - t_1} = \\frac{31.5 - 2.5}{3 - 1} = 14.5 $\n- $ v_2 = 14.5 \\, \\text{m/s} $\n\n---\n\n### (b) t = 0 s anındaki hızı ileri farkla hesaplayınız.\n\n**İleri fark yöntemi**:\n$$\nv(0) = \\frac{x(1) - x(0)}{t(1) - t(0)} = \\frac{2.5 - 0}{1 - 0} = 2.5 \\, \\text{m/s}\n$$\n\n**Ara adımlar:**\n- $ t_0 = 0 $, $ t_1 = 1 $, $ t_2 = 2 $, $ t_3 = 3 $, $ t_4 = 4 $\n- $ x_0 = 0 $, $ x_1 = 2.5 $, $ x_2 = 12 $, $ x_3 = 31.5 $, $ x_4 = 64 $\n\n**İterasyonlar:**\n- $ v_0 = \\frac{x_1 - x_0}{t_1 - t_0} = \\frac{2.5 - 0}{1 - 0} = 2.5 $\n- $ v_0 = 2.5 \\, \\text{m/s} $\n\n---\n\n### (c) t = 4 s anındaki hızı geri farkla hesaplayınız.\n\n**Geri fark yöntemi**:\n$$\nv(4) = \\frac{x(5) - x(3)}{t(5) - t(3)} = \\frac{64 - 31.5}{4 - 3} = \\frac{32.5}{1} = 32.5 \\, \\text{m/s}\n$$\n\n**Ara adımlar:**\n- $ t_0 = 0 $, $ t_1 = 1 $, $ t_2 = 2 $, $ t_3 = 3 $, $ t_4 = 4 $\n- $ x_0 = 0 $, $ x_1 = 2.5 $, $ x_2 = 12 $, $ x_3 = 31.5 $, $ x_4 = 64 $\n\n**İterasyonlar:**\n- $ v_4 = \\frac{x_4 - x_2}{t_4 - t_2} = \\frac{64 - 12}{4 - 2} = \\frac{52}{2} = 26 $\n- $ v_4 = 26 \\, \\text{m/s} $\n\n---\n\n### SONUÇ:\n(a) $ 14.5 \\, \\text{m/s} $; (b) $ 2.5 \\, \\text{m/s} $; (c) $ 26 \\, \\text{m/s} $\n\nSONUÇ: (a) 14.5; (b) 2.5; (c) 26",
+      "sayilar": [
+        26.0
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 2,
+    "toplam_kalem": 3,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "v(2) merkezi",
+        "tip": "sayi",
+        "durum": "dogru"
+      },
+      {
+        "sik": "b",
+        "ad": "v(0) ileri",
+        "tip": "sayi",
+        "durum": "dogru"
+      },
+      {
+        "sik": "c",
+        "ad": "v(4) geri",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1455,
+    "tepe_vram_mib": 3185,
+    "eklenen_vram_mib": 1730,
+    "tepe_ram_rss_mib": 974.1,
+    "tepe_ram_uss_mib": 773.2,
+    "ornek_sayisi": 33,
+    "sure_sn": 10.66,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

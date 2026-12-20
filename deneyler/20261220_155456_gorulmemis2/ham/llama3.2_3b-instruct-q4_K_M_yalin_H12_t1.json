@@ -1,0 +1,115 @@
+{
+  "soru": {
+    "id": "H12",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "coklu",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "jacobi, sor",
+    "soru": "x + 4y = 9 ve 3x − y = 1 denklemlerinden oluşan sistem veriliyor. (a) Denklemler bu sırayla yazıldığında sıfır başlangıçlı Jacobi iterasyonu yakınsar mı? Nedenini açıklayınız. (b) Sistemi köşegen baskın olacak şekilde yeniden sıralayıp SOR yöntemiyle (ω = 1,1) sıfır başlangıçtan 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "deger": "yakinsamaz",
+        "anahtar_noktalar": [
+          "köşegen baskın değil",
+          "ρ > 1",
+          "ıraksar"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          2.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; spektral yarıçap; SOR adalet kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T16:37:55",
+    "kosul": "yalin",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x + 4y = 9 ve 3x − y = 1 denklemlerinden oluşan sistem veriliyor. (a) Denklemler bu sırayla yazıldığında sıfır başlangıçlı Jacobi iterasyonu yakınsar mı? Nedenini açıklayınız. (b) Sistemi köşegen baskın olacak şekilde yeniden sıralayıp SOR yöntemiyle (ω = 1,1) sıfır başlangıçtan 10^-5 toleransla çözünüz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 25.72,
+        "ham_cevap": "Sistemde Jacobi iterasyonunun yakınsız olması için, her iki denklemin de tek bir değişkeni içermesi gerekir. Bu durum, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nSistemin ilk denklemlerinin tek bir değişkeni içermediği için Jacobi iterasyonunun yakınsız olduğu conclusionuna varılmaz.\n\nSistemi SOR yöntemiyle (ω = 1,1) sıfır başlangıçtan 10^-5 toleransla çözme için, ilk olarak sistemin köşegen baskın olarak yeniden sıralanır.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nSistemi SOR yöntemiyle (ω = 1,1) sıfır başlangıçtan 10^-5 toleransla çözme:\n\n1. x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden Jacobi yönteminin bu sisteme uygunduğu conclusionuna varılmaz.\n2. Jacobi yönteminin bu sisteme uygunduğu conclusionuna varılmaz.\n3. SOR yönteminin bu sisteme uygunduğu conclusionuna varılmaz.\n\nSistemi SOR yöntemiyle (ω = 1,1) sıfır başlangıçtan 10^-5 toleransla çözme:\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir",
+        "yukleme_sn": 0.0056578,
+        "uretim_sn": 25.498505,
+        "girdi_token": 267,
+        "cikti_token": 2048
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "",
+      "sayilar": [],
+      "sonuc_satiri_var": false,
+      "yarim_kaldi": true
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "-": {
+      "metin": "Sistemde Jacobi iterasyonunun yakınsız olması için, her iki denklemin de tek bir değişkeni içermesi gerekir. Bu durum, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nSistemin ilk denklemlerinin tek bir değişkeni içermediği için Jacobi iterasyonunun yakınsız olduğu conclusionuna varılmaz.\n\nSistemi SOR yöntemiyle (ω = 1,1) sıfır başlangıçtan 10^-5 toleransla çözme için, ilk olarak sistemin köşegen baskın olarak yeniden sıralanır.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nSistemi SOR yöntemiyle (ω = 1,1) sıfır başlangıçtan 10^-5 toleransla çözme:\n\n1. x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden Jacobi yönteminin bu sisteme uygunduğu conclusionuna varılmaz.\n2. Jacobi yönteminin bu sisteme uygunduğu conclusionuna varılmaz.\n3. SOR yönteminin bu sisteme uygunduğu conclusionuna varılmaz.\n\nSistemi SOR yöntemiyle (ω = 1,1) sıfır başlangıçtan 10^-5 toleransla çözme:\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir değişkeni içerdiğinden, Jacobi yönteminin bu sisteme uygunduğu anlamına gelir.\n\nx + 4y = 9\n3x − y = 1\n\nBu sistemin köşegen baskın olarak yeniden sıralanması, x ve y değişkenlerinin her ikisinin de tek bir",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "yok"
+      },
+      {
+        "sik": "b",
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1300,
+    "tepe_vram_mib": 3830,
+    "eklenen_vram_mib": 2530,
+    "tepe_ram_rss_mib": 1017.8,
+    "tepe_ram_uss_mib": 818.8,
+    "ornek_sayisi": 87,
+    "sure_sn": 28.29,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

@@ -1,0 +1,65 @@
+{
+  "zaman": "2026-12-20T16:21:55",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "cos(x) − x^2 = 0 denkleminin pozitif kökünü, x0 = 1 başlangıç değeriyle Newton yöntemini kullanarak ε = 10^-6 için hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kavram_aciklama",
+        "ozet": "Newton yöntemini kullanarak x0 = 1 başlangıç değeriyle, ε = 10^-6 için cos(x) - x^2 = 0 denkleminin pozitif kökünü bulmak.",
+        "verilenler": [],
+        "istenen": "x0 = 1 başlangıç değeriyle Newton yöntemini kullanarak ε = 10^-6 için cos(x) - x^2 = 0 denkleminin pozitif kökünü bulunuz."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"Newton yöntemini kullanarak x0 = 1 başlangıç değeriyle, ε = 10^-6 için cos(x) - x^2 = 0 denkleminin pozitif kökünü bulmak.\",\n\"verilenler\": [],\n\"istenen\": \"x0 = 1 başlangıç değeriyle Newton yöntemini kullanarak ε = 10^-6 için cos(x) - x^2 = 0 denkleminin pozitif kökünü bulunuz.\"\n}",
+      "yukleme_sn": 0.0053204,
+      "uretim_sn": 1.051751,
+      "girdi_token": 380,
+      "cikti_token": 128,
+      "sure_sn": 1.394
+    },
+    {
+      "asama": "konu_formu:kok_bulma",
+      "cevap": {
+        "yontem": "belirtilmemis",
+        "fonksiyon": "cos(x) - x^2",
+        "aralik": [
+          -1,
+          1
+        ],
+        "baslangic_degerleri": [
+          1
+        ],
+        "tolerans": 1e-05,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"fonksiyon\": \"cos(x) - x^2\",\n  \"aralik\": [-1, 1],\n  \"baslangic_degerleri\": [1],\n  \"tolerans\": 10e-6,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0050756,
+      "uretim_sn": 0.849886,
+      "girdi_token": 231,
+      "cikti_token": 85,
+      "sure_sn": 0.959
+    }
+  ],
+  "konu_model": "kavram_aciklama",
+  "konu": "kok_bulma",
+  "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Kök bulma' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'kok_bulma' olarak düzeltti.",
+  "form_duzeltmeleri": [
+    "tolerans 1e-05 → 1e-06 (soru metninden)"
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Kök:</b> x ≈ 0.0009765625"
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "zaman": "2026-12-20T16:47:07",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "Bir diyetisyen üç besinin günlük porsiyon sayılarını p, q ve r ile gösteriyor. Besin gereksinimleri 4p + q = 9, p + 5q + 2r = 13 ve 2q + 6r = 20 eşitliklerini sağlamalıdır. Porsiyon sayılarını sıfırdan başlayarak Gauss-Seidel yöntemiyle 10^-4 toleransla hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "dogrusal_sistem",
+        "ozet": "Diyetisyen three besinin günlük porsiyon sayılarını hesaplamak istemektedir.",
+        "verilenler": [
+          {
+            "ad": "p",
+            "deger": "",
+            "birim": ""
+          },
+          {
+            "ad": "q",
+            "deger": "",
+            "birim": ""
+          },
+          {
+            "ad": "r",
+            "deger": "",
+            "birim": ""
+          }
+        ],
+        "istenen": "Günlük porsiyon sayılarını hesaplayınız."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"soru_turu\": \"dogrusal_sistem\", \"ozet\": \"Diyetisyen three besinin günlük porsiyon sayılarını hesaplamak istemektedir.\", \"verilenler\": [{\"ad\": \"p\", \"deger\": \"\", \"birim\": \"\"}, {\"ad\": \"q\", \"deger\": \"\", \"birim\": \"\"}, {\"ad\": \"r\", \"deger\": \"\", \"birim\": \"\"}], \"istenen\": \"Günlük porsiyon sayılarını hesaplayınız.\"}",
+      "yukleme_sn": 0.0056299,
+      "uretim_sn": 1.462822,
+      "girdi_token": 434,
+      "cikti_token": 115,
+      "sure_sn": 1.742
+    },
+    {
+      "asama": "konu_formu:dogrusal_sistem",
+      "cevap": {
+        "yontem": "gauss_seidel",
+        "A": [
+          [
+            0,
+            4,
+            0
+          ],
+          [
+            1,
+            0,
+            5
+          ],
+          [
+            0,
+            2,
+            6
+          ]
+        ],
+        "b": [
+          9,
+          13,
+          20
+        ],
+        "baslangic": [
+          0,
+          0,
+          0
+        ],
+        "omega": 0.5,
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "ham_cevap": "{\"yontem\": \"gauss_seidel\", \"A\": [[0, 4, 0], [1, 0, 5], [0, 2, 6]], \"b\": [9, 13, 20], \"baslangic\": [0, 0, 0], \"omega\": 0.5, \"tolerans\": 0.0001, \"max_iter\": 100}",
+      "yukleme_sn": 0.0056501,
+      "uretim_sn": 1.304236,
+      "girdi_token": 293,
+      "cikti_token": 95,
+      "sure_sn": 1.471
+    }
+  ],
+  "konu_model": "dogrusal_sistem",
+  "konu": "dogrusal_sistem",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Çözüm:</b> p ≈ 1.999989083,  q ≈ 1.000008005,  r ≈ 2.999997332"
+    ]
+  }
+}

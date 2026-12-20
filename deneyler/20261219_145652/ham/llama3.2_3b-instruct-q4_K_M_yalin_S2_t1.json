@@ -1,0 +1,104 @@
+{
+  "soru": {
+    "id": "S2",
+    "konu": "sabit_nokta",
+    "turler": [
+      "hata_teshisi",
+      "cok_sikli"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "deger": "yakinsamaz",
+        "anahtar_noktalar": [
+          "g'(x) = 2x",
+          "|g'(2)| = 4 > 1",
+          "ıraksar"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "sabit nokta",
+        "tip": "sayi",
+        "deger": 2.0,
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik kök x = 2; yakınsama |g'(x*)| ile"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:28:47",
+    "kosul": "yalin",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 25.398,
+        "ham_cevap": "Soru (a) için:\n\n- X = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsa, yakınsama koşuluyla gerekçelendirilmesi:\n  - X = x^2 - 2 => x = √(x + 2)\n  - x0 = 2,5 => x1 = √(2,5 + 2) = √4,5 ≈ 2,1213\n  - x1 ≈ 2,1213 => x2 = √(2,1213 + 2) ≈ √4,1213 ≈ 2,0603\n  - x2 ≈ 2,0603 => x3 = √(2,0603 + 2) ≈ √4,0603 ≈ 2,0149\n  - x3 ≈ 2,0149 => x4 = √(2,0149 + 2) ≈ √4,0149 ≈ 2,0079\n  - x4 ≈ 2,0079 => x5 = √(2,0079 + 2) ≈ √4,0079 ≈ 2,0025\n  - x5 ≈ 2,0025 => x6 = √(2,0025 + 2) ≈ √4,0025 ≈ 2,0012\n  - x6 ≈ 2,0012 => x7 = √(2,0012 + 2) ≈ √4,0012 ≈ 2,0006\n  - x7 ≈ 2,0006 => x8 = √(2,0006 + 2) ≈ √4,0006 ≈ 2,0003\n  - x8 ≈ 2,0003 => x9 = √(2,0003 + 2) ≈ √4,0003 ≈ 2,0001\n  - x9 ≈ 2,0001 => x10 = √(2,0001 + 2) ≈ √4,0001 ≈ 2,0000\n  - x10 ≈ 2,0000 => x11 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x11 ≈ 2,0000 => x12 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x12 ≈ 2,0000 => x13 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x13 ≈ 2,0000 => x14 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x14 ≈ 2,0000 => x15 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x15 ≈ 2,0000 => x16 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x16 ≈ 2,0000 => x17 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x17 ≈ 2,0000 => x18 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x18 ≈ 2,0000 => x19 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x19 ≈ 2,0000 => x20 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x20 ≈ 2,0000 => x21 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x21 ≈ 2,0000 => x22 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x22 ≈ 2,0000 => x23 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x23 ≈ 2,0000 => x24 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x24 ≈ 2,0000 => x25 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x25 ≈ 2,0000 => x26 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x26 ≈ 2,0000 => x27 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x27 ≈ 2,0000 => x28 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x28 ≈ 2,0000 => x29 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x29 ≈ 2,0000 => x30 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x30 ≈ 2,0000 => x31 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x31 ≈ 2,0000 => x32 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x32 ≈ 2,0000 => x33 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x33 ≈ 2,0000 => x34 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x34 ≈ 2,0000 => x35 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x35 ≈ 2,0000 => x36 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x36 ≈ 2,0000 => x37 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x37 ≈ 2,0000 => x38 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x38 ≈ 2,0000 => x39 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x39 ≈ 2,0000 => x40 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x40 ≈ 2,0000 => x41 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x41 ≈ 2,0000 => x42 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x42 ≈ 2,0000 => x43 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x43 ≈ 2,0000 => x44 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x44 ≈ 2,0000 => x45 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x45 ≈ 2,0000 => x46 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x46 ≈ 2,0000 => x47 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x47 ≈ 2,0000 => x48 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x48 ≈ 2,0000 => x49 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x49 ≈ 2,0000 => x50 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x50 ≈ 2,0000 => x51 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x51 ≈ 2,0000 => x52 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x52 ≈ 2,0000 => x53 = √(2,0000 + 2) ≈ √4,0000 ≈ 2,0000\n  - x53 ≈ 2,0000 => x54 = √(2,000",
+        "yukleme_sn": 0.0056525,
+        "uretim_sn": 25.33965,
+        "girdi_token": 267,
+        "cikti_token": 2048
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "",
+      "sayilar": [],
+      "sonuc_satiri_var": false,
+      "yarim_kaldi": true
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "durum": "yok"
+      },
+      {
+        "sik": "b",
+        "ad": "sabit nokta",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 3947,
+    "tepe_vram_mib": 3947,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 3665.2,
+    "tepe_ram_uss_mib": 3465.2,
+    "ornek_sayisi": 74,
+    "sure_sn": 25.6,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

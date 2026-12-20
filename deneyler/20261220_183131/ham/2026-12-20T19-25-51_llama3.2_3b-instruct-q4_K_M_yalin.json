@@ -1,0 +1,37 @@
+{
+  "zaman": "2026-12-20T19:25:51",
+  "kosul": "yalin",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "f(x) = sin(x) fonksiyonunun x = 1 noktasındaki birinci türevini merkezi fark formülüyle h = 0,1 alarak hesaplayınız ve gerçek değerle karşılaştırınız.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 6.789,
+      "ham_cevap": "Bu soruyu çözmek için, ilk olarak central difference formülünü kullanacağız. Central difference formülü, bir fonksiyonun x değişkeninde bir noktasındaki birinci türevini hesaplamak için aşağıdaki formüllerden birini kullanır:\n\nf'(x + h/2) - f(x - h/2) / h\n\nBu formülde, h = 0.1 olarak verilmiştir. Bu nedenle, central difference formülünü kullanmak için aşağıdaki adımları takip edeceğiz:\n\n1. Fonksiyon f(x) = sin(x) için x = 1 noktasındaki giálarını hesaplayalım:\n   f(1 + 0.1/2) = sin(1 + 0.05) = sin(1.025)\n   f(1 - 0.1/2) = sin(1 - 0.05) = sin(0.95)\n\n2. Central difference formülünü kullanmak için aşağıdaki formüllerden birini kullanalım:\n   f'(1 + 0.1/2) - f(1 - 0.1/2) / 0.1\n   = sin(1.025) - sin(0.95) / 0.1\n\n3. Fonksiyon f(x) = sin(x) için x = 1 noktasındaki birinci türevini hesaplayalım:\n   f'(x) = cos(x)\n   f'(1) = cos(1)\n\n4. Central difference formülüyle hesaplanan birinci türevi ile gerçek birinci türevi arasında bir fark var mı? Bu farkı hesaplayalım:\n   Central difference formülüyle hesaplanan birinci türevi:\n   = sin(1.025) - sin(0.95) / 0.1\n   = 0.8414709848 - 0.6523274494 / 0.1\n   = 0.8414709848 - 6.523274494\n   = -5.68180351\n\n   Gerçek birinci türevi:\n   = cos(1)\n   = 0.5403023059\n\n5. Central difference formülüyle hesaplanan birinci türevi ile gerçek birinci türevi arasında bir fark var mı? Bu farkı hesaplayalım:\n   Central difference formülüyle hesaplanan birinci türevi - Gerçek birinci türevi:\n   = -5.68180351 - 0.5403023059\n   = -6.222105816\n\nSONUÇ: (a) -5.6818; (b) -6.2221",
+      "yukleme_sn": 0.0053333,
+      "uretim_sn": 6.59778,
+      "girdi_token": 197,
+      "cikti_token": 557
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "(a) -5.6818; (b) -6.2221",
+    "sayilar": [
+      -5.6818,
+      -6.2221
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

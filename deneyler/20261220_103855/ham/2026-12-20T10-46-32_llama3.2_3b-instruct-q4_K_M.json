@@ -1,0 +1,86 @@
+{
+  "zaman": "2026-12-20T10:46:32",
+  "model": "llama3.2:3b-instruct-q4_K_M",
+  "soru": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t^2 + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. (a) Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız. (b) Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "integral",
+        "ozet": "Düz bir yolda hareket eden bir aracın ilk 4 saniyede aldığı yolu hesaplamak",
+        "verilenler": [
+          {
+            "ad": "t",
+            "deger": "4",
+            "birim": "saniye"
+          },
+          {
+            "ad": "n",
+            "deger": "8",
+            "birim": ""
+          }
+        ],
+        "istenen": "Aracın ilk 4 saniyede aldığı yolu hesaplayiniz."
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 1.667,
+      "ham_cevap": "{\"soru_turu\": \"integral\", \"ozet\": \"Düz bir yolda hareket eden bir aracın ilk 4 saniyede aldığı yolu hesaplamak\", \"verilenler\": [{\"ad\": \"t\", \"deger\": \"4\", \"birim\": \"saniye\"}, {\"ad\": \"n\", \"deger\": \"8\", \"birim\": \"\"}], \"istenen\": \"Aracın ilk 4 saniyede aldığı yolu hesaplayiniz.\"}",
+      "yukleme_sn": 0.0069345,
+      "uretim_sn": 1.392576,
+      "girdi_token": 442,
+      "cikti_token": 107
+    },
+    {
+      "asama": "konu_formu:integral:a",
+      "alt_soru": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t^2 + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız.",
+      "cevap": {
+        "yontem": "trapez_bilesik",
+        "fonksiyon": "3t^2 + 2t",
+        "alt_sinir": 0,
+        "ust_sinir": 4,
+        "n_degerleri": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "model": "llama3.2:3b-instruct-q4_K_M",
+      "sure_sn": 0.939,
+      "ham_cevap": "{\"yontem\": \"trapez_bilesik\", \"fonksiyon\": \"3t^2 + 2t\", \"alt_sinir\": 0, \"ust_sinir\": 4, \"n_degerleri\": [0, 1, 2, 3, 4]}",
+      "yukleme_sn": 0.0053776,
+      "uretim_sn": 0.80363,
+      "girdi_token": 262,
+      "cikti_token": 65
+    }
+  ],
+  "konu_model": "integral",
+  "konu": "integral",
+  "siklar": [
+    {
+      "etiket": "a",
+      "tur": "hesap",
+      "metin": "Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız."
+    },
+    {
+      "etiket": "b",
+      "tur": "analiz",
+      "metin": "Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz."
+    }
+  ],
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>n = 1:</b> 112,  <b>n = 2:</b> 88,  <b>n = 3:</b> 83.55555556,  <b>n = 4:</b> 82",
+      "<b>Mutlak hatalar:</b> n = 1: 32,  n = 2: 8,  n = 3: 3.556,  n = 4: 2;  n 3 → 4: hata yaklaşık 1.78 kat azalır"
+    ]
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "soru": {
+    "id": "G14",
+    "konu": "turev",
+    "turler": [
+      "sozel",
+      "coklu"
+    ],
+    "istenen_yontem": "merkezi_fark, geri_fark",
+    "soru": "Bir ısıl deneyde ölçülen sıcaklıklar şöyledir. Zaman (dk): 0, 2, 4, 6, 8. Sıcaklık (°C): 20,0; 26,4; 31,2; 34,8; 37,1. (a) 4. dakikadaki sıcaklık değişim hızını merkezi farkla, (b) 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "dT/dt (4) merkezi",
+        "tip": "sayi",
+        "deger": 2.0999999999999996,
+        "mutlak_tol": 5e-05,
+        "aciklama": "°C/dk"
+      },
+      {
+        "sik": "b",
+        "ad": "dT/dt (8) geri",
+        "tip": "sayi",
+        "deger": 1.1500000000000021,
+        "mutlak_tol": 5e-05,
+        "aciklama": "°C/dk"
+      }
+    ],
+    "referans_yontemi": "fark formülleri tablo değerleriyle doğrudan"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:30:52",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "Bir ısıl deneyde ölçülen sıcaklıklar şöyledir. Zaman (dk): 0, 2, 4, 6, 8. Sıcaklık (°C): 20,0; 26,4; 31,2; 34,8; 37,1. (a) 4. dakikadaki sıcaklık değişim hızını merkezi farkla, (b) 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "turev",
+          "ozet": "4. dakikadaki sıcaklık değişim hızını merkezi farkla, 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız.",
+          "verilenler": [
+            {
+              "ad": "zaman (dk)",
+              "deger": "0",
+              "birim": "dk"
+            },
+            {
+              "ad": "zaman (dk)",
+              "deger": "2",
+              "birim": "dk"
+            },
+            {
+              "ad": "zaman (dk)",
+              "deger": "4",
+              "birim": "dk"
+            },
+            {
+              "ad": "zaman (dk)",
+              "deger": "6",
+              "birim": "dk"
+            },
+            {
+              "ad": "zaman (dk)",
+              "deger": "8",
+              "birim": "dk"
+            },
+            {
+              "ad": "sıcaklık (°C)",
+              "deger": "20,0",
+              "birim": "°C"
+            },
+            {
+              "ad": "sıcaklık (°C)",
+              "deger": "26,4",
+              "birim": "°C"
+            },
+            {
+              "ad": "sıcaklık (°C)",
+              "deger": "31,2",
+              "birim": "°C"
+            },
+            {
+              "ad": "sıcaklık (°C)",
+              "deger": "34,8",
+              "birim": "°C"
+            },
+            {
+              "ad": "sıcaklık (°C)",
+              "deger": "37,1",
+              "birim": "°C"
+            }
+          ],
+          "istenen": "4. dakikadaki sıcaklık değişim hızını merkezi farkla, 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız."
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 3.451,
+        "ham_cevap": "{\n  \"soru_turu\": \"turev\",\n  \"ozet\": \"4. dakikadaki sıcaklık değişim hızını merkezi farkla, 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız.\",\n  \"verilenler\": [\n    {\"ad\": \"zaman (dk)\", \"deger\": \"0\", \"birim\": \"dk\"},\n    {\"ad\": \"zaman (dk)\", \"deger\": \"2\", \"birim\": \"dk\"},\n    {\"ad\": \"zaman (dk)\", \"deger\": \"4\", \"birim\": \"dk\"},\n    {\"ad\": \"zaman (dk)\", \"deger\": \"6\", \"birim\": \"dk\"},\n    {\"ad\": \"zaman (dk)\", \"deger\": \"8\", \"birim\": \"dk\"},\n    {\"ad\": \"sıcaklık (°C)\", \"deger\": \"20,0\", \"birim\": \"°C\"},\n    {\"ad\": \"sıcaklık (°C)\", \"deger\": \"26,4\", \"birim\": \"°C\"},\n    {\"ad\": \"sıcaklık (°C)\", \"deger\": \"31,2\", \"birim\": \"°C\"},\n    {\"ad\": \"sıcaklık (°C)\", \"deger\": \"34,8\", \"birim\": \"°C\"},\n    {\"ad\": \"sıcaklık (°C)\", \"deger\": \"37,1\", \"birim\": \"°C\"}\n  ],\n  \"istenen\": \"4. dakikadaki sıcaklık değişim hızını merkezi farkla, 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız.\"\n}",
+        "yukleme_sn": 0.0061591,
+        "uretim_sn": 3.183866,
+        "girdi_token": 491,
+        "cikti_token": 390
+      },
+      {
+        "asama": "konu_formu:turev:a",
+        "alt_soru": "Bir ısıl deneyde ölçülen sıcaklıklar şöyledir. Zaman (dk): 0, 2, 4, 6, 8. Sıcaklık (°C): 20,0; 26,4; 31,2; 34,8; 37,1. 4. dakikadaki sıcaklık değişim hızını merkezi farkla hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "f",
+          "nokta": 4,
+          "h_degerleri": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "fark_turu": "merkezi",
+          "mertebe": 1
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.574,
+        "ham_cevap": "{\n  \"fonksiyon\": \"f\",\n  \"nokta\": 4,\n  \"h_degerleri\": [2, 2, 2, 2],\n  \"fark_turu\": \"merkezi\",\n  \"mertebe\": 1\n}",
+        "yukleme_sn": 0.0061203,
+        "uretim_sn": 0.460052,
+        "girdi_token": 281,
+        "cikti_token": 62
+      },
+      {
+        "asama": "konu_formu:turev:b",
+        "alt_soru": "Bir ısıl deneyde ölçülen sıcaklıklar şöyledir. Zaman (dk): 0, 2, 4, 6, 8. Sıcaklık (°C): 20,0; 26,4; 31,2; 34,8; 37,1. 8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız.",
+        "cevap": {
+          "fonksiyon": "f",
+          "nokta": 8,
+          "h_degerleri": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "fark_turu": "geri",
+          "mertebe": 1
+        },
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 0.507,
+        "ham_cevap": "{\n  \"fonksiyon\": \"f\",\n  \"nokta\": 8,\n  \"h_degerleri\": [2, 2, 2, 2],\n  \"fark_turu\": \"geri\",\n  \"mertebe\": 1\n}",
+        "yukleme_sn": 0.0056601,
+        "uretim_sn": 0.45578,
+        "girdi_token": 280,
+        "cikti_token": 61
+      }
+    ],
+    "konu_model": "turev",
+    "konu": "turev",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "hesap",
+        "metin": "4. dakikadaki sıcaklık değişim hızını merkezi farkla,"
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "8. dakikadaki sıcaklık değişim hızını geri farkla hesaplayınız."
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>h = 2:</b> 1,  <b>h = 2:</b> 1,  <b>h = 2:</b> 1,  <b>h = 2:</b> 1",
+        "<b>h = 2:</b> 1,  <b>h = 2:</b> 1,  <b>h = 2:</b> 1,  <b>h = 2:</b> 1"
+      ]
+    },
+    "_sinif_turu": "turev"
+  },
+  "cevap": {
+    "a": {
+      "metin": "h = 2: 1,  h = 2: 1,  h = 2: 1,  h = 2: 1 İfade çözümleme 'f' → f Formül f'(x) ≈ [-f(x-h) + f(x+h)] / 2h Bağımsız kontrol (sembolik türev): 1;  h = 2 için gerçek hata 0. h küçüldükçe kesme hatası azalır; ancak çok küçük h'de yuvarlama hatası (≈ ε/h) büyür.",
+      "sayilar": [
+        2.0,
+        1.0,
+        2.0,
+        1.0,
+        2.0,
+        1.0,
+        2.0,
+        1.0
+      ]
+    },
+    "b": {
+      "metin": "h = 2: 1,  h = 2: 1,  h = 2: 1,  h = 2: 1 Yöntemlerin karşılaştırması: (a) h = 2 için hesap tablosu: 2 iterasyon, 2 fonksiyon değerlendirmesi;  (b) h = 2 için hesap tablosu: 2 iterasyon, 2 fonksiyon değerlendirmesi. İfade çözümleme 'f' → f Formül f'(x) ≈ [-f(x-h) + f(x)] / h Bağımsız kontrol (sembolik türev): 1;  h = 2 için gerçek hata 0. h küçüldükçe kesme hatası azalır; ancak çok küçük h'de yuvarlama hatası (≈ ε/h) büyür.",
+      "sayilar": [
+        2.0,
+        1.0,
+        2.0,
+        1.0,
+        2.0,
+        1.0,
+        2.0,
+        1.0
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "dT/dt (4) merkezi",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "dT/dt (8) geri",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1367,
+    "tepe_vram_mib": 3106,
+    "eklenen_vram_mib": 1739,
+    "tepe_ram_rss_mib": 1124.4,
+    "tepe_ram_uss_mib": 922.7,
+    "ornek_sayisi": 22,
+    "sure_sn": 6.99,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

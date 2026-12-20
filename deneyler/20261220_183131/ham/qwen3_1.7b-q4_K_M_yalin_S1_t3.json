@@ -1,0 +1,96 @@
+{
+  "soru": {
+    "id": "S1",
+    "konu": "sabit_nokta",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 alarak 10^-4 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "sabit nokta x*",
+        "tip": "sayi",
+        "deger": 0.7390851332151607,
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "x − cos x = 0 için sıkı bisection; çapraz kontrol cos(x*) = x*"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T18:37:38",
+    "kosul": "yalin",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 alarak 10^-4 toleransla çözünüz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": false,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 7.064,
+        "ham_cevap": "Verilen denklem:  \n$$\nx = \\cos(x)\n$$  \nİterasyon yöntemi:  \n$$\nx_{n+1} = \\cos(x_n)\n$$  \nİterasyon başlangıç noktası:  \n$$\nx_0 = 1\n$$  \nTolerans:  \n$$\n\\varepsilon = 10^{-4}\n$$  \nAdım sayısı:  \n$$\nn = 10\n$$\n\n---\n\n### 1. İterasyon Yöntemi ve Formülleri\n\nİterasyon yöntemi:  \n$$\nx_{n+1} = \\cos(x_n)\n$$  \nBu yöntem, sabit nokta iterasyonu olarak bilinir. Her adımda, önce bir değer seçilir, ardından bu değer için kosinüs hesaplanır. Bu işlemi tekrar edilir, ve iterasyon sonucu, denklemin çözümünü yaklaşıyor olur.\n\n---\n\n### 2. Ara Adımları ve Iterasyonlar\n\nİterasyon başlangıç noktası:  \n$$\nx_0 = 1\n$$\n\n| Iterasyon | $x_n$ | $x_{n+1} = \\cos(x_n)$ | $|x_{n+1} - x_n|$ |\n|-----------|--------|--------------------------|-------------------|\n| 0         | 1.0000 | $\\cos(1) \\approx 0.5403$ | 0.4597            |\n| 1         | 0.5403 | $\\cos(0.5403) \\approx 0.8575$ | 0.3172            |\n| 2         | 0.8575 | $\\cos(0.8575) \\approx 0.6543$ | 0.2032            |\n| 3         | 0.6543 | $\\cos(0.6543) \\approx 0.7935$ | 0.1392            |\n| 4         | 0.7935 | $\\cos(0.7935) \\approx 0.7014$ | 0.0921            |\n| 5         | 0.7014 | $\\cos(0.7014) \\approx 0.7639$ | 0.0625            |\n| 6         | 0.7639 | $\\cos(0.7639) \\approx 0.7245$ | 0.0394            |\n| 7         | 0.7245 | $\\cos(0.7245) \\approx 0.7431$ | 0.0186            |\n| 8         | 0.7431 | $\\cos(0.7431) \\approx 0.7351$ | 0.0080            |\n| 9         | 0.7351 | $\\cos(0.7351) \\approx 0.7385$ | 0.0034            |\n| 10        | 0.7385 | $\\cos(0.7385) \\approx 0.7391$ | 0.0006            |\n\n---\n\n### 3. Sonuç\n\nİterasyon sonucu, 10 iterasyon sonra:  \n$$\nx_{10} \\approx 0.7391\n$$  \nTolerans: $10^{-4} = 0.0001$  \nİterasyon sonucu, tolerans sınırına yakınsadı.\n\n---\n\n### SONUÇ\n\nSONUÇ: (a) 0.7391",
+        "yukleme_sn": 0.0052449,
+        "uretim_sn": 6.845976,
+        "girdi_token": 200,
+        "cikti_token": 865
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "(a) 0.7391",
+      "sayilar": [
+        0.7391
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "a": {
+      "metin": " 0.7391 Verilen denklem:  \n$$\nx = \\cos(x)\n$$  \nİterasyon yöntemi:  \n$$\nx_{n+1} = \\cos(x_n)\n$$  \nİterasyon başlangıç noktası:  \n$$\nx_0 = 1\n$$  \nTolerans:  \n$$\n\\varepsilon = 10^{-4}\n$$  \nAdım sayısı:  \n$$\nn = 10\n$$\n\n---\n\n### 1. İterasyon Yöntemi ve Formülleri\n\nİterasyon yöntemi:  \n$$\nx_{n+1} = \\cos(x_n)\n$$  \nBu yöntem, sabit nokta iterasyonu olarak bilinir. Her adımda, önce bir değer seçilir, ardından bu değer için kosinüs hesaplanır. Bu işlemi tekrar edilir, ve iterasyon sonucu, denklemin çözümünü yaklaşıyor olur.\n\n---\n\n### 2. Ara Adımları ve Iterasyonlar\n\nİterasyon başlangıç noktası:  \n$$\nx_0 = 1\n$$\n\n| Iterasyon | $x_n$ | $x_{n+1} = \\cos(x_n)$ | $|x_{n+1} - x_n|$ |\n|-----------|--------|--------------------------|-------------------|\n| 0         | 1.0000 | $\\cos(1) \\approx 0.5403$ | 0.4597            |\n| 1         | 0.5403 | $\\cos(0.5403) \\approx 0.8575$ | 0.3172            |\n| 2         | 0.8575 | $\\cos(0.8575) \\approx 0.6543$ | 0.2032            |\n| 3         | 0.6543 | $\\cos(0.6543) \\approx 0.7935$ | 0.1392            |\n| 4         | 0.7935 | $\\cos(0.7935) \\approx 0.7014$ | 0.0921            |\n| 5         | 0.7014 | $\\cos(0.7014) \\approx 0.7639$ | 0.0625            |\n| 6         | 0.7639 | $\\cos(0.7639) \\approx 0.7245$ | 0.0394            |\n| 7         | 0.7245 | $\\cos(0.7245) \\approx 0.7431$ | 0.0186            |\n| 8         | 0.7431 | $\\cos(0.7431) \\approx 0.7351$ | 0.0080            |\n| 9         | 0.7351 | $\\cos(0.7351) \\approx 0.7385$ | 0.0034            |\n| 10        | 0.7385 | $\\cos(0.7385) \\approx 0.7391$ | 0.0006            |\n\n---\n\n### 3. Sonuç\n\nİterasyon sonucu, 10 iterasyon sonra:  \n$$\nx_{10} \\approx 0.7391\n$$  \nTolerans: $10^{-4} = 0.0001$  \nİterasyon sonucu, tolerans sınırına yakınsadı.\n\n---\n\n### SONUÇ\n\nSONUÇ: (a) 0.7391",
+      "sayilar": [
+        0.7391
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "sabit nokta x*",
+        "tip": "sayi",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1482,
+    "tepe_vram_mib": 3255,
+    "eklenen_vram_mib": 1773,
+    "tepe_ram_rss_mib": 974.9,
+    "tepe_ram_uss_mib": 773.9,
+    "ornek_sayisi": 29,
+    "sure_sn": 9.39,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

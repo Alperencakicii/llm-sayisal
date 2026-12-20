@@ -1,0 +1,141 @@
+{
+  "soru": {
+    "id": "G1",
+    "konu": "integral",
+    "turler": [
+      "sozel"
+    ],
+    "istenen_yontem": "trapez_bilesik",
+    "soru": "Bir depoya t dakika boyunca Q(t) = 20 + 4t − 0,3t^2 litre/dakika debiyle su akmaktadır. 0 ile 6. dakikalar arasında depoya giren toplam su miktarını, zaman aralığını 6 eşit parçaya bölerek trapez kuralıyla yaklaşık olarak hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "toplam su (trapez, n=6)",
+        "tip": "sayi",
+        "deger": 170.1,
+        "mutlak_tol": 5e-05,
+        "aciklama": "litre; gerçek değer 170,4"
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile; çapraz kontrol: analitik integral ve trapez hata formülü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:33:12",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "Bir depoya t dakika boyunca Q(t) = 20 + 4t − 0,3t^2 litre/dakika debiyle su akmaktadır. 0 ile 6. dakikalar arasında depoya giren toplam su miktarını, zaman aralığını 6 eşit parçaya bölerek trapez kuralıyla yaklaşık olarak hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "integral",
+          "ozet": "Depoya giren toplam su miktarını trapez kuralı ile hesaplayınız.",
+          "verilenler": [
+            {
+              "ad": "t",
+              "deger": "t",
+              "birim": "dakika"
+            },
+            {
+              "ad": "Q(t)",
+              "deger": "20 + 4t - 0,3t^2",
+              "birim": "litre/dakika"
+            }
+          ],
+          "istenen": "0 ile 6 dakikalar arasında depoya giren toplam su miktarını hesaplayınız."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.805,
+        "ham_cevap": "{\"soru_turu\": \"integral\", \"ozet\": \"Depoya giren toplam su miktarını trapez kuralı ile hesaplayınız.\", \"verilenler\": [{\"ad\": \"t\", \"deger\": \"t\", \"birim\": \"dakika\"}, {\"ad\": \"Q(t)\", \"deger\": \"20 + 4t - 0,3t^2\", \"birim\": \"litre/dakika\"}], \"istenen\": \"0 ile 6 dakikalar arasında depoya giren toplam su miktarını hesaplayınız.\"}",
+        "yukleme_sn": 0.0055146,
+        "uretim_sn": 1.534584,
+        "girdi_token": 415,
+        "cikti_token": 125
+      },
+      {
+        "asama": "konu_formu:integral",
+        "cevap": {
+          "yontem": "trapez_basit",
+          "fonksiyon": "Q(t) = 20 + 4t - 0.3t^2",
+          "alt_sinir": 0,
+          "ust_sinir": 6,
+          "n_degerleri": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.13,
+        "ham_cevap": "{\"yontem\": \"trapez_basit\", \"fonksiyon\": \"Q(t) = 20 + 4t - 0.3t^2\", \"alt_sinir\": 0, \"ust_sinir\": 6, \"n_degerleri\": [1, 2, 3, 4, 5, 6]}",
+        "yukleme_sn": 0.0055792,
+        "uretim_sn": 0.987596,
+        "girdi_token": 261,
+        "cikti_token": 78
+      }
+    ],
+    "konu_model": "integral",
+    "konu": "integral",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>n = 1:</b> 159.6"
+      ]
+    },
+    "_sinif_turu": "integral"
+  },
+  "cevap": {
+    "a": {
+      "metin": "n = 1: 159.6 İfade çözümleme 'Q(t) = 20 + 4t - 0.3t^2' → -0.3*t**2 + 4*t + 20 Kaynak kontrolü sınırlar [0, 6], n = [1] Bağımsız kontrol (sembolik integral): 170.4;  en büyük n için gerçek hata 10.8.",
+      "sayilar": [
+        1.0,
+        159.6
+      ]
+    },
+    "-": {
+      "metin": "n = 1: 159.6 İfade çözümleme 'Q(t) = 20 + 4t - 0.3t^2' → -0.3*t**2 + 4*t + 20 Kaynak kontrolü sınırlar [0, 6], n = [1] Bağımsız kontrol (sembolik integral): 170.4;  en büyük n için gerçek hata 10.8.",
+      "sayilar": [
+        1.0,
+        159.6
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "toplam su (trapez, n=6)",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1407,
+    "tepe_vram_mib": 3937,
+    "eklenen_vram_mib": 2530,
+    "tepe_ram_rss_mib": 1117.9,
+    "tepe_ram_uss_mib": 918.7,
+    "ornek_sayisi": 18,
+    "sure_sn": 5.69,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

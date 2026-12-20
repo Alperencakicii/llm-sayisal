@@ -1,0 +1,167 @@
+{
+  "soru": {
+    "id": "D1",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "jacobi",
+    "soru": "10x1 - x2 + 2x3 = 6, -x1 + 11x2 - x3 + 3x4 = 25, 2x1 - x2 + 10x3 - x4 = -11, 3x2 - x3 + 8x4 = 15 sistemini Jacobi yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3, x4)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          2.0,
+          -1.0,
+          1.0
+        ],
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve (doğrudan çözüm); A·x = b kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:38:38",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "10x1 - x2 + 2x3 = 6, -x1 + 11x2 - x3 + 3x4 = 25, 2x1 - x2 + 10x3 - x4 = -11, 3x2 - x3 + 8x4 = 15 sistemini Jacobi yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "dogrusal_sistem",
+          "ozet": "10x1 - x2 + 2x3 = 6, -x1 + 11x2 - x3 + 3x4 = 25, 2x1 - x2 + 10x3 - x4 = -11, 3x2 - x3 + 8x4 = 15",
+          "verilenler": [
+            {
+              "ad": "x1",
+              "deger": "0",
+              "birim": ""
+            },
+            {
+              "ad": "x2",
+              "deger": "0",
+              "birim": ""
+            },
+            {
+              "ad": "x3",
+              "deger": "0",
+              "birim": ""
+            },
+            {
+              "ad": "x4",
+              "deger": "0",
+              "birim": ""
+            }
+          ],
+          "istenen": "Sistem 10x1 - x2 + 2x3 = 6, -x1 + 11x2 - x3 + 3x4 = 25, 2x1 - x2 + 10x3 - x4 = -11, 3x2 - x3 + 8x4 = 15 ile Jacobi yöntemiyle çözülmesi istenir."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 3.274,
+        "ham_cevap": "{\"soru_turu\": \"dogrusal_sistem\", \"ozet\": \"10x1 - x2 + 2x3 = 6, -x1 + 11x2 - x3 + 3x4 = 25, 2x1 - x2 + 10x3 - x4 = -11, 3x2 - x3 + 8x4 = 15\", \"verilenler\": [{\"ad\": \"x1\", \"deger\": \"0\", \"birim\": \"\"}, {\"ad\": \"x2\", \"deger\": \"0\", \"birim\": \"\"}, {\"ad\": \"x3\", \"deger\": \"0\", \"birim\": \"\"}, {\"ad\": \"x4\", \"deger\": \"0\", \"birim\": \"\"}], \"istenen\": \"Sistem 10x1 - x2 + 2x3 = 6, -x1 + 11x2 - x3 + 3x4 = 25, 2x1 - x2 + 10x3 - x4 = -11, 3x2 - x3 + 8x4 = 15 ile Jacobi yöntemiyle çözülmesi istenir.\"}",
+        "yukleme_sn": 0.0063528,
+        "uretim_sn": 3.189374,
+        "girdi_token": 436,
+        "cikti_token": 265
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem",
+        "cevap": {
+          "yontem": "jacobi",
+          "A": [
+            [
+              10,
+              -1,
+              0,
+              0
+            ],
+            [
+              -1,
+              11,
+              -1,
+              0
+            ],
+            [
+              2,
+              -1,
+              10,
+              -1
+            ],
+            [
+              0,
+              3,
+              -1,
+              8
+            ]
+          ],
+          "b": [
+            6,
+            25,
+            -11,
+            15
+          ],
+          "baslangic": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "omega": 0.1,
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.574,
+        "ham_cevap": "{\"yontem\": \"jacobi\", \"A\": [[10, -1, 0, 0], [-1, 11, -1, 0], [2, -1, 10, -1], [0, 3, -1, 8]], \"b\": [6, 25, -11, 15], \"baslangic\": [0, 0, 0, 0], \"omega\": 0.1, \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0062175,
+        "uretim_sn": 1.487697,
+        "girdi_token": 295,
+        "cikti_token": 119
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Çözüm:</b> x1 ≈ 0.8261650727,  x2 ≈ 2.261624218,  x3 ≈ -0.9482242147,  x4 ≈ 0.9083450379"
+      ]
+    },
+    "_sinif_turu": "dogrusal_sistem"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3, x4)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 4043,
+    "tepe_vram_mib": 4043,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 7133.3,
+    "tepe_ram_uss_mib": 6933.1,
+    "ornek_sayisi": 14,
+    "sure_sn": 5.19,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

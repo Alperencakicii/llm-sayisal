@@ -1,0 +1,95 @@
+{
+  "soru": {
+    "id": "H9",
+    "konu": "sabit_nokta",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sabit_nokta_sistem",
+    "soru": "u = (u^2 + v^2 + 8)/10 ve v = (u·v^2 + u + 8)/10 doğrusal olmayan sistemini (u, v) = (0, 0) başlangıcıyla sabit nokta iterasyonu kullanarak 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(u, v)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          1.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik çözüm (1, 1); kalıntı ≈ 0 ve adalet kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T16:02:00",
+    "kosul": "yalin",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "u = (u^2 + v^2 + 8)/10 ve v = (u·v^2 + u + 8)/10 doğrusal olmayan sistemini (u, v) = (0, 0) başlangıcıyla sabit nokta iterasyonu kullanarak 10^-5 toleransla çözünüz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": false,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 16.942,
+        "ham_cevap": "Verilen sistem:\n\n$$\nu = \\frac{u^2 + v^2 + 8}{10} \\quad \\text{(1)}\n$$\n$$\nv = \\frac{u \\cdot v^2 + u + 8}{10} \\quad \\text{(2)}\n$$\n\n### 1. Yöntem: **Sabit Nokta Iterasyonu (Fixed Point Iteration)**\n\nBu yöntemde, verilen sistemde her bir değişkeni diğerine bağlı olarak bir fonksiyon şeklinde yazarak, sabit nokta iterasyonu yaparız. Bu durumda, her bir değişkeni diğerine bağlı olarak bir fonksiyon şeklinde yazarak, sabit nokta iterasyonu yaparız.\n\n### 2. Fonksiyonların Yazılması\n\nİlk olarak, her bir değişkeni diğerine bağlı olarak bir fonksiyon şeklinde yazalım.\n\n#### (1) için:\n$$\nu = \\frac{u^2 + v^2 + 8}{10}\n$$\n$$\n\\Rightarrow 10u = u^2 + v^2 + 8\n$$\n$$\n\\Rightarrow u^2 - 10u + v^2 + 8 = 0 \\quad \\text{(1')}\n$$\n\n#### (2) için:\n$$\nv = \\frac{u \\cdot v^2 + u + 8}{10}\n$$\n$$\n\\Rightarrow 10v = u \\cdot v^2 + u + 8\n$$\n$$\n\\Rightarrow u \\cdot v^2 - 10v + u + 8 = 0 \\quad \\text{(2')}\n$$\n\n### 3. Sabit Nokta Iterasyonu\n\nSabit nokta iterasyonu için, her bir değişkeni diğerine bağlı olarak bir fonksiyon şeklinde yazarak, sabit nokta iterasyonu yaparız.\n\n#### (1) için:\n$$\nu_{n+1} = \\frac{u_n^2 + v_n^2 + 8}{10}\n$$\n\n#### (2) için:\n$$\nv_{n+1} = \\frac{u_n \\cdot v_n^2 + u_n + 8}{10}\n$$\n\n### 4. Başlangıç Değer\n\nBaşlangıç değer: $(u_0, v_0) = (0, 0)$\n\n### 5. Iterasyonlar\n\nİterasyonu 10 iterasyonla yapalım.\n\n#### Iterasyon 1:\n- $u_0 = 0$\n- $v_0 = 0$\n- $u_1 = \\frac{0^2 + 0^2 + 8}{10} = \\frac{8}{10} = 0.8$\n- $v_1 = \\frac{0 \\cdot 0^2 + 0 + 8}{10} = \\frac{8}{10} = 0.8$\n\n#### Iterasyon 2:\n- $u_1 = 0.8$\n- $v_1 = 0.8$\n- $u_2 = \\frac{0.8^2 + 0.8^2 + 8}{10} = \\frac{0.64 + 0.64 + 8}{10} = \\frac{9.28}{10} = 0.928$\n- $v_2 = \\frac{0.8 \\cdot 0.8^2 + 0.8 + 8}{10} = \\frac{0.8 \\cdot 0.64 + 0.8 + 8}{10} = \\frac{0.512 + 0.8 + 8}{10} = \\frac{9.312}{10} = 0.9312$\n\n#### Iterasyon 3:\n- $u_2 = 0.928$\n- $v_2 = 0.9312$\n- $u_3 = \\frac{0.928^2 + 0.9312^2 + 8}{10}$\n- $0.928^2 = 0.861184$\n- $0.9312^2 = 0.867334$\n- $u_3 = \\frac{0.861184 + 0.867334 + 8}{10} = \\frac{9.728518}{10} = 0.9728518$\n\n- $v_3 = \\frac{0.928 \\cdot 0.9312^2 + 0.928 + 8}{10}$\n- $0.928 \\cdot 0.867334 = 0.806166$\n- $v_3 = \\frac{0.806166 + 0.928 + 8}{10} = \\frac{9.734166}{10} = 0.9734166$\n\n#### Iterasyon 4:\n- $u_3 = 0.9728518$\n- $v_3 = 0.9734166$\n- $u_4 = \\frac{0.9728518^2 + 0.9734166^2 + 8}{10}$\n- $0.9728518^2 ≈ 0.9466$\n- $0.9734166^2 ≈ 0.9478$\n- $u_4 ≈ \\frac{0.9466 + 0.9478 + 8}{10} = \\frac{9.8944}{10} = 0.98944$\n\n- $v_4 = \\frac{0.9728518 \\cdot 0.9734166^2 + 0.9728518 + 8}{10}$\n- $0.9728518 \\cdot 0.9478 ≈ 0.9233$\n- $v_4 ≈ \\frac{0.9233 + 0.9728518 + 8}{10} = \\frac{9.8961518}{10} = 0.98961518$\n\n#### Iterasyon 5:\n- $u_4 = 0.98944$\n- $v_4 = 0.98961518$\n- $u_5 = \\frac{0.98944^2 + 0.98961518^2 + 8}{10}$\n- $0.98944^2 ≈ 0.9791$\n- $0.98961518^2 ≈ 0.9794$\n- $u_5 ≈ \\frac{0.9791 + 0.9794 + 8}{10} = \\frac{9.9585}{10} = 0.99585$\n\n- $v_5 = \\frac{0.98944 \\cdot 0.98961518^2 + 0.98944 + 8}{10}$\n- $0.98944 \\cdot 0.9794 ≈ 0.9683$\n- $v_5 ≈ \\frac{0.9683 + 0.98944 + 8}{10} = \\frac{9.95774}{10} = 0.995774$\n\n#### Iterasyon 6:\n- $u_5 = 0.99585$\n- $v_5 = 0.995774$\n- $u_6 = \\frac{0.99585^2 + 0.995774^2 + 8}{10}$\n- $0.99585^2 ≈ 0.9918$\n- $0.995774^2 ≈ 0.9916$\n- $u_6 ≈ \\frac{0.9918 + 0.9916 + 8}{10} = \\frac{9.9834}{10} = 0.99834$\n\n- $v_6 = \\frac{0.99585 \\cdot 0.995774^2 + 0.99585 + 8}{10}$\n- $0.99585 \\cdot 0.9916 ≈ 0.9896$\n- $v_",
+        "yukleme_sn": 0.0063528,
+        "uretim_sn": 16.713122,
+        "girdi_token": 243,
+        "cikti_token": 2048
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "",
+      "sayilar": [],
+      "sonuc_satiri_var": false,
+      "yarim_kaldi": true
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "-": {
+      "metin": "Verilen sistem:\n\n$$\nu = \\frac{u^2 + v^2 + 8}{10} \\quad \\text{(1)}\n$$\n$$\nv = \\frac{u \\cdot v^2 + u + 8}{10} \\quad \\text{(2)}\n$$\n\n### 1. Yöntem: **Sabit Nokta Iterasyonu (Fixed Point Iteration)**\n\nBu yöntemde, verilen sistemde her bir değişkeni diğerine bağlı olarak bir fonksiyon şeklinde yazarak, sabit nokta iterasyonu yaparız. Bu durumda, her bir değişkeni diğerine bağlı olarak bir fonksiyon şeklinde yazarak, sabit nokta iterasyonu yaparız.\n\n### 2. Fonksiyonların Yazılması\n\nİlk olarak, her bir değişkeni diğerine bağlı olarak bir fonksiyon şeklinde yazalım.\n\n#### (1) için:\n$$\nu = \\frac{u^2 + v^2 + 8}{10}\n$$\n$$\n\\Rightarrow 10u = u^2 + v^2 + 8\n$$\n$$\n\\Rightarrow u^2 - 10u + v^2 + 8 = 0 \\quad \\text{(1')}\n$$\n\n#### (2) için:\n$$\nv = \\frac{u \\cdot v^2 + u + 8}{10}\n$$\n$$\n\\Rightarrow 10v = u \\cdot v^2 + u + 8\n$$\n$$\n\\Rightarrow u \\cdot v^2 - 10v + u + 8 = 0 \\quad \\text{(2')}\n$$\n\n### 3. Sabit Nokta Iterasyonu\n\nSabit nokta iterasyonu için, her bir değişkeni diğerine bağlı olarak bir fonksiyon şeklinde yazarak, sabit nokta iterasyonu yaparız.\n\n#### (1) için:\n$$\nu_{n+1} = \\frac{u_n^2 + v_n^2 + 8}{10}\n$$\n\n#### (2) için:\n$$\nv_{n+1} = \\frac{u_n \\cdot v_n^2 + u_n + 8}{10}\n$$\n\n### 4. Başlangıç Değer\n\nBaşlangıç değer: $(u_0, v_0) = (0, 0)$\n\n### 5. Iterasyonlar\n\nİterasyonu 10 iterasyonla yapalım.\n\n#### Iterasyon 1:\n- $u_0 = 0$\n- $v_0 = 0$\n- $u_1 = \\frac{0^2 + 0^2 + 8}{10} = \\frac{8}{10} = 0.8$\n- $v_1 = \\frac{0 \\cdot 0^2 + 0 + 8}{10} = \\frac{8}{10} = 0.8$\n\n#### Iterasyon 2:\n- $u_1 = 0.8$\n- $v_1 = 0.8$\n- $u_2 = \\frac{0.8^2 + 0.8^2 + 8}{10} = \\frac{0.64 + 0.64 + 8}{10} = \\frac{9.28}{10} = 0.928$\n- $v_2 = \\frac{0.8 \\cdot 0.8^2 + 0.8 + 8}{10} = \\frac{0.8 \\cdot 0.64 + 0.8 + 8}{10} = \\frac{0.512 + 0.8 + 8}{10} = \\frac{9.312}{10} = 0.9312$\n\n#### Iterasyon 3:\n- $u_2 = 0.928$\n- $v_2 = 0.9312$\n- $u_3 = \\frac{0.928^2 + 0.9312^2 + 8}{10}$\n- $0.928^2 = 0.861184$\n- $0.9312^2 = 0.867334$\n- $u_3 = \\frac{0.861184 + 0.867334 + 8}{10} = \\frac{9.728518}{10} = 0.9728518$\n\n- $v_3 = \\frac{0.928 \\cdot 0.9312^2 + 0.928 + 8}{10}$\n- $0.928 \\cdot 0.867334 = 0.806166$\n- $v_3 = \\frac{0.806166 + 0.928 + 8}{10} = \\frac{9.734166}{10} = 0.9734166$\n\n#### Iterasyon 4:\n- $u_3 = 0.9728518$\n- $v_3 = 0.9734166$\n- $u_4 = \\frac{0.9728518^2 + 0.9734166^2 + 8}{10}$\n- $0.9728518^2 ≈ 0.9466$\n- $0.9734166^2 ≈ 0.9478$\n- $u_4 ≈ \\frac{0.9466 + 0.9478 + 8}{10} = \\frac{9.8944}{10} = 0.98944$\n\n- $v_4 = \\frac{0.9728518 \\cdot 0.9734166^2 + 0.9728518 + 8}{10}$\n- $0.9728518 \\cdot 0.9478 ≈ 0.9233$\n- $v_4 ≈ \\frac{0.9233 + 0.9728518 + 8}{10} = \\frac{9.8961518}{10} = 0.98961518$\n\n#### Iterasyon 5:\n- $u_4 = 0.98944$\n- $v_4 = 0.98961518$\n- $u_5 = \\frac{0.98944^2 + 0.98961518^2 + 8}{10}$\n- $0.98944^2 ≈ 0.9791$\n- $0.98961518^2 ≈ 0.9794$\n- $u_5 ≈ \\frac{0.9791 + 0.9794 + 8}{10} = \\frac{9.9585}{10} = 0.99585$\n\n- $v_5 = \\frac{0.98944 \\cdot 0.98961518^2 + 0.98944 + 8}{10}$\n- $0.98944 \\cdot 0.9794 ≈ 0.9683$\n- $v_5 ≈ \\frac{0.9683 + 0.98944 + 8}{10} = \\frac{9.95774}{10} = 0.995774$\n\n#### Iterasyon 6:\n- $u_5 = 0.99585$\n- $v_5 = 0.995774$\n- $u_6 = \\frac{0.99585^2 + 0.995774^2 + 8}{10}$\n- $0.99585^2 ≈ 0.9918$\n- $0.995774^2 ≈ 0.9916$\n- $u_6 ≈ \\frac{0.9918 + 0.9916 + 8}{10} = \\frac{9.9834}{10} = 0.99834$\n\n- $v_6 = \\frac{0.99585 \\cdot 0.995774^2 + 0.99585 + 8}{10}$\n- $0.99585 \\cdot 0.9916 ≈ 0.9896$\n- $v_",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(u, v)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1324,
+    "tepe_vram_mib": 3055,
+    "eklenen_vram_mib": 1731,
+    "tepe_ram_rss_mib": 1012.9,
+    "tepe_ram_uss_mib": 812.2,
+    "ornek_sayisi": 60,
+    "sure_sn": 19.49,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

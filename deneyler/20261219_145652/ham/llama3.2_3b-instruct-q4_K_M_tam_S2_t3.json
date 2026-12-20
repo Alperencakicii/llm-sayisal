@@ -1,0 +1,135 @@
+{
+  "soru": {
+    "id": "S2",
+    "konu": "sabit_nokta",
+    "turler": [
+      "hata_teshisi",
+      "cok_sikli"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "deger": "yakinsamaz",
+        "anahtar_noktalar": [
+          "g'(x) = 2x",
+          "|g'(2)| = 4 > 1",
+          "ıraksar"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "sabit nokta",
+        "tip": "sayi",
+        "deger": 2.0,
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik kök x = 2; yakınsama |g'(x*)| ile"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:38:15",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır.",
+          "verilenler": [
+            {
+              "ad": "x0",
+              "deger": "2.5",
+              "birim": ""
+            }
+          ],
+          "istenen": "x = 2 kökü sabit nokta iterasyonuyla yakıns mı?"
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.419,
+        "ham_cevap": "{\"soru_turu\": \"sabit_nokta\", \"ozet\": \"x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır.\", \"verilenler\": [{\"ad\": \"x0\", \"deger\": \"2.5\", \"birim\": \"\"}], \"istenen\": \"x = 2 kökü sabit nokta iterasyonuyla yakıns mı?\"}",
+        "yukleme_sn": 0.0056344,
+        "uretim_sn": 1.329961,
+        "girdi_token": 452,
+        "cikti_token": 105
+      },
+      {
+        "asama": "konu_formu:sabit_nokta",
+        "cevap": {
+          "denklemler": [
+            "x = x^2 - 2",
+            "x = √(x + 2)"
+          ],
+          "baslangic": [
+            -2,
+            2
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 0.811,
+        "ham_cevap": "{\"denklemler\": [\"x = x^2 - 2\", \"x = √(x + 2)\"], \"baslangic\": [-2, 2], \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0055956,
+        "uretim_sn": 0.714938,
+        "girdi_token": 282,
+        "cikti_token": 58
+      }
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Çözülemedi:</b> iterasyon fonksiyonu çözümlenemedi (İzin verilmeyen karakter: ' √(x + 2)')."
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "durum": "yanlis",
+        "elle_kontrol": true
+      },
+      {
+        "sik": "b",
+        "ad": "sabit nokta",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 4043,
+    "tepe_vram_mib": 4043,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 7115.3,
+    "tepe_ram_uss_mib": 6878.0,
+    "ornek_sayisi": 7,
+    "sure_sn": 2.48,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

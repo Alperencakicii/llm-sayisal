@@ -1,0 +1,68 @@
+{
+  "zaman": "2026-12-20T18:45:49",
+  "model": "qwen3:1.7b-q4_K_M",
+  "soru": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 alarak hesaplayınız.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "integral",
+        "ozet": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 ile hesaplayınız.",
+        "verilenler": [
+          {
+            "ad": "f(x)",
+            "deger": "e^(-x^2)",
+            "birim": ""
+          },
+          {
+            "ad": "n",
+            "deger": "4",
+            "birim": ""
+          }
+        ],
+        "istenen": "f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 ile hesaplayınız."
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"soru_turu\": \"integral\",\n  \"ozet\": \"f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 ile hesaplayınız.\",\n  \"verilenler\": [\n    {\"ad\": \"f(x)\", \"deger\": \"e^(-x^2)\", \"birim\": \"\"},\n    {\"ad\": \"n\", \"deger\": \"4\", \"birim\": \"\"}\n  ],\n  \"istenen\": \"f(x) = e^(-x^2) fonksiyonunun [0, 1] aralığındaki integralini bileşik trapez yöntemiyle n = 4 ile hesaplayınız.\"\n}",
+      "yukleme_sn": 0.0056241,
+      "uretim_sn": 1.4686,
+      "girdi_token": 419,
+      "cikti_token": 176,
+      "sure_sn": 1.73
+    },
+    {
+      "asama": "konu_formu:integral",
+      "cevap": {
+        "yontem": "trapez_bilesik",
+        "fonksiyon": "e(-x^2)",
+        "alt_sinir": 0,
+        "ust_sinir": 1,
+        "n_degerleri": [
+          4
+        ]
+      },
+      "model": "qwen3:1.7b-q4_K_M",
+      "ham_cevap": "{\n  \"yontem\": \"trapez_bilesik\",\n  \"fonksiyon\": \"e(-x^2)\",\n  \"alt_sinir\": 0,\n  \"ust_sinir\": 1,\n  \"n_degerleri\": [4]\n}",
+      "yukleme_sn": 0.0062911,
+      "uretim_sn": 0.493226,
+      "girdi_token": 249,
+      "cikti_token": 58,
+      "sure_sn": 0.592
+    }
+  ],
+  "konu_model": "integral",
+  "konu": "integral",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>n = 4:</b> 0.7429840978"
+    ]
+  }
+}

@@ -50,8 +50,20 @@ def _tanim_mi(sol: str, sag: str) -> bool:
 def metni_temizle(metin: str) -> str:
     """Eşittir işaretini, Türkçe ondalık virgülü ve özel karakterleri düzenler."""
     m = str(metin).strip()
-    m = m.replace("−", "-").replace("·", "*").replace("×", "*")
+    # Bazı modeller Unicode karakterleri kaçış dizisi olarak düz metin yazıyor: "\u00b0\pi\u00d7r^3"
+    m = re.sub(r"\\u([0-9a-fA-F]{4})", lambda e: chr(int(e.group(1), 16)), m)
+    m = m.replace("−", "-").replace("·", "*").replace("×", "*").replace("°", "")
+    # LaTeX yazımı (bazı modeller böyle döndürüyor): \pi, \cdot, \times, \sqrt{...}, \frac{a}{b}
+    m = re.sub(r"\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}", r"((\1)/(\2))", m)
+    m = re.sub(r"\\(cdot|times)", "*", m)
+    m = re.sub(r"\\(pi|sqrt|sin|cos|tan|exp|ln|log)", r"\1", m)
+    m = m.replace("{", "(").replace("}", ")")
+    # Modellerin (ve soruların) kullandığı matematik sembolleri: √(x + 2), √x, x², π
+    m = re.sub(r"√\s*\(", "sqrt(", m)
+    m = re.sub(r"√\s*([A-Za-z0-9.]+)", r"sqrt(\1)", m)
+    m = m.replace("²", "^2").replace("³", "^3").replace("π", "pi")
     m = re.sub(r"(?<=\d),(?=\d)", ".", m)  # 0,2 -> 0.2
+    m = re.sub(r"(?<![A-Za-z_])e\s*\(", "exp(", m)      # e(-x^2) -> exp(-x^2)  (modeller böyle yazabiliyor)
 
     if m.count("=") == 1:
         sol, sag = (s.strip() for s in m.split("="))

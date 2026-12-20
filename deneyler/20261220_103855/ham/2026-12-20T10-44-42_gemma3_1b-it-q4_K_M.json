@@ -1,0 +1,62 @@
+{
+  "zaman": "2026-12-20T10:44:42",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "x^3 - 2x - 5 = 0 denkleminin kökünü x0 = 2 alarak Newton-Raphson yöntemiyle 0,0001 toleransla bulunuz.",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768
+  },
+  "rag_acik": true,
+  "asamalar": [
+    {
+      "asama": "siniflandirma",
+      "cevap": {
+        "soru_turu": "kavram_aciklama",
+        "ozet": "Newton-Raphson yöntemi ile x^3 - 2x - 5 = 0 denkleminin kökünü bulmak.",
+        "verilenler": [],
+        "istenen": "x0 = 2 ile 0,0001 toleransla x'in değerini bulunuz."
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 1.129,
+      "ham_cevap": "{\n\"soru_turu\": \"kavram_aciklama\",\n\"ozet\": \"Newton-Raphson yöntemi ile x^3 - 2x - 5 = 0 denkleminin kökünü bulmak.\",\n\"verilenler\": [],\n\"istenen\": \"x0 = 2 ile 0,0001 toleransla x'in değerini bulunuz.\"\n}",
+      "yukleme_sn": 0.0054438,
+      "uretim_sn": 0.800061,
+      "girdi_token": 382,
+      "cikti_token": 95
+    },
+    {
+      "asama": "konu_formu:kok_bulma",
+      "cevap": {
+        "yontem": "bisection",
+        "fonksiyon": "x^3 - 2x - 5 = 0",
+        "aralik": [
+          2,
+          5
+        ],
+        "baslangic_degerleri": [
+          2
+        ],
+        "tolerans": 0.0001,
+        "max_iter": 100
+      },
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 0.983,
+      "ham_cevap": "{\n  \"yontem\": \"bisection\",\n  \"fonksiyon\": \"x^3 - 2x - 5 = 0\",\n  \"aralik\": [2, 5],\n  \"baslangic_degerleri\": [2],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+      "yukleme_sn": 0.0056415,
+      "uretim_sn": 0.876022,
+      "girdi_token": 233,
+      "cikti_token": 89
+    }
+  ],
+  "konu_model": "kavram_aciklama",
+  "konu": "kok_bulma",
+  "konu_duzeltme": "Dil modeli soruyu 'kavram_aciklama' olarak sınıflandırdı; soruda yalnızca 'Kök bulma' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'kok_bulma' olarak düzeltti.",
+  "sonuc": {
+    "basarili": true,
+    "sonuc": [
+      "<b>Kök:</b> x ≈ 2.094551086"
+    ]
+  }
+}

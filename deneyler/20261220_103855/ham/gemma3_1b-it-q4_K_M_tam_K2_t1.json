@@ -1,0 +1,132 @@
+{
+  "soru": {
+    "id": "K2",
+    "konu": "kok_bulma",
+    "turler": [
+      "sozel"
+    ],
+    "istenen_yontem": "bisection",
+    "soru": "Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır; r metre cinsinden yarıçaptır. Deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini [1, 2] metre başlangıç aralığıyla bisection yöntemini kullanarak 10^-3 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "yarıçap r",
+        "tip": "sayi",
+        "deger": 1.336504617571976,
+        "mutlak_tol": 0.001,
+        "aciklama": "metre"
+      }
+    ],
+    "referans_yontemi": "sıkı bisection; çapraz kontrol analitik küp kök"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T10:44:49",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "Küresel bir su deposunun hacmi V = (4/3)·π·r^3 bağıntısıyla hesaplanır; r metre cinsinden yarıçaptır. Deponun hacminin 10 m^3 olması için yarıçapın ne olması gerektiğini [1, 2] metre başlangıç aralığıyla bisection yöntemini kullanarak 10^-3 toleransla bulunuz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "baska_matematik",
+          "ozet": "Küresel bir su deposunun hacmini hesaplamak için yarıçapı bulmak.",
+          "verilenler": [],
+          "istenen": "10^-3 toleransla yarıçapın bulunması."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.006,
+        "ham_cevap": "{\n\"soru_turu\": \"baska_matematik\",\n\"ozet\": \"Küresel bir su deposunun hacmini hesaplamak için yarıçapı bulmak.\",\n\"verilenler\": [],\n\"istenen\": \"10^-3 toleransla yarıçapın bulunması.\"\n}",
+        "yukleme_sn": 0.0060141,
+        "uretim_sn": 0.701879,
+        "girdi_token": 420,
+        "cikti_token": 73
+      },
+      {
+        "asama": "konu_formu:kok_bulma",
+        "cevap": {
+          "yontem": "muller",
+          "fonksiyon": "V = (4/3)·π·r^3",
+          "aralik": [
+            1,
+            2
+          ],
+          "baslangic_degerleri": [
+            0.0,
+            0.01
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.998,
+        "ham_cevap": "{\n  \"yontem\": \"muller\",\n  \"fonksiyon\": \"V = (4/3)·π·r^3\",\n  \"aralik\": [1, 2],\n  \"baslangic_degerleri\": [0.0, 0.01],\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0051042,
+        "uretim_sn": 0.874978,
+        "girdi_token": 271,
+        "cikti_token": 95
+      }
+    ],
+    "konu_model": "baska_matematik",
+    "konu": "kok_bulma",
+    "konu_duzeltme": "Dil modeli soruyu 'baska_matematik' olarak sınıflandırdı; soruda yalnızca 'Kök bulma' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'kok_bulma' olarak düzeltti.",
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 0.001 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Kök:</b> r ≈ 0"
+      ]
+    },
+    "_sinif_turu": "kok_bulma"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Kök: r ≈ 0 İfade çözümleme 'V = (4/3)·π·r^3' → 4*pi*r**3/3 Kaynak kontrolü [0.0, 0.01] soruda yok → yok sayıldı İşaret değişimi taraması [0, 0] Tarama noktası tam kök: x = 0 (f = 0).",
+      "sayilar": [
+        0.0
+      ]
+    },
+    "-": {
+      "metin": "Kök: r ≈ 0 İfade çözümleme 'V = (4/3)·π·r^3' → 4*pi*r**3/3 Kaynak kontrolü [0.0, 0.01] soruda yok → yok sayıldı İşaret değişimi taraması [0, 0] Tarama noktası tam kök: x = 0 (f = 0).",
+      "sayilar": [
+        0.0
+      ]
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "yarıçap r",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1211,
+    "tepe_vram_mib": 2157,
+    "eklenen_vram_mib": 946,
+    "tepe_ram_rss_mib": 1088.0,
+    "tepe_ram_uss_mib": 891.5,
+    "ornek_sayisi": 14,
+    "sure_sn": 4.75,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

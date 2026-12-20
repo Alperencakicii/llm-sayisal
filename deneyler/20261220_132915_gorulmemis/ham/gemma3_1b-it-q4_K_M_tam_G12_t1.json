@@ -1,0 +1,213 @@
+{
+  "soru": {
+    "id": "G12",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "coklu",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "gauss_seidel",
+    "soru": "2x + 5y = 7 ve 4x − y = 3 sistemi verilmiştir. (a) Denklemler verildiği sırayla kullanılırsa sıfır başlangıçtan Gauss-Seidel iterasyonu yakınsar mı? Gerekçelendiriniz. (b) Denklemlerin yerini değiştirip sistemi Gauss-Seidel yöntemiyle 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "deger": "yakinsamaz",
+        "anahtar_noktalar": [
+          "köşegen baskın değil",
+          "ρ > 1",
+          "ıraksar"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          1.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; spektral yarıçaplar"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T13:32:38",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "2x + 5y = 7 ve 4x − y = 3 sistemi verilmiştir. (a) Denklemler verildiği sırayla kullanılırsa sıfır başlangıçtan Gauss-Seidel iterasyonu yakınsar mı? Gerekçelendiriniz. (b) Denklemlerin yerini değiştirip sistemi Gauss-Seidel yöntemiyle 10^-5 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "Bu sistem, bir sabit nokta iterasyonu ile çözülmelidir.",
+          "verilenler": [
+            {
+              "ad": "x",
+              "deger": ".5",
+              "birim": "x"
+            },
+            {
+              "ad": "y",
+              "deger": "1",
+              "birim": "x"
+            }
+          ],
+          "istenen": "x ve y'nin değerlerini bulunuz."
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.447,
+        "ham_cevap": "{\n\n  \"soru_turu\": \"sabit_nokta\",\n  \"ozet\": \"Bu sistem, bir sabit nokta iterasyonu ile çözülmelidir.\",\n  \"verilenler\": [\n    {\"ad\": \"x\", \"deger\": \".5\", \"birim\": \"x\"},\n    {\"ad\": \"y\", \"deger\": \"1\", \"birim\": \"x\"}\n  ],\n  \"istenen\": \"x ve y'nin değerlerini bulunuz.\"\n}",
+        "yukleme_sn": 0.0057407,
+        "uretim_sn": 1.110853,
+        "girdi_token": 423,
+        "cikti_token": 113
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem:a",
+        "alt_soru": "2x + 5y = 7 ve 4x − y = 3 sistemi verilmiştir. Denklemler verildiği sırayla kullanılırsa sıfır başlangıçtan Gauss-Seidel iterasyonu yakınsar mı? Gerekçelendiriniz. 10^-5 toleransla",
+        "cevap": {
+          "yontem": "belirtilmemis",
+          "A": [
+            [
+              2,
+              5
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "b": [
+            7,
+            3
+          ],
+          "baslangic": [
+            0,
+            0
+          ],
+          "omega": 0,
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 1.145,
+        "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"A\": [\n    [2, 5],\n    [4, 1]\n  ],\n  \"b\": [\n    7,\n    3\n  ],\n  \"baslangic\": [\n    0,\n    0\n  ],\n  \"omega\": 0,\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.005909,
+        "uretim_sn": 1.028810999,
+        "girdi_token": 254,
+        "cikti_token": 110
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem:b",
+        "alt_soru": "2x + 5y = 7 ve 4x − y = 3 sistemi verilmiştir. Denklemlerin yerini değiştirip sistemi Gauss-Seidel yöntemiyle 10^-5 toleransla çözünüz.",
+        "cevap": {
+          "yontem": "belirtilmemis",
+          "A": [],
+          "b": [],
+          "baslangic": [],
+          "omega": 0.0001,
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 0.878,
+        "ham_cevap": "{\n  \"yontem\": \"belirtilmemis\",\n  \"A\": [\n    \n],\"b\": [],\"baslangic\": [],\n  \"omega\": 0.0001,\n  \"tolerans\": 0.0001,\n  \"max_iter\": 100\n}",
+        "yukleme_sn": 0.0051047,
+        "uretim_sn": 0.780789,
+        "girdi_token": 240,
+        "cikti_token": 77
+      }
+    ],
+    "konu_model": "sabit_nokta",
+    "konu": "dogrusal_sistem",
+    "konu_duzeltme": "Dil modeli soruyu 'sabit_nokta' olarak sınıflandırdı; soruda yalnızca 'Doğrusal sistem' konusunun yöntem adı geçtiği ve soru bir hesap istediği için kod konuyu 'dogrusal_sistem' olarak düzeltti.",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "karar",
+        "metin": "Denklemler verildiği sırayla kullanılırsa sıfır başlangıçtan Gauss-Seidel iterasyonu yakınsar mı? Gerekçelendiriniz."
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "Denklemlerin yerini değiştirip sistemi Gauss-Seidel yöntemiyle 10^-5 toleransla çözünüz."
+      }
+    ],
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 1e-05 (soru metninden)",
+      "tolerans 0.0001 → 1e-05 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": false,
+      "sonuc": [
+        "<b>Karar: Hayır, yakınsamaz.</b> Gerekçe: 13. iterasyonda değerler çok büyüdü: yöntem ıraksıyor. Uyarı: A kesin köşegen baskın değil (satır [1, 2]); yakınsama garanti değil. Uyarı: İterasyon matrisinin spektral yarıçapı ρ = 10 ≥ 1: yöntem yakınsamaz.",
+        "<b>Çözülemedi:</b> 13. iterasyonda değerler çok büyüdü: yöntem ıraksıyor."
+      ]
+    },
+    "_sinif_turu": "dogrusal_sistem"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Karar: Hayır, yakınsamaz. Gerekçe: 13. iterasyonda değerler çok büyüdü: yöntem ıraksıyor. Uyarı: A kesin köşegen baskın değil (satır [1, 2]); yakınsama garanti değil. Uyarı: İterasyon matrisinin spektral yarıçapı ρ = 10 ≥ 1: yöntem yakınsamaz. Bu şık bir karar sorusu: yöntem soruda verilen değerlerle çalıştırıldı ve karar yöntemin kendi kontrollerinden (durma nedeni, ön koşullar) kod tarafından çıkarıldı. Metinden okundu (kod) modelin A/b'si sorudakinden farklı → A = [[2.0, 5.0], [4.0, -1.0]], b = [7.0, 3.0] (x, y) Kaynak kontrolü bütün katsayılar soruda geçiyor Metinden okundu (kod) yöntem: soruda yazan gauss_seidel Köşegen baskınlık satır [1, 2] sağlamıyor Spektral yarıçap ρ(T) 10 Durma nedeni: 13. iterasyonda değerler çok büyüdü: yöntem ıraksıyor. Uyarı: A kesin köşegen baskın değil (satır [1, 2]); yakınsama garanti değil. Uyarı: İterasyon matrisinin spektral yarıçapı ρ = 10 ≥ 1: yöntem yakınsamaz. Artık ||Ax − b||∞ = 5.5e+13 Bağımsız kontrol (doğrudan çözüm): [1.0, 1.0];  en büyük fark 1e+13",
+      "sayilar": [
+        13.0,
+        1.0,
+        2.0,
+        10.0,
+        1.0
+      ]
+    },
+    "b": {
+      "metin": "Çözülemedi: 13. iterasyonda değerler çok büyüdü: yöntem ıraksıyor. Metinden okundu (kod) modelin A/b'si sorudakinden farklı → A = [[2.0, 5.0], [4.0, -1.0]], b = [7.0, 3.0] (x, y) Kaynak kontrolü bütün katsayılar soruda geçiyor Metinden okundu (kod) yöntem: soruda yazan gauss_seidel Köşegen baskınlık satır [1, 2] sağlamıyor Spektral yarıçap ρ(T) 10 Durma nedeni: 13. iterasyonda değerler çok büyüdü: yöntem ıraksıyor. Uyarı: A kesin köşegen baskın değil (satır [1, 2]); yakınsama garanti değil. Uyarı: İterasyon matrisinin spektral yarıçapı ρ = 10 ≥ 1: yöntem yakınsamaz. Artık ||Ax − b||∞ = 5.5e+13 Bağımsız kontrol (doğrudan çözüm): [1.0, 1.0];  en büyük fark 1e+13",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 1,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "dogru"
+      },
+      {
+        "sik": "b",
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1374,
+    "tepe_vram_mib": 2321,
+    "eklenen_vram_mib": 947,
+    "tepe_ram_rss_mib": 1086.5,
+    "tepe_ram_uss_mib": 887.8,
+    "ornek_sayisi": 20,
+    "sure_sn": 6.27,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

@@ -1,0 +1,171 @@
+{
+  "soru": {
+    "id": "H11",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "sozel"
+    ],
+    "istenen_yontem": "gauss_seidel",
+    "soru": "Bir diyetisyen üç besinin günlük porsiyon sayılarını p, q ve r ile gösteriyor. Besin gereksinimleri 4p + q = 9, p + 5q + 2r = 13 ve 2q + 6r = 20 eşitliklerini sağlamalıdır. Porsiyon sayılarını sıfırdan başlayarak Gauss-Seidel yöntemiyle 10^-4 toleransla hesaplayınız.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(p, q, r)",
+        "tip": "vektor",
+        "deger": [
+          2.0,
+          1.0,
+          3.0
+        ],
+        "mutlak_tol": 0.0001,
+        "aciklama": "porsiyon"
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; A·x = b kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T17:58:45",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "Bir diyetisyen üç besinin günlük porsiyon sayılarını p, q ve r ile gösteriyor. Besin gereksinimleri 4p + q = 9, p + 5q + 2r = 13 ve 2q + 6r = 20 eşitliklerini sağlamalıdır. Porsiyon sayılarını sıfırdan başlayarak Gauss-Seidel yöntemiyle 10^-4 toleransla hesaplayınız.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "dogrusal_sistem",
+          "ozet": "Diyetisyen three besinin günlük porsiyon sayılarını hesaplamak istemektedir.",
+          "verilenler": [
+            {
+              "ad": "p",
+              "deger": "",
+              "birim": ""
+            },
+            {
+              "ad": "q",
+              "deger": "",
+              "birim": ""
+            },
+            {
+              "ad": "r",
+              "deger": "",
+              "birim": ""
+            }
+          ],
+          "istenen": "Günlük porsiyon sayılarını hesaplayınız."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "ham_cevap": "{\"soru_turu\": \"dogrusal_sistem\", \"ozet\": \"Diyetisyen three besinin günlük porsiyon sayılarını hesaplamak istemektedir.\", \"verilenler\": [{\"ad\": \"p\", \"deger\": \"\", \"birim\": \"\"}, {\"ad\": \"q\", \"deger\": \"\", \"birim\": \"\"}, {\"ad\": \"r\", \"deger\": \"\", \"birim\": \"\"}], \"istenen\": \"Günlük porsiyon sayılarını hesaplayınız.\"}",
+        "yukleme_sn": 0.0058782,
+        "uretim_sn": 1.443483,
+        "girdi_token": 434,
+        "cikti_token": 115,
+        "sure_sn": 1.722
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem",
+        "cevap": {
+          "yontem": "gauss_seidel",
+          "A": [
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              1,
+              0,
+              5
+            ],
+            [
+              0,
+              2,
+              6
+            ]
+          ],
+          "b": [
+            9,
+            13,
+            20
+          ],
+          "baslangic": [
+            0,
+            0,
+            0
+          ],
+          "omega": 0.5,
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "ham_cevap": "{\"yontem\": \"gauss_seidel\", \"A\": [[0, 4, 0], [1, 0, 5], [0, 2, 6]], \"b\": [9, 13, 20], \"baslangic\": [0, 0, 0], \"omega\": 0.5, \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0060593,
+        "uretim_sn": 1.20866,
+        "girdi_token": 293,
+        "cikti_token": 95,
+        "sure_sn": 1.356
+      }
+    ],
+    "konu_model": "dogrusal_sistem",
+    "konu": "dogrusal_sistem",
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Çözüm:</b> p ≈ 1.999989083,  q ≈ 1.000008005,  r ≈ 2.999997332"
+      ]
+    },
+    "_sinif_turu": "dogrusal_sistem"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Çözüm: p ≈ 1.999989083,  q ≈ 1.000008005,  r ≈ 2.999997332 Metinden okundu (kod) modelin A/b'si sorudakinden farklı → A = [[4.0, 1.0, 0.0], [1.0, 5.0, 2.0], [0.0, 2.0, 6.0]], b = [9.0, 13.0, 20.0] (p, q, r) Kaynak kontrolü bütün katsayılar soruda geçiyor Köşegen baskınlık sağlanıyor Spektral yarıçap ρ(T) 0.18333 Durma nedeni: 8. iterasyonda ||x_(k) - x_(k-1)||∞ = 4.863e-05 < tol = 0.0001. Artık ||Ax − b||∞ = 3.57e-05 Bağımsız kontrol (doğrudan çözüm): [2.0, 1.0, 3.0];  en büyük fark 1.09e-05",
+      "sayilar": [
+        1.999989083,
+        1.000008005,
+        2.999997332
+      ]
+    },
+    "-": {
+      "metin": "Çözüm: p ≈ 1.999989083,  q ≈ 1.000008005,  r ≈ 2.999997332 Metinden okundu (kod) modelin A/b'si sorudakinden farklı → A = [[4.0, 1.0, 0.0], [1.0, 5.0, 2.0], [0.0, 2.0, 6.0]], b = [9.0, 13.0, 20.0] (p, q, r) Kaynak kontrolü bütün katsayılar soruda geçiyor Köşegen baskınlık sağlanıyor Spektral yarıçap ρ(T) 0.18333 Durma nedeni: 8. iterasyonda ||x_(k) - x_(k-1)||∞ = 4.863e-05 < tol = 0.0001. Artık ||Ax − b||∞ = 3.57e-05 Bağımsız kontrol (doğrudan çözüm): [2.0, 1.0, 3.0];  en büyük fark 1.09e-05",
+      "sayilar": [
+        1.999989083,
+        1.000008005,
+        2.999997332
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 1,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(p, q, r)",
+        "tip": "vektor",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1658,
+    "tepe_vram_mib": 4188,
+    "eklenen_vram_mib": 2530,
+    "tepe_ram_rss_mib": 1085.4,
+    "tepe_ram_uss_mib": 885.9,
+    "ornek_sayisi": 18,
+    "sure_sn": 5.67,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

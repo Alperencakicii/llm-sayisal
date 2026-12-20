@@ -1,0 +1,123 @@
+{
+  "soru": {
+    "id": "S3",
+    "konu": "sabit_nokta",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "sabit_nokta_sistem",
+    "soru": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          1.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik çözüm (1, 1), denklemlere yerine koyarak kontrol"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:38:24",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x^2 - 10x + y^2 + 8 = 0 ve x·y^2 + x - 10y + 8 = 0 doğrusal olmayan sistemini x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 düzenlemesiyle, (x0, y0) = (0, 0) başlangıcından sabit nokta iterasyonu ile 10^-5 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "sabit_nokta",
+          "ozet": "x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 ile start = (0, 0) ile sabit nokta iterasyonu ile 10^-5 toleransla çözülür.",
+          "verilenler": [
+            {
+              "ad": "x",
+              "deger": "10",
+              "birim": ""
+            },
+            {
+              "ad": "y",
+              "deger": "10",
+              "birim": ""
+            }
+          ],
+          "istenen": "x ve y degerleri."
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 1.728,
+        "ham_cevap": "{\"soru_turu\": \"sabit_nokta\", \"ozet\": \"x = (x^2 + y^2 + 8)/10, y = (x·y^2 + x + 8)/10 ile start = (0, 0) ile sabit nokta iterasyonu ile 10^-5 toleransla çözülür.\", \"verilenler\": [{\"ad\": \"x\", \"deger\": \"10\", \"birim\": \"\"}, {\"ad\": \"y\", \"deger\": \"10\", \"birim\": \"\"}], \"istenen\": \"x ve y degerleri.\"}",
+        "yukleme_sn": 0.0070873,
+        "uretim_sn": 1.635179,
+        "girdi_token": 447,
+        "cikti_token": 134
+      },
+      {
+        "asama": "konu_formu:sabit_nokta",
+        "cevap": {
+          "denklemler": [
+            "x = (x^2 + y^2 + 8)/10",
+            "y = (x·y^2 + x + 8)/10"
+          ],
+          "baslangic": [
+            0,
+            0
+          ],
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 0.977,
+        "ham_cevap": "{\"denklemler\": [\"x = (x^2 + y^2 + 8)/10\", \"y = (x·y^2 + x + 8)/10\"], \"baslangic\": [0, 0], \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0054437,
+        "uretim_sn": 0.836113,
+        "girdi_token": 277,
+        "cikti_token": 70
+      }
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Çözüm:</b> x ≈ 0.9999570565,  y ≈ 0.9999570577"
+      ]
+    },
+    "_sinif_turu": "sabit_nokta"
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 4043,
+    "tepe_vram_mib": 4043,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 7081.4,
+    "tepe_ram_uss_mib": 6881.3,
+    "ornek_sayisi": 9,
+    "sure_sn": 3.23,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

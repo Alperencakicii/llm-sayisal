@@ -1,0 +1,90 @@
+{
+  "soru": {
+    "id": "D1",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "dogrudan"
+    ],
+    "istenen_yontem": "jacobi",
+    "soru": "10x1 - x2 + 2x3 = 6, -x1 + 11x2 - x3 + 3x4 = 25, 2x1 - x2 + 10x3 - x4 = -11, 3x2 - x3 + 8x4 = 15 sistemini Jacobi yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3, x4)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          2.0,
+          -1.0,
+          1.0
+        ],
+        "mutlak_tol": 0.0001,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve (doğrudan çözüm); A·x = b kontrolü"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:32:09",
+    "kosul": "yalin",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "10x1 - x2 + 2x3 = 6, -x1 + 11x2 - x3 + 3x4 = 25, 2x1 - x2 + 10x3 - x4 = -11, 3x2 - x3 + 8x4 = 15 sistemini Jacobi yöntemiyle, sıfır başlangıç vektörü ve 10^-4 toleransla çözünüz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 25.479,
+        "ham_cevap": "Sistem için Jacobi yöntemi uygulanacak. \n\n1. Jacobi yöntemi için ilk olarak sistemde her değişken için bir iterasyon formülleri oluşturulacaktır. Bu formüllerde her değişken için sistemde bulunan değişkenlere göre değişkenin new değişken ismiyle değişkenin yeni değerini hesaplayacaksın.\n\n2. Her iterasyon için sistemde her değişken için bir formül oluşturulacaktır. Bu formüllerde her değişken için sistemde bulunan değişkenlere göre değişkenin yeni değerini hesaplayacaksın.\n\n3. Sistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\n4. Bu yeni değerler sistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nBu proceso Jacquobi yöntemi ile sistemde her değişken için yeni bir değer hesaplanacak ve bu yeni değerler sistemde her değişken için bir iterasyon formülleri oluşturulacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir değer hesaplanacak.\n\nSistemde her değişken için bir iterasyon formülleri oluşturulacak ve bu formüllerden her değişken için yeni bir",
+        "yukleme_sn": 0.0060691,
+        "uretim_sn": 25.336784,
+        "girdi_token": 251,
+        "cikti_token": 2048
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "",
+      "sayilar": [],
+      "sonuc_satiri_var": false,
+      "yarim_kaldi": true
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 1,
+    "kalemler": [
+      {
+        "sik": null,
+        "ad": "(x1, x2, x3, x4)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 4052,
+    "tepe_vram_mib": 4052,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 5153.6,
+    "tepe_ram_uss_mib": 4953.6,
+    "ornek_sayisi": 71,
+    "sure_sn": 25.74,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

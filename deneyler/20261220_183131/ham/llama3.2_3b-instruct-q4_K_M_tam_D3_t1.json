@@ -1,0 +1,230 @@
+{
+  "soru": {
+    "id": "D3",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "hata_teshisi",
+      "coklu"
+    ],
+    "istenen_yontem": "jacobi",
+    "soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. (a) Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. (b) Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "deger": "yakinsamaz",
+        "anahtar_noktalar": [
+          "köşegen baskın değil",
+          "spektral yarıçap > 1",
+          "ıraksar"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          1.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": "sıra değiştirince köşegen baskın"
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; spektral yarıçap numpy.linalg.eigvals ile"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T19:33:59",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. (a) Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. (b) Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "rag_acik": true,
+    "asamalar": [
+      {
+        "asama": "siniflandirma",
+        "cevap": {
+          "soru_turu": "dogrusal_sistem",
+          "ozet": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözme",
+          "verilenler": [
+            {
+              "ad": "x",
+              "deger": "0",
+              "birim": ""
+            },
+            {
+              "ad": "y",
+              "deger": "0",
+              "birim": ""
+            }
+          ],
+          "istenen": "Sistemin Jacobi iterasyonuna yakınsın mı?"
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "ham_cevap": "{\"soru_turu\": \"dogrusal_sistem\", \"ozet\": \"x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözme\", \"verilenler\": [{\"ad\": \"x\", \"deger\": \"0\", \"birim\": \"\"}, {\"ad\": \"y\", \"deger\": \"0\", \"birim\": \"\"}], \"istenen\": \"Sistemin Jacobi iterasyonuna yakınsın mı?\"}",
+        "yukleme_sn": 0.0056273,
+        "uretim_sn": 1.391534,
+        "girdi_token": 439,
+        "cikti_token": 110,
+        "sure_sn": 1.658
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem:a",
+        "alt_soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. 10^-5 toleransla",
+        "cevap": {
+          "yontem": "jacobi",
+          "A": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "b": [
+            3,
+            4
+          ],
+          "baslangic": [
+            0,
+            0
+          ],
+          "omega": 0,
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "ham_cevap": "{\"yontem\": \"jacobi\", \"A\": [[1, 2], [3, 1]], \"b\": [3, 4], \"baslangic\": [0, 0], \"omega\": 0, \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0056164,
+        "uretim_sn": 0.873795,
+        "girdi_token": 269,
+        "cikti_token": 69,
+        "sure_sn": 0.998
+      },
+      {
+        "asama": "konu_formu:dogrusal_sistem:b",
+        "alt_soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+        "cevap": {
+          "yontem": "jacobi",
+          "A": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "b": [
+            3,
+            4
+          ],
+          "baslangic": [
+            0,
+            0
+          ],
+          "omega": 0,
+          "tolerans": 0.0001,
+          "max_iter": 100
+        },
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "ham_cevap": "{\"yontem\": \"jacobi\", \"A\": [[1, 2], [3, 1]], \"b\": [3, 4], \"baslangic\": [0, 0], \"omega\": 0, \"tolerans\": 0.0001, \"max_iter\": 100}",
+        "yukleme_sn": 0.0054204,
+        "uretim_sn": 0.875143,
+        "girdi_token": 256,
+        "cikti_token": 69,
+        "sure_sn": 0.948
+      }
+    ],
+    "konu_model": "dogrusal_sistem",
+    "konu": "dogrusal_sistem",
+    "siklar": [
+      {
+        "etiket": "a",
+        "tur": "karar",
+        "metin": "Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz."
+      },
+      {
+        "etiket": "b",
+        "tur": "hesap",
+        "metin": "Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz."
+      }
+    ],
+    "form_duzeltmeleri": [
+      "tolerans 0.0001 → 1e-05 (soru metninden)",
+      "tolerans 0.0001 → 1e-05 (soru metninden)"
+    ],
+    "sonuc": {
+      "basarili": true,
+      "sonuc": [
+        "<b>Karar: Hayır, yakınsamaz.</b> Gerekçe: 31. iterasyonda değerler çok büyüdü: yöntem ıraksıyor. Uyarı: A kesin köşegen baskın değil (satır [1, 2]); yakınsama garanti değil. Uyarı: İterasyon matrisinin spektral yarıçapı ρ = 2.449 ≥ 1: yöntem yakınsamaz.",
+        "<b>Çözüm:</b> x ≈ 1.000001191,  y ≈ 1.000001786"
+      ]
+    },
+    "_sinif_turu": "dogrusal_sistem"
+  },
+  "cevap": {
+    "a": {
+      "metin": "Karar: Hayır, yakınsamaz. Gerekçe: 31. iterasyonda değerler çok büyüdü: yöntem ıraksıyor. Uyarı: A kesin köşegen baskın değil (satır [1, 2]); yakınsama garanti değil. Uyarı: İterasyon matrisinin spektral yarıçapı ρ = 2.449 ≥ 1: yöntem yakınsamaz. Bu şık bir karar sorusu: yöntem soruda verilen değerlerle çalıştırıldı ve karar yöntemin kendi kontrollerinden (durma nedeni, ön koşullar) kod tarafından çıkarıldı. Kaynak kontrolü bütün katsayılar soruda geçiyor Köşegen baskınlık satır [1, 2] sağlamıyor Spektral yarıçap ρ(T) 2.4495 Durma nedeni: 31. iterasyonda değerler çok büyüdü: yöntem ıraksıyor. Uyarı: A kesin köşegen baskın değil (satır [1, 2]); yakınsama garanti değil. Uyarı: İterasyon matrisinin spektral yarıçapı ρ = 2.449 ≥ 1: yöntem yakınsamaz. Artık ||Ax − b||∞ = 4.23e+12 Bağımsız kontrol (doğrudan çözüm): [1.0, 1.0];  en büyük fark 1.41e+12",
+      "sayilar": [
+        31.0,
+        1.0,
+        2.0,
+        2.449,
+        1.0
+      ]
+    },
+    "b": {
+      "metin": "Çözüm: x ≈ 1.000001191,  y ≈ 1.000001786 Yöntemlerin karşılaştırması: (a) jacobi: 31 iterasyon, 0 fonksiyon değerlendirmesi;  (b) jacobi: 15 iterasyon, 0 fonksiyon değerlendirmesi. Kaynak kontrolü bütün katsayılar soruda geçiyor Satır sırası değiştirildi denklem [2, 1] Köşegen baskınlık sağlanıyor Spektral yarıçap ρ(T) 0.40825 Durma nedeni: 15. iterasyonda ||x_(k) - x_(k-1)||∞ = 5.358e-06 < tol = 1e-05. Artık ||Ax − b||∞ = 5.36e-06 Bağımsız kontrol (doğrudan çözüm): [1.0, 1.0];  en büyük fark 1.79e-06",
+      "sayilar": [
+        1.000001191,
+        1.000001786
+      ]
+    }
+  },
+  "puan": {
+    "dogru": true,
+    "dogru_kalem": 2,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "dogru"
+      },
+      {
+        "sik": "b",
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "durum": "dogru"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 943,
+    "tepe_vram_mib": 3476,
+    "eklenen_vram_mib": 2533,
+    "tepe_ram_rss_mib": 1088.5,
+    "tepe_ram_uss_mib": 894.3,
+    "ornek_sayisi": 21,
+    "sure_sn": 6.8,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

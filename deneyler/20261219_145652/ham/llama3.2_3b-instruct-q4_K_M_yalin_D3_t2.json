@@ -1,0 +1,111 @@
+{
+  "soru": {
+    "id": "D3",
+    "konu": "dogrusal_sistem",
+    "turler": [
+      "hata_teshisi",
+      "cok_sikli"
+    ],
+    "istenen_yontem": "jacobi",
+    "soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. (a) Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. (b) Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "deger": "yakinsamaz",
+        "anahtar_noktalar": [
+          "köşegen baskın değil",
+          "spektral yarıçap > 1",
+          "ıraksar"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "deger": [
+          1.0,
+          1.0
+        ],
+        "mutlak_tol": 1e-05,
+        "aciklama": "sıra değiştirince köşegen baskın"
+      }
+    ],
+    "referans_yontemi": "numpy.linalg.solve; spektral yarıçap numpy.linalg.eigvals ile"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:34:18",
+    "kosul": "yalin",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "x + 2y = 3 ve 3x + y = 4 sistemi Jacobi yöntemiyle çözülecektir. (a) Denklemler bu sırayla kullanılırsa sıfır başlangıçtan Jacobi iterasyonu yakınsar mı? Gerekçelendiriniz. (b) Gerekirse denklemlerin sırasını değiştirerek sistemi Jacobi yöntemiyle 10^-5 toleransla çözünüz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 9.525,
+        "ham_cevap": "Soruyu çözmek için Jacobi yöntemiyle proceeds edeceğiz.\n\n(a) Sıfır başlangıçtan Jacobi iterasyonu yakınsa, denklemlerin sırayla kullanılması yeterli olmalıdır. Jacobi yönteminde, her iterasyonda x ve y değişkenlerinin her birini tek başına bir denklemden caydırır. Bu nedenle, x ve y değişkenlerinin her birini tek başına bir denklemden caydırma yönteminde, denklemlerin sırayla kullanılması yeterli olmalıdır.\n\n(b) 10^-5 toleransla sistem Jacobi yöntemiyle çözülürse, denklemlerin sırasını değiştirerek sistem çözülür. Jacobi yönteminde, her iterasyonda x ve y değişkenlerinin her birini tek başına bir denklemden caydırır. Bu nedenle, denklemlerin sırayla kullanılması yeterli olmayabilir.\n\nSistem Jacobi yöntemiyle çözme:\n\n1. x ve y değişkenlerinin her birini tek başına bir denklemden caydırma:\n   x = (3 - 2y) / 3\n   y = 4 - 3x\n\n2. Sıfır başlangıçtan Jacobi iterasyonu yakınsa, denklemlerin sırayla kullanılması yeterli olmalıdır. Bu nedenle, x ve y değişkenlerinin her birini tek başına bir denklemden caydırma yönteminde, denklemlerin sırayla kullanılması yeterli olmalıdır.\n\n3. Denklemlerin sırasını değiştirerek sistem çözülür:\n   y = (4 - 3x) / 1\n   x = (3 - 2y) / 3\n\n4. Jacobi iterasyonları:\n   Iterasyon 1:\n   y = (4 - 3x) / 1\n   x = (3 - 2y) / 3\n   y = 1.3333\n   x = 0.6667\n\n   Iterasyon 2:\n   y = (4 - 3x) / 1\n   x = (3 - 2y) / 3\n   y = 1.3333\n   x = 0.6667\n\n   Iterasyon 3:\n   y = (4 - 3x) / 1\n   x = (3 - 2y) / 3\n   y = 1.3333\n   x = 0.6667\n\n   ... (iterasyonlar devam eder)\n\n5. Tolerans 10^-5'e ulaştığında:\n   Iterasyon 10:\n   y = (4 - 3x) / 1\n   x = (3 - 2y) / 3\n   y = 1.3333\n   x = 0.6667\n\n   Iterasyon 11:\n   y = (4 - 3x) / 1\n   x = (3 - 2y) / 3\n   y = 1.3333\n   x = 0.6667\n\n   Iterasyon 12:\n   y = (4 - 3x) / 1\n   x = (3 - 2y) / 3\n   y = 1.3333\n   x = 0.6667\n\n   ... (iterasyonlar devam eder)\n\nSONUÇ: (a) Yes; (b) x = 0.6667, y = 1.3333",
+        "yukleme_sn": 0.006665,
+        "uretim_sn": 9.295907,
+        "girdi_token": 254,
+        "cikti_token": 776
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "(a) Yes; (b) x = 0.6667, y = 1.3333",
+      "sayilar": [
+        0.6667,
+        1.3333
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "durum": "yanlis",
+        "elle_kontrol": true
+      },
+      {
+        "sik": "b",
+        "ad": "(x, y)",
+        "tip": "vektor",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 4038,
+    "tepe_vram_mib": 4038,
+    "eklenen_vram_mib": 0,
+    "tepe_ram_rss_mib": 5913.3,
+    "tepe_ram_uss_mib": 5713.3,
+    "ornek_sayisi": 27,
+    "sure_sn": 9.97,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

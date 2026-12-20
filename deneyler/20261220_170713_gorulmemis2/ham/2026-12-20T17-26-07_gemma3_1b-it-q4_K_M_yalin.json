@@ -1,0 +1,36 @@
+{
+  "zaman": "2026-12-20T17:26:07",
+  "kosul": "yalin",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "Yukarı doğru atılan bir topun yerden yüksekliği h(t) = 20t − 4,9t^2 + 2 metredir. Topun yere çarptığı anı, 4 ile 5 saniye arasında regula falsi (yanlış konum) yöntemiyle 10^-4 toleransla bulunuz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 6.273,
+      "ham_cevap": "Tamam, bu soruyu adım adım çözelim.\n\n**1. Problem Tanımı**\n\n*   Topun yerden yüksekliği, `h(t) = 20t - 4.9t^2 + 2` fonksiyonu ile temsil edilir.\n*   Tolerans 10^-4 (yani, değerin 0.00001'den daha küçük veya eşit olması gerekir).\n*   Hedef, 4 ile 5 saniye arasındaki topun yüksekliğini 10^-4 toleransla bulmak.\n\n**2. Regula Falsi (Yanlış Konum) Yöntemi**\n\nRegula Falsi, bir fonksiyonun bir değerin belirli bir aralıkta (t'nin 0 ile 5 saniye arasında)  bir değerin  yakınlığını (yani, değerin 0.00001'den daha küçük veya eşit olması)  belirtilen toleransla  karşılaması için,  fonksiyonun bu aralıkta  bir değerin  yakınlığını  artırması gerektiğini söyler.\n\n**3. Adımlar**\n\n*   **1. Aşama:  Fonksiyonu İkinci Dereceden Varyşıma Alma**\n\n    Fonksiyonu `f(t) = 20t - 4.9t^2 + 2` olarak yazalım.  Bu,  `h(t) = h_0 + u(t)` şeklinde bir formülle ifade edilebilir, burada `h_0`  topun başlangıç yüksekliği ve `u(t)`  topun zamanla değişen hızıdır.\n\n*   **2. 2. Aşama:  Regula Falsi'nin İlk Adımı**\n\n    `f(t)`'nin 4 ile 5 saniye arasındaki değerin  yakınlığını  artırmak için,  `f(t)`'nin 4 ile 5 saniye arasındaki değerin  yakınlığını  artırmalıdır.  Bu,  `f(t) ≈ f_0 + u(t)`  formülünü kullanarak yapılabilir.  Burada `f_0`  topun başlangıç yüksekliği ve `u(t)`  topun zamanla değişen hızıdır.\n\n*   **3. Aşama: Regula Falsi'nin İkinci Adımı**\n\n    `f(t)`'nin 4 ile 5 saniye arasındaki değerin  yakınlığını  artırması için,  `f(t) ≈ f_0 + u(t)`  formülünü  çözerek  `u(t)`'yi  bulmalıyız.\n\n*   **4. Adım:  U(t)'yi Bulma**\n\n    `f(t) = 20t - 4.9t^2 + 2`  formülünü  `t = 4`  değerine  ulaşıp  `f(4) = 20(4) - 4.9(4)^2 + 2 = 80 - 4.9(16) + 2 = 80 - 78.4 + 2 = 2.6`  değerine  ulaşıp,  `u(t) = 0`  olduğunu  buluruz.\n\n*   **5. Adım:  Regula Falsi'nin Son Adımı**\n\n    `f(t)`'nin 4 ile 5 saniye arasındaki değerin  yakınlığını  artırması için,  `f(t) ≈ f_0 + 0`  formülünü  çözerek  `f_0`'yı  buluruz.  `f_0 = 20(4) - 4.9(4)^2 + 2 = 80 - 4.9(16) + 2 = 80 - 78.4 + 2 = 2.6`  olduğunu  buluruz.\n\n**4. Sonuç**\n\n`h(t) ≈ 2.6 + 0 = 2.6`\n\nBu nedenle, topun yere çarptığı anı, 4 ile 5 saniye arasında topun yüksekliği 2.6 metredir.\n\nSONUÇ: 2.6",
+      "yukleme_sn": 0.0056212,
+      "uretim_sn": 6.007939,
+      "girdi_token": 213,
+      "cikti_token": 954
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "2.6",
+    "sayilar": [
+      2.6
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

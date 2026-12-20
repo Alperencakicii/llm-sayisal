@@ -1,0 +1,106 @@
+{
+  "soru": {
+    "id": "S2",
+    "konu": "sabit_nokta",
+    "turler": [
+      "hata_teshisi",
+      "cok_sikli"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "deger": "yakinsamaz",
+        "anahtar_noktalar": [
+          "g'(x) = 2x",
+          "|g'(2)| = 4 > 1",
+          "ıraksar"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "sabit nokta",
+        "tip": "sayi",
+        "deger": 2.0,
+        "mutlak_tol": 1e-05,
+        "aciklama": ""
+      }
+    ],
+    "referans_yontemi": "analitik kök x = 2; yakınsama |g'(x*)| ile"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T15:15:15",
+    "kosul": "yalin",
+    "model": "gemma3:1b-it-q4_K_M",
+    "soru": "x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranacaktır. (a) x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz. (b) x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "gemma3:1b-it-q4_K_M",
+        "sure_sn": 14.173,
+        "ham_cevap": "Tamamdır, bu soruyu adım adım çözelim.\n\n**Soru 1: x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla aranması**\n\n**A. x = x^2 - 2 düzenlemesiyle x0 = 2,5 başlangıç değerinden iterasyon yakınsar mı? Yakınsama koşuluyla gerekçelendiriniz.**\n\n**Çözüm:**\n\nBu problem, **Evet**, yakınsama koşuluyla yakınsar.\n\n**Gerekçe:**\n\n*   **Yakınsama Koşulu:** Bir fonksiyonun bir dizi iterasyon boyunca, bir değerin bir belirli aralıkta (bu durumda, bir kök) yakın olduğuna inanılır.  Bu durumda, x^2 - x - 2 = 0 denkleminin x = 2 kökü sabit nokta iterasyonuyla yakınsama koşulu,  x'in değerinin, başlangıç değerine (x0 = 2,5) yaklaştığını gösterir.\n\n*   **Iterasyon Yakınsama:**  Sabit nokta iterasyonu, bir değerin bir aralıkta (bu durumda, 2'den 0'a) yakınlaştığını gösterir.  Bu, iterasyonların değerlerinin, başlangıç değerine yaklaştığını gösterir.\n\n*   **Yakınsama Yöntemi:**  Bu iterasyon yaklaşımının temelinde, bir başlangıç değeri (x0) ile bir iterasyon (iterasyon_i)  ve sonraki iterasyon (iterasyon_i+1)  veya bir iterasyon (iterasyon_i+1)  veya bir iterasyon (iterasyon_i+2)  veya  ...  ve  bir iterasyon (iterasyon_i+k)  ve  bir iterasyon (iterasyon_i+k+1)  ve  bir iterasyon (iterasyon_i+k+2)  ve  ...  yok.  Bu,  x'in değerinin, başlangıç değerine yakınlaştığını gösterir.\n\n**Iterasyonları ve Yaklaşım:**\n\n1.  **x0 = 2,5:**  x = 2,5\n2.  **x_1 = x - 2 = 2,5 - 2 = 0,5**\n3.  **x_2 = x - 2 = 0,5 - 2 = -1,5**\n4.  **x_3 = x - 2 = -1,5 - 2 = -3,5**\n5.  **x_4 = x - 2 = -3,5 - 2 = -5,5**\n6.  **x_5 = x - 2 = -5,5 - 2 = -7,5**\n7.  **x_6 = x - 2 = -7,5 - 2 = -9,5**\n8.  **x_7 = x - 2 = -9,5 - 2 = -11,5**\n9.  **x_8 = x - 2 = -11,5 - 2 = -13,5**\n10. **x_9 = x - 2 = -13,5 - 2 = -15,5**\n11. **x_10 = x - 2 = -15,5 - 2 = -17,5**\n12. **x_11 = x - 2 = -17,5 - 2 = -19,5**\n13. **x_12 = x - 2 = -19,5 - 2 = -21,5**\n14. **x_13 = x - 2 = -21,5 - 2 = -23,5**\n15. **x_14 = x - 2 = -23,5 - 2 = -25,5**\n16. **x_15 = x - 2 = -25,5 - 2 = -27,5**\n17. **x_16 = x - 2 = -27,5 - 2 = -29,5**\n18. **x_17 = x - 2 = -29,5 - 2 = -31,5**\n19. **x_18 = x - 2 = -31,5 - 2 = -33,5**\n20. **x_19 = x - 2 = -33,5 - 2 = -35,5**\n21. **x_20 = x - 2 = -35,5 - 2 = -37,5**\n\n**Sonuç:**\n\nx = 2,5  yakınsar.\n\n**B. x = √(x + 2) düzenlemesiyle x0 = 2,5 alarak 10^-5 toleransla kökü bulunuz.**\n\n**Çözüm:**\n\nBu problem, **Evet**, yakınsama koşuluyla yakınsar.\n\n**Gerekçe:**\n\n*   **Yakınsama Koşulu:**  x = √(x + 2) düzenlemesiyle,  x'in değerinin,  x0 = 2,5  yakınlaştığını gösterir.\n\n*   **Iterasyon Yakınsama:**  Bu iterasyon yaklaşımının temelinde, bir başlangıç değeri (x0) ile bir iterasyon (iterasyon_i)  ve sonraki iterasyon (iterasyon_i+1)  veya bir iterasyon (iterasyon_i+1)  veya bir iterasyon (iterasyon_i+1)  ve  bir iterasyon (iterasyon_i+k)  ve  bir iterasyon (iterasyon_i+k+1)  ve  bir iterasyon (iterasyon_i+k+2)  ve  ...  yok.  Bu,  x'in değerinin,  x0  yakınlaştığını gösterir.\n\n*   **Iterasyonları ve Yaklaşım:**\n\n    1.  **x0 = 2,5:**  x = 2,5\n    2.  **x_1 = x - 2 = 2,5 - 2 = 0,5**\n    3.  **x_2 = x - 2 = 0,5 - 2 = -1,5**\n    4.  **x_3 = x - 2 = -1,5 - 2 = -3,5**\n    5.  **x_4 = x - 2 = -3,5 - 2 = -5,5**\n    6.  **x_5 = x - 2 = -5,5 - 2 = -7,5**\n    7.  **x_6 = x - 2 = -7,5 - 2 = -9,5**\n    8.  **x_7 = x - 2 = -9,5 - 2 = -11,5**\n    9.  **x_8 = x - 2 = -11,5 - 2 = -13,5**\n    10. **x_9 = x - 2 = -13,5 - 2 = -15,5**\n    11. **x_10 = x - 2 = -15,5 - 2 = -17,5**\n    12. **x_11 = x - 2 = -17,5 - 2 = -19,5**\n    13. **x_12 = x - 2 = -19,5 - 2 = -21,5**\n    14. **x_13 = x - 2 = -21,5 - 2 = -23,5**\n    15. **x_14 = x - 2 = -23,5 - 2 = -25,5**\n    16. **x_15 = x - 2 = -25,5 - 2 = -27,5**\n    17. **x_16 = x - 2 = -27,5 - 2 = -29,5**\n    18. **x_17 = x - 2 = -29,5 - 2 = -31,5**\n    19. **x_18 = x - 2 = -31,5 - 2 = -33,5**\n    20. **x_19 = x - 2 = -33,5 - 2 = -35,5**\n    21. **x_20 = x - 2 = -35,5 - 2 = -37,5**\n    22. **x_21 = x - 2 = -37,5 - 2 = -39,5**\n    23. **x_22 = x - 2 = -39,5 - 2 = -41,5**\n    24. **x_23 = x - 2 = -41",
+        "yukleme_sn": 0.0056435,
+        "uretim_sn": 14.088514,
+        "girdi_token": 248,
+        "cikti_token": 2048
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "x = 2,5 yakınsar.",
+      "sayilar": [
+        2.5
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": true
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "durum": "yok"
+      },
+      {
+        "sik": "b",
+        "ad": "sabit nokta",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 2364,
+    "tepe_vram_mib": 2365,
+    "eklenen_vram_mib": 1,
+    "tepe_ram_rss_mib": 1379.6,
+    "tepe_ram_uss_mib": 1169.3,
+    "ornek_sayisi": 44,
+    "sure_sn": 14.51,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}

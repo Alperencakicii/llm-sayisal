@@ -1,0 +1,36 @@
+{
+  "zaman": "2026-12-19T15:15:06",
+  "kosul": "yalin",
+  "model": "gemma3:1b-it-q4_K_M",
+  "soru": "x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 alarak 10^-4 toleransla çözünüz.",
+  "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+  "llm_ayarlari": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "dusunme_modu": null,
+  "rag_acik": false,
+  "hesaplama_motoru": false,
+  "asamalar": [
+    {
+      "asama": "yalin_cevap",
+      "model": "gemma3:1b-it-q4_K_M",
+      "sure_sn": 3.95,
+      "ham_cevap": "Tamam, x = cos(x) denklemini sabit nokta iterasyonuyla x0 = 1 alarak 10^-4 toleransla çözüyoruz.\n\n**Yöntem:**\n\nSabit nokta iterasyonu, bir fonksiyonun bir değerle başlayıp, o değeri iteratif olarak iyileştirerek bir sonraki değerle tekrar birleşerek, bir sonraki değerle tekrar birleşerek devam eden bir algoritmadır. Bu algoritma, bir başlangıç değeriyle başlar ve her iterasyonda, fonksiyonun değerini bir önceki değerle göre iyileştirir.\n\n**Adımlar:**\n\n1.  **Başlangıç Değeri:** x0 = 1\n2.  **Iterasyon 1:**\n    *   x1 = cos(x0) = cos(1) ≈ 0.5403\n3.  **Iterasyon 2:**\n    *   x2 = cos(x1) = cos(0.5403) ≈ 0.8576\n4.  **Iterasyon 3:**\n    *   x3 = cos(x2) = cos(0.8576) ≈ 0.6018\n5.  **Iterasyon 4:**\n    *   x4 = cos(x3) = cos(0.6018) ≈ 0.8775\n6.  **Iterasyon 5:**\n    *   x5 = cos(x4) = cos(0.8775) ≈ 0.8076\n7.  **Iterasyon 6:**\n    *   x6 = cos(x5) = cos(0.8076) ≈ 0.6841\n8.  **Iterasyon 7:**\n    *   x7 = cos(x6) = cos(0.6841) ≈ 0.7771\n9.  **Iterasyon 8:**\n    *   x8 = cos(x7) = cos(0.7771) ≈ 0.7013\n10. **Iterasyon 9:**\n    *   x9 = cos(x8) = cos(0.7013) ≈ 0.7317\n11. **Iterasyon 10:**\n    *   x10 = cos(x9) = cos(0.7317) ≈ 0.7038\n\n**Sonuç:**\n\nx ≈ 0.7038\n\n**SONUÇ:** 0.7038",
+      "yukleme_sn": 0.0052137,
+      "uretim_sn": 3.879384,
+      "girdi_token": 171,
+      "cikti_token": 572
+    }
+  ],
+  "sonuc": {
+    "sonuc_satiri": "0.7038",
+    "sayilar": [
+      0.7038
+    ],
+    "sonuc_satiri_var": true,
+    "yarim_kaldi": false
+  }
+}

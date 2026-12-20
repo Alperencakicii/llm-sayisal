@@ -1,0 +1,113 @@
+{
+  "soru": {
+    "id": "H8",
+    "konu": "sabit_nokta",
+    "turler": [
+      "sozel",
+      "coklu",
+      "hata_teshisi"
+    ],
+    "istenen_yontem": "sabit_nokta",
+    "soru": "Bir reaksiyonda denge derişimi x (mol/L), x^2 + x − 3 = 0 denklemini sağlamaktadır. (a) Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı? (b) x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "deger": "yakinsamaz",
+        "anahtar_noktalar": [
+          "g'(x) = −2x",
+          "|g'(x*)| > 1",
+          "ıraksar"
+        ],
+        "aciklama": ""
+      },
+      {
+        "sik": "b",
+        "ad": "x*",
+        "tip": "sayi",
+        "deger": 1.3027756377319946,
+        "mutlak_tol": 1e-05,
+        "aciklama": "mol/L; (−1 + √13)/2"
+      }
+    ],
+    "referans_yontemi": "analitik: (−1 + √13)/2; türev koşulları"
+  },
+  "kayit": {
+    "zaman": "2026-12-20T17:43:51",
+    "kosul": "yalin",
+    "model": "llama3.2:3b-instruct-q4_K_M",
+    "soru": "Bir reaksiyonda denge derişimi x (mol/L), x^2 + x − 3 = 0 denklemini sağlamaktadır. (a) Denklem x = 3 − x^2 biçiminde düzenlenirse x0 = 1'den başlayan sabit nokta iterasyonu yakınsar mı? (b) x = √(3 − x) düzenlemesiyle x0 = 1'den başlayarak derişimi 10^-5 toleransla bulunuz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": null,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "llama3.2:3b-instruct-q4_K_M",
+        "sure_sn": 25.556,
+        "ham_cevap": "Soru (a) ve (b) için solutionlar:\n\nSoru (a):\n\nx = 3 − x^2\n\nx0 = 1'den başlayan sabit nokta iterasyonu:\n\nx1 = 3 − x0^2\n= 3 − 1^2\n= 2\n\nx2 = 3 − x1^2\n= 3 − 2^2\n= -1\n\nx3 = 3 − x2^2\n= 3 − (-1)^2\n= 2\n\nx4 = 3 − x3^2\n= 3 − 2^2\n= -1\n\nx5 = 3 − x4^2\n= 3 − (-1)^2\n= 2\n\nx6 = 3 − x5^2\n= 3 − 2^2\n= -1\n\nx7 = 3 − x6^2\n= 3 − (-1)^2\n= 2\n\nx8 = 3 − x7^2\n= 3 − 2^2\n= -1\n\nx9 = 3 − x8^2\n= 3 − (-1)^2\n= 2\n\nx10 = 3 − x9^2\n= 3 − 2^2\n= -1\n\nx11 = 3 − x10^2\n= 3 − (-1)^2\n= 2\n\nx12 = 3 − x11^2\n= 3 − 2^2\n= -1\n\nx13 = 3 − x12^2\n= 3 − (-1)^2\n= 2\n\nx14 = 3 − x13^2\n= 3 − 2^2\n= -1\n\nx15 = 3 − x14^2\n= 3 − (-1)^2\n= 2\n\nx16 = 3 − x15^2\n= 3 − 2^2\n= -1\n\nx17 = 3 − x16^2\n= 3 − (-1)^2\n= 2\n\nx18 = 3 − x17^2\n= 3 − 2^2\n= -1\n\nx19 = 3 − x18^2\n= 3 − (-1)^2\n= 2\n\nx20 = 3 − x19^2\n= 3 − 2^2\n= -1\n\nx21 = 3 − x20^2\n= 3 − (-1)^2\n= 2\n\nx22 = 3 − x21^2\n= 3 − 2^2\n= -1\n\nx23 = 3 − x22^2\n= 3 − (-1)^2\n= 2\n\nx24 = 3 − x23^2\n= 3 − 2^2\n= -1\n\nx25 = 3 − x24^2\n= 3 − (-1)^2\n= 2\n\nx26 = 3 − x25^2\n= 3 − 2^2\n= -1\n\nx27 = 3 − x26^2\n= 3 − (-1)^2\n= 2\n\nx28 = 3 − x27^2\n= 3 − 2^2\n= -1\n\nx29 = 3 − x28^2\n= 3 − (-1)^2\n= 2\n\nx30 = 3 − x29^2\n= 3 − 2^2\n= -1\n\nx31 = 3 − x30^2\n= 3 − (-1)^2\n= 2\n\nx32 = 3 − x31^2\n= 3 − 2^2\n= -1\n\nx33 = 3 − x32^2\n= 3 − (-1)^2\n= 2\n\nx34 = 3 − x33^2\n= 3 − 2^2\n= -1\n\nx35 = 3 − x34^2\n= 3 − (-1)^2\n= 2\n\nx36 = 3 − x35^2\n= 3 − 2^2\n= -1\n\nx37 = 3 − x36^2\n= 3 − (-1)^2\n= 2\n\nx38 = 3 − x37^2\n= 3 − 2^2\n= -1\n\nx39 = 3 − x38^2\n= 3 − (-1)^2\n= 2\n\nx40 = 3 − x39^2\n= 3 − 2^2\n= -1\n\nx41 = 3 − x40^2\n= 3 − (-1)^2\n= 2\n\nx42 = 3 − x41^2\n= 3 − 2^2\n= -1\n\nx43 = 3 − x42^2\n= 3 − (-1)^2\n= 2\n\nx44 = 3 − x43^2\n= 3 − 2^2\n= -1\n\nx45 = 3 − x44^2\n= 3 − (-1)^2\n= 2\n\nx46 = 3 − x45^2\n= 3 − 2^2\n= -1\n\nx47 = 3 − x46^2\n= 3 − (-1)^2\n= 2\n\nx48 = 3 − x47^2\n= 3 − 2^2\n= -1\n\nx49 = 3 − x48^2\n= 3 − (-1)^2\n= 2\n\nx50 = 3 − x49^2\n= 3 − 2^2\n= -1\n\nx51 = 3 − x50^2\n= 3 − (-1)^2\n= 2\n\nx52 = 3 − x51^2\n= 3 − 2^2\n= -1\n\nx53 = 3 − x52^2\n= 3 − (-1)^2\n= 2\n\nx54 = 3 − x53^2\n= 3 − 2^2\n= -1\n\nx55 = 3 − x54^2\n= 3 − (-1)^2\n= 2\n\nx56 = 3 − x55^2\n= 3 − 2^2\n= -1\n\nx57 = 3 − x56^2\n= 3 − (-1)^2\n= 2\n\nx58 = 3 − x57^2\n= 3 − 2^2\n= -1\n\nx59 = 3 − x58^2\n= 3 − (-1)^2\n= 2\n\nx60 = 3 − x59^2\n= 3 − 2^2\n= -1\n\nx61 = 3 − x60^2\n= 3 − (-1)^2\n= 2\n\nx62 = 3 − x61^2\n= 3 − 2^2\n= -1\n\nx63 = 3 − x62^2\n= 3 − (-1)^2\n= 2\n\nx64 = 3 − x63^2\n= 3 − 2^2\n= -1\n\nx65 = 3 − x64^2\n= 3 − (-1)^2\n= 2\n\nx66 = 3 − x65^2\n= 3 − 2^2\n= -1\n\nx67 = 3 − x66^2\n= 3 − (-1)^2\n= 2\n\nx68 = 3 − x67^2\n= 3 − 2^2\n= -1\n\nx69 = 3 − x68^2\n= 3 − (-1)^2\n= 2\n\nx70 = 3 − x69^2\n= 3 − 2^2\n= -1\n\nx71 = 3 − x70^2\n= 3 − (-1)^2\n= 2\n\nx72 = 3 − x71^2\n= 3 − 2^2\n= -1\n\nx73 = 3 − x72^2\n= 3 − (-1)^2\n= 2\n\nx74 = 3 − x73^2\n= 3 − 2^2\n= -1\n\nx75 = 3 − x74^2\n= 3 − (-1)^2\n= 2\n\nx76 = 3 − x75^2\n= 3 − 2^2\n= -1\n\nx77 = 3 − x76^2\n= 3 − (-1)^2\n= 2\n\nx78 = 3 − x77^2\n= 3 − 2^2\n= -1\n\nx79 = 3 − x78^2\n= 3 − (-1)^2\n= 2\n\nx80 = 3 − x79^2\n= 3 − 2^2\n= -1\n\nx81 = 3 − x80^2\n= 3 − (-1)^2\n= 2\n\nx82 = 3 − x81^2\n= 3 − 2^2\n= -1\n\nx83 = 3 − x82^2\n= 3 − (-1)^2\n= 2\n\nx84 = 3 − x83^2\n= 3",
+        "yukleme_sn": 0.0062254,
+        "uretim_sn": 25.340825,
+        "girdi_token": 259,
+        "cikti_token": 2048
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "",
+      "sayilar": [],
+      "sonuc_satiri_var": false,
+      "yarim_kaldi": true
+    },
+    "_sinif_turu": null
+  },
+  "cevap": {
+    "-": {
+      "metin": "Soru (a) ve (b) için solutionlar:\n\nSoru (a):\n\nx = 3 − x^2\n\nx0 = 1'den başlayan sabit nokta iterasyonu:\n\nx1 = 3 − x0^2\n= 3 − 1^2\n= 2\n\nx2 = 3 − x1^2\n= 3 − 2^2\n= -1\n\nx3 = 3 − x2^2\n= 3 − (-1)^2\n= 2\n\nx4 = 3 − x3^2\n= 3 − 2^2\n= -1\n\nx5 = 3 − x4^2\n= 3 − (-1)^2\n= 2\n\nx6 = 3 − x5^2\n= 3 − 2^2\n= -1\n\nx7 = 3 − x6^2\n= 3 − (-1)^2\n= 2\n\nx8 = 3 − x7^2\n= 3 − 2^2\n= -1\n\nx9 = 3 − x8^2\n= 3 − (-1)^2\n= 2\n\nx10 = 3 − x9^2\n= 3 − 2^2\n= -1\n\nx11 = 3 − x10^2\n= 3 − (-1)^2\n= 2\n\nx12 = 3 − x11^2\n= 3 − 2^2\n= -1\n\nx13 = 3 − x12^2\n= 3 − (-1)^2\n= 2\n\nx14 = 3 − x13^2\n= 3 − 2^2\n= -1\n\nx15 = 3 − x14^2\n= 3 − (-1)^2\n= 2\n\nx16 = 3 − x15^2\n= 3 − 2^2\n= -1\n\nx17 = 3 − x16^2\n= 3 − (-1)^2\n= 2\n\nx18 = 3 − x17^2\n= 3 − 2^2\n= -1\n\nx19 = 3 − x18^2\n= 3 − (-1)^2\n= 2\n\nx20 = 3 − x19^2\n= 3 − 2^2\n= -1\n\nx21 = 3 − x20^2\n= 3 − (-1)^2\n= 2\n\nx22 = 3 − x21^2\n= 3 − 2^2\n= -1\n\nx23 = 3 − x22^2\n= 3 − (-1)^2\n= 2\n\nx24 = 3 − x23^2\n= 3 − 2^2\n= -1\n\nx25 = 3 − x24^2\n= 3 − (-1)^2\n= 2\n\nx26 = 3 − x25^2\n= 3 − 2^2\n= -1\n\nx27 = 3 − x26^2\n= 3 − (-1)^2\n= 2\n\nx28 = 3 − x27^2\n= 3 − 2^2\n= -1\n\nx29 = 3 − x28^2\n= 3 − (-1)^2\n= 2\n\nx30 = 3 − x29^2\n= 3 − 2^2\n= -1\n\nx31 = 3 − x30^2\n= 3 − (-1)^2\n= 2\n\nx32 = 3 − x31^2\n= 3 − 2^2\n= -1\n\nx33 = 3 − x32^2\n= 3 − (-1)^2\n= 2\n\nx34 = 3 − x33^2\n= 3 − 2^2\n= -1\n\nx35 = 3 − x34^2\n= 3 − (-1)^2\n= 2\n\nx36 = 3 − x35^2\n= 3 − 2^2\n= -1\n\nx37 = 3 − x36^2\n= 3 − (-1)^2\n= 2\n\nx38 = 3 − x37^2\n= 3 − 2^2\n= -1\n\nx39 = 3 − x38^2\n= 3 − (-1)^2\n= 2\n\nx40 = 3 − x39^2\n= 3 − 2^2\n= -1\n\nx41 = 3 − x40^2\n= 3 − (-1)^2\n= 2\n\nx42 = 3 − x41^2\n= 3 − 2^2\n= -1\n\nx43 = 3 − x42^2\n= 3 − (-1)^2\n= 2\n\nx44 = 3 − x43^2\n= 3 − 2^2\n= -1\n\nx45 = 3 − x44^2\n= 3 − (-1)^2\n= 2\n\nx46 = 3 − x45^2\n= 3 − 2^2\n= -1\n\nx47 = 3 − x46^2\n= 3 − (-1)^2\n= 2\n\nx48 = 3 − x47^2\n= 3 − 2^2\n= -1\n\nx49 = 3 − x48^2\n= 3 − (-1)^2\n= 2\n\nx50 = 3 − x49^2\n= 3 − 2^2\n= -1\n\nx51 = 3 − x50^2\n= 3 − (-1)^2\n= 2\n\nx52 = 3 − x51^2\n= 3 − 2^2\n= -1\n\nx53 = 3 − x52^2\n= 3 − (-1)^2\n= 2\n\nx54 = 3 − x53^2\n= 3 − 2^2\n= -1\n\nx55 = 3 − x54^2\n= 3 − (-1)^2\n= 2\n\nx56 = 3 − x55^2\n= 3 − 2^2\n= -1\n\nx57 = 3 − x56^2\n= 3 − (-1)^2\n= 2\n\nx58 = 3 − x57^2\n= 3 − 2^2\n= -1\n\nx59 = 3 − x58^2\n= 3 − (-1)^2\n= 2\n\nx60 = 3 − x59^2\n= 3 − 2^2\n= -1\n\nx61 = 3 − x60^2\n= 3 − (-1)^2\n= 2\n\nx62 = 3 − x61^2\n= 3 − 2^2\n= -1\n\nx63 = 3 − x62^2\n= 3 − (-1)^2\n= 2\n\nx64 = 3 − x63^2\n= 3 − 2^2\n= -1\n\nx65 = 3 − x64^2\n= 3 − (-1)^2\n= 2\n\nx66 = 3 − x65^2\n= 3 − 2^2\n= -1\n\nx67 = 3 − x66^2\n= 3 − (-1)^2\n= 2\n\nx68 = 3 − x67^2\n= 3 − 2^2\n= -1\n\nx69 = 3 − x68^2\n= 3 − (-1)^2\n= 2\n\nx70 = 3 − x69^2\n= 3 − 2^2\n= -1\n\nx71 = 3 − x70^2\n= 3 − (-1)^2\n= 2\n\nx72 = 3 − x71^2\n= 3 − 2^2\n= -1\n\nx73 = 3 − x72^2\n= 3 − (-1)^2\n= 2\n\nx74 = 3 − x73^2\n= 3 − 2^2\n= -1\n\nx75 = 3 − x74^2\n= 3 − (-1)^2\n= 2\n\nx76 = 3 − x75^2\n= 3 − 2^2\n= -1\n\nx77 = 3 − x76^2\n= 3 − (-1)^2\n= 2\n\nx78 = 3 − x77^2\n= 3 − 2^2\n= -1\n\nx79 = 3 − x78^2\n= 3 − (-1)^2\n= 2\n\nx80 = 3 − x79^2\n= 3 − 2^2\n= -1\n\nx81 = 3 − x80^2\n= 3 − (-1)^2\n= 2\n\nx82 = 3 − x81^2\n= 3 − 2^2\n= -1\n\nx83 = 3 − x82^2\n= 3 − (-1)^2\n= 2\n\nx84 = 3 − x83^2\n= 3",
+      "sayilar": []
+    }
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yakınsama",
+        "tip": "karar",
+        "elle_kontrol": true,
+        "durum": "yok"
+      },
+      {
+        "sik": "b",
+        "ad": "x*",
+        "tip": "sayi",
+        "durum": "yok"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 1742,
+    "tepe_vram_mib": 4273,
+    "eklenen_vram_mib": 2531,
+    "tepe_ram_rss_mib": 1018.7,
+    "tepe_ram_uss_mib": 819.5,
+    "ornek_sayisi": 86,
+    "sure_sn": 28.36,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  },
+  "onyukleme_sn": 0.0
+}

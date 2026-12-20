@@ -1,0 +1,103 @@
+{
+  "soru": {
+    "id": "I2",
+    "konu": "integral",
+    "turler": [
+      "sozel",
+      "cok_sikli"
+    ],
+    "istenen_yontem": "trapez_bilesik",
+    "soru": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t^2 + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. (a) Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız. (b) Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz.",
+    "beklenen": [
+      {
+        "sik": "a",
+        "ad": "yol (trapez, n=8)",
+        "tip": "sayi",
+        "deger": 80.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "metre"
+      },
+      {
+        "sik": "b",
+        "ad": "mutlak hata",
+        "tip": "sayi",
+        "deger": 0.5,
+        "mutlak_tol": 5e-05,
+        "aciklama": "gerçek yol 80 m"
+      }
+    ],
+    "referans_yontemi": "trapez formülü numpy ile; gerçek değer analitik (t³ + t²)"
+  },
+  "kayit": {
+    "zaman": "2026-12-19T14:57:41",
+    "kosul": "yalin",
+    "model": "qwen3:1.7b-q4_K_M",
+    "soru": "Düz bir yolda hareket eden bir aracın hızı v(t) = 3t^2 + 2t (m/s) bağıntısıyla veriliyor; t saniye cinsindendir. (a) Aracın ilk 4 saniyede aldığı yolu bileşik trapez yöntemiyle n = 8 alt aralık kullanarak hesaplayınız. (b) Gerçek yolu analitik olarak bulup trapez sonucunun mutlak hatasını veriniz.",
+    "talimat": "Sen sayısal analiz dersinde soru çözen bir asistansın. Aşağıdaki soruyu çöz.\n- Kullandığın yöntemi ve formülleri yaz, ara adımları ve iterasyonları göster.\n- Soruda yöntem, tolerans veya adım sayısı verilmişse onlara uy.\n- Cevabın EN SON satırı şu biçimde olsun: SONUÇ: <bulduğun değer veya değerler>\n- Soru birden fazla şık içeriyorsa son satırı şöyle yaz: SONUÇ: (a) <değer>; (b) <değer>; ...",
+    "llm_ayarlari": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 2048
+    },
+    "dusunme_modu": false,
+    "rag_acik": false,
+    "hesaplama_motoru": false,
+    "asamalar": [
+      {
+        "asama": "yalin_cevap",
+        "model": "qwen3:1.7b-q4_K_M",
+        "sure_sn": 13.934,
+        "ham_cevap": "Verilen hız fonksiyonu:  \n$$\nv(t) = 3t^2 + 2t\n$$  \nve zaman aralığı: $ t = 0 $ ile $ t = 4 $ saniye.  \n**(a) Düz bir yolda hareket eden bir aracın ilk 4 saniye içinde aldığı yolu bileşik trapez yöntemiyle $ n = 8 $ alt aralık kullanarak hesaplayınız.**\n\n---\n\n### **Ara Adımlar ve Yöntem**\n\nBileşik trapez yöntemi, bir fonksiyonun bir aralığında tanımlı olduğu bir fonksiyonun, belirli sayıda alt aralıklarla bölünerek hesaplanan toplam alanın yaklaşık değerini verir. Bu yöntem, her alt aralığa fonksiyonun ortalamasını alır ve bu değerleri toplayarak toplam alan hesaplar.\n\nVerilen fonksiyon:  \n$$\nv(t) = 3t^2 + 2t\n$$  \nve zaman aralığı: $ t = 0 $ ile $ t = 4 $ saniye.  \n$ n = 8 $ alt aralık kullanılsın.  \nBu durumda, zaman aralığını $ n = 8 $ alt aralıklarla bölersek:  \n$$\n\\Delta t = \\frac{4 - 0}{8} = 0.5 \\text{ s}\n$$\n\n---\n\n### **1. Adım: Tepkileri Belirle**\n\nTepkileri (kullanılan zaman noktaları) şu şekildedir:\n\n$$\nt_0 = 0, \\quad t_1 = 0.5, \\quad t_2 = 1.0, \\quad t_3 = 1.5, \\quad t_4 = 2.0, \\quad t_5 = 2.5, \\quad t_6 = 3.0, \\quad t_7 = 3.5, \\quad t_8 = 4.0\n$$\n\n---\n\n### **2. Adım: Hız Fonksiyonunun Değerlerini Hesapla**\n\nHız fonksiyonu $ v(t) = 3t^2 + 2t $, bu noktalarda değerlerini hesaplayalım:\n\n| $ t $   | $ v(t) = 3t^2 + 2t $ |\n|----------|------------------------|\n| 0        | 0                      |\n| 0.5      | $ 3(0.5)^2 + 2(0.5) = 0.75 + 1 = 1.75 $ |\n| 1.0      | $ 3(1)^2 + 2(1) = 3 + 2 = 5 $ |\n| 1.5      | $ 3(2.25) + 3 = 6.75 + 3 = 9.75 $ |\n| 2.0      | $ 3(4) + 4 = 12 + 4 = 16 $ |\n| 2.5      | $ 3(6.25) + 5 = 18.75 + 5 = 23.75 $ |\n| 3.0      | $ 3(9) + 6 = 27 + 6 = 33 $ |\n| 3.5      | $ 3(12.25) + 7 = 36.75 + 7 = 43.75 $ |\n| 4.0      | $ 3(16) + 8 = 48 + 8 = 56 $ |\n\n---\n\n### **3. Adım: Bileşik Trapez Yöntemi Uygulaması**\n\nBileşik trapez yöntemi, her alt aralığa ait hız değerlerinin ortalamasını alır ve bu değerleri toplayarak toplam alan hesaplar.\n\n$$\n\\text{Alan} = \\frac{\\Delta t}{2} \\sum_{i=1}^{n} v(t_i) + \\frac{\\Delta t}{2} v(t_0) + \\frac{\\Delta t}{2} v(t_n)\n$$\n\nBurada $ n = 8 $, $ \\Delta t = 0.5 $, ve $ v(t_0) = 0 $, $ v(t_8) = 56 $.\n\n$$\n\\text{Alan} = \\frac{0.5}{2} \\left[ v(0) + 2(v(0.5) + v(1.0) + v(1.5) + v(2.0) + v(2.5) + v(3.0) + v(3.5)) + v(4.0) \\right]\n$$\n\n$$\n= \\frac{0.25}{1} \\left[ 0 + 2(1.75 + 5 + 9.75 + 16 + 23.75 + 33 + 43.75) + 56 \\right]\n$$\n\n$$\n= 0.25 \\left[ 2(112.5) + 56 \\right] = 0.25 \\left[ 225 + 56 \\right] = 0.25 \\times 281 = 70.25 \\text{ m}\n$$\n\n---\n\n### **4. Adım: SONUÇ**\n\nSONUÇ: (a) **70.25 m**\n\n---\n\n### **(b) Gerçek Yolu Analitik Olarak Bulalım**\n\nAraçın hız fonksiyonu:  \n$$\nv(t) = 3t^2 + 2t\n$$  \nAraçın yol uzunluğu (integrasyon) şu şekildedir:\n\n$$\n\\int_0^4 v(t) \\, dt = \\int_0^4 (3t^2 + 2t) \\, dt\n$$\n\nİntegrasyonu yapalım:\n\n$$\n\\int_0^4 (3t^2 + 2t) \\, dt = \\left[ t^3 + t^2 \\right]_0^4 = (4^3 + 4^2) - (0 + 0) = 64 + 16 = 80 \\text{ m}\n$$\n\n---\n\n### **5. Adım: Trapez Sonucunun Mutlak Hatasını Verelim**\n\nTrapez yönteminin mutlak hatası:\n\n$$\n\\text{Mutlak Hata} = \\left| \\text{Gerçek Yol} - \\text{Trapez Sonucu} \\right| = |80 - 70.25| = 9.75 \\text{ m}\n$$\n\n---\n\n### **SONUÇ:**\n\n(a) **70.25 m**  \n(b) **9.75 m**\n\n---\n\n### **Sonuç:**\n\nSONUÇ: (a) **70.25 m**; (b) **9.75 m**",
+        "yukleme_sn": 0.0056497,
+        "uretim_sn": 13.867908,
+        "girdi_token": 282,
+        "cikti_token": 1611
+      }
+    ],
+    "sonuc": {
+      "sonuc_satiri": "SONUÇ: (a) 70.25 m; (b) 9.75 m",
+      "sayilar": [
+        70.25,
+        9.75
+      ],
+      "sonuc_satiri_var": true,
+      "yarim_kaldi": false
+    },
+    "_sinif_turu": null
+  },
+  "puan": {
+    "dogru": false,
+    "dogru_kalem": 0,
+    "toplam_kalem": 2,
+    "kalemler": [
+      {
+        "sik": "a",
+        "ad": "yol (trapez, n=8)",
+        "tip": "sayi",
+        "durum": "yanlis"
+      },
+      {
+        "sik": "b",
+        "ad": "mutlak hata",
+        "tip": "sayi",
+        "durum": "yanlis"
+      }
+    ]
+  },
+  "olcum": {
+    "taban_vram_mib": 3144,
+    "tepe_vram_mib": 3535,
+    "eklenen_vram_mib": 391,
+    "tepe_ram_rss_mib": 1383.4,
+    "tepe_ram_uss_mib": 1182.3,
+    "ornek_sayisi": 43,
+    "sure_sn": 14.42,
+    "surecler": [
+      "llama-server.exe",
+      "ollama app.exe",
+      "ollama.exe",
+      "python.exe"
+    ]
+  }
+}
